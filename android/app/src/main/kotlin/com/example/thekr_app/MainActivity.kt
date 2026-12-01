@@ -11,5 +11,7 @@ class MainActivity : AudioServiceActivity() {
         RadioChannel.attach(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         // Magnetic north to true north, for the Qibla compass.
         DeclinationChannel.attach(flutterEngine.dartExecutor.binaryMessenger)
+        // Listening to a muezzin's voice before choosing it for the athan.
+        AthanPreviewChannel.attach(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
     }
 }

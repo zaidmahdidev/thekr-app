@@ -16,6 +16,7 @@ import 'package:thekr_app/features/prayer_times/providers/prayer_times_providers
 import 'package:thekr_app/features/quran/providers/quran_provider.dart';
 import 'package:thekr_app/features/quran/services/quran_reader_adapter.dart';
 import 'package:thekr_app/features/radio/providers/radio_providers.dart';
+import 'package:thekr_app/features/settings/providers/athan_voice_provider.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
 import 'package:thekr_app/features/settings/providers/share_card_style_provider.dart';
 import 'package:thekr_app/features/umrah/providers/umrah_checklist_provider.dart';
@@ -177,6 +178,7 @@ class SyncController extends StateNotifier<SyncState> {
     _ref.invalidate(shareCardStyleProvider);
     _ref.invalidate(quranProvider);
     _ref.invalidate(prayerCalcProvider);
+    _ref.invalidate(athanVoiceProvider);
     _ref.invalidate(prayerTimesProvider);
     _ref.invalidate(tomorrowPrayerTimesProvider);
     _ref.invalidate(prayerLocationProvider);

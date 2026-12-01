@@ -12,6 +12,8 @@ import 'package:thekr_app/features/settings/widgets/settings_tile.dart';
 import 'package:thekr_app/core/services/notification_service.dart';
 import 'package:thekr_app/features/home/providers/prayer_provider.dart';
 import 'package:thekr_app/features/prayer_times/providers/prayer_calc_provider.dart';
+import 'package:thekr_app/features/settings/providers/athan_voice_provider.dart';
+import 'package:thekr_app/features/settings/widgets/athan_voice_sheet.dart';
 import 'package:hugeicons/hugeicons.dart';
 
 @RoutePage()
@@ -41,6 +43,13 @@ class AthanSettingsScreen extends ConsumerWidget {
                 iconColor: context.colors.primary,
                 onTap: () =>
                     context.router.push(const PrayerCalcSettingsRoute()),
+              ),
+              SettingsTile(
+                title: 'صوت المؤذن',
+                subtitle: ref.watch(athanVoiceProvider).name,
+                icon: HugeIcons.strokeRoundedVolumeHigh,
+                iconColor: context.colors.secondary,
+                onTap: () => showAthanVoiceSheet(context, ref),
               ),
             ],
           ),

@@ -55,6 +55,7 @@ class SyncRules {
     'wird_notification_enabled',
     'wird_notification_time',
     'athan_enabled',
+    'athan_voice',
     'fajr_athan_enabled',
     'dhuhr_athan_enabled',
     'asr_athan_enabled',

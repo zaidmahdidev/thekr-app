@@ -8,6 +8,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:thekr_app/core/services/prayer_service.dart';
 import 'package:thekr_app/core/theme/tokens/design_tokens.dart';
 import 'package:thekr_app/core/utils/enums/prayer_enum.dart';
+import 'package:thekr_app/features/settings/models/athan_voice.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -160,10 +161,16 @@ class NotificationService {
         bool exactAlarmGranted = false;
 
         try {
-          granted = await androidImplementation.requestNotificationsPermission() ?? false;
-          exactAlarmGranted = await androidImplementation.requestExactAlarmsPermission() ?? false;
+          granted =
+              await androidImplementation.requestNotificationsPermission() ??
+              false;
+          exactAlarmGranted =
+              await androidImplementation.requestExactAlarmsPermission() ??
+              false;
         } catch (localError) {
-          debugPrint("Local Notification Permission request failed: $localError");
+          debugPrint(
+            "Local Notification Permission request failed: $localError",
+          );
         }
 
         await _createNotificationChannel();
@@ -196,15 +203,23 @@ class NotificationService {
     await androidImplementation?.createNotificationChannel(channel);
   }
 
-  static Future<void> _createAthanChannel() async {
-    const AndroidNotificationChannel channel = AndroidNotificationChannel(
-      'athan_channel',
+  /// The muezzin the user chose (the default one until they choose).
+  static Future<AthanVoice> _loadAthanVoice() async {
+    final prefs = await SharedPreferences.getInstance();
+    return athanVoiceById(prefs.getString(athanVoiceKey));
+  }
+
+  /// A channel's sound cannot be changed after it is created, so each voice has
+  /// its own channel (see [AthanVoice.channelId]).
+  static Future<void> _createAthanChannel(AthanVoice voice) async {
+    final AndroidNotificationChannel channel = AndroidNotificationChannel(
+      voice.channelId,
       'أذان الصلوات',
       description: 'إشعارات الأذان للصلوات الخمس',
       importance: Importance.max,
       playSound: true,
       enableVibration: true,
-      sound: RawResourceAndroidNotificationSound('athan'),
+      sound: RawResourceAndroidNotificationSound(voice.rawName),
     );
 
     final AndroidFlutterLocalNotificationsPlugin? androidImplementation =
@@ -312,7 +327,8 @@ class NotificationService {
     await _notifications.zonedSchedule(
       id: 4,
       title: '📖 الورد اليومي',
-      body: 'تذكير بقراءة الورد اليومي من القرآن الكريم، اجعل لك نصيباً من كتاب الله',
+      body:
+          'تذكير بقراءة الورد اليومي من القرآن الكريم، اجعل لك نصيباً من كتاب الله',
       scheduledDate: _nextInstanceOfTime(time),
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
@@ -332,11 +348,17 @@ class NotificationService {
     );
   }
 
-  static Future<void> scheduleAthan(int id, String title, String body, DateTime time) async {
-    await _createAthanChannel();
-    
+  static Future<void> scheduleAthan(
+    int id,
+    String title,
+    String body,
+    DateTime time,
+  ) async {
+    final voice = await _loadAthanVoice();
+    await _createAthanChannel(voice);
+
     tz.TZDateTime scheduledDate = tz.TZDateTime.from(time, tz.local);
-    
+
     // If the time is in the past, schedule it for tomorrow to avoid crashes
     if (scheduledDate.isBefore(tz.TZDateTime.now(tz.local))) {
       scheduledDate = scheduledDate.add(const Duration(days: 1));
@@ -348,20 +370,21 @@ class NotificationService {
       body: body,
       scheduledDate: scheduledDate,
       notificationDetails: NotificationDetails(
-        android: const AndroidNotificationDetails(
+        android: AndroidNotificationDetails(
           color: AppColors.primarySwatch,
-          'athan_channel',
+          voice.channelId,
           'أذان الصلوات',
           channelDescription: 'إشعارات الأذان للصلوات الخمس',
           importance: Importance.max,
           priority: Priority.max,
           playSound: true,
-          sound: RawResourceAndroidNotificationSound('athan'),
+          sound: RawResourceAndroidNotificationSound(voice.rawName),
           enableVibration: true,
           fullScreenIntent: true,
         ),
-        iOS: const DarwinNotificationDetails(
-          sound: 'makkah.aiff', // We will need to map this in iOS later if provided
+        iOS: DarwinNotificationDetails(
+          // The voice the user chose: a clip under 30 seconds, in the app bundle.
+          sound: voice.iosSound,
           presentSound: true,
         ),
       ),
@@ -458,36 +481,62 @@ class NotificationService {
     await scheduleDuroodReminders(duroodInterval);
 
     await cancelAthanNotifications();
-    
+
     final times = await PrayerService.getCurrentPrayerTimes();
-    
+
     if (times != null) {
       if (await SettingsService.isFajrAthanEnabled()) {
-        await scheduleAthan(10, 'صلاة ${AppPrayer.fajr.nameArabic}', 'حان الآن موعد صلاة ${AppPrayer.fajr.nameArabic}', times.fajr);
+        await scheduleAthan(
+          10,
+          'صلاة ${AppPrayer.fajr.nameArabic}',
+          'حان الآن موعد صلاة ${AppPrayer.fajr.nameArabic}',
+          times.fajr,
+        );
       }
       if (await SettingsService.isDhuhrAthanEnabled()) {
-        await scheduleAthan(11, 'صلاة ${AppPrayer.dhuhr.nameArabic}', 'حان الآن موعد صلاة ${AppPrayer.dhuhr.nameArabic}', times.dhuhr);
+        await scheduleAthan(
+          11,
+          'صلاة ${AppPrayer.dhuhr.nameArabic}',
+          'حان الآن موعد صلاة ${AppPrayer.dhuhr.nameArabic}',
+          times.dhuhr,
+        );
       }
       if (await SettingsService.isAsrAthanEnabled()) {
-        await scheduleAthan(12, 'صلاة ${AppPrayer.asr.nameArabic}', 'حان الآن موعد صلاة ${AppPrayer.asr.nameArabic}', times.asr);
+        await scheduleAthan(
+          12,
+          'صلاة ${AppPrayer.asr.nameArabic}',
+          'حان الآن موعد صلاة ${AppPrayer.asr.nameArabic}',
+          times.asr,
+        );
       }
       if (await SettingsService.isMaghribAthanEnabled()) {
-        await scheduleAthan(13, 'صلاة ${AppPrayer.maghrib.nameArabic}', 'حان الآن موعد موعد صلاة ${AppPrayer.maghrib.nameArabic}', times.maghrib);
+        await scheduleAthan(
+          13,
+          'صلاة ${AppPrayer.maghrib.nameArabic}',
+          'حان الآن موعد موعد صلاة ${AppPrayer.maghrib.nameArabic}',
+          times.maghrib,
+        );
       }
       if (await SettingsService.isIshaAthanEnabled()) {
-        await scheduleAthan(14, 'صلاة ${AppPrayer.isha.nameArabic}', 'حان الآن موعد صلاة ${AppPrayer.isha.nameArabic}', times.isha);
+        await scheduleAthan(
+          14,
+          'صلاة ${AppPrayer.isha.nameArabic}',
+          'حان الآن موعد صلاة ${AppPrayer.isha.nameArabic}',
+          times.isha,
+        );
       }
     }
   }
 
   static Future<void> scheduleDuroodReminders(int intervalMinutes) async {
     await cancelDuroodNotifications();
-    
+
     if (intervalMinutes <= 0) return; // Disabled
 
     await _createDuroodChannel();
 
-    if (intervalMinutes == 10080) { // 168 hours * 60
+    if (intervalMinutes == 10080) {
+      // 168 hours * 60
       // Friday only specific times
       final fridayTimes = [
         const TimeOfDay(hour: 8, minute: 0),
@@ -514,19 +563,28 @@ class NotificationService {
       final int totalMinutes = (8 * 60) + (i * intervalMinutes);
       final int hour = (totalMinutes ~/ 60) % 24;
       final int minute = totalMinutes % 60;
-      
+
       // Skip sleeping hours (from 11:00 PM (23) to 7:59 AM (7))
       if (hour >= 23 || hour <= 7) {
         continue;
       }
-      
-      await _scheduleDuroodAt(scheduledId++, TimeOfDay(hour: hour, minute: minute));
+
+      await _scheduleDuroodAt(
+        scheduledId++,
+        TimeOfDay(hour: hour, minute: minute),
+      );
     }
   }
 
-  static Future<void> _scheduleDuroodAt(int id, TimeOfDay time, {bool isFriday = false}) async {
-    final scheduledDate = isFriday ? _nextInstanceOfFriday(time) : _nextInstanceOfTime(time);
-    
+  static Future<void> _scheduleDuroodAt(
+    int id,
+    TimeOfDay time, {
+    bool isFriday = false,
+  }) async {
+    final scheduledDate = isFriday
+        ? _nextInstanceOfFriday(time)
+        : _nextInstanceOfTime(time);
+
     await _notifications.zonedSchedule(
       id: id,
       title: 'ﷺ',
@@ -545,12 +603,14 @@ class NotificationService {
           enableVibration: true,
         ),
         iOS: DarwinNotificationDetails(
-          sound: 'durood.aiff',
+          sound: 'durood.caf',
           presentSound: true,
         ),
       ),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      matchDateTimeComponents: isFriday ? DateTimeComponents.dayOfWeekAndTime : DateTimeComponents.time,
+      matchDateTimeComponents: isFriday
+          ? DateTimeComponents.dayOfWeekAndTime
+          : DateTimeComponents.time,
       payload: 'durood',
     );
   }
@@ -643,20 +703,52 @@ class SettingsService {
     return TimeOfDay(hour: int.parse(parts[0]), minute: int.parse(parts[1]));
   }
 
-  static Future<void> setFajrAthanEnabled(bool enabled) async => (await SharedPreferences.getInstance()).setBool('fajr_athan_enabled', enabled);
-  static Future<bool> isFajrAthanEnabled() async => (await SharedPreferences.getInstance()).getBool('fajr_athan_enabled') ?? true;
+  static Future<void> setFajrAthanEnabled(bool enabled) async =>
+      (await SharedPreferences.getInstance()).setBool(
+        'fajr_athan_enabled',
+        enabled,
+      );
+  static Future<bool> isFajrAthanEnabled() async =>
+      (await SharedPreferences.getInstance()).getBool('fajr_athan_enabled') ??
+      true;
 
-  static Future<void> setDhuhrAthanEnabled(bool enabled) async => (await SharedPreferences.getInstance()).setBool('dhuhr_athan_enabled', enabled);
-  static Future<bool> isDhuhrAthanEnabled() async => (await SharedPreferences.getInstance()).getBool('dhuhr_athan_enabled') ?? true;
+  static Future<void> setDhuhrAthanEnabled(bool enabled) async =>
+      (await SharedPreferences.getInstance()).setBool(
+        'dhuhr_athan_enabled',
+        enabled,
+      );
+  static Future<bool> isDhuhrAthanEnabled() async =>
+      (await SharedPreferences.getInstance()).getBool('dhuhr_athan_enabled') ??
+      true;
 
-  static Future<void> setAsrAthanEnabled(bool enabled) async => (await SharedPreferences.getInstance()).setBool('asr_athan_enabled', enabled);
-  static Future<bool> isAsrAthanEnabled() async => (await SharedPreferences.getInstance()).getBool('asr_athan_enabled') ?? true;
+  static Future<void> setAsrAthanEnabled(bool enabled) async =>
+      (await SharedPreferences.getInstance()).setBool(
+        'asr_athan_enabled',
+        enabled,
+      );
+  static Future<bool> isAsrAthanEnabled() async =>
+      (await SharedPreferences.getInstance()).getBool('asr_athan_enabled') ??
+      true;
 
-  static Future<void> setMaghribAthanEnabled(bool enabled) async => (await SharedPreferences.getInstance()).setBool('maghrib_athan_enabled', enabled);
-  static Future<bool> isMaghribAthanEnabled() async => (await SharedPreferences.getInstance()).getBool('maghrib_athan_enabled') ?? true;
+  static Future<void> setMaghribAthanEnabled(bool enabled) async =>
+      (await SharedPreferences.getInstance()).setBool(
+        'maghrib_athan_enabled',
+        enabled,
+      );
+  static Future<bool> isMaghribAthanEnabled() async =>
+      (await SharedPreferences.getInstance()).getBool(
+        'maghrib_athan_enabled',
+      ) ??
+      true;
 
-  static Future<void> setIshaAthanEnabled(bool enabled) async => (await SharedPreferences.getInstance()).setBool('isha_athan_enabled', enabled);
-  static Future<bool> isIshaAthanEnabled() async => (await SharedPreferences.getInstance()).getBool('isha_athan_enabled') ?? true;
+  static Future<void> setIshaAthanEnabled(bool enabled) async =>
+      (await SharedPreferences.getInstance()).setBool(
+        'isha_athan_enabled',
+        enabled,
+      );
+  static Future<bool> isIshaAthanEnabled() async =>
+      (await SharedPreferences.getInstance()).getBool('isha_athan_enabled') ??
+      true;
 
   // 0 means disabled, 30 = half hour, 60 = hour, 180 = 3 hours, 360 = 6 hours, 1440 = once a day, 10080 = friday only
   static Future<void> setDuroodInterval(int minutes) async {
