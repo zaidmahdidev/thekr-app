@@ -42,6 +42,8 @@ android {
         targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // The name under the icon (see the manifest). Debug builds change it.
+        manifestPlaceholders["appLabel"] = "ذكر"
     }
 
     signingConfigs {
@@ -53,6 +55,13 @@ android {
         }
     }
     buildTypes {
+        debug {
+            // A debug build installs next to the app from the store instead of
+            // replacing it (and so deleting its data): another application id,
+            // and a name that tells them apart.
+            applicationIdSuffix = ".debug"
+            manifestPlaceholders["appLabel"] = "ذكر (تجريبي)"
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
