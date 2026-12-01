@@ -73,8 +73,11 @@ class AppScaffold extends StatelessWidget {
               350,
             ),
           ),
-          // Main Content
-          body,
+          // Main Content. Kept above the system bar at the bottom: from
+          // Android 15 the app is drawn behind it, and with the three buttons
+          // it covered the end of every screen. The background above still
+          // runs under the bar.
+          SafeArea(top: false, left: false, right: false, child: body),
         ],
       ),
       bottomNavigationBar: bottomNavigationBar,

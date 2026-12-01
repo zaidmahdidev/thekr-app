@@ -86,7 +86,12 @@ class _ProphetDetailsScreenState extends ConsumerState<ProphetDetailsScreen> {
               ),
             ),
             SliverPadding(
-              padding: EdgeInsets.all(context.insets.lg),
+              padding: EdgeInsets.fromLTRB(
+                context.insets.lg,
+                context.insets.lg,
+                context.insets.lg,
+                context.insets.lg + MediaQuery.paddingOf(context).bottom,
+              ),
               sliver: SliverList(
                 delegate: SliverChildListDelegate([
                   Container(

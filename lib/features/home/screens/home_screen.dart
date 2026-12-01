@@ -266,6 +266,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                   return const ShareAppCard(key: ValueKey('shareCard'));
               }
             }).toList(),
+            // Room for the system bar (the three buttons cover the end).
+            SliverToBoxAdapter(
+              child: SizedBox(height: MediaQuery.paddingOf(context).bottom),
+            ),
           ],
         ),
       ),
