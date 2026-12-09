@@ -44,6 +44,8 @@ class UmrahChecklistPage extends ConsumerWidget {
               onPressed: () => context.showConfirmDialog(
                 title: 'مسح العلامات',
                 message: 'هل تريد إلغاء تحديد كل العناصر؟',
+                confirmLabel: 'مسح',
+                icon: HugeIcons.strokeRoundedRefresh,
                 onYes: () {
                   Navigator.of(context).pop();
                   notifier.clear();

@@ -46,6 +46,7 @@ class UserThikrCard extends ConsumerWidget {
     context.showConfirmDialog(
       title: 'حذف الذكر',
       message: 'هل أنت متأكد من حذف هذا الذكر؟',
+      confirmLabel: 'حذف',
       onYes: () {
         ref.read(userAzkarProvider.notifier).deleteThikr(thikr.id);
         context.pop();

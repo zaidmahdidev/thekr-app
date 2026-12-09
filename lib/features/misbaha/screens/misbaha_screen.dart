@@ -54,6 +54,8 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
     context.showConfirmDialog(
       title: 'تصفير العداد',
       message: 'هل تريد تصفير عدّاد هذا الذكر؟',
+      confirmLabel: 'تصفير',
+      icon: HugeIcons.strokeRoundedRefresh,
       onYes: () {
         Navigator.of(context).pop();
         HapticFeedback.mediumImpact();

@@ -26,6 +26,9 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
   void _confirmSignOut() {
     context.showConfirmDialog(
       title: 'تسجيل الخروج',
+      confirmLabel: 'تسجيل الخروج',
+      icon: HugeIcons.strokeRoundedLogout01,
+      destructive: false,
       message:
           'ستبقى بياناتك محفوظة على هذا الجهاز، ويمكنك الدخول مجدداً في أي وقت.',
       onYes: () async {
@@ -39,6 +42,7 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
   void _confirmDelete() {
     context.showConfirmDialog(
       title: 'حذف حسابي وبياناتي',
+      confirmLabel: 'حذف الحساب',
       message:
           'سيُحذف حسابك والنسخة المحفوظة في السحابة نهائياً، وتبقى بياناتك '
           'على هذا الجهاز. لا يمكن التراجع عن هذا.',
