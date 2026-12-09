@@ -73,7 +73,7 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       } else if (payload == 'radio') {
         _appRouter.push(const RadioRoute());
       } else if (payload == 'surah_kahf') {
-        _appRouter.push(QuranRoute(currentPage: 293));
+        _appRouter.push(MushafRoute(page: 293));
       }
     };
 

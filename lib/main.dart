@@ -20,6 +20,7 @@ import 'package:thekr_app/core/utils/constants/app_constants.dart';
 import 'package:thekr_app/firebase_options.dart';
 import 'package:thekr_app/core/services/remote_config_service.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_legacy_migration.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 
@@ -73,6 +74,8 @@ void main() async {
     NotificationService.refreshScheduledNotifications();
 
     await QuranLibrary.init();
+    // Bookmarks and reading theme of the previous Quran reader.
+    await MushafLegacyMigration.run();
 
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,

@@ -31,6 +31,7 @@ import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_note_editor
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_index_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/search/mushaf_search_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_top_bar.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_welcome_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_spread.dart';
 import 'package:thekr_app/features/mushaf/screens/mushaf_tafsir_screen.dart';
@@ -38,7 +39,10 @@ import 'package:thekr_app/features/mushaf/screens/mushaf_tafsir_screen.dart';
 /// The new Quran reader («قرآن»): Mushaf pages full screen, bars on a tap.
 @RoutePage()
 class MushafScreen extends ConsumerStatefulWidget {
-  const MushafScreen({super.key});
+  const MushafScreen({super.key, this.page});
+
+  /// Page to open on; the last read page when null.
+  final int? page;
 
   @override
   ConsumerState<MushafScreen> createState() => _MushafScreenState();
@@ -50,8 +54,19 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
   @override
   void initState() {
     super.initState();
-    final page = ref.read(mushafReaderProvider).page;
+    final asked = widget.page;
+    final page = asked != null && asked >= 1 && asked <= MushafEngine.pageCount
+        ? asked
+        : ref.read(mushafReaderProvider).page;
     _controller = PageController(initialPage: page - 1);
+    // The reader state follows after this frame: providers cannot change
+    // while the tree is building.
+    if (page != ref.read(mushafReaderProvider).page) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted)
+          ref.read(mushafReaderProvider.notifier).onPageChanged(page);
+      });
+    }
     MushafEngine.prefetch(page);
     // Bars and selection live in app-wide providers: start every visit
     // clean, so the first tap on the page shows the bars as expected.
@@ -59,6 +74,10 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
       if (!mounted) return;
       ref.read(mushafReaderProvider.notifier).setChrome(false);
       ref.read(mushafHighlightProvider.notifier).clearSelection();
+      // First visit after the update: what is new, where bookmarks went.
+      Future.delayed(const Duration(milliseconds: 500), () {
+        if (mounted) showMushafWelcomeOnce(context);
+      });
     });
     // Saved recitations are found by path, so the folder is resolved early.
     MushafAudioDownloads.init();

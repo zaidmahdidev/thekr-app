@@ -24,6 +24,7 @@ import 'package:thekr_app/features/settings/providers/athan_voice_provider.dart'
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
 import 'package:thekr_app/features/settings/providers/share_card_style_provider.dart';
 import 'package:thekr_app/features/umrah/providers/umrah_checklist_provider.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_legacy_migration.dart';
 import '../services/cloud_sync_service.dart';
 import '../services/snapshot_service.dart';
 import '../services/sync_store.dart';
@@ -140,6 +141,7 @@ class SyncController extends StateNotifier<SyncState> {
       if (!_sameKeys(bookmarkKeysBefore, merged.bookmarks.keys.toSet())) {
         QuranReaderAdapter.loadSyncedBookmarks(merged.bookmarks.values);
       }
+      await MushafLegacyMigration.run();
 
       await cloud.upload(user.uid, merged).timeout(networkTimeout);
       // The readable profile is a nice-to-have: failing to write it must not

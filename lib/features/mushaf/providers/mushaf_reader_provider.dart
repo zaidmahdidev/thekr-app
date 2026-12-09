@@ -22,7 +22,9 @@ class MushafReaderState {
 class MushafReaderNotifier extends StateNotifier<MushafReaderState> {
   MushafReaderNotifier() : super(MushafReaderState(page: _readLastPage()));
 
-  static const _lastPageKey = 'mushaf.lastPage';
+  /// The previous reader's key, kept so the last page carries over and an
+  /// older app version on another device still understands it.
+  static const _lastPageKey = 'pageNumber';
   static const _lastAyahKey = 'mushaf.lastAyah';
 
   static int _readLastPage() {

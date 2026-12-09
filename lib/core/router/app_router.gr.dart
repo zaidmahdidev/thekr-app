@@ -497,18 +497,48 @@ class MisbahaRoute extends PageRouteInfo<void> {
 
 /// generated route for
 /// [MushafScreen]
-class MushafRoute extends PageRouteInfo<void> {
-  const MushafRoute({List<PageRouteInfo>? children})
-    : super(MushafRoute.name, initialChildren: children);
+class MushafRoute extends PageRouteInfo<MushafRouteArgs> {
+  MushafRoute({Key? key, int? page, List<PageRouteInfo>? children})
+    : super(
+        MushafRoute.name,
+        args: MushafRouteArgs(key: key, page: page),
+        initialChildren: children,
+      );
 
   static const String name = 'MushafRoute';
 
   static PageInfo page = PageInfo(
     name,
     builder: (data) {
-      return const MushafScreen();
+      final args = data.argsAs<MushafRouteArgs>(
+        orElse: () => const MushafRouteArgs(),
+      );
+      return MushafScreen(key: args.key, page: args.page);
     },
   );
+}
+
+class MushafRouteArgs {
+  const MushafRouteArgs({this.key, this.page});
+
+  final Key? key;
+
+  final int? page;
+
+  @override
+  String toString() {
+    return 'MushafRouteArgs{key: $key, page: $page}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! MushafRouteArgs) return false;
+    return key == other.key && page == other.page;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ page.hashCode;
 }
 
 /// generated route for
