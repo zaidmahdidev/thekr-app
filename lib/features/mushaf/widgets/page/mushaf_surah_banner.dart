@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
-import 'package:thekr_app/features/mushaf/widgets/page/mushaf_banner_painter.dart';
+import 'package:thekr_app/features/mushaf/widgets/page/mushaf_banner_art.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_line_view.dart';
 
 /// The decorated banner with the surah name at the start of a surah, in page
@@ -36,16 +36,7 @@ class MushafSurahBanner extends StatelessWidget {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Positioned.fill(
-              child: CustomPaint(
-                painter: MushafBannerPainter(
-                  frame: palette.frame,
-                  brand: palette.brand,
-                  accent: palette.accent,
-                  page: palette.page,
-                ),
-              ),
-            ),
+            Positioned.fill(child: MushafBannerArt(palette: palette)),
             // The name, large and bold so it reads easily for everyone:
             // the calligraphy font has one weight, so it is thickened by
             // drawing an outline of the same ink under it.

@@ -32,6 +32,8 @@ import 'package:thekr_app/features/mushaf/widgets/index/mushaf_index_sheet.dart'
 import 'package:thekr_app/features/mushaf/widgets/search/mushaf_search_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_top_bar.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_welcome_sheet.dart';
+import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/features/mushaf/widgets/page/mushaf_banner_art.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_spread.dart';
 import 'package:thekr_app/features/mushaf/screens/mushaf_tafsir_screen.dart';
@@ -68,6 +70,10 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
       });
     }
     MushafEngine.prefetch(page);
+    // The banner frame in every theme, so switching themes never blinks.
+    for (final theme in MushafTheme.values) {
+      MushafBannerArt.preload(MushafPalette.of(theme));
+    }
     // Bars and selection live in app-wide providers: start every visit
     // clean, so the first tap on the page shows the bars as expected.
     WidgetsBinding.instance.addPostFrameCallback((_) {

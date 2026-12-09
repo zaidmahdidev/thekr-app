@@ -390,6 +390,10 @@ class MushafAssets {
 
   static const String package = 'quran_library';
 
+  /// Artwork of the surah banner's frame (recoloured per theme).
+  static const String surahBanner =
+      'packages/quran_library/assets/svg/surahSvgBannerDark.svg';
+
   /// Font whose glyph for "N" is the calligraphy of surah N's name.
   static const String surahNameFont = 'surahName';
 
