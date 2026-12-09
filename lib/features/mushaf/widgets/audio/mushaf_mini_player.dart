@@ -68,6 +68,8 @@ class MushafMiniPlayer extends ConsumerWidget {
         palette: palette,
         currentUq: uq,
         bottomOffset: _spaceBelowTop(context),
+        fromUq: plan.fromUq,
+        toUq: plan.toUq,
       );
       if (picked != null) await notifier.goTo(picked);
     }

@@ -95,6 +95,13 @@ class MushafKhatma {
   /// Daily reminder, in minutes after midnight; null for none.
   final int? reminderMinutes;
 
+  /// When read through, the next khatma starts by itself with the same
+  /// settings.
+  final bool continuous;
+
+  /// Which khatma of a continuous run this is (1 for the first).
+  final int round;
+
   /// Id of its reminder in the notification system (one per khatma).
   final int notificationId;
   final DateTime createdAt;
@@ -114,6 +121,8 @@ class MushafKhatma {
     required this.doneDays,
     required this.today,
     required this.reminderMinutes,
+    this.continuous = false,
+    this.round = 1,
     required this.notificationId,
     required this.createdAt,
     required this.finishedAt,
@@ -133,6 +142,7 @@ class MushafKhatma {
     Set<String>? doneDays,
     MushafKhatmaToday? Function()? today,
     int? Function()? reminderMinutes,
+    bool? continuous,
     DateTime? Function()? finishedAt,
   }) => MushafKhatma(
     id: id,
@@ -150,6 +160,8 @@ class MushafKhatma {
     reminderMinutes: reminderMinutes == null
         ? this.reminderMinutes
         : reminderMinutes(),
+    continuous: continuous ?? this.continuous,
+    round: round,
     notificationId: notificationId,
     createdAt: createdAt,
     finishedAt: finishedAt == null ? this.finishedAt : finishedAt(),
@@ -169,6 +181,8 @@ class MushafKhatma {
     'done': doneDays.toList()..sort(),
     'today': today?.toJson(),
     'reminder': reminderMinutes,
+    'continuous': continuous,
+    'round': round,
     'nid': notificationId,
     'created': createdAt.millisecondsSinceEpoch,
     'finished': finishedAt?.millisecondsSinceEpoch,
@@ -204,6 +218,8 @@ class MushafKhatma {
       },
       today: MushafKhatmaToday.fromJson(j['today']),
       reminderMinutes: (j['reminder'] as num?)?.toInt(),
+      continuous: j['continuous'] == true,
+      round: (j['round'] as num?)?.toInt() ?? 1,
       notificationId: (j['nid'] as num?)?.toInt() ?? 200,
       createdAt: at(j['created']),
       finishedAt: j['finished'] == null ? null : at(j['finished']),

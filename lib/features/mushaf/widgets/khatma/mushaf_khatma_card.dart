@@ -74,7 +74,9 @@ class MushafKhatmaCard extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          k.name,
+                          k.round > 1
+                              ? '${k.name} · الختمة ${AppDigits.of(k.round)}'
+                              : k.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: context.textStyles.titleSmall?.copyWith(

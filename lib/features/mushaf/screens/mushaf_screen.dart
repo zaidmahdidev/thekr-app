@@ -42,6 +42,7 @@ import 'package:thekr_app/core/widgets/toast_utils.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_khatma_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_done_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_progress_line.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_zoom_provider.dart';
 
 /// The new Quran reader («قرآن»): Mushaf pages full screen, bars on a tap.
 @RoutePage()
@@ -74,7 +75,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
       case MushafWirdDone():
         showToast(text: 'أتممت ورد اليوم من «${event.khatma.name}»');
       case MushafKhatmaFinished():
-        showKhatmaDone(context, event.khatma);
+        showKhatmaDone(context, event.khatma, next: event.next);
     }
   }
 
@@ -107,6 +108,8 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
       if (!mounted) return;
       ref.read(mushafReaderProvider.notifier).setChrome(false);
       ref.read(mushafHighlightProvider.notifier).clearSelection();
+      // No page is enlarged on a fresh visit (page turning on).
+      ref.read(mushafZoomedProvider.notifier).state = false;
       _khatmas.rollDay();
       _visit(ref.read(mushafReaderProvider).page);
       // First visit after the update: what is new, where bookmarks went.
@@ -316,6 +319,10 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
       mushafReaderProvider.select((s) => s.page),
       (_, page) => _visit(page),
     );
+    final zoomed = ref.watch(mushafZoomedProvider);
+    final vertical =
+        ref.watch(mushafSettingsProvider.select((s) => s.pageFlow)) ==
+        MushafPageFlow.vertical;
     ref.listen<MushafDisplayMode>(mushafDisplayModeProvider, (_, m) {
       if (m == MushafDisplayMode.page) _resyncPages();
     });
@@ -350,13 +357,17 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
                             .toggleChrome(),
                         onOpenAyah: _openAyah,
                       )
-                    : autoScrolling
+                    : autoScrolling || vertical
                     ? MushafVerticalPages(
                         key: const ValueKey('vertical'),
                         onSelectionDone: _onSelectionDone,
                       )
                     : PageView.builder(
                         key: ValueKey(_spread ? 'spreads' : 'pages'),
+                        // An enlarged page moves under one finger instead of turning.
+                        physics: zoomed
+                            ? const NeverScrollableScrollPhysics()
+                            : null,
                         controller: _controller,
                         itemCount: _spread
                             ? (MushafEngine.pageCount + 1) ~/ 2

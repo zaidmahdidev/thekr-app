@@ -13,17 +13,28 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dar
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_format.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_new_khatma_sheet.dart';
+import 'package:thekr_app/core/utils/app_digits.dart';
 
 /// Shown when a khatma is read through: congratulations, how long it took,
 /// the khatm supplication (from the app's adhkar), and a new khatma.
-Future<void> showKhatmaDone(BuildContext context, MushafKhatma khatma) {
-  return showMushafModal<void>(context, builder: (_) => _Done(khatma: khatma));
+Future<void> showKhatmaDone(
+  BuildContext context,
+  MushafKhatma khatma, {
+  MushafKhatma? next,
+}) {
+  return showMushafModal<void>(
+    context,
+    builder: (_) => _Done(khatma: khatma, next: next),
+  );
 }
 
 class _Done extends ConsumerWidget {
-  const _Done({required this.khatma});
+  const _Done({required this.khatma, this.next});
 
   final MushafKhatma khatma;
+
+  /// The khatma a continuous run started in its place.
+  final MushafKhatma? next;
 
   static const _duaKey = 'دعاء ختم القران';
 
@@ -104,22 +115,40 @@ class _Done extends ConsumerWidget {
               label: const Text('دعاء ختم القرآن'),
             ),
           SizedBox(height: context.insets.sm),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              backgroundColor: palette.brand,
-              foregroundColor: palette.onBrand,
-              padding: EdgeInsets.symmetric(vertical: 12.h),
-              shape: RoundedRectangleBorder(
+          if (next != null)
+            Container(
+              padding: EdgeInsets.all(context.insets.md),
+              decoration: BoxDecoration(
+                color: palette.brand.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(context.corners.lg),
               ),
+              child: Text(
+                'بدأت «الختمة ${AppDigits.of(next!.round)}» تلقائيًا بنفس الإعدادات، '
+                'وورد اليوم جاهز في «الختمات».',
+                textAlign: TextAlign.center,
+                style: context.textStyles.bodyMedium?.copyWith(
+                  color: palette.ink,
+                  height: 1.6,
+                ),
+              ),
+            )
+          else
+            FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: palette.brand,
+                foregroundColor: palette.onBrand,
+                padding: EdgeInsets.symmetric(vertical: 12.h),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(context.corners.lg),
+                ),
+              ),
+              onPressed: () {
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                showNewKhatmaSheet(navigator.context);
+              },
+              child: const Text('ابدأ ختمة جديدة'),
             ),
-            onPressed: () {
-              final navigator = Navigator.of(context);
-              navigator.pop();
-              showNewKhatmaSheet(navigator.context);
-            },
-            child: const Text('ابدأ ختمة جديدة'),
-          ),
         ],
       ),
     );

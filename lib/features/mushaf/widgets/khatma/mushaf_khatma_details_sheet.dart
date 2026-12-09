@@ -159,6 +159,34 @@ class _Details extends ConsumerWidget {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(context.corners.lg),
                 ),
+                onTap: () => notifier.setContinuous(id, !k.continuous),
+                title: Text(
+                  'ختمة مستمرة',
+                  style: context.textStyles.titleSmall?.copyWith(
+                    color: palette.ink,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                subtitle: Text(
+                  'عند إتمامها تبدأ ختمة جديدة بنفس الإعدادات تلقائيًا',
+                  style: context.textStyles.labelSmall?.copyWith(
+                    color: palette.inkMuted,
+                  ),
+                ),
+                trailing: MushafSwitch(
+                  value: k.continuous,
+                  onChanged: (v) => notifier.setContinuous(id, v),
+                ),
+              ),
+            ),
+            SizedBox(height: context.insets.sm),
+            Material(
+              color: palette.card,
+              borderRadius: BorderRadius.circular(context.corners.lg),
+              child: ListTile(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(context.corners.lg),
+                ),
                 onTap: minutes == null
                     ? null
                     : () async {

@@ -17,7 +17,12 @@ class MushafAyahPickerRow extends StatelessWidget {
     required this.palette,
     required this.onTap,
     this.selected = false,
+    this.showSurah = false,
   });
+
+  /// Names the verse's surah (in a list that runs across surahs) where the
+  /// page would be.
+  final bool showSurah;
 
   /// The verse already chosen (e.g. the one being recited).
   final bool selected;
@@ -65,7 +70,9 @@ class MushafAyahPickerRow extends StatelessWidget {
                 ),
                 SizedBox(width: context.insets.sm),
                 Text(
-                  'ص ${QuranText.digits(ayah.page)}',
+                  showSurah
+                      ? MushafEngine.surah(ayah.surah)?.plainName ?? ''
+                      : 'ص ${QuranText.digits(ayah.page)}',
                   style: context.textStyles.labelSmall?.copyWith(
                     color: palette.inkMuted,
                   ),

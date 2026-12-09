@@ -75,6 +75,45 @@ class _SettingsSheet extends ConsumerWidget {
               subtitle: 'تعرّف على معنى كل لون',
               onTap: () => showMushafTajweedGuide(context),
             ),
+            Padding(
+              padding: EdgeInsets.only(bottom: context.insets.sm),
+              child: Row(
+                children: [
+                  AppIcon(
+                    HugeIcons.strokeRoundedArrowDataTransferVertical,
+                    size: 22.sp,
+                    color: palette.brand,
+                  ),
+                  SizedBox(width: context.insets.md),
+                  Text(
+                    'تقليب الصفحات',
+                    style: context.textStyles.titleSmall?.copyWith(
+                      color: palette.ink,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const Spacer(),
+                  SegmentedButton<MushafPageFlow>(
+                    segments: [
+                      for (final f in MushafPageFlow.values)
+                        ButtonSegment(value: f, label: Text(f.title)),
+                    ],
+                    selected: {settings.pageFlow},
+                    showSelectedIcon: false,
+                    style: SegmentedButton.styleFrom(
+                      visualDensity: VisualDensity.compact,
+                      foregroundColor: palette.ink,
+                      selectedForegroundColor: palette.onBrand,
+                      selectedBackgroundColor: palette.brand,
+                      side: BorderSide(
+                        color: palette.brand.withValues(alpha: 0.4),
+                      ),
+                    ),
+                    onSelectionChanged: (s) => notifier.setPageFlow(s.first),
+                  ),
+                ],
+              ),
+            ),
             _Toggle(
               palette: palette,
               icon: HugeIcons.strokeRoundedSun03,

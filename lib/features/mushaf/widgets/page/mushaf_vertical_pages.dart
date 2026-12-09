@@ -32,6 +32,17 @@ class _MushafVerticalPagesState extends ConsumerState<MushafVerticalPages>
 
   @override
   Widget build(BuildContext context) {
+    // Index, search, bookmarks, khatma: bring the page asked for to the top.
+    ref.listen<MushafJumpRequest?>(mushafJumpProvider, (_, request) {
+      final scroll = _scroll;
+      if (request == null || scroll == null || !scroll.hasClients) return;
+      scroll.jumpTo(
+        ((request.page - 1) * _extent).clamp(
+          0.0,
+          scroll.position.maxScrollExtent,
+        ),
+      );
+    });
     return LayoutBuilder(
       builder: (context, constraints) {
         final extent = constraints.maxHeight;

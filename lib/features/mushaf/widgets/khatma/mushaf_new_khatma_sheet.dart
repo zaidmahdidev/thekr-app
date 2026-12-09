@@ -43,6 +43,7 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
   MushafKhatmaSplit _split = MushafKhatmaSplit.pages;
   MushafKhatmaCatchUp _catchUp = MushafKhatmaCatchUp.redistribute;
   bool _remind = true;
+  bool _continuous = false;
   TimeOfDay _time = const TimeOfDay(hour: 5, minute: 30);
 
   @override
@@ -67,6 +68,7 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
           split: _split,
           catchUp: _catchUp,
           reminderMinutes: _remind ? _time.hour * 60 + _time.minute : null,
+          continuous: _continuous,
         );
     Navigator.of(context).pop(k);
   }
@@ -220,6 +222,14 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
             onChanged: (c) => setState(() => _catchUp = c),
           ),
           SizedBox(height: context.insets.md),
+          _SwitchRow(
+            palette: palette,
+            title: 'ختمة مستمرة',
+            subtitle: 'عند إتمامها تبدأ ختمة جديدة بنفس الإعدادات تلقائيًا',
+            value: _continuous,
+            onChanged: (v) => setState(() => _continuous = v),
+          ),
+          SizedBox(height: context.insets.sm),
           Material(
             color: palette.card,
             borderRadius: BorderRadius.circular(context.corners.lg),
@@ -356,6 +366,67 @@ class _Options<T> extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+/// A setting with a switch, in the sheet's card style.
+class _SwitchRow extends StatelessWidget {
+  const _SwitchRow({
+    required this.palette,
+    required this.title,
+    required this.subtitle,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final MushafPalette palette;
+  final String title;
+  final String subtitle;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(context.corners.lg);
+    return Material(
+      color: palette.card,
+      borderRadius: radius,
+      child: InkWell(
+        borderRadius: radius,
+        onTap: () => onChanged(!value),
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: context.insets.md,
+            vertical: 8.h,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: context.textStyles.titleSmall?.copyWith(
+                        color: palette.ink,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Text(
+                      subtitle,
+                      style: context.textStyles.labelSmall?.copyWith(
+                        color: palette.inkMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              MushafSwitch(value: value, onChanged: onChanged),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

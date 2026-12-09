@@ -2,6 +2,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 
+/// How the pages move: turned sideways like a book, or scrolled down one
+/// under the other.
+enum MushafPageFlow {
+  horizontal('أفقي'),
+  vertical('عمودي');
+
+  final String title;
+  const MushafPageFlow(this.title);
+}
+
 /// Reading preferences of the new reader, kept on the device.
 class MushafSettings {
   final MushafTheme theme;
@@ -12,10 +22,14 @@ class MushafSettings {
   /// Keep the screen on while the reader is open.
   final bool keepAwake;
 
+  /// Pages turned sideways, or scrolled down.
+  final MushafPageFlow pageFlow;
+
   const MushafSettings({
     this.theme = MushafTheme.cream,
     this.tajweed = true,
     this.keepAwake = true,
+    this.pageFlow = MushafPageFlow.horizontal,
   });
 
   MushafPalette get palette => MushafPalette.of(theme);
@@ -24,10 +38,12 @@ class MushafSettings {
     MushafTheme? theme,
     bool? tajweed,
     bool? keepAwake,
+    MushafPageFlow? pageFlow,
   }) => MushafSettings(
     theme: theme ?? this.theme,
     tajweed: tajweed ?? this.tajweed,
     keepAwake: keepAwake ?? this.keepAwake,
+    pageFlow: pageFlow ?? this.pageFlow,
   );
 }
 
@@ -38,6 +54,7 @@ class MushafSettingsNotifier extends StateNotifier<MushafSettings> {
   static const _lightThemeKey = 'mushaf.lightTheme';
   static const _tajweedKey = 'mushaf.tajweed';
   static const _awakeKey = 'mushaf.keepAwake';
+  static const _flowKey = 'mushaf.pageFlow';
 
   static MushafTheme? _themeAt(Object? index) =>
       index is int && index >= 0 && index < MushafTheme.values.length
@@ -53,6 +70,10 @@ class MushafSettingsNotifier extends StateNotifier<MushafSettings> {
     theme: _themeAt(CacheHelper.getData(key: _themeKey)) ?? MushafTheme.cream,
     tajweed: _bool(_tajweedKey, true),
     keepAwake: _bool(_awakeKey, true),
+    pageFlow: MushafPageFlow.values.firstWhere(
+      (f) => f.name == CacheHelper.getData(key: _flowKey),
+      orElse: () => MushafPageFlow.horizontal,
+    ),
   );
 
   void setTheme(MushafTheme theme) {
@@ -78,6 +99,11 @@ class MushafSettingsNotifier extends StateNotifier<MushafSettings> {
   void setTajweed(bool value) {
     state = state.copyWith(tajweed: value);
     CacheHelper.saveData(key: _tajweedKey, value: value);
+  }
+
+  void setPageFlow(MushafPageFlow value) {
+    state = state.copyWith(pageFlow: value);
+    CacheHelper.saveData(key: _flowKey, value: value.name);
   }
 
   void setKeepAwake(bool value) {

@@ -20,9 +20,12 @@ class MushafWirdDone extends MushafKhatmaEvent {
   const MushafWirdDone(super.khatma);
 }
 
-/// The whole khatma was read through.
+/// The whole khatma was read through. For a continuous khatma, [next] is
+/// the one that started in its place.
 class MushafKhatmaFinished extends MushafKhatmaEvent {
-  const MushafKhatmaFinished(super.khatma);
+  const MushafKhatmaFinished(super.khatma, {this.next});
+
+  final MushafKhatma? next;
 }
 
 /// The user's khatmas, active and finished, kept as JSON under a `mushaf.`
@@ -92,6 +95,9 @@ class MushafKhatmaNotifier extends StateNotifier<List<MushafKhatma>> {
     required MushafKhatmaSplit split,
     required MushafKhatmaCatchUp catchUp,
     int? reminderMinutes,
+    bool continuous = false,
+    int round = 1,
+    bool commit = true,
   }) {
     final now = DateTime.now();
     final used = {for (final k in state) k.notificationId};
@@ -115,12 +121,14 @@ class MushafKhatmaNotifier extends StateNotifier<List<MushafKhatma>> {
       doneDays: const {},
       today: null,
       reminderMinutes: reminderMinutes,
+      continuous: continuous,
+      round: round,
       notificationId: nid,
       createdAt: now,
       finishedAt: null,
     );
     k = k.copyWith(today: () => MushafKhatmaPlanner.portionFor(k, now));
-    _commit([...state, k], reminders: true);
+    if (commit) _commit([...state, k], reminders: true);
     return k;
   }
 
@@ -174,6 +182,7 @@ class MushafKhatmaNotifier extends StateNotifier<List<MushafKhatma>> {
     final now = DateTime.now();
     final key = MushafKhatmaPlanner.dayKey(now);
     final events = <MushafKhatmaEvent>[];
+    final started = <MushafKhatma>[];
     final next = [
       for (final k in state)
         if (k.finished || (only != null && k.id != only))
@@ -195,7 +204,10 @@ class MushafKhatmaNotifier extends StateNotifier<List<MushafKhatma>> {
                 finishedAt: () => now,
                 doneDays: {...u.doneDays, key},
               );
-              events.add(MushafKhatmaFinished(u));
+              // A continuous khatma starts over with the same settings.
+              final next = u.continuous ? _nextRound(u) : null;
+              if (next != null) started.add(next);
+              events.add(MushafKhatmaFinished(u, next: next));
             } else if (!wasDone && MushafKhatmaPlanner.todayDone(u)) {
               u = u.copyWith(doneDays: {...u.doneDays, key});
               events.add(MushafWirdDone(u));
@@ -203,11 +215,34 @@ class MushafKhatmaNotifier extends StateNotifier<List<MushafKhatma>> {
             return u;
           }(),
     ];
-    _commit(next, reminders: events.any((e) => e is MushafKhatmaFinished));
+    _commit([
+      ...next,
+      ...started,
+    ], reminders: events.any((e) => e is MushafKhatmaFinished));
     for (final e in events) {
       _events.add(e);
     }
   }
+
+  /// The next khatma of a continuous run, not yet saved.
+  MushafKhatma _nextRound(MushafKhatma done) {
+    final k = create(
+      name: done.name,
+      fromPage: done.fromPage,
+      toPage: done.toPage,
+      days: done.days,
+      split: done.split,
+      catchUp: done.catchUp,
+      reminderMinutes: done.reminderMinutes,
+      continuous: true,
+      round: done.round + 1,
+      commit: false,
+    );
+    return k;
+  }
+
+  void setContinuous(String id, bool value) =>
+      _update(id, (k) => k.copyWith(continuous: value));
 
   void rename(String id, String name) {
     if (name.trim().isEmpty) return;

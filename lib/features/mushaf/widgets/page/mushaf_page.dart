@@ -18,6 +18,8 @@ import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page_frame.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page_number.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_surah_banner.dart';
 import 'package:thekr_app/features/mushaf/widgets/surah_info/mushaf_surah_info_sheet.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_zoom_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/page/mushaf_flowing_page.dart';
 
 /// How long a press must last before it selects a verse. A little shorter
 /// than the platform default so selecting feels responsive.
@@ -52,6 +54,46 @@ class MushafPage extends ConsumerStatefulWidget {
 }
 
 class _MushafPageState extends ConsumerState<MushafPage> {
+  /// Fingers on the page, by pointer, for the pinch.
+  final _fingers = <int, Offset>{};
+  double? _pinchStart;
+  double _scaleAtStart = 1;
+
+  double _spread() {
+    final points = _fingers.values.toList();
+    return (points[0] - points[1]).distance;
+  }
+
+  // A pinch is read from the raw pointers, outside the gesture arena, so
+  // it never competes with turning pages, taps or the long press.
+  void _onPointerDown(PointerDownEvent e) {
+    _fingers[e.pointer] = e.position;
+    if (_fingers.length == 2) {
+      _pinchStart = _spread();
+      _scaleAtStart = ref.read(mushafTextScaleProvider);
+      ref.read(mushafZoomedProvider.notifier).state = true;
+    }
+  }
+
+  void _onPointerMove(PointerMoveEvent e) {
+    if (!_fingers.containsKey(e.pointer)) return;
+    _fingers[e.pointer] = e.position;
+    final start = _pinchStart;
+    if (start == null || _fingers.length < 2 || start == 0) return;
+    ref
+        .read(mushafTextScaleProvider.notifier)
+        .live(_scaleAtStart * _spread() / start);
+  }
+
+  void _onPointerUp(PointerEvent e) {
+    _fingers.remove(e.pointer);
+    if (_fingers.length < 2 && _pinchStart != null) {
+      _pinchStart = null;
+      ref.read(mushafTextScaleProvider.notifier).settle();
+      ref.read(mushafZoomedProvider.notifier).state = false;
+    }
+  }
+
   MushafPageLayout? _layout;
   final List<(GlobalKey, MushafLine)> _lines = [];
 
@@ -202,34 +244,77 @@ class _MushafPageState extends ConsumerState<MushafPage> {
       height: testing ? (correcting ? 250.h : 110.h) : 0,
     );
 
-    return ColoredBox(
-      color: palette.page,
-      child: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: context.insets.sm),
-          child: landscape
-              ? SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      MushafPageHeader(page: widget.page, palette: palette),
-                      SizedBox(height: context.insets.sm),
-                      body,
-                      SizedBox(height: context.insets.sm),
-                      MushafPageNumber(page: widget.page, palette: palette),
-                      reserve,
-                    ],
+    // Pinched past the page's own size: the words flow onto more lines.
+    final scale = ref.watch(mushafTextScaleProvider);
+    final flowing = layout != null && scale > 1.05;
+
+    final Widget content = flowing
+        ? SingleChildScrollView(
+            child: Column(
+              children: [
+                MushafPageHeader(page: widget.page, palette: palette),
+                SizedBox(height: context.insets.sm),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: context.insets.md),
+                  child: MushafFlowingPage(
+                    layout: layout,
+                    palette: palette,
+                    fontFamily: MushafEngine.fontFamily(
+                      widget.page,
+                      dark: palette.isDark,
+                      tajweed: tajweed,
+                    ),
+                    scale: scale,
+                    onTap: _onTap,
+                    onLongPressAyah: (uq) {
+                      ref.read(mushafHighlightProvider.notifier).select(uq);
+                      widget.onSelectionDone();
+                    },
+                    onSurahTap: (s) => showMushafSurahInfo(context, s),
                   ),
-                )
-              : Column(
-                  children: [
-                    MushafPageHeader(page: widget.page, palette: palette),
-                    Expanded(child: body),
-                    MushafPageNumber(page: widget.page, palette: palette),
-                    // Room for the recitation player, so it never covers a
-                    // line.
-                    reserve,
-                  ],
                 ),
+                SizedBox(height: context.insets.sm),
+                MushafPageNumber(page: widget.page, palette: palette),
+                reserve,
+              ],
+            ),
+          )
+        : landscape
+        ? SingleChildScrollView(
+            child: Column(
+              children: [
+                MushafPageHeader(page: widget.page, palette: palette),
+                SizedBox(height: context.insets.sm),
+                body,
+                SizedBox(height: context.insets.sm),
+                MushafPageNumber(page: widget.page, palette: palette),
+                reserve,
+              ],
+            ),
+          )
+        : Column(
+            children: [
+              MushafPageHeader(page: widget.page, palette: palette),
+              Expanded(child: body),
+              MushafPageNumber(page: widget.page, palette: palette),
+              // Room for the recitation player, so it never covers a
+              // line.
+              reserve,
+            ],
+          );
+
+    return Listener(
+      onPointerDown: _onPointerDown,
+      onPointerMove: _onPointerMove,
+      onPointerUp: _onPointerUp,
+      onPointerCancel: _onPointerUp,
+      child: ColoredBox(
+        color: palette.page,
+        child: SafeArea(
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: context.insets.sm),
+            child: content,
+          ),
         ),
       ),
     );
