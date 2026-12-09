@@ -67,9 +67,6 @@ class _MushafShareImagePreviewState extends State<MushafShareImagePreview> {
                         palette: palette,
                         fontSize: widget.fontSize,
                         signature: widget.signature,
-                        part: parts.length > 1
-                            ? '${AppDigits.of(i + 1)}/${AppDigits.of(parts.length)}'
-                            : null,
                       ),
                     ),
                   ),
@@ -78,7 +75,18 @@ class _MushafShareImagePreviewState extends State<MushafShareImagePreview> {
             ),
           ),
         ),
-        if (parts.length > 1)
+        if (parts.length > 12)
+          Padding(
+            padding: EdgeInsets.only(top: 6.h),
+            child: Text(
+              '${AppDigits.of(index + 1)} / ${AppDigits.of(parts.length)}',
+              style: context.textStyles.labelMedium?.copyWith(
+                color: palette.inkMuted,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          )
+        else if (parts.length > 1)
           Padding(
             padding: EdgeInsets.only(top: 6.h),
             child: Row(

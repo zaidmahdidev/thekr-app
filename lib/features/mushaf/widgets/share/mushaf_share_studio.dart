@@ -178,9 +178,6 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
             palette: palette,
             fontSize: _fontSize,
             signature: _signature,
-            part: parts.length > 1
-                ? '${AppDigits.of(i + 1)}/${AppDigits.of(parts.length)}'
-                : null,
           ),
         );
         if (bytes == null) throw StateError('capture failed');

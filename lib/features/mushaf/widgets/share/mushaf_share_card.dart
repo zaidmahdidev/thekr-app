@@ -30,7 +30,6 @@ class MushafShareCard extends ConsumerWidget {
     required this.palette,
     required this.fontSize,
     required this.signature,
-    this.part,
   });
 
   final MushafShareContent content;
@@ -39,9 +38,6 @@ class MushafShareCard extends ConsumerWidget {
   /// Size of the verse text; the tafsir follows it.
   final double fontSize;
   final bool signature;
-
-  /// "1/3" when the share was split into several images.
-  final String? part;
 
   /// Glyph size for a chosen [fontSize]: the Mushaf glyphs draw larger than
   /// the Hafs font at the same size.
@@ -129,15 +125,6 @@ class MushafShareCard extends ConsumerWidget {
               const SizedBox(height: 14),
               // The same watermark as every image the app shares.
               if (signature) ShareCardSignature(color: palette.ink),
-              if (part != null)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text(
-                    part!,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 10, color: palette.inkMuted),
-                  ),
-                ),
             ],
           ),
         ),
