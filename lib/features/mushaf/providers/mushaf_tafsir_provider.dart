@@ -141,3 +141,31 @@ final mushafTafsirFontsProvider =
     StateNotifierProvider<MushafTafsirFontsNotifier, MushafTafsirFonts>(
       (ref) => MushafTafsirFontsNotifier(),
     );
+
+/// The book list mode shows under each verse: the user's choice
+/// (`mushaf.listTafsir`, or [mushafListTafsirOff] for none), else the first
+/// book on the shelf, else al-Sa'di, which ships with the app. So the
+/// «verses with tafsir» view always has a tafsir unless the user turns it
+/// off there.
+const mushafListTafsirOff = 'none';
+
+final mushafListTafsirChoiceProvider = StateProvider<String?>((ref) {
+  final saved = CacheHelper.getData(key: 'mushaf.listTafsir');
+  return saved is String ? saved : null;
+});
+
+void setMushafListTafsir(WidgetRef ref, String id) {
+  ref.read(mushafListTafsirChoiceProvider.notifier).state = id;
+  CacheHelper.saveData(key: 'mushaf.listTafsir', value: id);
+}
+
+final mushafListTafsirProvider = Provider<MushafTafsirSource?>((ref) {
+  final choice = ref.watch(mushafListTafsirChoiceProvider);
+  if (choice == mushafListTafsirOff) return null;
+  final sources = ref.watch(mushafTafsirSourcesProvider);
+  final chosen = sources.where((s) => s.id == choice && s.isDownloaded);
+  if (chosen.isNotEmpty) return chosen.first;
+  final shelf = ref.watch(mushafShelfSourcesProvider);
+  if (shelf.isNotEmpty) return shelf.first;
+  return sources.where((s) => s.isBundled).firstOrNull;
+});

@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
-import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
@@ -16,6 +15,7 @@ import 'package:thekr_app/features/mushaf/widgets/page/mushaf_basmala.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_line_view.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_surah_banner.dart';
 import 'package:thekr_app/features/mushaf/widgets/surah_info/mushaf_surah_info_sheet.dart';
+import 'package:thekr_app/features/mushaf/widgets/list/mushaf_list_tafsir_picker.dart';
 import 'package:thekr_app/features/mushaf/widgets/verse/mushaf_verse_text.dart';
 
 /// One verse in list mode: the surah banner above the first verse of a
@@ -69,11 +69,10 @@ class _MushafListVerseState extends ConsumerState<MushafListVerse> {
     final tafsirSize = ref.watch(
       mushafTafsirFontsProvider.select((f) => f.tafsir),
     );
-    final books = ref.watch(mushafShelfSourcesProvider);
     final hasNote = ref.watch(
       mushafNotesProvider.select((n) => n.containsKey(uq)),
     );
-    final book = books.isEmpty ? null : books.first;
+    final book = ref.watch(mushafListTafsirProvider);
 
     final background = switch (highlight) {
       1 => palette.recitation,
@@ -138,32 +137,6 @@ class _MushafListVerseState extends ConsumerState<MushafListVerse> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Row(
-                  children: [
-                    _NumberBadge(number: ayah.number, palette: palette),
-                    const Spacer(),
-                    if (hasNote)
-                      _IconAction(
-                        icon: HugeIcons.strokeRoundedNote01,
-                        tooltip: 'الملاحظة',
-                        color: palette.accent,
-                        onTap: () => showMushafNoteEditor(context, uq),
-                      ),
-                    _IconAction(
-                      icon: HugeIcons.strokeRoundedPlay,
-                      tooltip: 'استماع',
-                      color: palette.inkMuted,
-                      onTap: () =>
-                          ref.read(mushafAudioProvider.notifier).playFrom(uq),
-                    ),
-                    _IconAction(
-                      icon: HugeIcons.strokeRoundedMoreHorizontal,
-                      tooltip: 'خيارات الآية',
-                      color: palette.inkMuted,
-                      onTap: widget.onOpen,
-                    ),
-                  ],
-                ),
                 MushafVerseText(
                   ayah: ayah,
                   palette: palette,
@@ -185,7 +158,34 @@ class _MushafListVerseState extends ConsumerState<MushafListVerse> {
                     size: tafsirSize,
                     expanded: _expanded,
                     onToggle: () => setState(() => _expanded = !_expanded),
+                    onChooseBook: () => showMushafListTafsirPicker(context),
                   ),
+                // Quiet actions at the end of the card.
+                Row(
+                  children: [
+                    const Spacer(),
+                    if (hasNote)
+                      _IconAction(
+                        icon: HugeIcons.strokeRoundedNote01,
+                        tooltip: 'الملاحظة',
+                        color: palette.accent,
+                        onTap: () => showMushafNoteEditor(context, uq),
+                      ),
+                    _IconAction(
+                      icon: HugeIcons.strokeRoundedPlay,
+                      tooltip: 'استماع من هذه الآية',
+                      color: palette.inkMuted,
+                      onTap: () =>
+                          ref.read(mushafAudioProvider.notifier).playFrom(uq),
+                    ),
+                    _IconAction(
+                      icon: HugeIcons.strokeRoundedMoreHorizontal,
+                      tooltip: 'خيارات الآية',
+                      color: palette.inkMuted,
+                      onTap: widget.onOpen,
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
@@ -209,6 +209,7 @@ class _Tafsir extends StatelessWidget {
     required this.size,
     required this.expanded,
     required this.onToggle,
+    required this.onChooseBook,
   });
 
   final MushafPalette palette;
@@ -217,81 +218,109 @@ class _Tafsir extends StatelessWidget {
   final double size;
   final bool expanded;
   final VoidCallback onToggle;
+  final VoidCallback onChooseBook;
+
+  static const _foldedLines = 4;
 
   @override
   Widget build(BuildContext context) {
     final value = text.value;
-    if (value == null) return const SizedBox.shrink();
+    if (value == null || value.trim().isEmpty) return const SizedBox.shrink();
     final style = context.textStyles.bodyMedium?.copyWith(
-      color: palette.inkMuted,
+      color: palette.ink.withValues(alpha: 0.85),
       fontSize: (size - 1).sp,
-      height: 1.8,
+      height: 1.85,
     );
-    return GestureDetector(
-      onTap: onToggle,
-      child: Container(
-        margin: EdgeInsets.only(top: context.insets.sm),
-        padding: EdgeInsets.all(context.insets.sm),
-        decoration: BoxDecoration(
-          color: palette.card,
-          borderRadius: BorderRadius.circular(context.corners.md),
-        ),
-        child: AnimatedSize(
-          duration: const Duration(milliseconds: 200),
-          alignment: Alignment.topCenter,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                bookName,
-                style: context.textStyles.labelSmall?.copyWith(
-                  color: palette.brand,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              Text(
-                value,
-                maxLines: expanded ? null : 3,
-                overflow: expanded ? null : TextOverflow.ellipsis,
-                textAlign: TextAlign.justify,
-                textDirection: TextDirection.rtl,
-                style: style,
-              ),
-              if (!expanded && value.length > 160)
-                Text(
-                  'المزيد',
-                  style: context.textStyles.labelMedium?.copyWith(
-                    color: palette.brand,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+    final long = value.length > 220;
 
-class _NumberBadge extends StatelessWidget {
-  const _NumberBadge({required this.number, required this.palette});
-
-  final int number;
-  final MushafPalette palette;
-
-  @override
-  Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 2.h),
+      margin: EdgeInsets.only(top: context.insets.sm),
       decoration: BoxDecoration(
-        color: palette.brand.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(context.corners.xl),
+        color: palette.card,
+        borderRadius: BorderRadius.circular(context.corners.md),
       ),
-      child: Text(
-        AppDigits.of(number),
-        style: context.textStyles.labelMedium?.copyWith(
-          color: palette.brand,
-          fontWeight: FontWeight.bold,
+      clipBehavior: Clip.antiAlias,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // The rule that marks the block as commentary.
+            Container(width: 3.w, color: palette.brand.withValues(alpha: 0.6)),
+            Expanded(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  context.insets.sm + 2.w,
+                  context.insets.sm,
+                  context.insets.sm + 2.w,
+                  context.insets.sm,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: InkWell(
+                        onTap: onChooseBook,
+                        borderRadius: BorderRadius.circular(context.corners.xl),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(vertical: 2.h),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                bookName,
+                                style: context.textStyles.labelMedium?.copyWith(
+                                  color: palette.brand,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              SizedBox(width: 2.w),
+                              AppIcon(
+                                HugeIcons.strokeRoundedArrowDown01,
+                                size: 14.sp,
+                                color: palette.brand,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 2.h),
+                    GestureDetector(
+                      onTap: long ? onToggle : null,
+                      child: AnimatedSize(
+                        duration: const Duration(milliseconds: 220),
+                        curve: Curves.easeOutCubic,
+                        alignment: Alignment.topCenter,
+                        child: Text(
+                          value,
+                          maxLines: expanded || !long ? null : _foldedLines,
+                          overflow: expanded || !long
+                              ? null
+                              : TextOverflow.ellipsis,
+                          textAlign: TextAlign.justify,
+                          textDirection: TextDirection.rtl,
+                          style: style,
+                        ),
+                      ),
+                    ),
+                    if (long)
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: TextButton(
+                          onPressed: onToggle,
+                          style: TextButton.styleFrom(
+                            visualDensity: VisualDensity.compact,
+                            foregroundColor: palette.brand,
+                          ),
+                          child: Text(expanded ? 'عرض أقل' : 'المزيد'),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
