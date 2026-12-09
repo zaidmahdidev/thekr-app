@@ -28,6 +28,8 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_legacy_migration.dart';
 import '../services/cloud_sync_service.dart';
 import '../services/snapshot_service.dart';
 import '../services/sync_store.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_khatma_reminders.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_khatma_provider.dart';
 
 enum SyncPhase { idle, syncing, failed }
 
@@ -186,6 +188,8 @@ class SyncController extends StateNotifier<SyncState> {
     _ref.invalidate(quranProvider);
     // The new Quran reader reads these keys when its providers start.
     _ref.invalidate(mushafCollectionsProvider);
+    _ref.invalidate(mushafKhatmaProvider);
+    MushafKhatmaReminders.sync(MushafKhatmaNotifier.stored());
     _ref.invalidate(mushafNotesProvider);
     _ref.invalidate(mushafSettingsProvider);
     _ref.invalidate(mushafShelfProvider);

@@ -23,6 +23,8 @@ import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_last_read_p
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_new_collection_dialog.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_notes_panel.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_undo_banner.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_khatma_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_panel.dart';
 
 /// Slides the bookmarks drawer in from the right edge over a dimmed page.
 Future<void> showMushafCollections(BuildContext context) {
@@ -66,6 +68,7 @@ class _MushafCollectionsDrawerState
   static const _tabKey = 'mushaf.drawerTab';
   static const _lastTab = '_last';
   static const _notesTab = '_notes';
+  static const _khatmaTab = '_khatma';
 
   late String _tab;
   ({String message, VoidCallback undo, int id})? _undo;
@@ -129,6 +132,7 @@ class _MushafCollectionsDrawerState
     final tab =
         (_tab == _lastTab ||
             _tab == _notesTab ||
+            _tab == _khatmaTab ||
             collections.any((c) => c.id == _tab))
         ? _tab
         : _lastTab;
@@ -232,6 +236,19 @@ class _MushafCollectionsDrawerState
           onJump: _jump,
           onCreate: _create,
         );
+      case _khatmaTab:
+        return MushafKhatmaPanel(
+          palette: palette,
+          onReadPage: (page) {
+            final first = MushafEngine.firstAyahOfPage(page);
+            if (first != null) {
+              _jump(first.uq);
+            } else {
+              mushafGoToPage(ref, page);
+              Navigator.of(context).pop();
+            }
+          },
+        );
       case _notesTab:
         return MushafNotesPanel(
           palette: palette,
@@ -320,6 +337,10 @@ class _MushafCollectionsDrawerState
         .firstOrNull
         ?.ayahUq;
     final lastUq = mark ?? MushafReaderNotifier.lastAyah;
+    final khatmaCount = ref
+        .watch(mushafKhatmaProvider)
+        .where((k) => !k.finished)
+        .length;
     final page = ref.watch(mushafReaderProvider.select((s) => s.page));
 
     return SizedBox(
@@ -350,6 +371,21 @@ class _MushafCollectionsDrawerState
                 selected: tab == _lastTab,
                 palette: palette,
                 onTap: () => _select(_lastTab),
+              ),
+              MushafDrawerTabCard(
+                leading: AppIcon(
+                  HugeIcons.strokeRoundedQuran01,
+                  size: 22.sp,
+                  color: palette.brand,
+                ),
+                title: 'الختمات',
+                subtitle: khatmaCount == 0
+                    ? 'ابدأ ختمة'
+                    : '${AppDigits.of(khatmaCount)} ${khatmaCount == 1 ? 'ختمة' : 'ختمات'}',
+                color: palette.brand,
+                selected: tab == _khatmaTab,
+                palette: palette,
+                onTap: () => _select(_khatmaTab),
               ),
               MushafDrawerTabCard(
                 leading: AppIcon(

@@ -23,6 +23,8 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_legacy_migration.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
+import 'package:thekr_app/features/mushaf/engine/mushaf_khatma_reminders.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_khatma_provider.dart';
 
 final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
     GlobalKey<ScaffoldMessengerState>();
@@ -76,6 +78,8 @@ void main() async {
     await QuranLibrary.init();
     // Bookmarks and reading theme of the previous Quran reader.
     await MushafLegacyMigration.run();
+    // Khatma reminders, as the stored khatmas ask.
+    MushafKhatmaReminders.sync(MushafKhatmaNotifier.stored());
 
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitUp,

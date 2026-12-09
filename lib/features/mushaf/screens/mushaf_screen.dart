@@ -37,6 +37,11 @@ import 'package:thekr_app/features/mushaf/widgets/page/mushaf_banner_art.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_spread.dart';
 import 'package:thekr_app/features/mushaf/screens/mushaf_tafsir_screen.dart';
+import 'dart:async';
+import 'package:thekr_app/core/widgets/toast_utils.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_khatma_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_done_sheet.dart';
+import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_progress_line.dart';
 
 /// The new Quran reader («قرآن»): Mushaf pages full screen, bars on a tap.
 @RoutePage()
@@ -53,9 +58,31 @@ class MushafScreen extends ConsumerStatefulWidget {
 class _MushafScreenState extends ConsumerState<MushafScreen> {
   late PageController _controller;
 
+  /// Kept from initState: dispose cannot use `ref`.
+  late final MushafKhatmaNotifier _khatmas;
+  StreamSubscription<MushafKhatmaEvent>? _khatmaEvents;
+
+  /// The pages on screen, for the khatmas' reading count.
+  void _visit(int page) => _khatmas.visit([
+    page,
+    if (_spread && page < MushafEngine.pageCount) page + 1,
+  ]);
+
+  void _onKhatmaEvent(MushafKhatmaEvent event) {
+    if (!mounted) return;
+    switch (event) {
+      case MushafWirdDone():
+        showToast(text: 'أتممت ورد اليوم من «${event.khatma.name}»');
+      case MushafKhatmaFinished():
+        showKhatmaDone(context, event.khatma);
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    _khatmas = ref.read(mushafKhatmaProvider.notifier);
+    _khatmaEvents = _khatmas.events.listen(_onKhatmaEvent);
     final asked = widget.page;
     final page = asked != null && asked >= 1 && asked <= MushafEngine.pageCount
         ? asked
@@ -80,6 +107,8 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
       if (!mounted) return;
       ref.read(mushafReaderProvider.notifier).setChrome(false);
       ref.read(mushafHighlightProvider.notifier).clearSelection();
+      _khatmas.rollDay();
+      _visit(ref.read(mushafReaderProvider).page);
       // First visit after the update: what is new, where bookmarks went.
       Future.delayed(const Duration(milliseconds: 500), () {
         if (mounted) showMushafWelcomeOnce(context);
@@ -103,6 +132,8 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
 
   @override
   void dispose() {
+    _khatmas.leave();
+    _khatmaEvents?.cancel();
     // Leaving the reader ends a test and releases the microphone.
     if (MushafTasmeeEngine.isActive) MushafTasmeeEngine.exit();
     _controller.dispose();
@@ -280,6 +311,11 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
         ref.read(mushafReaderProvider.notifier).setChrome(true);
       }
     });
+    // Whatever moved the page (swipe, list, jump), the khatmas count it.
+    ref.listen<int>(
+      mushafReaderProvider.select((s) => s.page),
+      (_, page) => _visit(page),
+    );
     ref.listen<MushafDisplayMode>(mushafDisplayModeProvider, (_, m) {
       if (m == MushafDisplayMode.page) _resyncPages();
     });
@@ -343,6 +379,13 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
                 MushafSurahPill(palette: palette),
               if (testing)
                 MushafTasmeeExit(palette: palette, onExit: _toggleTasmee),
+              // Today's khatma portion, as a hair-thin line at the top.
+              Positioned(
+                top: MediaQuery.paddingOf(context).top,
+                left: 0,
+                right: 0,
+                child: MushafKhatmaProgressLine(palette: palette),
+              ),
               _Chrome(
                 visible: chrome,
                 alignment: Alignment.topCenter,
