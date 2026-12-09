@@ -10,6 +10,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_collections_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_format.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.dart';
 
 /// Opens the note of a verse in a sheet. The note saves itself as the user
 /// types and when the sheet closes, however it is closed.
@@ -41,7 +42,6 @@ class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
   bool _deleted = false;
 
   /// Delete needs a second tap: no silent loss of a note.
-  bool _confirmDelete = false;
 
   @override
   void initState() {
@@ -65,17 +65,14 @@ class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
   }
 
   void _onChanged(String _) {
-    if (_confirmDelete) setState(() => _confirmDelete = false);
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 600), _save);
     setState(() {});
   }
 
-  void _delete() {
-    if (!_confirmDelete) {
-      setState(() => _confirmDelete = true);
-      return;
-    }
+  Future<void> _delete() async {
+    final ok = await showMushafConfirm(context, title: 'حذف الملاحظة؟');
+    if (!ok || !mounted) return;
     _debounce?.cancel();
     _deleted = true;
     ref.read(mushafNotesProvider.notifier).deleteNote(widget.ayahUq);
@@ -163,30 +160,21 @@ class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
                           ),
                         ),
                         if (hasNote)
-                          AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 180),
-                            child: TextButton.icon(
-                              key: ValueKey(_confirmDelete),
-                              onPressed: _delete,
-                              style: TextButton.styleFrom(
-                                foregroundColor: context.colors.error,
-                                backgroundColor: _confirmDelete
-                                    ? context.colors.error.withValues(
-                                        alpha: 0.12,
-                                      )
-                                    : null,
-                              ),
-                              icon: AppIcon(
-                                HugeIcons.strokeRoundedDelete02,
-                                size: 18.sp,
+                          TextButton.icon(
+                            onPressed: _delete,
+                            style: TextButton.styleFrom(
+                              foregroundColor: context.colors.error,
+                            ),
+                            icon: AppIcon(
+                              HugeIcons.strokeRoundedDelete02,
+                              size: 18.sp,
+                              color: context.colors.error,
+                            ),
+                            label: Text(
+                              'حذف',
+                              style: context.textStyles.labelLarge?.copyWith(
                                 color: context.colors.error,
-                              ),
-                              label: Text(
-                                _confirmDelete ? 'تأكيد الحذف' : 'حذف',
-                                style: context.textStyles.labelLarge?.copyWith(
-                                  color: context.colors.error,
-                                  fontWeight: FontWeight.w700,
-                                ),
+                                fontWeight: FontWeight.w700,
                               ),
                             ),
                           ),

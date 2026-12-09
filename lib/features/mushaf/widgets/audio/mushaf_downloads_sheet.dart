@@ -14,6 +14,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dar
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_reciter_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_surah_picker.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.dart';
 
 /// Recitations for offline listening: download a range of surahs for a
 /// reciter, and manage what is saved.
@@ -351,28 +352,6 @@ class _SavedTabState extends ConsumerState<_SavedTab> {
   /// Reciter id shown, or null for all.
   String? _filter;
 
-  Future<bool> _confirm(String message) async {
-    final palette = widget.palette;
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (c) => AlertDialog(
-        backgroundColor: palette.surface,
-        content: Text(message, style: TextStyle(color: palette.ink)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(c).pop(false),
-            child: Text('إلغاء', style: TextStyle(color: palette.inkMuted)),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(c).pop(true),
-            child: Text('حذف', style: TextStyle(color: context.colors.error)),
-          ),
-        ],
-      ),
-    );
-    return ok ?? false;
-  }
-
   @override
   Widget build(BuildContext context) {
     final palette = widget.palette;
@@ -433,10 +412,12 @@ class _SavedTabState extends ConsumerState<_SavedTab> {
               final reciter = _filter == null
                   ? null
                   : MushafReciter.byId(_filter);
-              final ok = await _confirm(
-                reciter == null
+              final ok = await showMushafConfirm(
+                context,
+                title: reciter == null
                     ? 'حذف كل التلاوات المحمّلة؟'
                     : 'حذف كل تلاوات ${reciter.name} المحمّلة؟',
+                message: 'ستحتاج إلى الإنترنت للاستماع إليها مجددًا.',
               );
               if (ok) {
                 notifier.deleteAll(reciter);
@@ -515,8 +496,10 @@ class _SavedTabState extends ConsumerState<_SavedTab> {
                     IconButton(
                       tooltip: 'حذف',
                       onPressed: () async {
-                        final ok = await _confirm(
-                          'حذف سورة ${s?.plainName ?? ''} (${reciter.name})؟',
+                        final ok = await showMushafConfirm(
+                          context,
+                          title: 'حذف سورة ${s?.plainName ?? ''}؟',
+                          message: 'بصوت ${reciter.name}.',
                         );
                         if (ok) notifier.deleteSurah(reciter, surah);
                       },

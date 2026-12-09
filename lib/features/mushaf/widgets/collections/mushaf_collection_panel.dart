@@ -11,7 +11,7 @@ import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_collections_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_bookmark_glyph.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_format.dart';
-import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_confirm_dialog.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_new_collection_dialog.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_saved_ayah_card.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_swipe_background.dart';

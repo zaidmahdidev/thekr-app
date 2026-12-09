@@ -8,7 +8,7 @@ import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_tasmee_engine.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tasmee_provider.dart';
-import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_confirm_dialog.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.dart';
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_action_button.dart';
 
 /// The offline model: ready (with a way to remove it), downloading (with
