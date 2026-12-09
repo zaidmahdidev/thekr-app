@@ -3,6 +3,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/utils/quran_text.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page_ribbon.dart';
 
 /// Arabic ordinal of a juz, as printed in the Mushaf margin.
 const _juzOrdinals = [
@@ -87,6 +88,8 @@ class MushafPageHeader extends StatelessWidget {
               surah.plainName,
               style: style?.copyWith(fontWeight: FontWeight.bold),
             ),
+          // «آخر قراءة» on this page, in one tap.
+          MushafPageRibbon(page: page, palette: palette),
         ],
       ),
     );
