@@ -67,6 +67,9 @@ class _MushafShareImagePreviewState extends State<MushafShareImagePreview> {
                         palette: palette,
                         fontSize: widget.fontSize,
                         signature: widget.signature,
+                        part: parts.length > 1
+                            ? '${AppDigits.of(i + 1)}/${AppDigits.of(parts.length)}'
+                            : null,
                       ),
                     ),
                   ),

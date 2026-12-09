@@ -30,6 +30,7 @@ class MushafShareCard extends ConsumerWidget {
     required this.palette,
     required this.fontSize,
     required this.signature,
+    this.part,
   });
 
   final MushafShareContent content;
@@ -38,6 +39,9 @@ class MushafShareCard extends ConsumerWidget {
   /// Size of the verse text; the tafsir follows it.
   final double fontSize;
   final bool signature;
+
+  /// "1/3" when the share was split into several images.
+  final String? part;
 
   /// Glyph size for a chosen [fontSize]: the Mushaf glyphs draw larger than
   /// the Hafs font at the same size.
@@ -64,68 +68,86 @@ class MushafShareCard extends ConsumerWidget {
             const <MushafSheetWord>[],
     };
 
-    return MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
-      child: Directionality(
-        textDirection: TextDirection.rtl,
-        child: Container(
-          width: kMushafShareWidth,
-          color: palette.page,
-          padding: const EdgeInsets.fromLTRB(22, 20, 22, 14),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (sameSurah && shown.isNotEmpty) ...[
-                // The page's banner, drawn at the page's width and scaled
-                // down, so it keeps the Mushaf's proportions.
-                FittedBox(
-                  fit: BoxFit.fitWidth,
-                  child: SizedBox(
-                    width: kMushafBaseFontSize * 17,
-                    child: MushafSurahBanner(
-                      surah: first.surah,
-                      palette: palette,
+    // Material: text drawn outside one gets Flutter's yellow warning
+    // underline (the image is captured in the app's overlay).
+    return Material(
+      type: MaterialType.transparency,
+      child: MediaQuery(
+        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
+        child: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Container(
+            width: kMushafShareWidth,
+            color: palette.page,
+            padding: const EdgeInsets.fromLTRB(22, 20, 22, 14),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (sameSurah && shown.isNotEmpty) ...[
+                  // The page's banner, drawn at the page's width and scaled
+                  // down, so it keeps the Mushaf's proportions.
+                  FittedBox(
+                    fit: BoxFit.fitWidth,
+                    child: SizedBox(
+                      width: kMushafBaseFontSize * 17,
+                      child: MushafSurahBanner(
+                        surah: first.surah,
+                        palette: palette,
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(height: 10),
-              ],
-              if (shown.isEmpty)
-                Text(
-                  'تابع التفسير · ${content.reference}',
-                  textAlign: TextAlign.center,
-                  style: reference,
-                ),
-              if (shown.isNotEmpty) ...[
-                _Verses(
-                  verses: [for (final v in shown) v.ayah],
-                  words: words,
-                  palette: palette,
-                  tajweed: tajweed,
-                  fontSize: fontSize,
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  content.reference,
-                  textAlign: TextAlign.center,
-                  style: reference,
-                ),
-              ],
-              for (final v in content.verses)
-                if (v.tafsirs.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  _TafsirBlock(
-                    verse: v,
-                    palette: palette,
-                    showNumber: content.verses.length > 1,
-                    fontSize: fontSize * 0.62,
-                  ),
+                  const SizedBox(height: 10),
                 ],
-              const SizedBox(height: 14),
-              // The same watermark as every image the app shares.
-              if (signature) ShareCardSignature(color: palette.ink),
-            ],
+                if (shown.isEmpty)
+                  Text(
+                    'تابع التفسير · ${content.reference}',
+                    textAlign: TextAlign.center,
+                    style: reference,
+                  ),
+                if (shown.isNotEmpty) ...[
+                  _Verses(
+                    verses: [for (final v in shown) v.ayah],
+                    words: words,
+                    palette: palette,
+                    tajweed: tajweed,
+                    fontSize: fontSize,
+                  ),
+                  // The banner names the surah and each verse carries its
+                  // number; the reference is needed only across surahs.
+                  if (!sameSurah) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      content.reference,
+                      textAlign: TextAlign.center,
+                      style: reference,
+                    ),
+                  ],
+                ],
+                for (final v in content.verses)
+                  if (v.tafsirs.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    _TafsirBlock(
+                      verse: v,
+                      palette: palette,
+                      showNumber: content.verses.length > 1,
+                      fontSize: fontSize * 0.62,
+                    ),
+                  ],
+                const SizedBox(height: 14),
+                // The same watermark as every image the app shares.
+                if (signature) ShareCardSignature(color: palette.ink),
+                if (part != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      part!,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 10, color: palette.inkMuted),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
