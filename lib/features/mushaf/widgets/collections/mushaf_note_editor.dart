@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -36,47 +34,59 @@ class MushafNoteEditor extends ConsumerStatefulWidget {
 
 class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
   late final TextEditingController _text;
-  Timer? _debounce;
 
-  /// Set once deleted, so the close-time save does not bring it back.
-  bool _deleted = false;
-
-  /// Delete needs a second tap: no silent loss of a note.
+  /// The note as saved, to tell an edit from what is already kept.
+  late String _saved;
 
   @override
   void initState() {
     super.initState();
-    _text = TextEditingController(
-      text: ref.read(mushafNotesProvider)[widget.ayahUq]?.text ?? '',
-    );
+    _saved = ref.read(mushafNotesProvider)[widget.ayahUq]?.text ?? '';
+    _text = TextEditingController(text: _saved);
   }
+
+  /// There is something to save: text, and not what is already kept.
+  bool get _dirty =>
+      _text.text.trim().isNotEmpty && _text.text.trim() != _saved.trim();
 
   @override
   void dispose() {
-    _debounce?.cancel();
     _text.dispose();
     super.dispose();
   }
 
+  /// Saved only here, when the user asks.
   void _save() {
-    _debounce?.cancel();
-    if (_deleted) return;
+    if (!_dirty) return;
     ref.read(mushafNotesProvider.notifier).setNote(widget.ayahUq, _text.text);
+    _close();
   }
 
-  void _onChanged(String _) {
-    _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 600), _save);
-    setState(() {});
+  /// Closes without the unsaved-edit question: the guard is rebuilt as
+  /// clean first, then the sheet pops after that frame.
+  void _close() {
+    setState(() => _saved = _text.text);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) Navigator.of(context).pop();
+    });
+  }
+
+  /// Leaving with an unsaved edit asks first, so nothing is lost by a swipe.
+  Future<void> _leave() async {
+    final ok = await showMushafConfirm(
+      context,
+      title: 'تجاهل التعديلات؟',
+      message: 'لم تُحفظ الملاحظة بعد.',
+      confirmLabel: 'تجاهل',
+    );
+    if (ok && mounted) _close();
   }
 
   Future<void> _delete() async {
     final ok = await showMushafConfirm(context, title: 'حذف الملاحظة؟');
     if (!ok || !mounted) return;
-    _debounce?.cancel();
-    _deleted = true;
     ref.read(mushafNotesProvider.notifier).deleteNote(widget.ayahUq);
-    Navigator.of(context).pop();
+    _close();
   }
 
   @override
@@ -89,8 +99,9 @@ class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
     final radius = Radius.circular(context.corners.xl);
 
     return PopScope(
+      canPop: !_dirty,
       onPopInvokedWithResult: (didPop, _) {
-        if (didPop) _save();
+        if (!didPop) _leave();
       },
       child: Directionality(
         textDirection: TextDirection.rtl,
@@ -213,7 +224,7 @@ class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
                       autofocus: !hasNote,
                       minLines: 4,
                       maxLines: 10,
-                      onChanged: _onChanged,
+                      onChanged: (_) => setState(() {}),
                       textCapitalization: TextCapitalization.sentences,
                       keyboardType: TextInputType.multiline,
                       cursorColor: palette.brand,
@@ -250,40 +261,27 @@ class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
                     Row(
                       children: [
                         Expanded(
-                          child: AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 200),
+                          child: FilledButton(
+                            onPressed: _dirty ? _save : null,
+                            style: FilledButton.styleFrom(
+                              backgroundColor: palette.brand,
+                              foregroundColor: palette.onBrand,
+                              disabledBackgroundColor: palette.brand.withValues(
+                                alpha: 0.3,
+                              ),
+                              padding: EdgeInsets.symmetric(vertical: 12.h),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(
+                                  context.corners.lg,
+                                ),
+                              ),
+                            ),
                             child: Text(
-                              _text.text.trim().isEmpty
-                                  ? 'الملاحظة الفارغة لا تُحفظ'
-                                  : 'تُحفظ تلقائياً',
-                              key: ValueKey(_text.text.trim().isEmpty),
-                              style: context.textStyles.labelSmall?.copyWith(
-                                color: palette.inkMuted,
+                              'حفظ',
+                              style: context.textStyles.titleSmall?.copyWith(
+                                color: palette.onBrand,
+                                fontWeight: FontWeight.w700,
                               ),
-                            ),
-                          ),
-                        ),
-                        FilledButton(
-                          onPressed: () {
-                            Navigator.of(context).maybePop();
-                          },
-                          style: FilledButton.styleFrom(
-                            backgroundColor: palette.brand,
-                            foregroundColor: palette.onBrand,
-                            padding: EdgeInsets.symmetric(
-                              horizontal: context.insets.lg,
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(
-                                context.corners.lg,
-                              ),
-                            ),
-                          ),
-                          child: Text(
-                            'تم',
-                            style: context.textStyles.titleSmall?.copyWith(
-                              color: palette.onBrand,
-                              fontWeight: FontWeight.w700,
                             ),
                           ),
                         ),
