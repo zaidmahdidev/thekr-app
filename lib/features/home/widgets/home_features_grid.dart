@@ -57,6 +57,14 @@ class HomeFeaturesGrid extends StatelessWidget {
                   context.router.push(QuranRoute(currentPage: lastPage));
                 },
               ),
+              // The new reader, side by side with the current one while it is
+              // being tried out.
+              _FeatureItem(
+                title: "قرآن",
+                imagePath: AppAssets.fQuran,
+                color: const Color(0xff4b7f52),
+                route: const MushafRoute(),
+              ),
               _FeatureItem(
                 title: "الأذكار",
                 imagePath: AppAssets.fAzkar,

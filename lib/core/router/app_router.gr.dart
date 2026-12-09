@@ -496,6 +496,22 @@ class MisbahaRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [MushafScreen]
+class MushafRoute extends PageRouteInfo<void> {
+  const MushafRoute({List<PageRouteInfo>? children})
+    : super(MushafRoute.name, initialChildren: children);
+
+  static const String name = 'MushafRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      return const MushafScreen();
+    },
+  );
+}
+
+/// generated route for
 /// [PrayerCalcSettingsScreen]
 class PrayerCalcSettingsRoute extends PageRouteInfo<void> {
   const PrayerCalcSettingsRoute({List<PageRouteInfo>? children})

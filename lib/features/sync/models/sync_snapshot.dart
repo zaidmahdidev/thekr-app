@@ -198,7 +198,8 @@ class SyncSnapshot {
 
     return SyncSnapshot(
       schemaVersion:
-          (json['schemaVersion'] as num?)?.toInt() ?? SyncSnapshot.currentVersion,
+          (json['schemaVersion'] as num?)?.toInt() ??
+          SyncSnapshot.currentVersion,
       entries: entries,
       bookmarks: bookmarks,
       deletedBookmarks: deleted,

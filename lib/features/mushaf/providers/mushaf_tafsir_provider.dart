@@ -1,0 +1,143 @@
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thekr_app/core/services/cache_helper.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_tafsir_engine.dart';
+
+/// Every tafsir book, with whether it is on the device. Refreshed after a
+/// download.
+final mushafTafsirSourcesProvider = StateProvider<List<MushafTafsirSource>>(
+  (ref) => MushafTafsirEngine.sources(),
+);
+
+/// The books the reader shows, in the user's order (ids). Al-Sa'di, which
+/// ships with the app, is on by default.
+class MushafShelfNotifier extends StateNotifier<List<String>> {
+  MushafShelfNotifier() : super(_read());
+
+  static const _key = 'mushaf.tafsir.shelf';
+
+  static List<String> _read() {
+    try {
+      final raw = CacheHelper.getData(key: _key);
+      if (raw is String) {
+        return List<String>.from(json.decode(raw) as List);
+      }
+    } catch (_) {}
+    return const ['saadi.json.gz'];
+  }
+
+  void _save() => CacheHelper.saveData(key: _key, value: json.encode(state));
+
+  bool isOn(String id) => state.contains(id);
+
+  void toggle(String id) {
+    state = isOn(id) ? ([...state]..remove(id)) : [...state, id];
+    _save();
+  }
+
+  void add(String id) {
+    if (isOn(id)) return;
+    state = [...state, id];
+    _save();
+  }
+
+  /// [newIndex] is the final position.
+  void reorder(int oldIndex, int newIndex) {
+    final list = [...state];
+    final item = list.removeAt(oldIndex);
+    list.insert(newIndex.clamp(0, list.length), item);
+    state = list;
+    _save();
+  }
+}
+
+final mushafShelfProvider =
+    StateNotifierProvider<MushafShelfNotifier, List<String>>(
+      (ref) => MushafShelfNotifier(),
+    );
+
+/// The books shown, as sources, in shelf order (only downloaded ones).
+final mushafShelfSourcesProvider = Provider<List<MushafTafsirSource>>((ref) {
+  final shelf = ref.watch(mushafShelfProvider);
+  final sources = {
+    for (final s in ref.watch(mushafTafsirSourcesProvider)) s.id: s,
+  };
+  return [
+    for (final id in shelf)
+      if (sources[id]?.isDownloaded ?? false) sources[id]!,
+  ];
+});
+
+typedef MushafTafsirKey = ({MushafTafsirSource source, int surah, int ayah});
+
+/// Tafsir of one verse in one book.
+final mushafTafsirTextProvider = FutureProvider.autoDispose
+    .family<String?, MushafTafsirKey>(
+      (ref, key) => MushafTafsirEngine.textOf(
+        key.source,
+        surah: key.surah,
+        ayah: key.ayah,
+      ),
+    );
+
+/// Download progress (0..1) of the books being downloaded, by id.
+final mushafTafsirDownloadsProvider = StateProvider<Map<String, double>>(
+  (ref) => const {},
+);
+
+Future<bool> downloadMushafTafsir(
+  WidgetRef ref,
+  MushafTafsirSource source,
+) async {
+  final downloads = ref.read(mushafTafsirDownloadsProvider.notifier);
+  downloads.state = {...downloads.state, source.id: 0};
+  final ok = await MushafTafsirEngine.download(
+    source,
+    onProgress: (v) => downloads.state = {...downloads.state, source.id: v},
+  );
+  downloads.state = {...downloads.state}..remove(source.id);
+  ref.read(mushafTafsirSourcesProvider.notifier).state =
+      MushafTafsirEngine.sources();
+  if (ok) ref.read(mushafShelfProvider.notifier).add(source.id);
+  return ok;
+}
+
+/// Text sizes of the tafsir reader.
+class MushafTafsirFonts {
+  final double quran;
+  final double tafsir;
+
+  const MushafTafsirFonts({this.quran = 26, this.tafsir = 17});
+}
+
+class MushafTafsirFontsNotifier extends StateNotifier<MushafTafsirFonts> {
+  MushafTafsirFontsNotifier() : super(_read());
+
+  static const _quranKey = 'mushaf.tafsir.quranSize';
+  static const _tafsirKey = 'mushaf.tafsir.textSize';
+
+  static MushafTafsirFonts _read() {
+    final q = CacheHelper.getData(key: _quranKey);
+    final t = CacheHelper.getData(key: _tafsirKey);
+    return MushafTafsirFonts(
+      quran: q is double ? q : 26,
+      tafsir: t is double ? t : 17,
+    );
+  }
+
+  void setQuran(double v) {
+    state = MushafTafsirFonts(quran: v, tafsir: state.tafsir);
+    CacheHelper.saveData(key: _quranKey, value: v);
+  }
+
+  void setTafsir(double v) {
+    state = MushafTafsirFonts(quran: state.quran, tafsir: v);
+    CacheHelper.saveData(key: _tafsirKey, value: v);
+  }
+}
+
+final mushafTafsirFontsProvider =
+    StateNotifierProvider<MushafTafsirFontsNotifier, MushafTafsirFonts>(
+      (ref) => MushafTafsirFontsNotifier(),
+    );

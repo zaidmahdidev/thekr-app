@@ -1,0 +1,336 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:hugeicons/hugeicons.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:thekr_app/core/extensions/theme_extension.dart';
+import 'package:thekr_app/core/services/cache_helper.dart';
+import 'package:thekr_app/core/utils/app_digits.dart';
+import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_word_engine.dart';
+import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
+import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_word_provider.dart';
+
+/// Information on the selected word, inside the verse sheet (no sheet over
+/// the sheet): tabs for meaning, tasreef, i'rab and the ten recitations, a
+/// download card when a kind is not on the device yet, and the word's
+/// pronunciation.
+class MushafWordPanel extends ConsumerStatefulWidget {
+  const MushafWordPanel({super.key, required this.palette, required this.word});
+
+  final MushafPalette palette;
+
+  /// The selected word, or null (then a hint is shown).
+  final MushafWord? word;
+
+  @override
+  ConsumerState<MushafWordPanel> createState() => _MushafWordPanelState();
+}
+
+class _MushafWordPanelState extends ConsumerState<MushafWordPanel> {
+  final AudioPlayer _voice = AudioPlayer();
+  bool _speaking = false;
+
+  @override
+  void dispose() {
+    _voice.dispose();
+    super.dispose();
+  }
+
+  Future<void> _say(MushafWord word) async {
+    setState(() => _speaking = true);
+    try {
+      await _voice.setUrl(
+        MushafWordEngine.wordAudioUrl(
+          surah: word.surah,
+          ayah: word.ayah,
+          word: word.number,
+        ),
+      );
+      await _voice.play();
+    } catch (_) {
+      // No connection: the button simply goes back to idle.
+    }
+    if (mounted) setState(() => _speaking = false);
+  }
+
+  void _setKind(MushafWordInfoKind kind) {
+    ref.read(mushafWordKindProvider.notifier).state = kind;
+    CacheHelper.saveData(key: 'mushaf.wordKind', value: kind.index);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = widget.palette;
+    final kind = ref.watch(mushafWordKindProvider);
+    final word = widget.word;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _Tabs(palette: palette, selected: kind, onSelected: _setKind),
+        SizedBox(height: context.insets.sm),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 200),
+          curve: Curves.easeOut,
+          alignment: Alignment.topCenter,
+          child: Container(
+            width: double.infinity,
+            constraints: BoxConstraints(minHeight: 72.h),
+            padding: EdgeInsets.all(context.insets.md),
+            decoration: BoxDecoration(
+              color: palette.card,
+              borderRadius: BorderRadius.circular(context.corners.lg),
+            ),
+            child: word == null
+                ? _Hint(palette: palette)
+                : _Body(
+                    palette: palette,
+                    kind: kind,
+                    word: word,
+                    speaking: _speaking,
+                    onSay: () => _say(word),
+                  ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Tabs extends StatelessWidget {
+  const _Tabs({
+    required this.palette,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final MushafPalette palette;
+  final MushafWordInfoKind selected;
+  final ValueChanged<MushafWordInfoKind> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(3.w),
+      decoration: BoxDecoration(
+        color: palette.card,
+        borderRadius: BorderRadius.circular(context.corners.lg),
+      ),
+      child: Row(
+        children: [
+          for (final k in MushafWordInfoKind.values)
+            Expanded(
+              child: GestureDetector(
+                onTap: () => onSelected(k),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 180),
+                  padding: EdgeInsets.symmetric(vertical: 8.h),
+                  decoration: BoxDecoration(
+                    color: k == selected ? palette.brand : Colors.transparent,
+                    borderRadius: BorderRadius.circular(context.corners.md),
+                  ),
+                  child: Text(
+                    k.title,
+                    textAlign: TextAlign.center,
+                    style: context.textStyles.labelLarge?.copyWith(
+                      color: k == selected ? palette.onBrand : palette.ink,
+                      fontWeight: k == selected
+                          ? FontWeight.bold
+                          : FontWeight.w500,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Hint extends StatelessWidget {
+  const _Hint({required this.palette});
+
+  final MushafPalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        AppIcon(
+          HugeIcons.strokeRoundedTouch01,
+          size: 20.sp,
+          color: palette.inkMuted,
+        ),
+        SizedBox(width: context.insets.sm),
+        Expanded(
+          child: Text(
+            'اضغط على أي كلمة في الآية لترى معناها وتسمع نطقها',
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: palette.inkMuted,
+              height: 1.6,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Body extends ConsumerWidget {
+  const _Body({
+    required this.palette,
+    required this.kind,
+    required this.word,
+    required this.speaking,
+    required this.onSay,
+  });
+
+  final MushafPalette palette;
+  final MushafWordInfoKind kind;
+  final MushafWord word;
+  final bool speaking;
+  final VoidCallback onSay;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final downloading = ref.watch(mushafWordDownloadProvider)[kind];
+    final header = Row(
+      children: [
+        Expanded(
+          child: Text(
+            'الكلمة ${AppDigits.of(word.number)}',
+            style: context.textStyles.labelMedium?.copyWith(
+              color: palette.inkMuted,
+            ),
+          ),
+        ),
+        InkWell(
+          borderRadius: BorderRadius.circular(context.corners.xl),
+          onTap: speaking ? null : onSay,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                AppIcon(
+                  speaking
+                      ? HugeIcons.strokeRoundedVolumeHigh
+                      : HugeIcons.strokeRoundedVolumeLow,
+                  size: 18.sp,
+                  color: palette.brand,
+                ),
+                SizedBox(width: 4.w),
+                Text(
+                  'استمع',
+                  style: context.textStyles.labelLarge?.copyWith(
+                    color: palette.brand,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+
+    if (!MushafWordEngine.isDownloaded(kind)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          header,
+          SizedBox(height: context.insets.sm),
+          Text(
+            '${kind.title} يحتاج تحميلاً واحداً، ثم يعمل دون إنترنت.',
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: palette.ink,
+              height: 1.6,
+            ),
+          ),
+          SizedBox(height: context.insets.sm),
+          if (downloading != null)
+            ClipRRect(
+              borderRadius: BorderRadius.circular(context.corners.sm),
+              child: LinearProgressIndicator(
+                value: downloading == 0 ? null : downloading,
+                minHeight: 6.h,
+                color: palette.brand,
+                backgroundColor: palette.brand.withValues(alpha: 0.15),
+              ),
+            )
+          else
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: palette.brand,
+                  foregroundColor: palette.onBrand,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(context.corners.lg),
+                  ),
+                ),
+                onPressed: () => downloadMushafWordKind(ref, kind),
+                icon: AppIcon(
+                  HugeIcons.strokeRoundedDownload04,
+                  size: 18.sp,
+                  color: palette.onBrand,
+                ),
+                label: const Text('تحميل'),
+              ),
+            ),
+        ],
+      );
+    }
+
+    final info = ref.watch(
+      mushafWordInfoProvider((
+        kind: kind,
+        surah: word.surah,
+        ayah: word.ayah,
+        word: word.number,
+      )),
+    );
+
+    final base = context.textStyles.bodyLarge!.copyWith(
+      color: palette.ink,
+      height: 1.8,
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        header,
+        SizedBox(height: 6.h),
+        info.when(
+          loading: () => Padding(
+            padding: EdgeInsets.symmetric(vertical: context.insets.sm),
+            child: LinearProgressIndicator(
+              minHeight: 2,
+              color: palette.brand,
+              backgroundColor: Colors.transparent,
+            ),
+          ),
+          error: (_, _) => Text('تعذّر عرض المعلومة', style: base),
+          data: (data) => data == null || data.content.trim().isEmpty
+              ? Text(
+                  'لا توجد معلومة لهذه الكلمة في ${kind.title}',
+                  style: base.copyWith(color: palette.inkMuted),
+                )
+              : SelectableText.rich(
+                  MushafWordEngine.contentSpan(
+                    data.content,
+                    base: base,
+                    marked: base.copyWith(
+                      color: palette.brand,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+        ),
+      ],
+    );
+  }
+}

@@ -1,6 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_collections_provider.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_tafsir_provider.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_view_provider.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/core/services/notification_service.dart';
 import 'package:thekr_app/core/utils/constants/app_constants.dart';
@@ -85,7 +89,9 @@ class SyncController extends StateNotifier<SyncState> {
     final last = CacheHelper.getData(key: _lastSyncKey);
     final auto = CacheHelper.getData(key: _autoKey);
     return SyncState(
-      lastSyncAt: last is int ? DateTime.fromMillisecondsSinceEpoch(last) : null,
+      lastSyncAt: last is int
+          ? DateTime.fromMillisecondsSinceEpoch(last)
+          : null,
       autoSync: auto is bool ? auto : true,
     );
   }
@@ -117,8 +123,7 @@ class SyncController extends StateNotifier<SyncState> {
 
       final bookmarksBefore = QuranReaderAdapter.bookmarksForSync();
       final local = service.build(bookmarks: bookmarksBefore);
-      final remote =
-          await cloud.download(user.uid).timeout(networkTimeout);
+      final remote = await cloud.download(user.uid).timeout(networkTimeout);
 
       final merged = remote == null
           ? local
@@ -177,6 +182,13 @@ class SyncController extends StateNotifier<SyncState> {
     _ref.invalidate(hajjChecklistProvider);
     _ref.invalidate(shareCardStyleProvider);
     _ref.invalidate(quranProvider);
+    // The new Quran reader reads these keys when its providers start.
+    _ref.invalidate(mushafCollectionsProvider);
+    _ref.invalidate(mushafNotesProvider);
+    _ref.invalidate(mushafSettingsProvider);
+    _ref.invalidate(mushafShelfProvider);
+    _ref.invalidate(mushafTafsirFontsProvider);
+    _ref.invalidate(mushafDisplayModeProvider);
     _ref.invalidate(prayerCalcProvider);
     _ref.invalidate(athanVoiceProvider);
     _ref.invalidate(prayerTimesProvider);
@@ -199,5 +211,6 @@ class SyncController extends StateNotifier<SyncState> {
   }
 }
 
-final syncControllerProvider =
-    StateNotifierProvider<SyncController, SyncState>(SyncController.new);
+final syncControllerProvider = StateNotifierProvider<SyncController, SyncState>(
+  SyncController.new,
+);
