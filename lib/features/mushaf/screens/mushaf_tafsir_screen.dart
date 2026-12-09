@@ -8,7 +8,9 @@ import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_audio_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page_frame.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_ayah_picker.dart';
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_fonts_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_library_sheet.dart';
@@ -96,6 +98,8 @@ class _MushafTafsirScreenState extends ConsumerState<MushafTafsirScreen> {
     final palette = ref.watch(mushafPaletteProvider);
     final ayah = MushafEngine.ayah(_uq);
     final surah = ayah == null ? null : MushafEngine.surah(ayah.surah);
+    final audio = ref.watch(mushafAudioProvider);
+    final hearing = audio.active && audio.currentUq == _uq;
 
     return PopScope(
       canPop: false,
@@ -116,7 +120,13 @@ class _MushafTafsirScreenState extends ConsumerState<MushafTafsirScreen> {
               children: [
                 _TopBar(
                   palette: palette,
-                  title: surah == null ? '' : 'سورة ${surah.plainName}',
+                  title: surah == null || ayah == null
+                      ? ''
+                      : 'سورة ${surah.plainName} · آية ${AppDigits.of(ayah.number)}',
+                  subtitle: ayah == null
+                      ? ''
+                      : '${mushafJuzName(ayah.juz)} · صفحة ${AppDigits.of(ayah.page)}',
+                  onBack: _close,
                 ),
                 Expanded(
                   child: PageView.builder(
@@ -147,8 +157,11 @@ class _MushafTafsirScreenState extends ConsumerState<MushafTafsirScreen> {
                   onPrevious: () => _go(_uq - 1),
                   onLabel: _pick,
                   onFonts: () => showMushafTafsirFonts(context),
-                  onLibrary: () => showMushafTafsirLibrary(context),
-                  onClose: _close,
+                  playing: hearing && audio.playing,
+                  onListen: () {
+                    final notifier = ref.read(mushafAudioProvider.notifier);
+                    hearing ? notifier.togglePause() : notifier.playAyah(_uq);
+                  },
                 ),
               ],
             ),
@@ -160,10 +173,17 @@ class _MushafTafsirScreenState extends ConsumerState<MushafTafsirScreen> {
 }
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.palette, required this.title});
+  const _TopBar({
+    required this.palette,
+    required this.title,
+    required this.subtitle,
+    required this.onBack,
+  });
 
   final MushafPalette palette;
   final String title;
+  final String subtitle;
+  final VoidCallback onBack;
 
   @override
   Widget build(BuildContext context) {
@@ -172,19 +192,48 @@ class _TopBar extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: SizedBox(
-          height: 48.h,
-          child: Center(
-            child: AnimatedSwitcher(
-              duration: const Duration(milliseconds: 200),
-              child: Text(
-                title,
-                key: ValueKey(title),
-                style: context.textStyles.titleSmall?.copyWith(
+          height: 56.h,
+          child: Row(
+            children: [
+              IconButton(
+                tooltip: 'رجوع إلى المصحف',
+                onPressed: onBack,
+                // Drawn pointing left; AppIcon mirrors it in RTL, so it
+                // points right, back toward where reading came from.
+                icon: AppIcon(
+                  HugeIcons.strokeRoundedArrowLeft01,
+                  size: 22.sp,
                   color: palette.onBrand,
-                  fontWeight: FontWeight.bold,
                 ),
               ),
-            ),
+              Expanded(
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 200),
+                  child: Column(
+                    key: ValueKey(title),
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        title,
+                        style: context.textStyles.titleSmall?.copyWith(
+                          color: palette.onBrand,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      if (subtitle.isNotEmpty)
+                        Text(
+                          subtitle,
+                          style: context.textStyles.labelSmall?.copyWith(
+                            color: palette.onBrand.withValues(alpha: 0.8),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              // Balances the back button, so the title sits in the middle.
+              SizedBox(width: 48.w),
+            ],
           ),
         ),
       ),
@@ -202,8 +251,8 @@ class _BottomBar extends StatelessWidget {
     required this.onPrevious,
     required this.onLabel,
     required this.onFonts,
-    required this.onLibrary,
-    required this.onClose,
+    required this.playing,
+    required this.onListen,
   });
 
   final MushafPalette palette;
@@ -214,8 +263,10 @@ class _BottomBar extends StatelessWidget {
   final VoidCallback onPrevious;
   final VoidCallback onLabel;
   final VoidCallback onFonts;
-  final VoidCallback onLibrary;
-  final VoidCallback onClose;
+
+  /// This verse is being recited now.
+  final bool playing;
+  final VoidCallback onListen;
 
   @override
   Widget build(BuildContext context) {
@@ -248,7 +299,13 @@ class _BottomBar extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 4.h),
           child: Row(
             children: [
-              button(HugeIcons.strokeRoundedTextFont, 'حجم الخط', onFonts),
+              button(
+                playing
+                    ? HugeIcons.strokeRoundedPause
+                    : HugeIcons.strokeRoundedHeadphones,
+                playing ? 'إيقاف مؤقت' : 'استمع إلى الآية',
+                onListen,
+              ),
               const Spacer(),
               // RTL: the previous verse is on the right, the next on the left.
               // The icons mirror in RTL, so "left" reads as pointing right.
@@ -284,12 +341,7 @@ class _BottomBar extends StatelessWidget {
                 canNext ? onNext : null,
               ),
               const Spacer(),
-              button(
-                HugeIcons.strokeRoundedLibrary,
-                'مكتبة التفاسير',
-                onLibrary,
-              ),
-              button(HugeIcons.strokeRoundedCancel01, 'إغلاق', onClose),
+              button(HugeIcons.strokeRoundedTextFont, 'حجم الخط', onFonts),
             ],
           ),
         ),

@@ -15,11 +15,7 @@ import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tafsir_provider.dart';
 
-/// Books the user folded in the tafsir reader; they stay folded from verse
-/// to verse while reading.
-final mushafFoldedBooksProvider = StateProvider<Set<String>>((ref) => const {});
-
-/// One book's tafsir of a verse: a header (book, copy, share, fold) over the
+/// One book's tafsir of a verse: a header (book, copy, share) over the
 /// text.
 class MushafTafsirCard extends ConsumerWidget {
   const MushafTafsirCard({
@@ -40,9 +36,6 @@ class MushafTafsirCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final folded = ref.watch(
-      mushafFoldedBooksProvider.select((s) => s.contains(source.id)),
-    );
     final size = ref.watch(mushafTafsirFontsProvider.select((f) => f.tafsir));
     final text = ref.watch(
       mushafTafsirTextProvider((
@@ -52,12 +45,6 @@ class MushafTafsirCard extends ConsumerWidget {
       )),
     );
     final value = text.value;
-
-    void fold() {
-      final set = {...ref.read(mushafFoldedBooksProvider)};
-      folded ? set.remove(source.id) : set.add(source.id);
-      ref.read(mushafFoldedBooksProvider.notifier).state = set;
-    }
 
     Widget action(AppIconData icon, String tip, VoidCallback? onTap) {
       return IconButton(
@@ -77,105 +64,79 @@ class MushafTafsirCard extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          InkWell(
-            onTap: fold,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(context.corners.lg),
-              bottom: Radius.circular(folded ? context.corners.lg : 0),
+          Padding(
+            padding: EdgeInsetsDirectional.only(
+              start: context.insets.md,
+              end: 4.w,
             ),
-            child: Padding(
-              padding: EdgeInsetsDirectional.only(
-                start: context.insets.md,
-                end: 4.w,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      source.name,
-                      style: context.textStyles.labelLarge?.copyWith(
-                        color: palette.brand,
-                        fontWeight: FontWeight.bold,
-                      ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    source.name,
+                    style: context.textStyles.labelLarge?.copyWith(
+                      color: palette.brand,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
-                  action(
-                    HugeIcons.strokeRoundedCopy01,
-                    'نسخ',
-                    value == null
-                        ? null
-                        : () {
-                            Clipboard.setData(
-                              ClipboardData(text: '$value\n${_reference()}'),
-                            );
-                            showToast(text: 'تم نسخ التفسير');
-                          },
-                  ),
-                  action(
-                    AppIcons.share,
-                    'مشاركة',
-                    value == null
-                        ? null
-                        : () => ShareService.shareAsText(
-                            context,
-                            '﴿${ayah.text}﴾\n\n$value',
-                            _reference(),
-                          ),
-                  ),
-                  AnimatedRotation(
-                    turns: folded ? -0.25 : 0,
-                    duration: const Duration(milliseconds: 180),
-                    child: AppIcon(
-                      HugeIcons.strokeRoundedArrowDown01,
-                      size: 20.sp,
-                      color: palette.inkMuted,
-                    ),
-                  ),
-                  SizedBox(width: 8.w),
-                ],
-              ),
+                ),
+                action(
+                  HugeIcons.strokeRoundedCopy01,
+                  'نسخ',
+                  value == null
+                      ? null
+                      : () {
+                          Clipboard.setData(
+                            ClipboardData(text: '$value\n${_reference()}'),
+                          );
+                          showToast(text: 'تم نسخ التفسير');
+                        },
+                ),
+                action(
+                  AppIcons.share,
+                  'مشاركة',
+                  value == null
+                      ? null
+                      : () => ShareService.shareAsText(
+                          context,
+                          '﴿${ayah.text}﴾\n\n$value',
+                          _reference(),
+                        ),
+                ),
+              ],
             ),
           ),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOutCubic,
-            alignment: Alignment.topCenter,
-            child: folded
-                ? const SizedBox(width: double.infinity)
-                : Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      context.insets.md,
-                      0,
-                      context.insets.md,
-                      context.insets.md,
-                    ),
-                    child: text.when(
-                      loading: () => LinearProgressIndicator(
-                        minHeight: 2,
-                        color: palette.brand,
-                        backgroundColor: Colors.transparent,
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              context.insets.md,
+              0,
+              context.insets.md,
+              context.insets.md,
+            ),
+            child: text.when(
+              loading: () => LinearProgressIndicator(
+                minHeight: 2,
+                color: palette.brand,
+                backgroundColor: Colors.transparent,
+              ),
+              error: (_, _) =>
+                  _Muted(palette: palette, text: 'تعذّر قراءة هذا التفسير'),
+              data: (v) => v == null
+                  ? _Muted(
+                      palette: palette,
+                      text: 'لا يوجد تفسير لهذه الآية في هذا الكتاب',
+                    )
+                  : SelectableText(
+                      v,
+                      textDirection: TextDirection.rtl,
+                      textAlign: TextAlign.justify,
+                      style: context.textStyles.bodyLarge?.copyWith(
+                        color: palette.ink,
+                        fontSize: size.sp,
+                        height: 1.9,
                       ),
-                      error: (_, _) => _Muted(
-                        palette: palette,
-                        text: 'تعذّر قراءة هذا التفسير',
-                      ),
-                      data: (v) => v == null
-                          ? _Muted(
-                              palette: palette,
-                              text: 'لا يوجد تفسير لهذه الآية في هذا الكتاب',
-                            )
-                          : SelectableText(
-                              v,
-                              textDirection: TextDirection.rtl,
-                              textAlign: TextAlign.justify,
-                              style: context.textStyles.bodyLarge?.copyWith(
-                                color: palette.ink,
-                                fontSize: size.sp,
-                                height: 1.9,
-                              ),
-                            ),
                     ),
-                  ),
+            ),
           ),
         ],
       ),

@@ -33,12 +33,20 @@ class MushafKhatmaPlanner {
     return null;
   }
 
-  /// Pages a day holds, as the plan stands on [now].
+  /// Whether [now] is past the planned last day.
+  static bool overdue(MushafKhatma k, DateTime now) =>
+      dayIndex(k, now) >= k.days;
+
+  /// Pages a day holds, as the plan stands on [now]. Redistributing spreads
+  /// the rest over the days left; past the planned end there are none left,
+  /// so it goes on at the plan's own rate instead of piling the whole rest
+  /// on one day.
   static int perDay(MushafKhatma k, DateTime now) {
-    if (k.catchUp == MushafKhatmaCatchUp.extend) {
-      return math.max(1, (k.totalPages / k.days).ceil());
+    final planRate = math.max(1, (k.totalPages / k.days).ceil());
+    if (k.catchUp == MushafKhatmaCatchUp.extend || overdue(k, now)) {
+      return planRate;
     }
-    final left = math.max(1, k.days - dayIndex(k, now));
+    final left = k.days - dayIndex(k, now);
     return math.max(1, (remaining(k) / left).ceil());
   }
 
@@ -98,10 +106,8 @@ class MushafKhatmaPlanner {
 
   /// The day the khatma should end, as things stand.
   static DateTime expectedEnd(MushafKhatma k, DateTime now) {
-    if (k.catchUp == MushafKhatmaCatchUp.redistribute) {
-      final planned = k.startDate.add(Duration(days: k.days - 1));
-      final today = dateOnly(now);
-      return planned.isBefore(today) ? today : planned;
+    if (k.catchUp == MushafKhatmaCatchUp.redistribute && !overdue(k, now)) {
+      return k.startDate.add(Duration(days: k.days - 1));
     }
     final daysLeft = (remaining(k) / perDay(k, now)).ceil();
     final from = dateOnly(now).add(Duration(days: todayDone(k) ? 1 : 0));

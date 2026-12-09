@@ -169,3 +169,35 @@ final mushafListTafsirProvider = Provider<MushafTafsirSource?>((ref) {
   if (shelf.isNotEmpty) return shelf.first;
   return sources.where((s) => s.isBundled).firstOrNull;
 });
+
+/// The book open in the tafsir reader (`mushaf.tafsirBook`), kept from
+/// verse to verse: the user's pick if still on the device, else the
+/// shelf's first, else al-Sa'di, which ships with the app.
+final mushafTafsirReaderChoiceProvider = StateProvider<String?>((ref) {
+  final saved = CacheHelper.getData(key: 'mushaf.tafsirBook');
+  return saved is String ? saved : null;
+});
+
+void setMushafTafsirReaderBook(WidgetRef ref, String id) {
+  ref.read(mushafTafsirReaderChoiceProvider.notifier).state = id;
+  CacheHelper.saveData(key: 'mushaf.tafsirBook', value: id);
+}
+
+/// The books the reader offers as tabs: the shelf, or al-Sa'di alone when
+/// the shelf is empty.
+final mushafTafsirReaderBooksProvider = Provider<List<MushafTafsirSource>>((
+  ref,
+) {
+  final shelf = ref.watch(mushafShelfSourcesProvider);
+  if (shelf.isNotEmpty) return shelf;
+  final bundled = ref
+      .watch(mushafTafsirSourcesProvider)
+      .where((s) => s.isBundled);
+  return bundled.toList();
+});
+
+final mushafTafsirReaderBookProvider = Provider<MushafTafsirSource?>((ref) {
+  final books = ref.watch(mushafTafsirReaderBooksProvider);
+  final choice = ref.watch(mushafTafsirReaderChoiceProvider);
+  return books.where((b) => b.id == choice).firstOrNull ?? books.firstOrNull;
+});
