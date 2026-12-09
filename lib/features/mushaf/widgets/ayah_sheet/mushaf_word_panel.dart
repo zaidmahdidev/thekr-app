@@ -17,12 +17,28 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_word_provider.dart';
 /// download card when a kind is not on the device yet, and the word's
 /// pronunciation.
 class MushafWordPanel extends ConsumerStatefulWidget {
-  const MushafWordPanel({super.key, required this.palette, required this.word});
+  const MushafWordPanel({
+    super.key,
+    required this.palette,
+    required this.word,
+    this.wordCount,
+    this.onStep,
+  });
 
   final MushafPalette palette;
 
   /// The selected word, or null (then a hint is shown).
   final MushafWord? word;
+
+  /// Words in the verse, for «الكلمة ٣ من ١٢».
+  final int? wordCount;
+
+  /// Moves to the previous (-1) or next (+1) word.
+  final ValueChanged<int>? onStep;
+
+  /// The information box keeps this height whatever the content: a long
+  /// i'rab scrolls inside it, so the sheet never jumps.
+  static double get contentHeight => 140.h;
 
   @override
   ConsumerState<MushafWordPanel> createState() => _MushafWordPanelState();
@@ -71,28 +87,30 @@ class _MushafWordPanelState extends ConsumerState<MushafWordPanel> {
       children: [
         _Tabs(palette: palette, selected: kind, onSelected: _setKind),
         SizedBox(height: context.insets.sm),
-        AnimatedSize(
-          duration: const Duration(milliseconds: 200),
-          curve: Curves.easeOut,
-          alignment: Alignment.topCenter,
-          child: Container(
-            width: double.infinity,
-            constraints: BoxConstraints(minHeight: 72.h),
-            padding: EdgeInsets.all(context.insets.md),
-            decoration: BoxDecoration(
-              color: palette.card,
-              borderRadius: BorderRadius.circular(context.corners.lg),
-            ),
-            child: word == null
-                ? _Hint(palette: palette)
-                : _Body(
-                    palette: palette,
-                    kind: kind,
-                    word: word,
-                    speaking: _speaking,
-                    onSay: () => _say(word),
-                  ),
+        Container(
+          width: double.infinity,
+          height: MushafWordPanel.contentHeight,
+          padding: EdgeInsets.fromLTRB(
+            context.insets.md,
+            context.insets.sm,
+            context.insets.md,
+            context.insets.sm,
           ),
+          decoration: BoxDecoration(
+            color: palette.card,
+            borderRadius: BorderRadius.circular(context.corners.lg),
+          ),
+          child: word == null
+              ? _Hint(palette: palette)
+              : _Body(
+                  palette: palette,
+                  kind: kind,
+                  word: word,
+                  wordCount: widget.wordCount,
+                  onStep: widget.onStep,
+                  speaking: _speaking,
+                  onSay: () => _say(word),
+                ),
         ),
       ],
     );
@@ -184,9 +202,14 @@ class _Body extends ConsumerWidget {
     required this.palette,
     required this.kind,
     required this.word,
+    required this.wordCount,
+    required this.onStep,
     required this.speaking,
     required this.onSay,
   });
+
+  final int? wordCount;
+  final ValueChanged<int>? onStep;
 
   final MushafPalette palette;
   final MushafWordInfoKind kind;
@@ -199,14 +222,34 @@ class _Body extends ConsumerWidget {
     final downloading = ref.watch(mushafWordDownloadProvider)[kind];
     final header = Row(
       children: [
-        Expanded(
-          child: Text(
-            'الكلمة ${AppDigits.of(word.number)}',
-            style: context.textStyles.labelMedium?.copyWith(
-              color: palette.inkMuted,
-            ),
+        // Reading runs right to left: the previous word is on the right
+        // (arrow drawn left, mirrored by AppIcon to point right), the next
+        // on the left.
+        if (onStep != null)
+          _StepButton(
+            palette: palette,
+            icon: HugeIcons.strokeRoundedArrowLeft01,
+            tooltip: 'الكلمة السابقة',
+            onTap: word.number > 1 ? () => onStep!(-1) : null,
+          ),
+        Text(
+          wordCount == null
+              ? 'الكلمة ${AppDigits.of(word.number)}'
+              : 'الكلمة ${AppDigits.of(word.number)} من ${AppDigits.of(wordCount!)}',
+          style: context.textStyles.labelMedium?.copyWith(
+            color: palette.inkMuted,
           ),
         ),
+        if (onStep != null)
+          _StepButton(
+            palette: palette,
+            icon: HugeIcons.strokeRoundedArrowRight01,
+            tooltip: 'الكلمة التالية',
+            onTap: wordCount == null || word.number < wordCount!
+                ? () => onStep!(1)
+                : null,
+          ),
+        const Spacer(),
         InkWell(
           borderRadius: BorderRadius.circular(context.corners.xl),
           onTap: speaking ? null : onSay,
@@ -303,34 +346,69 @@ class _Body extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         header,
-        SizedBox(height: 6.h),
-        info.when(
-          loading: () => Padding(
-            padding: EdgeInsets.symmetric(vertical: context.insets.sm),
-            child: LinearProgressIndicator(
-              minHeight: 2,
-              color: palette.brand,
-              backgroundColor: Colors.transparent,
+        SizedBox(height: 4.h),
+        Expanded(
+          child: SingleChildScrollView(
+            child: info.when(
+              loading: () => Padding(
+                padding: EdgeInsets.symmetric(vertical: context.insets.sm),
+                child: LinearProgressIndicator(
+                  minHeight: 2,
+                  color: palette.brand,
+                  backgroundColor: Colors.transparent,
+                ),
+              ),
+              error: (_, _) => Text('تعذّر عرض المعلومة', style: base),
+              data: (data) => data == null || data.content.trim().isEmpty
+                  ? Text(
+                      'لا توجد معلومة لهذه الكلمة في ${kind.title}',
+                      style: base.copyWith(color: palette.inkMuted),
+                    )
+                  : SelectableText.rich(
+                      MushafWordEngine.contentSpan(
+                        data.content,
+                        base: base,
+                        marked: base.copyWith(
+                          color: palette.brand,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
             ),
           ),
-          error: (_, _) => Text('تعذّر عرض المعلومة', style: base),
-          data: (data) => data == null || data.content.trim().isEmpty
-              ? Text(
-                  'لا توجد معلومة لهذه الكلمة في ${kind.title}',
-                  style: base.copyWith(color: palette.inkMuted),
-                )
-              : SelectableText.rich(
-                  MushafWordEngine.contentSpan(
-                    data.content,
-                    base: base,
-                    marked: base.copyWith(
-                      color: palette.brand,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
         ),
       ],
+    );
+  }
+}
+
+/// A small arrow of the word header; dimmed at either end of the verse.
+class _StepButton extends StatelessWidget {
+  const _StepButton({
+    required this.palette,
+    required this.icon,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  final MushafPalette palette;
+  final AppIconData icon;
+  final String tooltip;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: tooltip,
+      onPressed: onTap,
+      visualDensity: VisualDensity.compact,
+      icon: AppIcon(
+        icon,
+        size: 18.sp,
+        color: onTap == null
+            ? palette.inkMuted.withValues(alpha: 0.3)
+            : palette.brand,
+      ),
     );
   }
 }

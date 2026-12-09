@@ -116,7 +116,12 @@ class _MushafCollectionsDrawerState
   @override
   Widget build(BuildContext context) {
     final palette = ref.watch(mushafPaletteProvider);
-    final collections = ref.watch(mushafCollectionsProvider);
+    final all = ref.watch(mushafCollectionsProvider);
+    // «آخر قراءة» has its own tab, first; the rest are the user's.
+    final collections = [
+      for (final c in all)
+        if (c.id != MushafCollectionsNotifier.lastReadId) c,
+    ];
     final notesCount = ref.watch(mushafNotesProvider.select((n) => n.length));
     final size = MediaQuery.sizeOf(context);
     final width = math.min(size.width * 0.86, 420.0);
@@ -307,7 +312,14 @@ class _MushafCollectionsDrawerState
     int notesCount,
     String tab,
   ) {
-    final lastUq = MushafReaderNotifier.lastAyah;
+    final mark = ref
+        .watch(mushafCollectionsProvider)
+        .where((c) => c.id == MushafCollectionsNotifier.lastReadId)
+        .firstOrNull
+        ?.entries
+        .firstOrNull
+        ?.ayahUq;
+    final lastUq = mark ?? MushafReaderNotifier.lastAyah;
     final page = ref.watch(mushafReaderProvider.select((s) => s.page));
 
     return SizedBox(
@@ -362,8 +374,9 @@ class _MushafCollectionsDrawerState
           child: _addCard(context, palette),
         ),
         itemCount: collections.length,
+        // Indices skip «آخر قراءة», which stays first in the store.
         onReorderItem: (o, n) =>
-            ref.read(mushafCollectionsProvider.notifier).reorder(o, n),
+            ref.read(mushafCollectionsProvider.notifier).reorder(o + 1, n + 1),
         proxyDecorator: (child, _, animation) => AnimatedBuilder(
           animation: animation,
           builder: (_, child) => Transform.scale(

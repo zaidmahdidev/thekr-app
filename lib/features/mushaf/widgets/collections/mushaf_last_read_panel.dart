@@ -32,10 +32,18 @@ class MushafLastReadPanel extends ConsumerWidget {
     final page = ref.watch(mushafReaderProvider.select((s) => s.page));
     final collections = ref.watch(mushafCollectionsProvider);
     final notes = ref.watch(mushafNotesProvider);
-    final lastUq = MushafReaderNotifier.lastAyah;
+    final mark = collections
+        .where((c) => c.id == MushafCollectionsNotifier.lastReadId)
+        .firstOrNull
+        ?.entries
+        .firstOrNull
+        ?.ayahUq;
     final singles = [
       for (final c in collections)
-        if (c.kind == MushafCollectionKind.single && c.entries.isNotEmpty) c,
+        if (c.id != MushafCollectionsNotifier.lastReadId &&
+            c.kind == MushafCollectionKind.single &&
+            c.entries.isNotEmpty)
+          c,
     ];
     final surah = MushafEngine.surah(MushafEngine.surahOfPage(page));
 
@@ -117,18 +125,26 @@ class MushafLastReadPanel extends ConsumerWidget {
             ),
           ),
         ),
-        if (lastUq != null) ...[
-          SizedBox(height: context.insets.md),
-          _section(context, 'آخر آية فتحتها'),
+        SizedBox(height: context.insets.md),
+        _section(context, 'آخر قراءة'),
+        if (mark != null)
           MushafSavedAyahCard(
-            ayahUq: lastUq,
-            color: palette.accent,
+            ayahUq: mark,
+            color: MushafCollectionColors.green.color,
             palette: palette,
-            hasNote: notes.containsKey(lastUq),
+            hasNote: notes.containsKey(mark),
             maxLines: 4,
-            onTap: () => onJump(lastUq),
+            onTap: () => onJump(mark),
+          )
+        else
+          Text(
+            'اضغط مطوّلًا على الآية التي وصلت إليها، واختر «آخر قراءة» '
+            'لتعود إليها من هنا.',
+            style: context.textStyles.bodyMedium?.copyWith(
+              color: palette.inkMuted,
+              height: 1.6,
+            ),
           ),
-        ],
         if (singles.isNotEmpty) ...[
           SizedBox(height: context.insets.md),
           _section(context, 'مواضعك'),

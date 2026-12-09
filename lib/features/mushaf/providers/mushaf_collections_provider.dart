@@ -17,24 +17,54 @@ class MushafCollectionsNotifier extends StateNotifier<List<MushafCollection>> {
   static const _key = 'mushaf.collections';
   static final _random = Random();
 
+  /// «آخر قراءة»: a single moving mark every user has, always first, that
+  /// cannot be renamed, recoloured, turned into a set or deleted. The same
+  /// id on every device, so a sync never doubles it.
+  static const lastReadId = 'last-read';
+
+  static MushafCollection _lastRead({List<MushafCollectionEntry>? entries}) =>
+      MushafCollection(
+        id: lastReadId,
+        name: 'آخر قراءة',
+        colorValue: MushafCollectionColors.green.color.toARGB32(),
+        kind: MushafCollectionKind.single,
+        entries: entries ?? const [],
+        createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+        order: 0,
+      );
+
+  /// [list] with «آخر قراءة» first, as it must be (its mark is kept).
+  static List<MushafCollection> _withLastRead(List<MushafCollection> list) {
+    final existing = list.where((c) => c.id == lastReadId).firstOrNull;
+    final entries = existing?.entries ?? const <MushafCollectionEntry>[];
+    return [
+      _lastRead(entries: entries.isEmpty ? null : [entries.last]),
+      for (final c in list)
+        if (c.id != lastReadId) c,
+    ];
+  }
+
   static List<MushafCollection> _read() {
     try {
       final raw = CacheHelper.getData(key: _key);
-      if (raw is! String || raw.isEmpty) return const [];
+      if (raw is! String || raw.isEmpty) {
+        return List.unmodifiable(_withLastRead(const []));
+      }
       final list = [
         for (final e in jsonDecode(raw) as List)
           MushafCollection.fromJson(Map<String, dynamic>.from(e as Map)),
       ]..sort((a, b) => a.order.compareTo(b.order));
-      return List.unmodifiable(list);
+      return List.unmodifiable(_withLastRead(list));
     } catch (e) {
       // A broken value must not lock the user out of the reader.
       debugPrint('MushafCollections: unreadable data: $e');
-      return const [];
+      return List.unmodifiable(_withLastRead(const []));
     }
   }
 
   /// Sets the new state with `order` matching each position, and saves it.
   void _commit(List<MushafCollection> next) {
+    next = _withLastRead(next);
     final ordered = [
       for (var i = 0; i < next.length; i++)
         next[i].order == i ? next[i] : next[i].copyWith(order: i),
@@ -75,16 +105,20 @@ class MushafCollectionsNotifier extends StateNotifier<List<MushafCollection>> {
     return collection;
   }
 
-  void rename(String id, String name) =>
-      _update(id, (c) => c.copyWith(name: name.trim()));
+  void rename(String id, String name) {
+    if (id == lastReadId) return;
+    _update(id, (c) => c.copyWith(name: name.trim()));
+  }
 
-  void recolor(String id, int colorValue) =>
-      _update(id, (c) => c.copyWith(colorValue: colorValue));
+  void recolor(String id, int colorValue) {
+    if (id == lastReadId) return;
+    _update(id, (c) => c.copyWith(colorValue: colorValue));
+  }
 
   /// Changes the kind. Turning a set into a single mark keeps only the
   /// newest verse, so callers only allow it for 0-1 verses.
   void setKind(String id, MushafCollectionKind kind) => _update(id, (c) {
-    if (c.kind == kind) return c;
+    if (c.kind == kind || id == lastReadId) return c;
     final entries = kind == MushafCollectionKind.single && c.entries.length > 1
         ? [c.entries.reduce((a, b) => a.addedAt.isAfter(b.addedAt) ? a : b)]
         : c.entries;
@@ -94,6 +128,7 @@ class MushafCollectionsNotifier extends StateNotifier<List<MushafCollection>> {
   /// Removes the collection and returns it (with its index in `order`) so
   /// the caller can offer an undo with [restoreCollection].
   MushafCollection? delete(String id) {
+    if (id == lastReadId) return null;
     final removed = byId(id);
     if (removed == null) return null;
     _commit([
@@ -198,8 +233,9 @@ class MushafCollectionsNotifier extends StateNotifier<List<MushafCollection>> {
   /// Moves a collection from [oldIndex] to its final position [newIndex]
   /// (as `ReorderableListView.onReorderItem` reports it).
   void reorder(int oldIndex, int newIndex) {
-    if (oldIndex < 0 || oldIndex >= state.length) return;
-    final target = newIndex.clamp(0, state.length - 1);
+    // «آخر قراءة» stays first: nothing moves it or goes above it.
+    if (oldIndex < 1 || oldIndex >= state.length) return;
+    final target = newIndex.clamp(1, state.length - 1);
     if (target == oldIndex) return;
     final next = [...state];
     final item = next.removeAt(oldIndex);

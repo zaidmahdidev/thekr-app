@@ -16,12 +16,13 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_audio_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_audio_panel.dart';
 import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_sheet_action.dart';
-import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_sheet_verse.dart';
 import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_word_panel.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page_frame.dart';
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_studio.dart';
 import 'package:thekr_app/features/mushaf/widgets/verse/mushaf_verse_text.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_word_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_sheet_verse_strip.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_word_engine.dart';
 
 /// Hooks the sheet calls into features that live elsewhere (collections,
 /// notes, tafsir), so the sheet does not depend on how they are built.
@@ -125,17 +126,6 @@ class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
 
   @override
   Widget build(BuildContext context) {
-    // The word panel always has a word to show: the first one until the
-    // user taps another, so its tabs answer at once instead of a hint.
-    final word =
-        _word ??
-        (_isRange
-            ? null
-            : ref
-                  .watch(mushafSheetWordsProvider(_ayahs.first))
-                  .valueOrNull
-                  ?.firstOrNull
-                  ?.word);
     final palette = ref.watch(mushafPaletteProvider);
     final ayahs = _ayahs;
     if (ayahs.isEmpty) return const SizedBox.shrink();
@@ -143,131 +133,175 @@ class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
     final last = ayahs.last;
     final surah = MushafEngine.surah(first.surah);
 
+    // One verse: its words, and the chosen one (the first until the user
+    // taps another, so the word tabs answer at once).
+    final words = _isRange
+        ? const <MushafSheetWord>[]
+        : ref.watch(mushafSheetWordsProvider(first)).valueOrNull ??
+              const <MushafSheetWord>[];
+    final word = _word ?? words.firstOrNull?.word;
+
+    void step(int delta) {
+      final i = words.indexWhere((w) => w.word.number == word?.number);
+      final next = i + delta;
+      if (i < 0 || next < 0 || next >= words.length) return;
+      setState(() => _word = words[next].word);
+    }
+
     final title = _isRange
         ? '${surah?.plainName ?? ''} · من آية ${AppDigits.of(first.number)} '
               'إلى ${AppDigits.of(last.number)}'
         : '${surah?.plainName ?? ''} · آية ${AppDigits.of(first.number)}';
 
-    return DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.62,
-      minChildSize: 0.35,
-      maxChildSize: 0.94,
-      snap: true,
-      snapSizes: const [0.62],
-      builder: (context, scroll) => Container(
-        decoration: BoxDecoration(
-          color: palette.surface,
-          borderRadius: BorderRadius.vertical(
-            top: Radius.circular(context.corners.xl),
-          ),
-          boxShadow: context.shadows.medium,
+    final media = MediaQuery.of(context);
+    // A fixed height: the sheet does not grow or shrink with the verse or
+    // the word's information; long content scrolls inside its own box.
+    final height = (media.size.height - media.padding.top) * 0.86;
+
+    return Container(
+      height: height,
+      decoration: BoxDecoration(
+        color: palette.surface,
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(context.corners.xl),
         ),
-        child: Column(
-          children: [
-            MushafSheetHeader(
-              palette: palette,
-              title: title,
-              subtitle: mushafJuzName(first.juz),
-              actions: [
-                IconButton(
-                  tooltip: 'مشاركة',
-                  onPressed: _share,
-                  icon: AppIcon(
-                    AppIcons.share,
-                    size: 22.sp,
-                    color: palette.inkMuted,
-                  ),
+        boxShadow: context.shadows.medium,
+      ),
+      child: Column(
+        children: [
+          MushafSheetHeader(
+            palette: palette,
+            title: title,
+            subtitle: mushafJuzName(first.juz),
+            actions: [
+              IconButton(
+                tooltip: 'مشاركة',
+                onPressed: _share,
+                icon: AppIcon(
+                  AppIcons.share,
+                  size: 22.sp,
+                  color: palette.inkMuted,
                 ),
-              ],
-            ),
-            Expanded(
-              child: ListView(
-                controller: scroll,
-                padding: EdgeInsets.fromLTRB(
-                  context.insets.md,
-                  context.insets.sm,
-                  context.insets.md,
-                  context.insets.lg + MediaQuery.paddingOf(context).bottom,
-                ),
-                children: [
-                  if (_isRange)
-                    _RangeVerses(ayahs: ayahs, palette: palette)
-                  else ...[
-                    MushafSheetVerse(
-                      ayah: first,
+              ),
+            ],
+          ),
+          Expanded(
+            child: ListView(
+              padding: EdgeInsets.fromLTRB(
+                context.insets.md,
+                context.insets.sm,
+                context.insets.md,
+                context.insets.md,
+              ),
+              children: [
+                if (_isRange)
+                  _RangeVerses(ayahs: ayahs, palette: palette)
+                else ...[
+                  if (words.isEmpty)
+                    SizedBox(
+                      height: MushafSheetVerseStrip.height,
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: palette.brand,
+                        ),
+                      ),
+                    )
+                  else
+                    MushafSheetVerseStrip(
+                      words: words,
                       palette: palette,
                       selectedWord: word?.number,
                       onWord: (w) => setState(() => _word = w),
                     ),
-                    SizedBox(height: context.insets.sm),
-                    MushafWordPanel(palette: palette, word: word),
-                  ],
-                  if (widget.hooks.collections != null) ...[
-                    SizedBox(height: context.insets.md),
-                    widget.hooks.collections!(widget.ayahUqs),
-                  ],
-                  SizedBox(height: context.insets.md),
-                  Row(
-                    children: [
-                      if (!_isRange && widget.hooks.onNote != null)
-                        Expanded(
-                          child: MushafSheetAction(
-                            palette: palette,
-                            icon: HugeIcons.strokeRoundedNote01,
-                            label: 'ملاحظة',
-                            onTap: () =>
-                                widget.hooks.onNote!(context, first.uq),
-                          ),
-                        ),
-                      if (widget.hooks.onTafsir != null)
-                        Expanded(
-                          child: MushafSheetAction(
-                            palette: palette,
-                            icon: HugeIcons.strokeRoundedBookOpen01,
-                            label: 'التفسير',
-                            onTap: () =>
-                                widget.hooks.onTafsir!(context, first.uq),
-                          ),
-                        ),
-                      Expanded(
-                        child: MushafSheetAction(
-                          palette: palette,
-                          icon: HugeIcons.strokeRoundedCopy01,
-                          label: 'نسخ',
-                          onTap: _copy,
-                        ),
-                      ),
-                      Expanded(
-                        child: MushafSheetAction(
-                          palette: palette,
-                          icon: AppIcons.share,
-                          label: 'مشاركة',
-                          onTap: _share,
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: context.insets.md),
-                  _AudioRow(
+                  SizedBox(height: context.insets.sm),
+                  MushafWordPanel(
                     palette: palette,
-                    isRange: _isRange,
-                    onPlay: () => _play(continuous: false),
-                    onContinue: () => _play(continuous: true),
-                    onOptions: () {
-                      Navigator.of(context).pop();
-                      showMushafAudioPanel(
-                        context,
-                        startUq: first.uq,
-                        endUq: _isRange ? last.uq : null,
-                      );
-                    },
+                    word: word,
+                    wordCount: words.isEmpty ? null : words.length,
+                    onStep: step,
                   ),
                 ],
+                if (widget.hooks.collections != null) ...[
+                  SizedBox(height: context.insets.md),
+                  widget.hooks.collections!(widget.ayahUqs),
+                ],
+                SizedBox(height: context.insets.md),
+                Row(
+                  children: [
+                    if (!_isRange && widget.hooks.onNote != null)
+                      Expanded(
+                        child: MushafSheetAction(
+                          palette: palette,
+                          icon: HugeIcons.strokeRoundedNote01,
+                          label: 'ملاحظة',
+                          onTap: () => widget.hooks.onNote!(context, first.uq),
+                        ),
+                      ),
+                    if (widget.hooks.onTafsir != null)
+                      Expanded(
+                        child: MushafSheetAction(
+                          palette: palette,
+                          icon: HugeIcons.strokeRoundedBookOpen01,
+                          label: 'التفسير',
+                          onTap: () =>
+                              widget.hooks.onTafsir!(context, first.uq),
+                        ),
+                      ),
+                    Expanded(
+                      child: MushafSheetAction(
+                        palette: palette,
+                        icon: HugeIcons.strokeRoundedCopy01,
+                        label: 'نسخ',
+                        onTap: _copy,
+                      ),
+                    ),
+                    Expanded(
+                      child: MushafSheetAction(
+                        palette: palette,
+                        icon: AppIcons.share,
+                        label: 'مشاركة',
+                        onTap: _share,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          // Listening, always at hand at the foot of the sheet: the same
+          // choices as the reader's headphones button.
+          Container(
+            padding: EdgeInsets.fromLTRB(
+              context.insets.md,
+              context.insets.sm,
+              context.insets.md,
+              context.insets.sm + media.padding.bottom,
+            ),
+            decoration: BoxDecoration(
+              color: palette.surface,
+              border: Border(
+                top: BorderSide(
+                  color: palette.inkMuted.withValues(alpha: 0.12),
+                ),
               ),
             ),
-          ],
-        ),
+            child: _AudioRow(
+              palette: palette,
+              isRange: _isRange,
+              onPlay: () => _play(continuous: false),
+              onContinue: () => _play(continuous: true),
+              onOptions: () {
+                Navigator.of(context).pop();
+                showMushafAudioPanel(
+                  context,
+                  startUq: first.uq,
+                  endUq: _isRange ? last.uq : null,
+                );
+              },
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -284,7 +318,7 @@ class _RangeVerses extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(context.insets.md),
-      constraints: BoxConstraints(maxHeight: 260.h),
+      height: MushafSheetVerseStrip.height + MushafWordPanel.contentHeight,
       decoration: BoxDecoration(
         color: palette.page,
         borderRadius: BorderRadius.circular(context.corners.lg),
@@ -338,8 +372,8 @@ class _AudioRow extends ConsumerWidget {
                 child: Row(
                   children: [
                     AppIcon(
-                      HugeIcons.strokeRoundedSettings02,
-                      size: 20.sp,
+                      HugeIcons.strokeRoundedHeadphones,
+                      size: 22.sp,
                       color: palette.brand,
                     ),
                     SizedBox(width: 8.w),
