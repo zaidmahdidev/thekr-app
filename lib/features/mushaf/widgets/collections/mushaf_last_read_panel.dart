@@ -119,7 +119,7 @@ class MushafLastReadPanel extends ConsumerWidget {
         ),
         if (lastUq != null) ...[
           SizedBox(height: context.insets.md),
-          _section(context, 'آخر آية قرأتها'),
+          _section(context, 'آخر آية فتحتها'),
           MushafSavedAyahCard(
             ayahUq: lastUq,
             color: palette.accent,

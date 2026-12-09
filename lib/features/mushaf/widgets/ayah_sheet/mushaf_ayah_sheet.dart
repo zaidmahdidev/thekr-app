@@ -21,6 +21,7 @@ import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_word_panel.d
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page_frame.dart';
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_studio.dart';
 import 'package:thekr_app/features/mushaf/widgets/verse/mushaf_verse_text.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_word_provider.dart';
 
 /// Hooks the sheet calls into features that live elsewhere (collections,
 /// notes, tafsir), so the sheet does not depend on how they are built.
@@ -124,6 +125,17 @@ class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
 
   @override
   Widget build(BuildContext context) {
+    // The word panel always has a word to show: the first one until the
+    // user taps another, so its tabs answer at once instead of a hint.
+    final word =
+        _word ??
+        (_isRange
+            ? null
+            : ref
+                  .watch(mushafSheetWordsProvider(_ayahs.first))
+                  .valueOrNull
+                  ?.firstOrNull
+                  ?.word);
     final palette = ref.watch(mushafPaletteProvider);
     final ayahs = _ayahs;
     if (ayahs.isEmpty) return const SizedBox.shrink();
@@ -185,11 +197,11 @@ class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
                     MushafSheetVerse(
                       ayah: first,
                       palette: palette,
-                      selectedWord: _word?.number,
+                      selectedWord: word?.number,
                       onWord: (w) => setState(() => _word = w),
                     ),
                     SizedBox(height: context.insets.sm),
-                    MushafWordPanel(palette: palette, word: _word),
+                    MushafWordPanel(palette: palette, word: word),
                   ],
                   if (widget.hooks.collections != null) ...[
                     SizedBox(height: context.insets.md),

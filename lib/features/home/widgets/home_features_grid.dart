@@ -52,9 +52,6 @@ class HomeFeaturesGrid extends StatelessWidget {
                 imagePath: AppAssets.fQuran,
                 color: const Color(0xff27ae60),
                 route: MushafRoute(),
-                // The new reader: a «جديد» badge until first opened.
-                featureId: 'mushaf',
-                addedInVersion: '1.3.3',
               ),
               _FeatureItem(
                 title: "الأذكار",
