@@ -1,14 +1,15 @@
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_switch.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
@@ -20,6 +21,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_tafsir_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tafsir_provider.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_word_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_ayah_picker.dart';
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_card.dart';
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_content.dart';
@@ -71,8 +73,6 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
   MushafShareContent? _content;
   bool _loading = true;
   int _request = 0;
-
-  final ScreenshotController _shots = ScreenshotController();
 
   @override
   void initState() {
@@ -163,11 +163,16 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
     setState(() => _busy = true);
     try {
       final parts = content.imageParts(fontSize: _fontSize);
+      // The verses' glyphs and page fonts, ready before anything is drawn.
+      await Future.wait([
+        for (final v in content.verses)
+          ref.read(mushafSheetWordsProvider(v.ayah).future),
+      ]);
       final dir = await getTemporaryDirectory();
       final files = <XFile>[];
       for (var i = 0; i < parts.length; i++) {
         if (!mounted) return;
-        final bytes = await _shots.captureFromLongWidget(
+        final bytes = await _capture(
           MushafShareCard(
             content: parts[i],
             palette: palette,
@@ -177,11 +182,8 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
                 ? '${AppDigits.of(i + 1)}/${AppDigits.of(parts.length)}'
                 : null,
           ),
-          context: context,
-          pixelRatio: 3,
-          delay: const Duration(milliseconds: 120),
-          constraints: const BoxConstraints(maxWidth: kMushafShareWidth),
         );
+        if (bytes == null) throw StateError('capture failed');
         final file = File('${dir.path}/quran_share_${i + 1}.png');
         await file.writeAsBytes(bytes);
         files.add(XFile(file.path));
@@ -192,6 +194,41 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
       showToast(text: 'تعذّر إنشاء الصورة', state: ToastStates.ERROR);
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// Draws [card] in the app's own tree, just off screen, and returns it as
+  /// a PNG at 3x. Measuring and painting happen in the same place, with the
+  /// same fonts, so the image is exactly what the card lays out (a separate
+  /// measuring tree cut the bottom off when the phone's text was larger).
+  Future<Uint8List?> _capture(Widget card) async {
+    final key = GlobalKey();
+    final entry = OverlayEntry(
+      builder: (_) => Positioned(
+        // Off screen to the side: laid out and painted, never seen.
+        left: MediaQuery.sizeOf(context).width + 40,
+        top: 0,
+        child: RepaintBoundary(
+          key: key,
+          child: SizedBox(width: kMushafShareWidth, child: card),
+        ),
+      ),
+    );
+    Overlay.of(context, rootOverlay: true).insert(entry);
+    try {
+      // Two frames: one to lay out, one for images and fonts to settle.
+      await WidgetsBinding.instance.endOfFrame;
+      await Future<void>.delayed(const Duration(milliseconds: 80));
+      await WidgetsBinding.instance.endOfFrame;
+      final boundary =
+          key.currentContext?.findRenderObject() as RenderRepaintBoundary?;
+      if (boundary == null) return null;
+      final image = await boundary.toImage(pixelRatio: 3);
+      final data = await image.toByteData(format: ui.ImageByteFormat.png);
+      image.dispose();
+      return data?.buffer.asUint8List();
+    } finally {
+      entry.remove();
     }
   }
 
