@@ -9,8 +9,9 @@ import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page.dart';
 
 /// The Mushaf pages one under the other (the vertical page flow, and
 /// auto-scroll): one continuous scroll. At the page's own size each page is
-/// a screen tall; with the text enlarged each page is as tall as its words
-/// need and the run around it is the only scroll, anchored on the page it
+/// a screen tall; with the text enlarged, or in landscape (the page fills
+/// the width, so it is taller than the screen), each page is as tall as it
+/// needs and the run around it is the only scroll, anchored on the page it
 /// opened on (heights differ, so positions are not computed but laid out).
 class MushafVerticalPages extends ConsumerStatefulWidget {
   const MushafVerticalPages({super.key, required this.onSelectionDone});
@@ -81,7 +82,10 @@ class _MushafVerticalPagesState extends ConsumerState<MushafVerticalPages>
 
   @override
   Widget build(BuildContext context) {
-    final flowing = ref.watch(mushafTextScaleProvider) > 1.05;
+    // Pages at their natural height: the text enlarged, or landscape.
+    final flowing =
+        ref.watch(mushafTextScaleProvider) > 1.05 ||
+        MediaQuery.orientationOf(context) == Orientation.landscape;
 
     // Index, search, bookmarks, khatma: bring the page asked for to the top.
     ref.listen<MushafJumpRequest?>(mushafJumpProvider, (_, request) {
