@@ -11,7 +11,6 @@ import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/settings/mushaf_tajweed_guide_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/settings/mushaf_theme_card.dart';
-import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_zoom_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.dart';
 
@@ -30,7 +29,6 @@ class _SettingsSheet extends ConsumerWidget {
     final palette = ref.watch(mushafPaletteProvider);
     final settings = ref.watch(mushafSettingsProvider);
     final notifier = ref.read(mushafSettingsProvider.notifier);
-    final scale = ref.watch(mushafTextScaleProvider);
 
     Widget section(String title) => Padding(
       padding: EdgeInsets.only(top: context.insets.md, bottom: 6.h),
@@ -119,53 +117,6 @@ class _SettingsSheet extends ConsumerWidget {
                     ),
                     onSelectionChanged: (s) => notifier.setPageFlow(s.first),
                   ),
-                ],
-              ),
-            ),
-            // The pages' text size, set by pinching with two fingers.
-            _Card(
-              palette: palette,
-              child: Row(
-                children: [
-                  AppIcon(
-                    HugeIcons.strokeRoundedTextFont,
-                    size: 22.sp,
-                    color: palette.brand,
-                  ),
-                  SizedBox(width: context.insets.md),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'حجم خط الصفحات',
-                          style: context.textStyles.titleSmall?.copyWith(
-                            color: palette.ink,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        Text(
-                          scale <= 1
-                              ? 'حجم الصفحة · كبّره بإصبعين على الصفحة'
-                              : '${AppDigits.of((scale * 100).round())}٪ · غيّره بإصبعين على الصفحة',
-                          style: context.textStyles.labelSmall?.copyWith(
-                            color: palette.inkMuted,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (scale > 1)
-                    TextButton(
-                      onPressed: () =>
-                          ref.read(mushafTextScaleProvider.notifier).reset(),
-                      child: Text(
-                        'الافتراضي',
-                        style: context.textStyles.labelLarge?.copyWith(
-                          color: palette.brand,
-                        ),
-                      ),
-                    ),
                 ],
               ),
             ),

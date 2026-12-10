@@ -40,7 +40,12 @@ class MushafPage extends ConsumerStatefulWidget {
     required this.page,
     required this.onSelectionDone,
     this.wholePage = false,
+    this.inRun = false,
   });
+
+  /// One of the pages scrolled one under the other: enlarged, the page
+  /// takes its full height and the run scrolls (no scroll of its own).
+  final bool inRun;
 
   final int page;
   final VoidCallback onSelectionDone;
@@ -83,21 +88,6 @@ class _MushafPageState extends ConsumerState<MushafPage> {
     ref
         .read(mushafTextScaleProvider.notifier)
         .live(_scaleAtStart * _spread() / start);
-  }
-
-  /// An enlarged page scrolls inside the vertical run of pages: past its
-  /// ends the movement goes on in the run, as one continuous scroll.
-  /// (Turned sideways, the run moves across, so there is nothing to hand.)
-  bool _chainToPages(OverscrollNotification n) {
-    if (n.depth != 0) return false;
-    final outer = Scrollable.maybeOf(context)?.position;
-    if (outer == null || outer.axis != Axis.vertical) return false;
-    final target = (outer.pixels + n.overscroll).clamp(
-      outer.minScrollExtent,
-      outer.maxScrollExtent,
-    );
-    if (target != outer.pixels) outer.jumpTo(target);
-    return true;
   }
 
   void _onPointerUp(PointerEvent e) {
@@ -263,44 +253,42 @@ class _MushafPageState extends ConsumerState<MushafPage> {
     final scale = ref.watch(mushafTextScaleProvider);
     final flowing = layout != null && scale > 1.05;
 
-    final Widget content = flowing
-        ? NotificationListener<OverscrollNotification>(
-            onNotification: _chainToPages,
-            child: SingleChildScrollView(
-              // Clamping, so its ends report the overscroll handed on.
-              physics: const ClampingScrollPhysics(),
-              child: Column(
-                children: [
-                  MushafPageHeader(page: widget.page, palette: palette),
-                  SizedBox(height: context.insets.sm),
-                  Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: context.insets.md,
-                    ),
-                    child: MushafFlowingPage(
-                      layout: layout,
-                      palette: palette,
-                      fontFamily: MushafEngine.fontFamily(
-                        widget.page,
-                        dark: palette.isDark,
-                        tajweed: tajweed,
-                      ),
-                      scale: scale,
-                      onTap: _onTap,
-                      onLongPressAyah: (uq) {
-                        ref.read(mushafHighlightProvider.notifier).select(uq);
-                        widget.onSelectionDone();
-                      },
-                      onSurahTap: (s) => showMushafSurahInfo(context, s),
-                    ),
+    final Widget? flowingColumn = !flowing
+        ? null
+        : Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MushafPageHeader(page: widget.page, palette: palette),
+              SizedBox(height: context.insets.sm),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: context.insets.md),
+                child: MushafFlowingPage(
+                  layout: layout,
+                  palette: palette,
+                  fontFamily: MushafEngine.fontFamily(
+                    widget.page,
+                    dark: palette.isDark,
+                    tajweed: tajweed,
                   ),
-                  SizedBox(height: context.insets.sm),
-                  MushafPageNumber(page: widget.page, palette: palette),
-                  reserve,
-                ],
+                  scale: scale,
+                  onTap: _onTap,
+                  onLongPressAyah: (uq) {
+                    ref.read(mushafHighlightProvider.notifier).select(uq);
+                    widget.onSelectionDone();
+                  },
+                  onSurahTap: (s) => showMushafSurahInfo(context, s),
+                ),
               ),
-            ),
-          )
+              SizedBox(height: context.insets.sm),
+              MushafPageNumber(page: widget.page, palette: palette),
+              reserve,
+            ],
+          );
+
+    final Widget content = flowing
+        ? widget.inRun
+              ? flowingColumn!
+              : SingleChildScrollView(child: flowingColumn)
         : landscape
         ? SingleChildScrollView(
             child: Column(
@@ -332,7 +320,11 @@ class _MushafPageState extends ConsumerState<MushafPage> {
       onPointerCancel: _onPointerUp,
       child: ColoredBox(
         color: palette.page,
+        // In a run of pages only the run keeps clear of the system bars;
+        // a page there would add the gap again above each page.
         child: SafeArea(
+          top: !widget.inRun,
+          bottom: !widget.inRun,
           child: Padding(
             padding: EdgeInsets.symmetric(vertical: context.insets.sm),
             child: content,

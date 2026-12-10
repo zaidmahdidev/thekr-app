@@ -272,6 +272,7 @@ class _MushafSearchSheetState extends ConsumerState<MushafSearchSheet> {
                   : 'تأكد من الكلمة، أو جرّب جزءاً منها.',
               action: state.wholeWord
                   ? MushafButton(
+                      expand: false,
                       label: 'إيقاف البحث المطابق',
                       kind: MushafButtonKind.secondary,
                       onPressed: () => _setWholeWord(false),

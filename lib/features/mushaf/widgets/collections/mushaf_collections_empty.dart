@@ -72,6 +72,7 @@ class MushafCollectionsEmpty extends StatelessWidget {
           ),
           SizedBox(height: context.insets.md),
           MushafButton(
+            expand: false,
             label: 'إنشاء تصنيف',
             onPressed: onCreate,
             icon: HugeIcons.strokeRoundedBookmarkAdd02,

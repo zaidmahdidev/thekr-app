@@ -309,6 +309,7 @@ class _Body extends ConsumerWidget {
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: MushafButton(
+                expand: false,
                 label: 'تحميل',
                 onPressed: () => downloadMushafWordKind(ref, kind),
                 icon: HugeIcons.strokeRoundedDownload04,
