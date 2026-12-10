@@ -9,6 +9,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_collections_provider.
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_format.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 /// Opens the note of a verse in a sheet. The note saves itself as the user
 /// types and when the sheet closes, however it is closed.
@@ -261,28 +262,9 @@ class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
                     Row(
                       children: [
                         Expanded(
-                          child: FilledButton(
+                          child: MushafButton(
+                            label: 'حفظ',
                             onPressed: _dirty ? _save : null,
-                            style: FilledButton.styleFrom(
-                              backgroundColor: palette.brand,
-                              foregroundColor: palette.onBrand,
-                              disabledBackgroundColor: palette.brand.withValues(
-                                alpha: 0.3,
-                              ),
-                              padding: EdgeInsets.symmetric(vertical: 12.h),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(
-                                  context.corners.lg,
-                                ),
-                              ),
-                            ),
-                            child: Text(
-                              'حفظ',
-                              style: context.textStyles.titleSmall?.copyWith(
-                                color: palette.onBrand,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
                           ),
                         ),
                       ],

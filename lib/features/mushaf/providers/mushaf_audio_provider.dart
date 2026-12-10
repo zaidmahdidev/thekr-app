@@ -47,6 +47,9 @@ class MushafPlayPlan {
   int get length => toUq - fromUq + 1;
 }
 
+/// Playback speeds offered everywhere (panel, player, mini player).
+const kMushafSpeeds = [0.75, 1.0, 1.25, 1.5, 2.0];
+
 @immutable
 class MushafAudioState {
   final MushafReciter reciter;

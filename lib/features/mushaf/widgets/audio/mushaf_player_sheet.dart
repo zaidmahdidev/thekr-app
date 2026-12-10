@@ -25,8 +25,6 @@ Future<void> showMushafPlayer(BuildContext context) {
 class _PlayerSheet extends ConsumerWidget {
   const _PlayerSheet();
 
-  static const _speeds = [0.75, 1.0, 1.25, 1.5, 2.0];
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final palette = ref.watch(mushafPaletteProvider);
@@ -101,7 +99,7 @@ class _PlayerSheet extends ConsumerWidget {
           SizedBox(height: 6.h),
           SegmentedButton<double>(
             segments: [
-              for (final s in _speeds)
+              for (final s in kMushafSpeeds)
                 ButtonSegment(
                   value: s,
                   label: Text('×${s.toString().replaceAll('.0', '')}'),

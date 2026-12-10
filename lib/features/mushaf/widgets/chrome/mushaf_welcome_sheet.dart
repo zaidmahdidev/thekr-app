@@ -10,6 +10,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_legacy_migration.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 const _shownKey = 'mushaf.welcomeShown';
 
@@ -50,17 +51,9 @@ class _Welcome extends ConsumerWidget {
     return MushafSheet(
       title: 'المصحف الجديد',
       subtitle: 'تحديث يجمع لك القراءة والاستماع والتفسير في مكان واحد',
-      footer: FilledButton(
-        style: FilledButton.styleFrom(
-          backgroundColor: palette.brand,
-          foregroundColor: palette.onBrand,
-          padding: EdgeInsets.symmetric(vertical: 12.h),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(context.corners.lg),
-          ),
-        ),
+      footer: MushafButton(
+        label: 'ابدأ القراءة',
         onPressed: () => Navigator.of(context).pop(),
-        child: const Text('ابدأ القراءة'),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

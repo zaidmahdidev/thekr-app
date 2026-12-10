@@ -10,6 +10,7 @@ import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_card.dart
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_details_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_format.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_new_khatma_sheet.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 /// «الختمات» in the bookmarks drawer: each active khatma with today's
 /// portion, a button for a new one, and the khatmas already read through.
@@ -101,22 +102,11 @@ class _MushafKhatmaPanelState extends ConsumerState<MushafKhatmaPanel> {
           ),
           SizedBox(height: context.insets.sm),
         ],
-        OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(
-            foregroundColor: palette.brand,
-            side: BorderSide(color: palette.brand.withValues(alpha: 0.5)),
-            padding: EdgeInsets.symmetric(vertical: 12.h),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(context.corners.lg),
-            ),
-          ),
+        MushafButton(
+          label: 'ختمة جديدة',
           onPressed: () => showNewKhatmaSheet(context),
-          icon: AppIcon(
-            HugeIcons.strokeRoundedAdd01,
-            size: 18.sp,
-            color: palette.brand,
-          ),
-          label: const Text('ختمة جديدة'),
+          icon: HugeIcons.strokeRoundedAdd01,
+          kind: MushafButtonKind.secondary,
         ),
         if (finished.isNotEmpty) ...[
           SizedBox(height: context.insets.lg),

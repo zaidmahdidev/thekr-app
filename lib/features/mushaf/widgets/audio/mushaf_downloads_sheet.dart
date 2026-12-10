@@ -15,6 +15,7 @@ import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_reciter_sheet.dar
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_surah_picker.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 /// Recitations for offline listening: download a range of surahs for a
 /// reciter, and manage what is saved.
@@ -243,23 +244,12 @@ class _DownloadTabState extends ConsumerState<_DownloadTab> {
                 ),
               ),
             ),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: palette.brand,
-              foregroundColor: palette.onBrand,
-              padding: EdgeInsets.symmetric(vertical: 14.h),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(context.corners.lg),
-              ),
-            ),
+          MushafButton(
+            label: 'تحميل',
             onPressed: () => ref
                 .read(mushafDownloadsProvider.notifier)
                 .start(_reciter, _from, _to),
-            icon: AppIcon(
-              HugeIcons.strokeRoundedDownload04,
-              color: palette.onBrand,
-            ),
-            label: const Text('تحميل'),
+            icon: HugeIcons.strokeRoundedDownload04,
           ),
         ],
       ],

@@ -26,6 +26,7 @@ import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_ayah_picker.dart'
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_card.dart';
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_content.dart';
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_preview.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 /// Opens the sharing studio on the verses [fromUq]..[toUq].
 Future<void> showMushafShareStudio(
@@ -425,53 +426,24 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
                   children: [
                     if (!_asImage) ...[
                       Expanded(
-                        child: OutlinedButton.icon(
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: palette.brand,
-                            side: BorderSide(color: palette.brand),
-                            padding: EdgeInsets.symmetric(vertical: 12.h),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(
-                                context.corners.lg,
-                              ),
-                            ),
-                          ),
+                        child: MushafButton(
+                          label: 'نسخ',
                           onPressed: _copy,
-                          icon: AppIcon(
-                            HugeIcons.strokeRoundedCopy01,
-                            color: palette.brand,
-                          ),
-                          label: const Text('نسخ'),
+                          icon: HugeIcons.strokeRoundedCopy01,
+                          kind: MushafButtonKind.secondary,
                         ),
                       ),
                       SizedBox(width: context.insets.sm),
                     ],
                     Expanded(
                       flex: 2,
-                      child: FilledButton.icon(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: palette.brand,
-                          foregroundColor: palette.onBrand,
-                          padding: EdgeInsets.symmetric(vertical: 12.h),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              context.corners.lg,
-                            ),
-                          ),
-                        ),
+                      child: MushafButton(
+                        label: _shareLabel,
+                        icon: AppIcons.share,
+                        busy: _busy,
                         onPressed: _busy || content == null
                             ? null
                             : () => _share(palette),
-                        icon: _busy
-                            ? SizedBox.square(
-                                dimension: 18.w,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: palette.onBrand,
-                                ),
-                              )
-                            : AppIcon(AppIcons.share, color: palette.onBrand),
-                        label: Text(_shareLabel),
                       ),
                     ),
                   ],

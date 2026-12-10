@@ -15,6 +15,7 @@ import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_stepper.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_switch.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_format.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 /// Starts a khatma: how many days, from where, how the days are cut, what
 /// to do after a missed day, and a daily reminder. The daily share and the
@@ -95,17 +96,9 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
 
     return MushafSheet(
       title: 'ختمة جديدة',
-      footer: FilledButton(
-        style: FilledButton.styleFrom(
-          backgroundColor: palette.brand,
-          foregroundColor: palette.onBrand,
-          padding: EdgeInsets.symmetric(vertical: 12.h),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(context.corners.lg),
-          ),
-        ),
+      footer: MushafButton(
+        label: 'ابدأ الختمة',
         onPressed: () => _create(from),
-        child: const Text('ابدأ الختمة'),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,

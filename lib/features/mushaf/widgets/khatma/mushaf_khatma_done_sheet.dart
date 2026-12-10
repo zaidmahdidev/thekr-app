@@ -14,6 +14,7 @@ import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_format.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_new_khatma_sheet.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 /// Shown when a khatma is read through: congratulations, how long it took,
 /// the khatm supplication (from the app's adhkar), and a new khatma.
@@ -88,15 +89,8 @@ class _Done extends ConsumerWidget {
           ),
           SizedBox(height: context.insets.lg),
           if (dua != null)
-            OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(
-                foregroundColor: palette.brand,
-                side: BorderSide(color: palette.brand.withValues(alpha: 0.5)),
-                padding: EdgeInsets.symmetric(vertical: 12.h),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(context.corners.lg),
-                ),
-              ),
+            MushafButton(
+              label: 'دعاء ختم القرآن',
               onPressed: () {
                 final router = context.router;
                 Navigator.of(context).pop();
@@ -107,12 +101,8 @@ class _Done extends ConsumerWidget {
                   ),
                 );
               },
-              icon: AppIcon(
-                HugeIcons.strokeRoundedDua,
-                size: 18.sp,
-                color: palette.brand,
-              ),
-              label: const Text('دعاء ختم القرآن'),
+              icon: HugeIcons.strokeRoundedDua,
+              kind: MushafButtonKind.secondary,
             ),
           SizedBox(height: context.insets.sm),
           if (next != null)
@@ -133,21 +123,13 @@ class _Done extends ConsumerWidget {
               ),
             )
           else
-            FilledButton(
-              style: FilledButton.styleFrom(
-                backgroundColor: palette.brand,
-                foregroundColor: palette.onBrand,
-                padding: EdgeInsets.symmetric(vertical: 12.h),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(context.corners.lg),
-                ),
-              ),
+            MushafButton(
+              label: 'ابدأ ختمة جديدة',
               onPressed: () {
                 final navigator = Navigator.of(context);
                 navigator.pop();
                 showNewKhatmaSheet(navigator.context);
               },
-              child: const Text('ابدأ ختمة جديدة'),
             ),
         ],
       ),

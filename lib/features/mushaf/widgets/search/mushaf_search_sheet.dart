@@ -18,6 +18,7 @@ import 'package:thekr_app/features/mushaf/widgets/search/mushaf_search_result_ca
 import 'package:thekr_app/features/mushaf/widgets/search/mushaf_search_stats.dart';
 import 'package:thekr_app/features/mushaf/widgets/search/mushaf_search_surah_chips.dart';
 import 'package:thekr_app/features/mushaf/widgets/search/mushaf_search_whole_word_toggle.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 /// Opens the Quran search of the reader, focused and ready to type.
 Future<void> showMushafSearch(BuildContext context) {
@@ -270,13 +271,10 @@ class _MushafSearchSheetState extends ConsumerState<MushafSearchSheet> {
                         'الكلمة داخل كلمات أخرى.'
                   : 'تأكد من الكلمة، أو جرّب جزءاً منها.',
               action: state.wholeWord
-                  ? FilledButton.tonal(
+                  ? MushafButton(
+                      label: 'إيقاف البحث المطابق',
+                      kind: MushafButtonKind.secondary,
                       onPressed: () => _setWholeWord(false),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: palette.brand.withValues(alpha: 0.12),
-                        foregroundColor: palette.brand,
-                      ),
-                      child: const Text('إيقاف البحث المطابق'),
                     )
                   : null,
             ),

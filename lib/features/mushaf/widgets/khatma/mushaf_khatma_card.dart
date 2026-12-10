@@ -11,6 +11,7 @@ import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_khatma_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_reader_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_format.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 /// An active khatma at a glance: its name and progress ring, today's
 /// portion with how much of it is read, and the two things one does with
@@ -154,47 +155,21 @@ class MushafKhatmaCard extends ConsumerWidget {
                 Row(
                   children: [
                     Expanded(
-                      child: FilledButton.icon(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: palette.brand,
-                          foregroundColor: palette.onBrand,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(
-                              context.corners.md,
-                            ),
-                          ),
-                        ),
+                      child: MushafButton(
+                        label: done ? 'تابع القراءة' : 'ابدأ القراءة',
+                        icon: HugeIcons.strokeRoundedBookOpen01,
                         onPressed: () => onRead(resume),
-                        icon: AppIcon(
-                          HugeIcons.strokeRoundedBookOpen01,
-                          size: 18.sp,
-                          color: palette.onBrand,
-                        ),
-                        label: Text(done ? 'تابع القراءة' : 'ابدأ القراءة'),
                       ),
                     ),
                     if (canMark) ...[
                       SizedBox(width: context.insets.sm),
                       Expanded(
-                        child: OutlinedButton(
-                          style: OutlinedButton.styleFrom(
-                            foregroundColor: palette.brand,
-                            side: BorderSide(
-                              color: palette.brand.withValues(alpha: 0.5),
-                            ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(
-                                context.corners.md,
-                              ),
-                            ),
-                          ),
+                        child: MushafButton(
+                          label: 'قرأت حتى ص ${AppDigits.of(page)}',
                           onPressed: () => ref
                               .read(mushafKhatmaProvider.notifier)
                               .markUpTo(k.id, page),
-                          child: Text(
-                            'قرأت حتى ص ${AppDigits.of(page)}',
-                            maxLines: 1,
-                          ),
+                          kind: MushafButtonKind.secondary,
                         ),
                       ),
                     ],

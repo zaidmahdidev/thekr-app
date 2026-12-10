@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
-import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_collection.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_bookmark_glyph.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 /// Shown while the user has no collection: what collections are for, with a
 /// one-tap "create".
@@ -71,31 +71,10 @@ class MushafCollectionsEmpty extends StatelessWidget {
             ),
           ),
           SizedBox(height: context.insets.md),
-          FilledButton.icon(
+          MushafButton(
+            label: 'إنشاء تصنيف',
             onPressed: onCreate,
-            style: FilledButton.styleFrom(
-              backgroundColor: palette.brand,
-              foregroundColor: palette.onBrand,
-              padding: EdgeInsets.symmetric(
-                horizontal: context.insets.lg,
-                vertical: 12.h,
-              ),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(context.corners.lg),
-              ),
-            ),
-            icon: AppIcon(
-              HugeIcons.strokeRoundedBookmarkAdd02,
-              size: 18.sp,
-              color: palette.onBrand,
-            ),
-            label: Text(
-              'إنشاء تصنيف',
-              style: context.textStyles.titleSmall?.copyWith(
-                color: palette.onBrand,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
+            icon: HugeIcons.strokeRoundedBookmarkAdd02,
           ),
         ],
       ),

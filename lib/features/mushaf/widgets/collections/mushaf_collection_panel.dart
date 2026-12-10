@@ -15,6 +15,7 @@ import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.d
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_new_collection_dialog.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_saved_ayah_card.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_swipe_background.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 /// The open collection in the drawer: its header and actions, the sort
 /// toggle, selection mode, and its verses (swipe to delete, with undo).
@@ -302,7 +303,8 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
                     ),
                   ),
                   const Spacer(),
-                  FilledButton.icon(
+                  MushafButton(
+                    label: 'حذف (${AppDigits.of(_selected.length)})',
                     onPressed: _selected.isEmpty
                         ? null
                         : () {
@@ -310,29 +312,7 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
                             setState(_exitSelection);
                             _remove(c, uqs);
                           },
-                    style: FilledButton.styleFrom(
-                      backgroundColor: context.colors.error,
-                      disabledBackgroundColor: palette.card,
-                      visualDensity: VisualDensity.compact,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(context.corners.lg),
-                      ),
-                    ),
-                    icon: AppIcon(
-                      HugeIcons.strokeRoundedMinusSign,
-                      size: 16.sp,
-                      color: _selected.isEmpty
-                          ? palette.inkMuted
-                          : palette.onBrand,
-                    ),
-                    label: Text(
-                      'حذف (${AppDigits.of(_selected.length)})',
-                      style: label?.copyWith(
-                        color: _selected.isEmpty
-                            ? palette.inkMuted
-                            : palette.onBrand,
-                      ),
-                    ),
+                    icon: HugeIcons.strokeRoundedMinusSign,
                   ),
                 ],
               )

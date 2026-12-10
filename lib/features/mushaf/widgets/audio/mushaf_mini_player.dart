@@ -41,7 +41,6 @@ class MushafMiniPlayer extends ConsumerWidget {
     return media.size.height - media.padding.bottom - top + 8;
   }
 
-  static const _speeds = [0.75, 1.0, 1.25, 1.5, 2.0];
   static const _repeats = [1, 2, 3, 5, 10];
 
   static String _speedLabel(double s) =>
@@ -153,13 +152,13 @@ class MushafMiniPlayer extends ConsumerWidget {
           color: palette.surface,
           position: PopupMenuPosition.over,
           // Opens above the card instead of over its controls.
-          offset: Offset(0, -(_speeds.length * 40.h + 20.h)),
+          offset: Offset(0, -(kMushafSpeeds.length * 40.h + 20.h)),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(context.corners.lg),
           ),
           onSelected: notifier.setSpeed,
           itemBuilder: (context) => [
-            for (final s in _speeds)
+            for (final s in kMushafSpeeds)
               PopupMenuItem(
                 value: s,
                 height: 40.h,

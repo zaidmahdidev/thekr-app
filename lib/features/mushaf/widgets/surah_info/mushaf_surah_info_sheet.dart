@@ -10,6 +10,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_reader_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 /// About a surah (opened from its banner): swipe sideways for the surahs
 /// before and after it.
@@ -131,25 +132,14 @@ class _SurahPage extends ConsumerWidget {
           ],
         ),
         SizedBox(height: context.insets.md),
-        FilledButton.icon(
-          style: FilledButton.styleFrom(
-            backgroundColor: palette.brand,
-            foregroundColor: palette.onBrand,
-            padding: EdgeInsets.symmetric(vertical: 12.h),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(context.corners.lg),
-            ),
-          ),
+        MushafButton(
+          label: 'اذهب إلى سورة ${s.plainName}',
           onPressed: () {
             Navigator.of(context).pop();
             final first = MushafEngine.ayahOf(surah, 1);
             if (first != null) mushafGoToAyah(ref, first.uq);
           },
-          icon: AppIcon(
-            HugeIcons.strokeRoundedBookOpen01,
-            color: palette.onBrand,
-          ),
-          label: Text('اذهب إلى سورة ${s.plainName}'),
+          icon: HugeIcons.strokeRoundedBookOpen01,
         ),
         if (info != null && info.names.isNotEmpty)
           _Section(

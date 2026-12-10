@@ -15,6 +15,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_audio_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_ayah_picker.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_stepper.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 /// Opens the recitation panel, starting from [startUq] (and up to [endUq],
 /// by default the end of the surah).
@@ -47,8 +48,6 @@ class _MushafAudioPanelState extends ConsumerState<MushafAudioPanel> {
   late int _to;
   int _ayahRepeat = 1;
   int _rangeRepeat = 1;
-
-  static const _speeds = [0.75, 1.0, 1.25, 1.5];
 
   @override
   void initState() {
@@ -117,24 +116,10 @@ class _MushafAudioPanelState extends ConsumerState<MushafAudioPanel> {
 
     return MushafSheet(
       title: 'الاستماع',
-      footer: FilledButton.icon(
+      footer: MushafButton(
+        label: 'تشغيل',
         onPressed: _play,
-        style: FilledButton.styleFrom(
-          backgroundColor: palette.brand,
-          foregroundColor: palette.onBrand,
-          padding: EdgeInsets.symmetric(vertical: 14.h),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(context.corners.lg),
-          ),
-        ),
-        icon: AppIcon(HugeIcons.strokeRoundedPlay, color: palette.onBrand),
-        label: Text(
-          'تشغيل',
-          style: context.textStyles.titleSmall?.copyWith(
-            color: palette.onBrand,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        icon: HugeIcons.strokeRoundedPlay,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -208,7 +193,7 @@ class _MushafAudioPanelState extends ConsumerState<MushafAudioPanel> {
           SizedBox(height: 6.h),
           SegmentedButton<double>(
             segments: [
-              for (final s in _speeds)
+              for (final s in kMushafSpeeds)
                 ButtonSegment(
                   value: s,
                   label: Text('×${s.toString().replaceAll('.0', '')}'),

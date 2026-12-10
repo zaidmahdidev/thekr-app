@@ -11,6 +11,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_word_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_word_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 
 /// Information on the selected word, inside the verse sheet (no sheet over
 /// the sheet): tabs for meaning, tasreef, i'rab and the ten recitations, a
@@ -307,21 +308,10 @@ class _Body extends ConsumerWidget {
           else
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: palette.brand,
-                  foregroundColor: palette.onBrand,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(context.corners.lg),
-                  ),
-                ),
+              child: MushafButton(
+                label: 'تحميل',
                 onPressed: () => downloadMushafWordKind(ref, kind),
-                icon: AppIcon(
-                  HugeIcons.strokeRoundedDownload04,
-                  size: 18.sp,
-                  color: palette.onBrand,
-                ),
-                label: const Text('تحميل'),
+                icon: HugeIcons.strokeRoundedDownload04,
               ),
             ),
         ],
