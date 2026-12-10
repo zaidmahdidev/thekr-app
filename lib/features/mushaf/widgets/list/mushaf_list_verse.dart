@@ -17,6 +17,7 @@ import 'package:thekr_app/features/mushaf/widgets/page/mushaf_surah_banner.dart'
 import 'package:thekr_app/features/mushaf/widgets/surah_info/mushaf_surah_info_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/list/mushaf_list_tafsir_picker.dart';
 import 'package:thekr_app/features/mushaf/widgets/verse/mushaf_verse_text.dart';
+import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_text.dart';
 
 /// One verse in list mode: the surah banner above the first verse of a
 /// surah, the verse in the Uthmani script, its actions, and the tafsir of
@@ -299,14 +300,10 @@ class _Tafsir extends StatelessWidget {
                         duration: const Duration(milliseconds: 220),
                         curve: Curves.easeOutCubic,
                         alignment: Alignment.topCenter,
-                        child: Text(
-                          value,
+                        child: MushafTafsirText(
+                          text: value,
+                          palette: palette,
                           maxLines: expanded || !long ? null : _foldedLines,
-                          overflow: expanded || !long
-                              ? null
-                              : TextOverflow.ellipsis,
-                          textAlign: TextAlign.justify,
-                          textDirection: TextDirection.rtl,
                           style: style,
                         ),
                       ),

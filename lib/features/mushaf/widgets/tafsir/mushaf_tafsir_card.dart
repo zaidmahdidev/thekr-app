@@ -11,9 +11,11 @@ import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/core/widgets/toast_utils.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_tafsir_engine.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_tafsir_quotes.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tafsir_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_text.dart';
 
 /// One book's tafsir of a verse: a header (book, copy, share) over the
 /// text.
@@ -44,7 +46,8 @@ class MushafTafsirCard extends ConsumerWidget {
         ayah: ayah.number,
       )),
     );
-    final value = text.value;
+    final raw = text.value;
+    final value = raw == null ? null : MushafTafsirQuotes.plain(raw);
 
     Widget action(AppIconData icon, String tip, VoidCallback? onTap) {
       return IconButton(
@@ -126,10 +129,10 @@ class MushafTafsirCard extends ConsumerWidget {
                       palette: palette,
                       text: 'لا يوجد تفسير لهذه الآية في هذا الكتاب',
                     )
-                  : SelectableText(
-                      v,
-                      textDirection: TextDirection.rtl,
-                      textAlign: TextAlign.justify,
+                  : MushafTafsirText(
+                      text: v,
+                      palette: palette,
+                      selectable: true,
                       style: context.textStyles.bodyLarge?.copyWith(
                         color: palette.ink,
                         fontSize: size.sp,
