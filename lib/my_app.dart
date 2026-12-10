@@ -16,6 +16,7 @@ import 'package:thekr_app/core/services/review_service.dart';
 import 'package:thekr_app/features/azkar/data/azkar_model.dart';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:thekr_app/features/sync/providers/sync_controller.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_khatma_provider.dart';
 
 class MyApp extends ConsumerStatefulWidget {
   const MyApp({Key? key}) : super(key: key);
@@ -72,8 +73,22 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
         );
       } else if (payload == 'radio') {
         _appRouter.push(const RadioRoute());
+      } else if (payload.startsWith('khatma:')) {
+        final notifier = ref.read(mushafKhatmaProvider.notifier)..rollDay();
+        final k = notifier.byId(payload.substring('khatma:'.length));
+        final today = k?.today;
+        var page = today?.fromPage;
+        if (k != null && today != null) {
+          for (var p = today.fromPage; p <= today.toPage; p++) {
+            if (!k.read.contains(p)) {
+              page = p;
+              break;
+            }
+          }
+        }
+        _appRouter.push(MushafRoute(page: page));
       } else if (payload == 'surah_kahf') {
-        _appRouter.push(QuranRoute(currentPage: 293));
+        _appRouter.push(MushafRoute(page: 293));
       }
     };
 

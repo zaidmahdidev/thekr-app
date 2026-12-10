@@ -5,7 +5,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/utils/quran_text.dart';
 import 'package:thekr_app/features/home/models/inspiration_item.dart';
 import 'package:thekr_app/features/home/providers/ayah_glyphs_provider.dart';
-import 'package:thekr_app/features/quran/services/quran_reader_adapter.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_legacy_library.dart';
 
 /// How an inspiration is written on screen: the span and the base style.
 ///

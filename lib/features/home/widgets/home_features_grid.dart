@@ -4,7 +4,6 @@ import 'package:thekr_app/core/theme/tokens/app_fonts.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/features/home/widgets/feature_card.dart';
-import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/core/router/app_router.dart';
 import 'package:thekr_app/core/widgets/toast_utils.dart';
 import 'package:thekr_app/core/utils/constants/app_assets.dart';
@@ -52,10 +51,7 @@ class HomeFeaturesGrid extends StatelessWidget {
                 title: "القرآن الكريم",
                 imagePath: AppAssets.fQuran,
                 color: const Color(0xff27ae60),
-                onTap: () {
-                  final lastPage = CacheHelper.getData(key: 'pageNumber') ?? 1;
-                  context.router.push(QuranRoute(currentPage: lastPage));
-                },
+                route: MushafRoute(),
               ),
               _FeatureItem(
                 title: "الأذكار",
@@ -165,7 +161,6 @@ class _FeatureItem extends ConsumerWidget {
   final AppIconData? icon;
   final Color color;
   final PageRouteInfo? route;
-  final VoidCallback? onTap;
   final String? featureId;
   final String? addedInVersion;
 
@@ -175,7 +170,6 @@ class _FeatureItem extends ConsumerWidget {
     this.icon,
     required this.color,
     this.route,
-    this.onTap,
     this.featureId,
     this.addedInVersion,
   });
@@ -196,9 +190,7 @@ class _FeatureItem extends ConsumerWidget {
               .recordFeatureClick(featureId!);
         }
 
-        if (onTap != null) {
-          onTap!();
-        } else if (route != null) {
+        if (route != null) {
           context.router.push(route!);
         } else {
           showToast(text: 'قريباً إن شاء الله');

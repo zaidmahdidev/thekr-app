@@ -92,6 +92,7 @@ class _ZikrSheet extends ConsumerWidget {
     context.showConfirmDialog(
       title: 'حذف الذكر',
       message: 'هل تريد حذف «${zikr.label}» وعدّاده؟',
+      confirmLabel: 'حذف',
       onYes: () {
         Navigator.of(context).pop();
         ref.read(misbahaProvider.notifier).deleteCustom(zikr);

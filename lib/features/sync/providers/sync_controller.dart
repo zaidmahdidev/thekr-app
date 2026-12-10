@@ -1,6 +1,10 @@
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_collections_provider.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_tafsir_provider.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_view_provider.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/core/services/notification_service.dart';
 import 'package:thekr_app/core/utils/constants/app_constants.dart';
@@ -13,16 +17,18 @@ import 'package:thekr_app/features/home/providers/prayer_provider.dart';
 import 'package:thekr_app/features/misbaha/providers/misbaha_provider.dart';
 import 'package:thekr_app/features/prayer_times/providers/prayer_calc_provider.dart';
 import 'package:thekr_app/features/prayer_times/providers/prayer_times_providers.dart';
-import 'package:thekr_app/features/quran/providers/quran_provider.dart';
-import 'package:thekr_app/features/quran/services/quran_reader_adapter.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_legacy_library.dart';
 import 'package:thekr_app/features/radio/providers/radio_providers.dart';
 import 'package:thekr_app/features/settings/providers/athan_voice_provider.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
 import 'package:thekr_app/features/settings/providers/share_card_style_provider.dart';
 import 'package:thekr_app/features/umrah/providers/umrah_checklist_provider.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_legacy_migration.dart';
 import '../services/cloud_sync_service.dart';
 import '../services/snapshot_service.dart';
 import '../services/sync_store.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_khatma_reminders.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_khatma_provider.dart';
 
 enum SyncPhase { idle, syncing, failed }
 
@@ -85,7 +91,9 @@ class SyncController extends StateNotifier<SyncState> {
     final last = CacheHelper.getData(key: _lastSyncKey);
     final auto = CacheHelper.getData(key: _autoKey);
     return SyncState(
-      lastSyncAt: last is int ? DateTime.fromMillisecondsSinceEpoch(last) : null,
+      lastSyncAt: last is int
+          ? DateTime.fromMillisecondsSinceEpoch(last)
+          : null,
       autoSync: auto is bool ? auto : true,
     );
   }
@@ -115,10 +123,9 @@ class SyncController extends StateNotifier<SyncState> {
       final service = SnapshotService(store, SyncMeta(store));
       final cloud = CloudSyncService();
 
-      final bookmarksBefore = QuranReaderAdapter.bookmarksForSync();
+      final bookmarksBefore = MushafLegacyLibrary.bookmarksForSync();
       final local = service.build(bookmarks: bookmarksBefore);
-      final remote =
-          await cloud.download(user.uid).timeout(networkTimeout);
+      final remote = await cloud.download(user.uid).timeout(networkTimeout);
 
       final merged = remote == null
           ? local
@@ -133,8 +140,9 @@ class SyncController extends StateNotifier<SyncState> {
       final result = await service.apply(merged);
       final bookmarkKeysBefore = {for (final b in bookmarksBefore) b.key};
       if (!_sameKeys(bookmarkKeysBefore, merged.bookmarks.keys.toSet())) {
-        QuranReaderAdapter.loadSyncedBookmarks(merged.bookmarks.values);
+        MushafLegacyLibrary.loadSyncedBookmarks(merged.bookmarks.values);
       }
+      await MushafLegacyMigration.run();
 
       await cloud.upload(user.uid, merged).timeout(networkTimeout);
       // The readable profile is a nice-to-have: failing to write it must not
@@ -176,7 +184,15 @@ class SyncController extends StateNotifier<SyncState> {
     _ref.invalidate(umrahChecklistProvider);
     _ref.invalidate(hajjChecklistProvider);
     _ref.invalidate(shareCardStyleProvider);
-    _ref.invalidate(quranProvider);
+    // The new Quran reader reads these keys when its providers start.
+    _ref.invalidate(mushafCollectionsProvider);
+    _ref.invalidate(mushafKhatmaProvider);
+    MushafKhatmaReminders.sync(MushafKhatmaNotifier.stored());
+    _ref.invalidate(mushafNotesProvider);
+    _ref.invalidate(mushafSettingsProvider);
+    _ref.invalidate(mushafShelfProvider);
+    _ref.invalidate(mushafTafsirFontsProvider);
+    _ref.invalidate(mushafDisplayModeProvider);
     _ref.invalidate(prayerCalcProvider);
     _ref.invalidate(athanVoiceProvider);
     _ref.invalidate(prayerTimesProvider);
@@ -199,5 +215,6 @@ class SyncController extends StateNotifier<SyncState> {
   }
 }
 
-final syncControllerProvider =
-    StateNotifierProvider<SyncController, SyncState>(SyncController.new);
+final syncControllerProvider = StateNotifierProvider<SyncController, SyncState>(
+  SyncController.new,
+);

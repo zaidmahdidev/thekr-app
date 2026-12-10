@@ -83,6 +83,8 @@ class SyncRules {
   static const List<String> _latestWinsPrefixes = [
     'misbaha_zikr_',
     'prayer_adj_',
+    // The new Quran reader: bookmarks, notes, place and reading choices.
+    'mushaf.',
   ];
 
   /// Best streak only ever grows. (The all-time points are recomputed from

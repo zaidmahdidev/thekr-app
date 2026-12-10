@@ -348,6 +348,40 @@ class NotificationService {
     );
   }
 
+  /// A daily reminder at [time] with its own [id] (khatma reminders use
+  /// 200-299), opening [payload] when tapped.
+  static Future<void> scheduleDailyReminder({
+    required int id,
+    required String title,
+    required String body,
+    required TimeOfDay time,
+    required String payload,
+  }) async {
+    await _notifications.zonedSchedule(
+      id: id,
+      title: title,
+      body: body,
+      scheduledDate: _nextInstanceOfTime(time),
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          color: AppColors.primarySwatch,
+          'azkar_channel',
+          'تذكير الأذكار',
+          channelDescription: 'إشعارات تذكير الورد اليومي والأذكار',
+          importance: Importance.high,
+          priority: Priority.high,
+          playSound: true,
+          enableVibration: true,
+        ),
+      ),
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      matchDateTimeComponents: DateTimeComponents.time,
+      payload: payload,
+    );
+  }
+
+  static Future<void> cancelReminder(int id) => _notifications.cancel(id: id);
+
   static Future<void> scheduleAthan(
     int id,
     String title,

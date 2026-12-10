@@ -31,9 +31,7 @@ class CloudSyncService {
     final raw = data?['json'];
     if (raw is! String) return null;
     try {
-      return SyncSnapshot.fromJson(
-        json.decode(raw) as Map<String, dynamic>,
-      );
+      return SyncSnapshot.fromJson(json.decode(raw) as Map<String, dynamic>);
     } catch (_) {
       return null;
     }

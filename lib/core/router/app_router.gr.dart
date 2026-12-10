@@ -496,6 +496,52 @@ class MisbahaRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
+/// [MushafScreen]
+class MushafRoute extends PageRouteInfo<MushafRouteArgs> {
+  MushafRoute({Key? key, int? page, List<PageRouteInfo>? children})
+    : super(
+        MushafRoute.name,
+        args: MushafRouteArgs(key: key, page: page),
+        initialChildren: children,
+      );
+
+  static const String name = 'MushafRoute';
+
+  static PageInfo page = PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<MushafRouteArgs>(
+        orElse: () => const MushafRouteArgs(),
+      );
+      return MushafScreen(key: args.key, page: args.page);
+    },
+  );
+}
+
+class MushafRouteArgs {
+  const MushafRouteArgs({this.key, this.page});
+
+  final Key? key;
+
+  final int? page;
+
+  @override
+  String toString() {
+    return 'MushafRouteArgs{key: $key, page: $page}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! MushafRouteArgs) return false;
+    return key == other.key && page == other.page;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ page.hashCode;
+}
+
+/// generated route for
 /// [PrayerCalcSettingsScreen]
 class PrayerCalcSettingsRoute extends PageRouteInfo<void> {
   const PrayerCalcSettingsRoute({List<PageRouteInfo>? children})
@@ -604,53 +650,6 @@ class QiblahRoute extends PageRouteInfo<void> {
       return const QiblahScreen();
     },
   );
-}
-
-/// generated route for
-/// [QuranScreen]
-class QuranRoute extends PageRouteInfo<QuranRouteArgs> {
-  QuranRoute({
-    Key? key,
-    required int currentPage,
-    List<PageRouteInfo>? children,
-  }) : super(
-         QuranRoute.name,
-         args: QuranRouteArgs(key: key, currentPage: currentPage),
-         initialChildren: children,
-       );
-
-  static const String name = 'QuranRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      final args = data.argsAs<QuranRouteArgs>();
-      return QuranScreen(key: args.key, currentPage: args.currentPage);
-    },
-  );
-}
-
-class QuranRouteArgs {
-  const QuranRouteArgs({this.key, required this.currentPage});
-
-  final Key? key;
-
-  final int currentPage;
-
-  @override
-  String toString() {
-    return 'QuranRouteArgs{key: $key, currentPage: $currentPage}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! QuranRouteArgs) return false;
-    return key == other.key && currentPage == other.currentPage;
-  }
-
-  @override
-  int get hashCode => key.hashCode ^ currentPage.hashCode;
 }
 
 /// generated route for
