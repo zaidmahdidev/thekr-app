@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
@@ -36,12 +37,17 @@ class MushafSheetVerseStrip extends ConsumerStatefulWidget {
       _MushafSheetVerseStripState();
 }
 
-class _MushafSheetVerseStripState extends ConsumerState<MushafSheetVerseStrip> {
+class _MushafSheetVerseStripState extends ConsumerState<MushafSheetVerseStrip>
+    with SingleTickerProviderStateMixin {
   final _keys = <int, GlobalKey>{};
   final _scroll = ScrollController();
 
   /// Gliding pace, in logical pixels a second.
-  static const _pace = 30.0;
+  static const _pace = 50.0;
+
+  /// Moves the verse on a little every frame; stopped by a touch.
+  late final Ticker _glide = createTicker(_onGlide);
+  Duration _last = Duration.zero;
 
   GlobalKey _keyOf(int word) => _keys.putIfAbsent(word, GlobalKey.new);
 
@@ -52,20 +58,34 @@ class _MushafSheetVerseStripState extends ConsumerState<MushafSheetVerseStrip> {
     // read whole without swiping; a touch stops it at once.
     Future.delayed(const Duration(milliseconds: 800), () {
       if (!mounted || !_scroll.hasClients) return;
-      final end = _scroll.position.maxScrollExtent;
-      if (end < 24) return;
-      // One slow, even pace from start to end, whatever the length, so
-      // the eye can read along.
-      _scroll.animateTo(
-        end,
-        duration: Duration(milliseconds: (end / _pace * 1000).round()),
-        curve: Curves.linear,
-      );
+      if (_scroll.position.maxScrollExtent < 24) return;
+      _glide.start();
     });
+  }
+
+  /// One even pace to the very end. The end is read again every frame: the
+  /// list lays its words out as they come, so the end known at the start
+  /// is only an estimate.
+  void _onGlide(Duration elapsed) {
+    final dt = (elapsed - _last).inMicroseconds / 1e6;
+    _last = elapsed;
+    if (!_scroll.hasClients) return _stopGlide();
+    final position = _scroll.position;
+    final next = position.pixels + dt * _pace;
+    if (next >= position.maxScrollExtent) {
+      _scroll.jumpTo(position.maxScrollExtent);
+      return _stopGlide();
+    }
+    _scroll.jumpTo(next);
+  }
+
+  void _stopGlide() {
+    if (_glide.isActive) _glide.stop();
   }
 
   @override
   void dispose() {
+    _glide.dispose();
     _scroll.dispose();
     super.dispose();
   }
@@ -79,6 +99,7 @@ class _MushafSheetVerseStripState extends ConsumerState<MushafSheetVerseStrip> {
   void _reveal() {
     final word = widget.selectedWord;
     if (word == null) return;
+    _stopGlide();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final target = _keys[word]?.currentContext;
       if (target == null || !mounted) return;
@@ -117,27 +138,30 @@ class _MushafSheetVerseStripState extends ConsumerState<MushafSheetVerseStrip> {
           stops: const [0, 0.07, 0.93, 1],
         ).createShader(rect),
         blendMode: BlendMode.dstIn,
-        child: ListView(
-          controller: _scroll,
-          scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: context.insets.lg),
-          children: [
-            for (final w in widget.words)
-              Center(
-                child: _Word(
-                  key: _keyOf(w.word.number),
-                  word: w.word,
-                  fontFamily: MushafEngine.fontFamily(
-                    w.page,
-                    dark: palette.isDark,
-                    tajweed: tajweed,
+        child: Listener(
+          onPointerDown: (_) => _stopGlide(),
+          child: ListView(
+            controller: _scroll,
+            scrollDirection: Axis.horizontal,
+            padding: EdgeInsets.symmetric(horizontal: context.insets.lg),
+            children: [
+              for (final w in widget.words)
+                Center(
+                  child: _Word(
+                    key: _keyOf(w.word.number),
+                    word: w.word,
+                    fontFamily: MushafEngine.fontFamily(
+                      w.page,
+                      dark: palette.isDark,
+                      tajweed: tajweed,
+                    ),
+                    palette: palette,
+                    selected: w.word.number == widget.selectedWord,
+                    onTap: () => widget.onWord(w.word),
                   ),
-                  palette: palette,
-                  selected: w.word.number == widget.selectedWord,
-                  onTap: () => widget.onWord(w.word),
                 ),
-              ),
-          ],
+            ],
+          ),
         ),
       ),
     );
