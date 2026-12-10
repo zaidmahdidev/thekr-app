@@ -21,6 +21,8 @@ import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page_frame.dart';
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_studio.dart';
 import 'package:thekr_app/features/mushaf/widgets/verse/mushaf_verse_text.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_word_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_reciter_sheet.dart';
+import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_sheet_audio_bar.dart';
 import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_sheet_verse_strip.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_word_engine.dart';
 
@@ -117,7 +119,8 @@ class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
         MushafPlayPlan(fromUq: widget.ayahUqs.first, toUq: widget.ayahUqs.last),
       );
     } else if (continuous) {
-      audio.playFrom(widget.ayahUqs.first);
+      // On to the end of the Quran, surah by surah.
+      audio.playFrom(widget.ayahUqs.first, onward: true);
     } else {
       audio.playAyah(widget.ayahUqs.first);
     }
@@ -286,12 +289,22 @@ class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
                 ),
               ),
             ),
-            child: _AudioRow(
+            child: MushafSheetAudioBar(
               palette: palette,
               isRange: _isRange,
               onPlay: () => _play(continuous: false),
               onContinue: () => _play(continuous: true),
-              onOptions: () {
+              onReciter: () async {
+                final picked = await showMushafReciters(context);
+                if (picked != null) {
+                  await ref
+                      .read(mushafAudioProvider.notifier)
+                      .setReciter(picked);
+                }
+              },
+              // The passage from here: to the end of the surah, or the
+              // verses selected; adjusted in the listening panel.
+              onPassage: () {
                 Navigator.of(context).pop();
                 showMushafAudioPanel(
                   context,
@@ -332,111 +345,6 @@ class _RangeVerses extends StatelessWidget {
               MushafVerseText(ayah: a, palette: palette, fontSize: 19.sp),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _AudioRow extends ConsumerWidget {
-  const _AudioRow({
-    required this.palette,
-    required this.isRange,
-    required this.onPlay,
-    required this.onContinue,
-    required this.onOptions,
-  });
-
-  final MushafPalette palette;
-  final bool isRange;
-  final VoidCallback onPlay;
-  final VoidCallback onContinue;
-  final VoidCallback onOptions;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final reciter = ref.watch(mushafAudioProvider.select((s) => s.reciter));
-    return Container(
-      padding: EdgeInsets.all(6.w),
-      decoration: BoxDecoration(
-        color: palette.card,
-        borderRadius: BorderRadius.circular(context.corners.lg),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: InkWell(
-              borderRadius: BorderRadius.circular(context.corners.md),
-              onTap: onOptions,
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 6.h),
-                child: Row(
-                  children: [
-                    AppIcon(
-                      HugeIcons.strokeRoundedHeadphones,
-                      size: 22.sp,
-                      color: palette.brand,
-                    ),
-                    SizedBox(width: 8.w),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            reciter.name,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: context.textStyles.labelLarge?.copyWith(
-                              color: palette.ink,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                          Text(
-                            'من / إلى · التكرار · السرعة',
-                            style: context.textStyles.labelSmall?.copyWith(
-                              color: palette.inkMuted,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-          if (!isRange)
-            TextButton(
-              onPressed: onContinue,
-              child: Text(
-                'استمرار',
-                style: context.textStyles.labelLarge?.copyWith(
-                  color: palette.brand,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          Tooltip(
-            message: isRange ? 'تشغيل الآيات' : 'تشغيل الآية',
-            child: Material(
-              color: palette.brand,
-              shape: const CircleBorder(),
-              child: InkWell(
-                customBorder: const CircleBorder(),
-                onTap: () {
-                  onPlay();
-                },
-                child: SizedBox.square(
-                  dimension: 46.w,
-                  child: AppIcon(
-                    HugeIcons.strokeRoundedPlay,
-                    size: 22.sp,
-                    color: palette.onBrand,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
       ),
     );
   }

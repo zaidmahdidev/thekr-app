@@ -25,11 +25,17 @@ class MushafPlayPlan {
   /// Times the whole range is played (0 = without end).
   final int rangeRepeat;
 
+  /// After the range, goes on surah by surah to the end of the Quran (the
+  /// range is one surah at a time, so the player never holds thousands of
+  /// verses).
+  final bool onward;
+
   const MushafPlayPlan({
     required this.fromUq,
     required this.toUq,
     this.ayahRepeat = 1,
     this.rangeRepeat = 1,
+    this.onward = false,
   });
 
   MushafPlayPlan copyWith({
@@ -37,11 +43,13 @@ class MushafPlayPlan {
     int? toUq,
     int? ayahRepeat,
     int? rangeRepeat,
+    bool? onward,
   }) => MushafPlayPlan(
     fromUq: fromUq ?? this.fromUq,
     toUq: toUq ?? this.toUq,
     ayahRepeat: ayahRepeat ?? this.ayahRepeat,
     rangeRepeat: rangeRepeat ?? this.rangeRepeat,
+    onward: onward ?? this.onward,
   );
 
   int get length => toUq - fromUq + 1;
@@ -202,14 +210,17 @@ class MushafAudioNotifier extends StateNotifier<MushafAudioState> {
   /// Plays a single verse once (quick play from the verse sheet).
   Future<void> playAyah(int uq) => play(MushafPlayPlan(fromUq: uq, toUq: uq));
 
-  /// Plays from [uq] to the end of its surah.
-  Future<void> playFrom(int uq) {
+  /// Plays from [uq] to the end of its surah; with [onward], on to the end
+  /// of the Quran.
+  Future<void> playFrom(int uq, {bool onward = false}) =>
+      play(MushafPlayPlan(fromUq: uq, toUq: _endOfSurah(uq), onward: onward));
+
+  static int _endOfSurah(int uq) {
     final ayah = MushafEngine.ayah(uq);
     final surah = ayah == null ? null : MushafEngine.surah(ayah.surah);
-    final last = surah == null
+    return surah == null
         ? uq
         : MushafEngine.ayahOf(surah.number, surah.ayahCount)?.uq ?? uq;
-    return play(MushafPlayPlan(fromUq: uq, toUq: last));
   }
 
   Future<void> togglePause() async {
@@ -388,6 +399,10 @@ class MushafAudioNotifier extends StateNotifier<MushafAudioState> {
       if (more) {
         state = state.copyWith(rangePass: state.rangePass + 1);
         _player.seek(Duration.zero, index: 0).then((_) => _player.play());
+      } else if (plan.onward && plan.toUq < MushafEngine.ayahCount) {
+        // The next surah, the same way.
+        final next = plan.toUq + 1;
+        play(plan.copyWith(fromUq: next, toUq: _endOfSurah(next)));
       } else {
         stop();
       }
