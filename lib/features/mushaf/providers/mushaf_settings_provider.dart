@@ -106,6 +106,21 @@ class MushafSettingsNotifier extends StateNotifier<MushafSettings> {
     CacheHelper.saveData(key: _flowKey, value: value.name);
   }
 
+  /// Back to how the reader came: every reading setting, and the pages'
+  /// text size (pinched).
+  void reset() {
+    state = const MushafSettings();
+    for (final key in [
+      _themeKey,
+      _lightThemeKey,
+      _tajweedKey,
+      _awakeKey,
+      _flowKey,
+    ]) {
+      CacheHelper.removeData(key: key);
+    }
+  }
+
   void setKeepAwake(bool value) {
     state = state.copyWith(keepAwake: value);
     CacheHelper.saveData(key: _awakeKey, value: value);

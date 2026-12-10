@@ -33,7 +33,7 @@ class MushafButton extends ConsumerWidget {
   final MushafButtonKind kind;
 
   /// Height of every reader button.
-  static double get height => 48.h;
+  static double get height => 50.h;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,7 +46,7 @@ class MushafButton extends ConsumerWidget {
         ? palette.brand
         : palette.inkMuted;
     final shape = RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(context.corners.lg),
+      borderRadius: BorderRadius.circular(context.corners.md),
     );
     final size = Size(0, height);
     final padding = EdgeInsets.symmetric(horizontal: 16.w);
@@ -90,6 +90,8 @@ class MushafButton extends ConsumerWidget {
           minimumSize: size,
           padding: padding,
           shape: shape,
+          elevation: enabled ? 2 : 0,
+          shadowColor: palette.brand.withValues(alpha: 0.45),
         ),
         child: content,
       );

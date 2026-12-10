@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_tafsir_engine.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_provider_cache.dart';
 
 /// Every tafsir book, with whether it is on the device. Refreshed after a
 /// download.
@@ -73,13 +74,14 @@ typedef MushafTafsirKey = ({MushafTafsirSource source, int surah, int ayah});
 
 /// Tafsir of one verse in one book.
 final mushafTafsirTextProvider = FutureProvider.autoDispose
-    .family<String?, MushafTafsirKey>(
-      (ref, key) => MushafTafsirEngine.textOf(
+    .family<String?, MushafTafsirKey>((ref, key) {
+      ref.cacheFor(const Duration(minutes: 5));
+      return MushafTafsirEngine.textOf(
         key.source,
         surah: key.surah,
         ayah: key.ayah,
-      ),
-    );
+      );
+    });
 
 /// Download progress (0..1) of the books being downloaded, by id.
 final mushafTafsirDownloadsProvider = StateProvider<Map<String, double>>(
@@ -124,6 +126,13 @@ class MushafTafsirFontsNotifier extends StateNotifier<MushafTafsirFonts> {
       quran: q is double ? q : 26,
       tafsir: t is double ? t : 17,
     );
+  }
+
+  /// Back to the default sizes.
+  void reset() {
+    state = const MushafTafsirFonts();
+    CacheHelper.removeData(key: _quranKey);
+    CacheHelper.removeData(key: _tafsirKey);
   }
 
   void setQuran(double v) {

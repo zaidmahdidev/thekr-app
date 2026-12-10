@@ -10,16 +10,13 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dar
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_format.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
 
-/// Opens the note of a verse in a sheet. The note saves itself as the user
-/// types and when the sheet closes, however it is closed.
+/// Opens the note of a verse in the reader's sheet. It is saved with «حفظ»
+/// only; leaving with an unsaved edit asks first.
 Future<void> showMushafNoteEditor(BuildContext context, int ayahUq) {
-  return showModalBottomSheet<void>(
-    context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    backgroundColor: Colors.transparent,
-    barrierColor: Colors.black.withValues(alpha: 0.32),
+  return showMushafModal<void>(
+    context,
     builder: (_) => MushafNoteEditor(ayahUq: ayahUq),
   );
 }
@@ -96,184 +93,93 @@ class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
     final note = ref.watch(mushafNotesProvider.select((n) => n[widget.ayahUq]));
     final hasNote = note != null;
     final ayah = MushafEngine.ayah(widget.ayahUq);
-    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
-    final radius = Radius.circular(context.corners.xl);
 
     return PopScope(
       canPop: !_dirty,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _leave();
       },
-      child: Directionality(
-        textDirection: TextDirection.rtl,
-        child: AnimatedPadding(
-          duration: const Duration(milliseconds: 120),
-          padding: EdgeInsets.only(bottom: keyboard),
-          child: Container(
-            decoration: BoxDecoration(
-              color: palette.surface,
-              borderRadius: BorderRadius.vertical(top: radius),
-              boxShadow: context.shadows.medium,
+      child: MushafSheet(
+        title: 'ملاحظة',
+        subtitle: ayah == null
+            ? null
+            : note == null
+            ? MushafCollectionFormat.verseRef(ayah)
+            : '${MushafCollectionFormat.verseRef(ayah)} · ${MushafCollectionFormat.stamp(note.updatedAt)}',
+        actions: [
+          if (hasNote)
+            IconButton(
+              tooltip: 'حذف الملاحظة',
+              onPressed: _delete,
+              icon: AppIcon(
+                HugeIcons.strokeRoundedDelete02,
+                size: 20.sp,
+                color: context.colors.error,
+              ),
             ),
-            child: SafeArea(
-              top: false,
-              child: SingleChildScrollView(
-                padding: EdgeInsets.fromLTRB(
-                  context.insets.md,
-                  context.insets.sm,
-                  context.insets.md,
-                  context.insets.md,
+        ],
+        footer: MushafButton(label: 'حفظ', onPressed: _dirty ? _save : null),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (ayah != null) ...[
+              Container(
+                constraints: BoxConstraints(maxHeight: 110.h),
+                padding: EdgeInsets.all(context.insets.sm + 4.w),
+                decoration: BoxDecoration(
+                  color: palette.card,
+                  borderRadius: BorderRadius.circular(context.corners.lg),
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Center(
-                      child: Container(
-                        width: 40.w,
-                        height: 4.h,
-                        decoration: BoxDecoration(
-                          color: palette.ink.withValues(alpha: 0.18),
-                          borderRadius: BorderRadius.circular(
-                            context.corners.sm,
-                          ),
-                        ),
-                      ),
+                child: SingleChildScrollView(
+                  child: Text(
+                    ayah.text,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.rtl,
+                    style: TextStyle(
+                      fontFamily: MushafAssets.hafsFont,
+                      package: MushafAssets.package,
+                      fontSize: 19.sp,
+                      height: 1.9,
+                      color: palette.ink,
                     ),
-                    SizedBox(height: context.insets.sm),
-                    Row(
-                      children: [
-                        AppIcon(
-                          HugeIcons.strokeRoundedNoteEdit,
-                          size: 22.sp,
-                          color: palette.brand,
-                        ),
-                        SizedBox(width: context.insets.sm),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                'ملاحظة',
-                                style: context.textStyles.titleMedium?.copyWith(
-                                  color: palette.ink,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
-                              if (ayah != null)
-                                Text(
-                                  note == null
-                                      ? MushafCollectionFormat.verseRef(ayah)
-                                      : '${MushafCollectionFormat.verseRef(ayah)} · ${MushafCollectionFormat.stamp(note.updatedAt)}',
-                                  style: context.textStyles.labelMedium
-                                      ?.copyWith(color: palette.inkMuted),
-                                ),
-                            ],
-                          ),
-                        ),
-                        if (hasNote)
-                          TextButton.icon(
-                            onPressed: _delete,
-                            style: TextButton.styleFrom(
-                              foregroundColor: context.colors.error,
-                            ),
-                            icon: AppIcon(
-                              HugeIcons.strokeRoundedDelete02,
-                              size: 18.sp,
-                              color: context.colors.error,
-                            ),
-                            label: Text(
-                              'حذف',
-                              style: context.textStyles.labelLarge?.copyWith(
-                                color: context.colors.error,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                    if (ayah != null) ...[
-                      SizedBox(height: context.insets.sm),
-                      Container(
-                        constraints: BoxConstraints(maxHeight: 120.h),
-                        padding: EdgeInsets.all(context.insets.sm + 4.w),
-                        decoration: BoxDecoration(
-                          color: palette.card,
-                          borderRadius: BorderRadius.circular(
-                            context.corners.lg,
-                          ),
-                        ),
-                        child: SingleChildScrollView(
-                          child: Text(
-                            ayah.text,
-                            textAlign: TextAlign.center,
-                            textDirection: TextDirection.rtl,
-                            style: TextStyle(
-                              fontFamily: MushafAssets.hafsFont,
-                              package: MushafAssets.package,
-                              fontSize: 19.sp,
-                              height: 1.9,
-                              color: palette.ink,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                    SizedBox(height: context.insets.sm),
-                    TextField(
-                      controller: _text,
-                      autofocus: !hasNote,
-                      minLines: 4,
-                      maxLines: 10,
-                      onChanged: (_) => setState(() {}),
-                      textCapitalization: TextCapitalization.sentences,
-                      keyboardType: TextInputType.multiline,
-                      cursorColor: palette.brand,
-                      style: context.textStyles.bodyLarge?.copyWith(
-                        color: palette.ink,
-                        height: 1.7,
-                      ),
-                      decoration: InputDecoration(
-                        hintText: 'اكتب تدبّرك أو فائدة عن هذه الآية...',
-                        hintStyle: context.textStyles.bodyMedium?.copyWith(
-                          color: palette.inkMuted,
-                        ),
-                        filled: true,
-                        fillColor: palette.card,
-                        contentPadding: EdgeInsets.all(context.insets.md),
-                        border: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(
-                            context.corners.lg,
-                          ),
-                          borderSide: BorderSide.none,
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(
-                            context.corners.lg,
-                          ),
-                          borderSide: BorderSide(
-                            color: palette.brand,
-                            width: 1.4,
-                          ),
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: context.insets.sm),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: MushafButton(
-                            label: 'حفظ',
-                            onPressed: _dirty ? _save : null,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
+                  ),
+                ),
+              ),
+              SizedBox(height: context.insets.sm),
+            ],
+            TextField(
+              controller: _text,
+              autofocus: !hasNote,
+              minLines: 4,
+              maxLines: 8,
+              onChanged: (_) => setState(() {}),
+              textCapitalization: TextCapitalization.sentences,
+              keyboardType: TextInputType.multiline,
+              cursorColor: palette.brand,
+              style: context.textStyles.bodyLarge?.copyWith(
+                color: palette.ink,
+                height: 1.7,
+              ),
+              decoration: InputDecoration(
+                hintText: 'اكتب تدبّرك أو فائدة عن هذه الآية...',
+                hintStyle: context.textStyles.bodyMedium?.copyWith(
+                  color: palette.inkMuted,
+                ),
+                filled: true,
+                fillColor: palette.card,
+                contentPadding: EdgeInsets.all(context.insets.md),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(context.corners.lg),
+                  borderSide: BorderSide.none,
+                ),
+                focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(context.corners.lg),
+                  borderSide: BorderSide(color: palette.brand, width: 1.4),
                 ),
               ),
             ),
-          ),
+          ],
         ),
       ),
     );

@@ -25,6 +25,17 @@ class _FontsSheet extends ConsumerWidget {
 
     return MushafSheet(
       title: 'حجم الخط',
+      actions: [
+        TextButton(
+          onPressed: notifier.reset,
+          child: Text(
+            'الافتراضي',
+            style: context.textStyles.labelLarge?.copyWith(
+              color: palette.brand,
+            ),
+          ),
+        ),
+      ],
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

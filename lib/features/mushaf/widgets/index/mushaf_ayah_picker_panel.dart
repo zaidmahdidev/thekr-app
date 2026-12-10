@@ -9,6 +9,7 @@ import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_search_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_ayah_picker_row.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_sheet_search_field.dart';
+import 'package:thekr_app/features/mushaf/widgets/index/mushaf_surah_tile.dart';
 
 /// The inline «اختر آية» panel under a surah row: a filter box (verse number
 /// or words) and the surah's verses.
@@ -117,13 +118,30 @@ class _MushafAyahPickerPanelState extends State<MushafAyahPickerPanel> {
     }
   }
 
+  /// Brings the opened verses into view without hiding what they belong
+  /// to: the whole surah row with its verses if they fit, else the row at
+  /// the top with the verses under it.
   void _reveal() {
     if (!mounted) return;
+    BuildContext target = context;
+    context.visitAncestorElements((e) {
+      if (e.widget is MushafSurahTile) {
+        target = e;
+        return false;
+      }
+      return true;
+    });
+    final box = target.findRenderObject();
+    final viewport = Scrollable.maybeOf(context)?.position.viewportDimension;
+    final fits =
+        box is RenderBox && viewport != null && box.size.height <= viewport;
     Scrollable.ensureVisible(
-      context,
+      target,
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeOutCubic,
-      alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+      alignmentPolicy: fits
+          ? ScrollPositionAlignmentPolicy.keepVisibleAtEnd
+          : ScrollPositionAlignmentPolicy.explicit,
     );
   }
 

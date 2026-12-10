@@ -2,12 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_word_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_provider_cache.dart';
 
 /// The words of a verse (with the page font of each), for the verse sheet.
 final mushafSheetWordsProvider = FutureProvider.autoDispose
-    .family<List<MushafSheetWord>, MushafAyah>(
-      (ref, ayah) => MushafWordEngine.ayahWords(ayah),
-    );
+    .family<List<MushafSheetWord>, MushafAyah>((ref, ayah) {
+      ref.cacheFor(const Duration(minutes: 5));
+      return MushafWordEngine.ayahWords(ayah);
+    });
 
 /// Kind of word information the sheet shows; remembered between verses.
 final mushafWordKindProvider = StateProvider<MushafWordInfoKind>((ref) {

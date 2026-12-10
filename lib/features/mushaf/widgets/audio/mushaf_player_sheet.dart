@@ -13,6 +13,8 @@ import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_ayah_picker.dart'
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_reciter_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_stepper.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
+import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_verse_seek_bar.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_switch.dart';
 
 /// Opens the full player of the running recitation.
 Future<void> showMushafPlayer(BuildContext context) {
@@ -85,7 +87,12 @@ class _PlayerSheet extends ConsumerWidget {
             },
           ),
           SizedBox(height: context.insets.sm),
-          _VersePosition(palette: palette),
+          MushafVerseSeekBar(
+            color: palette.accent,
+            track: palette.accent.withValues(alpha: 0.18),
+            text: palette.inkMuted,
+            steps: true,
+          ),
           SizedBox(height: context.insets.sm),
           _Transport(palette: palette),
           SizedBox(height: context.insets.md),
@@ -129,15 +136,20 @@ class _PlayerSheet extends ConsumerWidget {
           MushafStepper(
             palette: palette,
             title: 'تكرار المقطع',
-            value: plan.rangeRepeat,
-            min: 0,
+            value: plan.rangeRepeat == 0 ? 1 : plan.rangeRepeat,
+            min: 1,
             max: 20,
-            format: (v) => v == 0
+            format: (v) => plan.rangeRepeat == 0
                 ? 'بلا توقف'
                 : v == 1
                 ? 'مرة'
                 : '${AppDigits.of(v)} مرات',
             onChanged: (v) => notifier.setRepeats(rangeRepeat: v),
+          ),
+          _EndlessRow(
+            palette: palette,
+            value: plan.rangeRepeat == 0,
+            onChanged: (on) => notifier.setRepeats(rangeRepeat: on ? 0 : 1),
           ),
           SizedBox(height: context.insets.sm),
           _Card(
@@ -151,57 +163,6 @@ class _PlayerSheet extends ConsumerWidget {
             },
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// Elapsed and total time of the verse being recited, with a thin bar.
-class _VersePosition extends ConsumerWidget {
-  const _VersePosition({required this.palette});
-
-  final MushafPalette palette;
-
-  String _fmt(Duration d) =>
-      '${d.inMinutes.remainder(60).toString().padLeft(2, '0')}:'
-      '${d.inSeconds.remainder(60).toString().padLeft(2, '0')}';
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final notifier = ref.read(mushafAudioProvider.notifier);
-    return StreamBuilder<Duration?>(
-      stream: notifier.durationStream,
-      builder: (context, total) => StreamBuilder<Duration>(
-        stream: notifier.positionStream,
-        builder: (context, pos) {
-          final t = total.data ?? Duration.zero;
-          final p = pos.data ?? Duration.zero;
-          final value = t.inMilliseconds == 0
-              ? 0.0
-              : (p.inMilliseconds / t.inMilliseconds).clamp(0.0, 1.0);
-          final style = context.textStyles.labelSmall?.copyWith(
-            color: palette.inkMuted,
-          );
-          return Row(
-            children: [
-              Text(_fmt(p), style: style),
-              SizedBox(width: context.insets.sm),
-              Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(context.corners.sm),
-                  child: LinearProgressIndicator(
-                    value: value,
-                    minHeight: 3.h,
-                    color: palette.accent,
-                    backgroundColor: palette.accent.withValues(alpha: 0.18),
-                  ),
-                ),
-              ),
-              SizedBox(width: context.insets.sm),
-              Text(_fmt(t), style: style),
-            ],
-          );
-        },
       ),
     );
   }
@@ -324,6 +285,43 @@ class _Card extends StatelessWidget {
         trailing: Text(
           'تغيير',
           style: context.textStyles.labelLarge?.copyWith(color: palette.brand),
+        ),
+      ),
+    );
+  }
+}
+
+/// «تكرار المقطع بلا توقف»: the passage plays again and again until stopped.
+class _EndlessRow extends StatelessWidget {
+  const _EndlessRow({
+    required this.palette,
+    required this.value,
+    required this.onChanged,
+  });
+
+  final MushafPalette palette;
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () => onChanged(!value),
+      borderRadius: BorderRadius.circular(context.corners.md),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: 4.h),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                'تكرار المقطع بلا توقف',
+                style: context.textStyles.labelLarge?.copyWith(
+                  color: palette.ink,
+                ),
+              ),
+            ),
+            MushafSwitch(value: value, onChanged: onChanged),
+          ],
         ),
       ),
     );

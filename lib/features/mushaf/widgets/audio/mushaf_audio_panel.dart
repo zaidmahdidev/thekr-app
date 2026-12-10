@@ -16,6 +16,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dar
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_ayah_picker.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_stepper.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_switch.dart';
 
 /// Opens the recitation panel, starting from [startUq] (and up to [endUq],
 /// by default the end of the surah).
@@ -172,15 +173,41 @@ class _MushafAudioPanelState extends ConsumerState<MushafAudioPanel> {
           MushafStepper(
             palette: palette,
             title: 'تكرار المقطع',
-            value: _rangeRepeat,
-            min: 0,
+            value: _rangeRepeat == 0 ? 1 : _rangeRepeat,
+            min: 1,
             max: 20,
-            format: (v) => v == 0
+            format: (v) => _rangeRepeat == 0
                 ? 'بلا توقف'
                 : v == 1
                 ? 'مرة'
                 : '${AppDigits.of(v)} مرات',
             onChanged: (v) => setState(() => _rangeRepeat = v),
+          ),
+          // The passage again and again, until stopped.
+          InkWell(
+            onTap: () =>
+                setState(() => _rangeRepeat = _rangeRepeat == 0 ? 1 : 0),
+            borderRadius: BorderRadius.circular(context.corners.md),
+            child: Padding(
+              padding: EdgeInsets.symmetric(vertical: 4.h),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'تكرار المقطع بلا توقف',
+                      style: context.textStyles.labelLarge?.copyWith(
+                        color: palette.ink,
+                      ),
+                    ),
+                  ),
+                  MushafSwitch(
+                    value: _rangeRepeat == 0,
+                    onChanged: (on) =>
+                        setState(() => _rangeRepeat = on ? 0 : 1),
+                  ),
+                ],
+              ),
+            ),
           ),
           SizedBox(height: context.insets.md),
           Text(

@@ -11,6 +11,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_audio_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_player_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_reciter_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_verse_popup.dart';
+import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_verse_seek_bar.dart';
 
 /// Floating player at the bottom of the reader while a recitation runs.
 /// Everything is changed right here, while it plays: the verse (chip on
@@ -303,7 +304,11 @@ class MushafMiniPlayer extends ConsumerWidget {
               children: [
                 top,
                 SizedBox(height: 6.h),
-                _VerseLine(palette: palette),
+                MushafVerseSeekBar(
+                  color: palette.accent,
+                  track: palette.onBrand.withValues(alpha: 0.2),
+                  text: palette.onBrand.withValues(alpha: 0.75),
+                ),
                 transport,
               ],
             ),
@@ -366,61 +371,6 @@ class _Chip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(context.corners.xl),
         child: pill,
-      ),
-    );
-  }
-}
-
-/// Thin line following the current verse, with its elapsed / total time.
-class _VerseLine extends ConsumerWidget {
-  const _VerseLine({required this.palette});
-
-  final MushafPalette palette;
-
-  String _fmt(Duration d) =>
-      '${d.inMinutes.remainder(60).toString().padLeft(2, '0')}:'
-      '${d.inSeconds.remainder(60).toString().padLeft(2, '0')}';
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final notifier = ref.read(mushafAudioProvider.notifier);
-    final style = context.textStyles.labelSmall?.copyWith(
-      color: palette.onBrand.withValues(alpha: 0.75),
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
-    return StreamBuilder<Duration?>(
-      stream: notifier.durationStream,
-      builder: (context, total) => StreamBuilder<Duration>(
-        stream: notifier.positionStream,
-        builder: (context, pos) {
-          final t = total.data ?? Duration.zero;
-          final p = pos.data ?? Duration.zero;
-          final value = t.inMilliseconds == 0
-              ? 0.0
-              : (p.inMilliseconds / t.inMilliseconds).clamp(0.0, 1.0);
-          return Padding(
-            padding: EdgeInsets.symmetric(horizontal: 6.w),
-            child: Row(
-              children: [
-                Text(_fmt(p), style: style),
-                SizedBox(width: context.insets.sm),
-                Expanded(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(context.corners.sm),
-                    child: LinearProgressIndicator(
-                      value: value,
-                      minHeight: 3.h,
-                      color: palette.accent,
-                      backgroundColor: palette.onBrand.withValues(alpha: 0.2),
-                    ),
-                  ),
-                ),
-                SizedBox(width: context.insets.sm),
-                Text(_fmt(t), style: style),
-              ],
-            ),
-          );
-        },
       ),
     );
   }

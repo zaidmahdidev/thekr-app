@@ -85,6 +85,21 @@ class _MushafPageState extends ConsumerState<MushafPage> {
         .live(_scaleAtStart * _spread() / start);
   }
 
+  /// An enlarged page scrolls inside the vertical run of pages: past its
+  /// ends the movement goes on in the run, as one continuous scroll.
+  /// (Turned sideways, the run moves across, so there is nothing to hand.)
+  bool _chainToPages(OverscrollNotification n) {
+    if (n.depth != 0) return false;
+    final outer = Scrollable.maybeOf(context)?.position;
+    if (outer == null || outer.axis != Axis.vertical) return false;
+    final target = (outer.pixels + n.overscroll).clamp(
+      outer.minScrollExtent,
+      outer.maxScrollExtent,
+    );
+    if (target != outer.pixels) outer.jumpTo(target);
+    return true;
+  }
+
   void _onPointerUp(PointerEvent e) {
     _fingers.remove(e.pointer);
     if (_fingers.length < 2 && _pinchStart != null) {
@@ -249,34 +264,41 @@ class _MushafPageState extends ConsumerState<MushafPage> {
     final flowing = layout != null && scale > 1.05;
 
     final Widget content = flowing
-        ? SingleChildScrollView(
-            child: Column(
-              children: [
-                MushafPageHeader(page: widget.page, palette: palette),
-                SizedBox(height: context.insets.sm),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: context.insets.md),
-                  child: MushafFlowingPage(
-                    layout: layout,
-                    palette: palette,
-                    fontFamily: MushafEngine.fontFamily(
-                      widget.page,
-                      dark: palette.isDark,
-                      tajweed: tajweed,
+        ? NotificationListener<OverscrollNotification>(
+            onNotification: _chainToPages,
+            child: SingleChildScrollView(
+              // Clamping, so its ends report the overscroll handed on.
+              physics: const ClampingScrollPhysics(),
+              child: Column(
+                children: [
+                  MushafPageHeader(page: widget.page, palette: palette),
+                  SizedBox(height: context.insets.sm),
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: context.insets.md,
                     ),
-                    scale: scale,
-                    onTap: _onTap,
-                    onLongPressAyah: (uq) {
-                      ref.read(mushafHighlightProvider.notifier).select(uq);
-                      widget.onSelectionDone();
-                    },
-                    onSurahTap: (s) => showMushafSurahInfo(context, s),
+                    child: MushafFlowingPage(
+                      layout: layout,
+                      palette: palette,
+                      fontFamily: MushafEngine.fontFamily(
+                        widget.page,
+                        dark: palette.isDark,
+                        tajweed: tajweed,
+                      ),
+                      scale: scale,
+                      onTap: _onTap,
+                      onLongPressAyah: (uq) {
+                        ref.read(mushafHighlightProvider.notifier).select(uq);
+                        widget.onSelectionDone();
+                      },
+                      onSurahTap: (s) => showMushafSurahInfo(context, s),
+                    ),
                   ),
-                ),
-                SizedBox(height: context.insets.sm),
-                MushafPageNumber(page: widget.page, palette: palette),
-                reserve,
-              ],
+                  SizedBox(height: context.insets.sm),
+                  MushafPageNumber(page: widget.page, palette: palette),
+                  reserve,
+                ],
+              ),
             ),
           )
         : landscape

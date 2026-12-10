@@ -171,6 +171,13 @@ class _MushafListVerseState extends ConsumerState<MushafListVerse> {
                         color: palette.accent,
                         onTap: () => showMushafNoteEditor(context, uq),
                       ),
+                    // Always here, so a tafsir turned off can be turned on.
+                    _IconAction(
+                      icon: HugeIcons.strokeRoundedBookOpen01,
+                      tooltip: 'التفسير تحت الآيات',
+                      color: book == null ? palette.brand : palette.inkMuted,
+                      onTap: () => showMushafListTafsirPicker(context),
+                    ),
                     _IconAction(
                       icon: HugeIcons.strokeRoundedPlay,
                       tooltip: 'استماع من هذه الآية',

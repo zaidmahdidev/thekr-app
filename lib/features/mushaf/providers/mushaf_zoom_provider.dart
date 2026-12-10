@@ -23,6 +23,12 @@ class MushafTextScaleNotifier extends StateNotifier<double> {
   /// While pinching: follows the fingers.
   void live(double value) => state = value.clamp(min, max);
 
+  /// Back to the page's own size.
+  void reset() {
+    state = min;
+    CacheHelper.saveData(key: _key, value: state);
+  }
+
   /// The fingers lifted: near the page's own size snaps back to it; saved.
   void settle() {
     if (state < 1.08) state = min;

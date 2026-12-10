@@ -295,6 +295,9 @@ class MushafAudioNotifier extends StateNotifier<MushafAudioState> {
   Stream<Duration> get positionStream => _player.positionStream;
   Stream<Duration?> get durationStream => _player.durationStream;
 
+  /// Moves to [position] in the verse being recited.
+  Future<void> seek(Duration position) => _player.seek(position);
+
   /// Goes to a verse of the running range (its first repeat).
   Future<void> jumpTo(int uq) async {
     final index = _items.indexOf(uq);
