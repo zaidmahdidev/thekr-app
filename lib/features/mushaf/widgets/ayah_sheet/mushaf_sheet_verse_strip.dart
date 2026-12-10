@@ -40,6 +40,9 @@ class _MushafSheetVerseStripState extends ConsumerState<MushafSheetVerseStrip> {
   final _keys = <int, GlobalKey>{};
   final _scroll = ScrollController();
 
+  /// Gliding pace, in logical pixels a second.
+  static const _pace = 30.0;
+
   GlobalKey _keyOf(int word) => _keys.putIfAbsent(word, GlobalKey.new);
 
   @override
@@ -51,11 +54,12 @@ class _MushafSheetVerseStripState extends ConsumerState<MushafSheetVerseStrip> {
       if (!mounted || !_scroll.hasClients) return;
       final end = _scroll.position.maxScrollExtent;
       if (end < 24) return;
-      final ms = (end * 14).clamp(1500, 9000).round();
+      // One slow, even pace from start to end, whatever the length, so
+      // the eye can read along.
       _scroll.animateTo(
         end,
-        duration: Duration(milliseconds: ms),
-        curve: Curves.easeInOut,
+        duration: Duration(milliseconds: (end / _pace * 1000).round()),
+        curve: Curves.linear,
       );
     });
   }
