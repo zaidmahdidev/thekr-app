@@ -62,7 +62,8 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
   late int _to = widget.toUq;
   bool _asImage = true;
   bool _signature = true;
-  double _fontSize = 24;
+  static const _defaultFontSize = 24.0;
+  double _fontSize = _defaultFontSize;
   bool _busy = false;
 
   /// Ids of the attached tafsirs, in the order the user picked them. A new
@@ -387,6 +388,23 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
                                   alpha: 0.2,
                                 ),
                                 onChanged: (v) => setState(() => _fontSize = v),
+                              ),
+                            ),
+                            // Back to the size the image came with.
+                            AnimatedOpacity(
+                              opacity: _fontSize == _defaultFontSize ? 0 : 1,
+                              duration: const Duration(milliseconds: 160),
+                              child: TextButton(
+                                onPressed: _fontSize == _defaultFontSize
+                                    ? null
+                                    : () => setState(
+                                        () => _fontSize = _defaultFontSize,
+                                      ),
+                                style: TextButton.styleFrom(
+                                  visualDensity: VisualDensity.compact,
+                                  foregroundColor: palette.brand,
+                                ),
+                                child: const Text('الافتراضي'),
                               ),
                             ),
                           ],
