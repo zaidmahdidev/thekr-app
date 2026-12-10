@@ -267,95 +267,100 @@ class _Tafsir extends StatelessWidget {
         borderRadius: BorderRadius.circular(context.corners.md),
       ),
       clipBehavior: Clip.antiAlias,
-      child: IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // The rule that marks the block as commentary.
-            Container(width: 3.w, color: palette.brand.withValues(alpha: 0.6)),
-            Expanded(
-              child: Padding(
-                padding: EdgeInsets.fromLTRB(
-                  context.insets.sm + 2.w,
-                  context.insets.sm,
-                  context.insets.sm + 2.w,
-                  context.insets.sm,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: InkWell(
-                        onTap: onChooseBook,
-                        borderRadius: BorderRadius.circular(context.corners.xl),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(vertical: 2.h),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                bookName,
-                                style: context.textStyles.labelMedium?.copyWith(
-                                  color: palette.brand,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              SizedBox(width: 2.w),
-                              AppIcon(
-                                HugeIcons.strokeRoundedArrowDown01,
-                                size: 14.sp,
+      // The rule beside the text, as tall as the block at every moment (also
+      // while the text folds or unfolds).
+      child: Stack(
+        children: [
+          PositionedDirectional(
+            start: 0,
+            top: 0,
+            bottom: 0,
+            width: 3.w,
+            child: ColoredBox(color: palette.brand.withValues(alpha: 0.6)),
+          ),
+          Padding(
+            padding: EdgeInsetsDirectional.only(start: 3.w),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(
+                context.insets.sm + 2.w,
+                context.insets.sm,
+                context.insets.sm + 2.w,
+                context.insets.sm,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: InkWell(
+                      onTap: onChooseBook,
+                      borderRadius: BorderRadius.circular(context.corners.xl),
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 2.h),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              bookName,
+                              style: context.textStyles.labelMedium?.copyWith(
                                 color: palette.brand,
+                                fontWeight: FontWeight.bold,
                               ),
-                            ],
-                          ),
+                            ),
+                            SizedBox(width: 2.w),
+                            AppIcon(
+                              HugeIcons.strokeRoundedArrowDown01,
+                              size: 14.sp,
+                              color: palette.brand,
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                    if (span != null)
-                      Padding(
-                        padding: EdgeInsets.symmetric(vertical: 4.h),
-                        child: Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: MushafTafsirSpanChip(
-                            palette: palette,
-                            label: span!,
-                          ),
-                        ),
-                      ),
-                    SizedBox(height: 2.h),
-                    GestureDetector(
-                      onTap: long ? onToggle : null,
-                      child: AnimatedSize(
-                        duration: const Duration(milliseconds: 220),
-                        curve: Curves.easeOutCubic,
-                        alignment: Alignment.topCenter,
-                        child: MushafTafsirText(
-                          text: value,
+                  ),
+                  if (span != null)
+                    Padding(
+                      padding: EdgeInsets.symmetric(vertical: 4.h),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: MushafTafsirSpanChip(
                           palette: palette,
-                          maxLines: expanded || !long ? null : _foldedLines,
-                          style: style,
+                          label: span!,
                         ),
                       ),
                     ),
-                    if (long)
-                      Align(
-                        alignment: AlignmentDirectional.centerEnd,
-                        child: TextButton(
-                          onPressed: onToggle,
-                          style: TextButton.styleFrom(
-                            visualDensity: VisualDensity.compact,
-                            foregroundColor: palette.brand,
-                          ),
-                          child: Text(expanded ? 'عرض أقل' : 'المزيد'),
-                        ),
+                  SizedBox(height: 2.h),
+                  GestureDetector(
+                    onTap: long ? onToggle : null,
+                    child: AnimatedSize(
+                      duration: const Duration(milliseconds: 220),
+                      curve: Curves.easeOutCubic,
+                      alignment: Alignment.topCenter,
+                      child: MushafTafsirText(
+                        text: value,
+                        palette: palette,
+                        maxLines: expanded || !long ? null : _foldedLines,
+                        style: style,
                       ),
-                  ],
-                ),
+                    ),
+                  ),
+                  if (long)
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: TextButton(
+                        onPressed: onToggle,
+                        style: TextButton.styleFrom(
+                          visualDensity: VisualDensity.compact,
+                          foregroundColor: palette.brand,
+                        ),
+                        child: Text(expanded ? 'عرض أقل' : 'المزيد'),
+                      ),
+                    ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
