@@ -162,9 +162,11 @@ flutter:
 
 flutter_native_splash:
   color: "#FFFFFF"
-  image: "assets/images/logo.png"
+  # The same padded logo everywhere (the full logo.png fills its whole canvas and
+  # was drawn at 256 dp on Android 11 and older and on iPhone).
+  image: "assets/images/logo_splash.png"
   color_dark: "#121212"
-  image_dark: "assets/images/logo.png"
+  image_dark: "assets/images/logo_splash.png"
   android_12:
     color: "#FFFFFF"
     image: "assets/images/logo_splash.png"
