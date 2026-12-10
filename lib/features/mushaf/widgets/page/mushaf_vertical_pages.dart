@@ -87,6 +87,9 @@ class _MushafVerticalPagesState extends ConsumerState<MushafVerticalPages>
     ref.listen<MushafJumpRequest?>(mushafJumpProvider, (_, request) {
       final scroll = _scroll;
       if (request == null || scroll == null || !scroll.hasClients) return;
+      // The reader (and the page slider, the header) learn the page at once:
+      // a jump is not a drag, so the run's own tracking may not report it.
+      _onPage(request.page);
       if (flowing) {
         setState(() {
           _anchor = request.page;

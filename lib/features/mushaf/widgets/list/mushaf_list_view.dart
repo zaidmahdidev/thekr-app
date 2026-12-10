@@ -170,6 +170,9 @@ class _MushafListViewState extends ConsumerState<MushafListView>
       final uq =
           request.ayahUq ?? MushafEngine.firstAyahOfPage(request.page)?.uq;
       if (uq != null && !_isVisible(uq)) _jumpTo(uq);
+      // The reader (and the page slider, the header) learn the page at once:
+      // a jump rebuilds the list without a scroll to report it.
+      ref.read(mushafReaderProvider.notifier).onPageChanged(request.page);
     });
     // Recitation: keep the verse being recited on screen.
     ref.listen<int?>(mushafHighlightProvider.select((h) => h.playing), (_, uq) {
