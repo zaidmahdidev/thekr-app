@@ -112,11 +112,12 @@ class _SurahPage extends ConsumerWidget {
         context.insets.lg + MediaQuery.paddingOf(context).bottom,
       ),
       children: [
-        // The banner at the size it has on a Mushaf page (the page is laid
-        // out 17 font sizes wide and fitted to the screen).
+        // The banner a little larger than on a Mushaf page (laid out 15
+        // font sizes wide instead of the page's 17), so it is taller and its
+        // name bigger at the same width.
         FittedBox(
           child: SizedBox(
-            width: kMushafBaseFontSize * 17,
+            width: kMushafBaseFontSize * 15,
             child: MushafSurahBanner(surah: surah, palette: palette),
           ),
         ),
