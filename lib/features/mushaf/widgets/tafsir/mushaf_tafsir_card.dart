@@ -58,28 +58,25 @@ class MushafTafsirCard extends ConsumerWidget {
       );
     }
 
-    return Container(
-      margin: EdgeInsets.only(bottom: context.insets.sm),
-      decoration: BoxDecoration(
-        color: palette.card,
-        borderRadius: BorderRadius.circular(context.corners.lg),
-      ),
+    return Padding(
+      padding: EdgeInsets.only(top: context.insets.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
             padding: EdgeInsetsDirectional.only(
-              start: context.insets.md,
-              end: 4.w,
+              start: context.insets.lg,
+              end: context.insets.sm,
             ),
             child: Row(
               children: [
                 Expanded(
                   child: Text(
-                    source.name,
-                    style: context.textStyles.labelLarge?.copyWith(
-                      color: palette.brand,
-                      fontWeight: FontWeight.bold,
+                    source.book,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: context.textStyles.labelMedium?.copyWith(
+                      color: palette.inkMuted,
                     ),
                   ),
                 ),
@@ -110,12 +107,7 @@ class MushafTafsirCard extends ConsumerWidget {
             ),
           ),
           Padding(
-            padding: EdgeInsets.fromLTRB(
-              context.insets.md,
-              0,
-              context.insets.md,
-              context.insets.md,
-            ),
+            padding: EdgeInsets.symmetric(horizontal: context.insets.lg),
             child: text.when(
               loading: () => LinearProgressIndicator(
                 minHeight: 2,
@@ -136,7 +128,7 @@ class MushafTafsirCard extends ConsumerWidget {
                       style: context.textStyles.bodyLarge?.copyWith(
                         color: palette.ink,
                         fontSize: size.sp,
-                        height: 1.9,
+                        height: 2.0,
                       ),
                     ),
             ),
