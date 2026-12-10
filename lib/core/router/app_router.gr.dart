@@ -653,53 +653,6 @@ class QiblahRoute extends PageRouteInfo<void> {
 }
 
 /// generated route for
-/// [QuranScreen]
-class QuranRoute extends PageRouteInfo<QuranRouteArgs> {
-  QuranRoute({
-    Key? key,
-    required int currentPage,
-    List<PageRouteInfo>? children,
-  }) : super(
-         QuranRoute.name,
-         args: QuranRouteArgs(key: key, currentPage: currentPage),
-         initialChildren: children,
-       );
-
-  static const String name = 'QuranRoute';
-
-  static PageInfo page = PageInfo(
-    name,
-    builder: (data) {
-      final args = data.argsAs<QuranRouteArgs>();
-      return QuranScreen(key: args.key, currentPage: args.currentPage);
-    },
-  );
-}
-
-class QuranRouteArgs {
-  const QuranRouteArgs({this.key, required this.currentPage});
-
-  final Key? key;
-
-  final int currentPage;
-
-  @override
-  String toString() {
-    return 'QuranRouteArgs{key: $key, currentPage: $currentPage}';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    if (other is! QuranRouteArgs) return false;
-    return key == other.key && currentPage == other.currentPage;
-  }
-
-  @override
-  int get hashCode => key.hashCode ^ currentPage.hashCode;
-}
-
-/// generated route for
 /// [RadioScreen]
 class RadioRoute extends PageRouteInfo<void> {
   const RadioRoute({List<PageRouteInfo>? children})

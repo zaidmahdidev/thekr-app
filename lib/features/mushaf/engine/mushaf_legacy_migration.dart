@@ -5,7 +5,7 @@ import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_collection.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
-import 'package:thekr_app/features/quran/services/quran_reader_adapter.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_legacy_library.dart';
 import 'package:thekr_app/features/sync/models/sync_snapshot.dart';
 
 /// Brings what users kept in the previous Quran reader into this one, so
@@ -43,7 +43,7 @@ class MushafLegacyMigration {
   static Future<void> run() async {
     try {
       await _theme();
-      await _bookmarks(QuranReaderAdapter.bookmarksForSync());
+      await _bookmarks(MushafLegacyLibrary.bookmarksForSync());
     } catch (e, st) {
       debugPrint('MushafLegacyMigration failed: $e\n$st');
     }

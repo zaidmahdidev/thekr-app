@@ -17,8 +17,7 @@ import 'package:thekr_app/features/home/providers/prayer_provider.dart';
 import 'package:thekr_app/features/misbaha/providers/misbaha_provider.dart';
 import 'package:thekr_app/features/prayer_times/providers/prayer_calc_provider.dart';
 import 'package:thekr_app/features/prayer_times/providers/prayer_times_providers.dart';
-import 'package:thekr_app/features/quran/providers/quran_provider.dart';
-import 'package:thekr_app/features/quran/services/quran_reader_adapter.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_legacy_library.dart';
 import 'package:thekr_app/features/radio/providers/radio_providers.dart';
 import 'package:thekr_app/features/settings/providers/athan_voice_provider.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
@@ -124,7 +123,7 @@ class SyncController extends StateNotifier<SyncState> {
       final service = SnapshotService(store, SyncMeta(store));
       final cloud = CloudSyncService();
 
-      final bookmarksBefore = QuranReaderAdapter.bookmarksForSync();
+      final bookmarksBefore = MushafLegacyLibrary.bookmarksForSync();
       final local = service.build(bookmarks: bookmarksBefore);
       final remote = await cloud.download(user.uid).timeout(networkTimeout);
 
@@ -141,7 +140,7 @@ class SyncController extends StateNotifier<SyncState> {
       final result = await service.apply(merged);
       final bookmarkKeysBefore = {for (final b in bookmarksBefore) b.key};
       if (!_sameKeys(bookmarkKeysBefore, merged.bookmarks.keys.toSet())) {
-        QuranReaderAdapter.loadSyncedBookmarks(merged.bookmarks.values);
+        MushafLegacyLibrary.loadSyncedBookmarks(merged.bookmarks.values);
       }
       await MushafLegacyMigration.run();
 
@@ -185,7 +184,6 @@ class SyncController extends StateNotifier<SyncState> {
     _ref.invalidate(umrahChecklistProvider);
     _ref.invalidate(hajjChecklistProvider);
     _ref.invalidate(shareCardStyleProvider);
-    _ref.invalidate(quranProvider);
     // The new Quran reader reads these keys when its providers start.
     _ref.invalidate(mushafCollectionsProvider);
     _ref.invalidate(mushafKhatmaProvider);
