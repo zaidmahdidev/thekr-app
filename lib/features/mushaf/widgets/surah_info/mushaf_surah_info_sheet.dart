@@ -12,6 +12,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_audio_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_reader_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/features/mushaf/widgets/page/mushaf_line_view.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_surah_banner.dart';
 
 /// About a surah (opened from its banner): swipe sideways, or tap a
@@ -111,9 +112,11 @@ class _SurahPage extends ConsumerWidget {
         context.insets.lg + MediaQuery.paddingOf(context).bottom,
       ),
       children: [
+        // The banner at the size it has on a Mushaf page (the page is laid
+        // out 17 font sizes wide and fitted to the screen).
         FittedBox(
           child: SizedBox(
-            width: 360,
+            width: kMushafBaseFontSize * 17,
             child: MushafSurahBanner(surah: surah, palette: palette),
           ),
         ),
@@ -312,8 +315,8 @@ class _Facts extends StatelessWidget {
   }
 }
 
-/// A titled text about the surah; a long one opens folded.
-class _Section extends StatefulWidget {
+/// A titled text about the surah, whole.
+class _Section extends StatelessWidget {
   const _Section({
     required this.palette,
     required this.title,
@@ -327,22 +330,7 @@ class _Section extends StatefulWidget {
   final String source;
 
   @override
-  State<_Section> createState() => _SectionState();
-}
-
-class _SectionState extends State<_Section> {
-  static const _folded = 6;
-  bool _open = false;
-
-  @override
   Widget build(BuildContext context) {
-    final palette = widget.palette;
-    final long = widget.text.length > 360;
-    final style = context.textStyles.bodyLarge?.copyWith(
-      color: palette.ink,
-      height: 1.9,
-    );
-
     return Padding(
       padding: EdgeInsets.only(top: context.insets.lg),
       child: Column(
@@ -360,7 +348,7 @@ class _SectionState extends State<_Section> {
               ),
               SizedBox(width: context.insets.sm),
               Text(
-                widget.title,
+                title,
                 style: context.textStyles.titleSmall?.copyWith(
                   color: palette.ink,
                   fontWeight: FontWeight.bold,
@@ -369,50 +357,24 @@ class _SectionState extends State<_Section> {
             ],
           ),
           SizedBox(height: context.insets.sm),
-          AnimatedSize(
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOutCubic,
-            alignment: Alignment.topCenter,
-            child: _open || !long
-                ? SelectableText(
-                    widget.text,
-                    textAlign: TextAlign.justify,
-                    textDirection: TextDirection.rtl,
-                    style: style,
-                  )
-                : Text(
-                    widget.text,
-                    maxLines: _folded,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.justify,
-                    textDirection: TextDirection.rtl,
-                    style: style,
-                  ),
+          SelectableText(
+            text,
+            textAlign: TextAlign.justify,
+            textDirection: TextDirection.rtl,
+            style: context.textStyles.bodyLarge?.copyWith(
+              color: palette.ink,
+              height: 1.9,
+            ),
           ),
-          Row(
-            children: [
-              if (widget.source.isNotEmpty)
-                Expanded(
-                  child: Text(
-                    'المصدر: ${widget.source}',
-                    style: context.textStyles.labelSmall?.copyWith(
-                      color: palette.inkMuted,
-                    ),
-                  ),
-                )
-              else
-                const Spacer(),
-              if (long)
-                TextButton(
-                  onPressed: () => setState(() => _open = !_open),
-                  style: TextButton.styleFrom(
-                    visualDensity: VisualDensity.compact,
-                    foregroundColor: palette.brand,
-                  ),
-                  child: Text(_open ? 'عرض أقل' : 'المزيد'),
-                ),
-            ],
-          ),
+          if (source.isNotEmpty) ...[
+            SizedBox(height: context.insets.sm),
+            Text(
+              'المصدر: $source',
+              style: context.textStyles.labelSmall?.copyWith(
+                color: palette.inkMuted,
+              ),
+            ),
+          ],
         ],
       ),
     );
