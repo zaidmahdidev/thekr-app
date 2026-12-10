@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
@@ -77,6 +78,30 @@ class _MushafListViewState extends ConsumerState<MushafListView>
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
+  /// Keeps the verse being recited in view, as the Mushaf pages do: a verse
+  /// already laid out (the next one, almost always) is scrolled to gently;
+  /// only a far one is jumped to.
+  void _follow(int uq) {
+    final ctx = _built[uq];
+    final box = ctx?.findRenderObject();
+    if (box is RenderBox && box.attached) {
+      final top = box.localToGlobal(Offset.zero).dy;
+      final height = MediaQuery.sizeOf(context).height;
+      // Its start is on screen, in the upper part: nothing to do.
+      if (top >= MediaQuery.paddingOf(context).top && top < height * 0.7) {
+        return;
+      }
+      Scrollable.ensureVisible(
+        ctx!,
+        alignment: 0.08,
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeInOutCubic,
+      );
+      return;
+    }
+    _jumpTo(uq);
+  }
+
   bool _isVisible(int uq) {
     final ctx = _built[uq];
     final box = ctx?.findRenderObject();
@@ -148,7 +173,7 @@ class _MushafListViewState extends ConsumerState<MushafListView>
     });
     // Recitation: keep the verse being recited on screen.
     ref.listen<int?>(mushafHighlightProvider.select((h) => h.playing), (_, uq) {
-      if (uq != null && !_isVisible(uq)) _jumpTo(uq);
+      if (uq != null) _follow(uq);
     });
 
     return ColoredBox(
@@ -170,6 +195,11 @@ class _MushafListViewState extends ConsumerState<MushafListView>
           child: CustomScrollView(
             controller: _scroll,
             center: _center,
+            // A screen laid out ahead, so the next verse to recite is
+            // usually there to be scrolled to.
+            scrollCacheExtent: ScrollCacheExtent.pixels(
+              MediaQuery.sizeOf(context).height,
+            ),
             slivers: [
               SliverList(
                 delegate: SliverChildBuilderDelegate(

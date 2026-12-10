@@ -38,8 +38,33 @@ class MushafSheetVerseStrip extends ConsumerStatefulWidget {
 
 class _MushafSheetVerseStripState extends ConsumerState<MushafSheetVerseStrip> {
   final _keys = <int, GlobalKey>{};
+  final _scroll = ScrollController();
 
   GlobalKey _keyOf(int word) => _keys.putIfAbsent(word, GlobalKey.new);
+
+  @override
+  void initState() {
+    super.initState();
+    // A verse longer than the strip glides on to its end once, so it can be
+    // read whole without swiping; a touch stops it at once.
+    Future.delayed(const Duration(milliseconds: 800), () {
+      if (!mounted || !_scroll.hasClients) return;
+      final end = _scroll.position.maxScrollExtent;
+      if (end < 24) return;
+      final ms = (end * 14).clamp(1500, 9000).round();
+      _scroll.animateTo(
+        end,
+        duration: Duration(milliseconds: ms),
+        curve: Curves.easeInOut,
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   void didUpdateWidget(MushafSheetVerseStrip old) {
@@ -89,6 +114,7 @@ class _MushafSheetVerseStripState extends ConsumerState<MushafSheetVerseStrip> {
         ).createShader(rect),
         blendMode: BlendMode.dstIn,
         child: ListView(
+          controller: _scroll,
           scrollDirection: Axis.horizontal,
           padding: EdgeInsets.symmetric(horizontal: context.insets.lg),
           children: [
