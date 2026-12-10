@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
-import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
+import 'package:thekr_app/features/mushaf/widgets/index/mushaf_ayah_picker_row.dart';
 
-/// Picks a verse number in [surah] from a grid of its numbers, opened on
-/// [selected]. Numbers outside [min]..[max] are shown faded and cannot be
-/// chosen (the end of a range cannot come before its start). Returns the
-/// number.
+/// Picks a verse of [surah] from its verses, one line each (number, opening
+/// words, page) like the index, opened on [selected]. Verses outside
+/// [min]..[max] are faded and cannot be chosen (the end of a range cannot
+/// come before its start). Returns the verse number.
 Future<int?> showMushafAyahNumberSheet(
   BuildContext context, {
   required String title,
@@ -46,62 +45,47 @@ class _AyahNumberSheet extends ConsumerWidget {
   final int min;
   final int? max;
 
-  static const _columns = 6;
+  /// Up to this many verses the sheet is as tall as its list.
+  static const _short = 8;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final palette = ref.watch(mushafPaletteProvider);
     final info = MushafEngine.surah(surah);
-    final count = info?.ayahCount ?? 0;
-    final top = max ?? count;
-    final cell = 46.h;
-    final gap = 6.w;
-    // Opens with the chosen number in view.
-    final row = (selected - 1) ~/ _columns;
+    final ayahs = MushafEngine.ayahsOfSurah(surah);
+    final top = max ?? ayahs.length;
+    final extent = MushafAyahPickerRow.extent;
+    final short = ayahs.length <= _short;
 
     return MushafSheet(
       title: title,
       subtitle: info == null ? null : 'سورة ${info.plainName}',
-      fill: count > 60,
-      // A short surah: the grid sits in the sheet; a long one scrolls.
-      child: GridView.builder(
-        shrinkWrap: count <= 60,
-        physics: count <= 60 ? const NeverScrollableScrollPhysics() : null,
+      fill: !short,
+      child: ListView.builder(
+        shrinkWrap: short,
+        physics: short ? const NeverScrollableScrollPhysics() : null,
+        padding: EdgeInsets.symmetric(horizontal: context.insets.sm),
+        // Opens with the chosen verse in view.
         controller: ScrollController(
-          initialScrollOffset: ((row - 2) * (cell + gap)).clamp(
+          initialScrollOffset: ((selected - 3) * extent).clamp(
             0,
             double.infinity,
           ),
         ),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: _columns,
-          mainAxisExtent: cell,
-          mainAxisSpacing: gap,
-          crossAxisSpacing: gap,
-        ),
-        itemCount: count,
+        itemExtent: extent,
+        itemCount: ayahs.length,
         itemBuilder: (context, i) {
-          final n = i + 1;
-          final enabled = n >= min && n <= top;
-          final chosen = n == selected;
-          return Material(
-            color: chosen ? palette.brand : palette.card,
-            borderRadius: BorderRadius.circular(context.corners.md),
-            child: InkWell(
-              borderRadius: BorderRadius.circular(context.corners.md),
-              onTap: enabled ? () => Navigator.of(context).pop(n) : null,
-              child: Center(
-                child: Text(
-                  AppDigits.of(n),
-                  style: context.textStyles.titleSmall?.copyWith(
-                    color: chosen
-                        ? palette.onBrand
-                        : enabled
-                        ? palette.ink
-                        : palette.inkMuted.withValues(alpha: 0.35),
-                    fontWeight: chosen ? FontWeight.bold : FontWeight.w500,
-                  ),
-                ),
+          final ayah = ayahs[i];
+          final enabled = ayah.number >= min && ayah.number <= top;
+          return Opacity(
+            opacity: enabled ? 1 : 0.35,
+            child: IgnorePointer(
+              ignoring: !enabled,
+              child: MushafAyahPickerRow(
+                ayah: ayah,
+                palette: palette,
+                selected: ayah.number == selected,
+                onTap: () => Navigator.of(context).pop(ayah.number),
               ),
             ),
           );
