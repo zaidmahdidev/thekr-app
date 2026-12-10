@@ -111,7 +111,6 @@ class _ReciterSheetState extends ConsumerState<_ReciterSheet> {
       fill: true,
       padded: false,
       title: 'القارئ',
-      subtitle: 'النجمة تضعه في المفضّلين أول القائمة',
       child: ListView(
         padding: EdgeInsets.fromLTRB(
           context.insets.md,
