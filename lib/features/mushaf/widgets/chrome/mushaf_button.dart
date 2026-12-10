@@ -44,7 +44,7 @@ class MushafButton extends ConsumerWidget {
       onTap: onPressed,
       icon: icon,
       isLoading: busy,
-      size: AppButtonSize.large,
+      size: AppButtonSize.medium,
       isFullWidth: expand,
       variant: primary ? AppButtonVariant.primary : AppButtonVariant.outline,
       customColor: palette.brand,
