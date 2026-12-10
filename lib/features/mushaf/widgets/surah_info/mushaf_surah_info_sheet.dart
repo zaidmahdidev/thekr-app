@@ -362,8 +362,10 @@ class _Section extends StatelessWidget {
             text,
             textAlign: TextAlign.justify,
             textDirection: TextDirection.rtl,
+            // Larger than body text: read at leisure, by every age.
             style: context.textStyles.bodyLarge?.copyWith(
               color: palette.ink,
+              fontSize: 17.sp,
               height: 1.9,
             ),
           ),
