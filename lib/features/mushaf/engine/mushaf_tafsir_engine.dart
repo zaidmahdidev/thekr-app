@@ -125,6 +125,29 @@ class MushafTafsirEngine {
     return book[_key(surah, ayah)];
   }
 
+  /// The verses [source] explains together with this one, in this surah.
+  /// A book often writes one commentary for a passage, and the files repeat
+  /// it under each verse of the passage (ar-Rum 2–3 in as-Sa'di).
+  static Future<({int from, int to})> spanOf(
+    MushafTafsirSource source, {
+    required int surah,
+    required int ayah,
+  }) async {
+    final one = (from: ayah, to: ayah);
+    if (!source.isDownloaded) return one;
+    final book = await _book(source);
+    final text = book[_key(surah, ayah)];
+    if (text == null) return one;
+    var from = ayah, to = ayah;
+    while (book[_key(surah, from - 1)] == text) {
+      from--;
+    }
+    while (book[_key(surah, to + 1)] == text) {
+      to++;
+    }
+    return (from: from, to: to);
+  }
+
   static Future<Map<int, String>> _book(MushafTafsirSource source) {
     return _books.putIfAbsent(source.id, () async {
       try {

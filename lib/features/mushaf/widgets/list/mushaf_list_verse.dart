@@ -17,6 +17,7 @@ import 'package:thekr_app/features/mushaf/widgets/page/mushaf_surah_banner.dart'
 import 'package:thekr_app/features/mushaf/widgets/surah_info/mushaf_surah_info_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/list/mushaf_list_tafsir_picker.dart';
 import 'package:thekr_app/features/mushaf/widgets/verse/mushaf_verse_text.dart';
+import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_span_chip.dart';
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_text.dart';
 
 /// One verse in list mode: the surah banner above the first verse of a
@@ -74,6 +75,17 @@ class _MushafListVerseState extends ConsumerState<MushafListVerse> {
       mushafNotesProvider.select((n) => n.containsKey(uq)),
     );
     final book = ref.watch(mushafListTafsirProvider);
+    final span = book == null
+        ? null
+        : ref
+              .watch(
+                mushafTafsirSpanProvider((
+                  source: book,
+                  surah: ayah.surah,
+                  ayah: ayah.number,
+                )),
+              )
+              .value;
 
     final background = switch (highlight) {
       1 => palette.recitation,
@@ -145,10 +157,13 @@ class _MushafListVerseState extends ConsumerState<MushafListVerse> {
                   alignment: WrapAlignment.start,
                   height: kMushafLineHeight,
                 ),
-                if (book != null)
+                // A commentary the book wrote for several verses together
+                // comes once, after the last of them.
+                if (book != null && (span == null || span.to == ayah.number))
                   _Tafsir(
                     palette: palette,
                     bookName: book.name,
+                    span: mushafTafsirSpanLabel(span),
                     text: ref.watch(
                       mushafTafsirTextProvider((
                         source: book,
@@ -213,6 +228,7 @@ class _Tafsir extends StatelessWidget {
   const _Tafsir({
     required this.palette,
     required this.bookName,
+    required this.span,
     required this.text,
     required this.size,
     required this.expanded,
@@ -224,6 +240,9 @@ class _Tafsir extends StatelessWidget {
   final String bookName;
   final AsyncValue<String?> text;
   final double size;
+
+  /// «تفسير الآيات ٢–٣ معًا» for a commentary shared by several verses.
+  final String? span;
   final bool expanded;
   final VoidCallback onToggle;
   final VoidCallback onChooseBook;
@@ -293,6 +312,17 @@ class _Tafsir extends StatelessWidget {
                         ),
                       ),
                     ),
+                    if (span != null)
+                      Padding(
+                        padding: EdgeInsets.symmetric(vertical: 4.h),
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: MushafTafsirSpanChip(
+                            palette: palette,
+                            label: span!,
+                          ),
+                        ),
+                      ),
                     SizedBox(height: 2.h),
                     GestureDetector(
                       onTap: long ? onToggle : null,

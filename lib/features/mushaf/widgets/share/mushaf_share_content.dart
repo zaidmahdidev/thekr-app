@@ -44,6 +44,8 @@ class MushafShareContent {
     required List<MushafTafsirSource> books,
   }) async {
     final verses = <MushafShareVerse>[];
+    // Each book's text for the verse before.
+    final lastText = <String, String?>{};
     for (var uq = fromUq; uq <= toUq && verses.length < maxVerses; uq++) {
       final ayah = MushafEngine.ayah(uq);
       if (ayah == null) continue;
@@ -54,7 +56,11 @@ class MushafShareContent {
           surah: ayah.surah,
           ayah: ayah.number,
         );
-        if (text != null) tafsirs.add(MushafShareTafsir(book.name, text));
+        // A commentary shared with the verse before is shared once.
+        if (text != null && text != lastText[book.id]) {
+          tafsirs.add(MushafShareTafsir(book.name, text));
+        }
+        lastText[book.id] = text;
       }
       verses.add(MushafShareVerse(ayah, tafsirs));
     }

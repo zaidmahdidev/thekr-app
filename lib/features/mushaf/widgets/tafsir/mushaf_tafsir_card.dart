@@ -15,6 +15,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_tafsir_quotes.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tafsir_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_span_chip.dart';
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_text.dart';
 
 /// One book's tafsir of a verse: a header (book, copy, share) over the
@@ -45,6 +46,17 @@ class MushafTafsirCard extends ConsumerWidget {
         surah: ayah.surah,
         ayah: ayah.number,
       )),
+    );
+    final span = mushafTafsirSpanLabel(
+      ref
+          .watch(
+            mushafTafsirSpanProvider((
+              source: source,
+              surah: ayah.surah,
+              ayah: ayah.number,
+            )),
+          )
+          .value,
     );
     final raw = text.value;
     final value = raw == null ? null : MushafTafsirQuotes.plain(raw);
@@ -121,15 +133,28 @@ class MushafTafsirCard extends ConsumerWidget {
                       palette: palette,
                       text: 'لا يوجد تفسير لهذه الآية في هذا الكتاب',
                     )
-                  : MushafTafsirText(
-                      text: v,
-                      palette: palette,
-                      selectable: true,
-                      style: context.textStyles.bodyLarge?.copyWith(
-                        color: palette.ink,
-                        fontSize: size.sp,
-                        height: 2.0,
-                      ),
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (span != null)
+                          Padding(
+                            padding: EdgeInsets.only(bottom: context.insets.sm),
+                            child: MushafTafsirSpanChip(
+                              palette: palette,
+                              label: span,
+                            ),
+                          ),
+                        MushafTafsirText(
+                          text: v,
+                          palette: palette,
+                          selectable: true,
+                          style: context.textStyles.bodyLarge?.copyWith(
+                            color: palette.ink,
+                            fontSize: size.sp,
+                            height: 2.0,
+                          ),
+                        ),
+                      ],
                     ),
             ),
           ),

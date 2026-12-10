@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_tafsir_engine.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_provider_cache.dart';
@@ -82,6 +83,24 @@ final mushafTafsirTextProvider = FutureProvider.autoDispose
         ayah: key.ayah,
       );
     });
+
+/// The verses a book explains together with this one (one commentary for a
+/// passage): `from == to` for a verse explained alone.
+final mushafTafsirSpanProvider = FutureProvider.autoDispose
+    .family<({int from, int to}), MushafTafsirKey>((ref, key) {
+      ref.cacheFor(const Duration(minutes: 5));
+      return MushafTafsirEngine.spanOf(
+        key.source,
+        surah: key.surah,
+        ayah: key.ayah,
+      );
+    });
+
+/// The label for a commentary shared by [span]: «تفسير الآيات ٢–٣ معًا».
+String? mushafTafsirSpanLabel(({int from, int to})? span) {
+  if (span == null || span.from == span.to) return null;
+  return 'تفسير الآيات ${AppDigits.of(span.from)}–${AppDigits.of(span.to)} معًا';
+}
 
 /// Download progress (0..1) of the books being downloaded, by id.
 final mushafTafsirDownloadsProvider = StateProvider<Map<String, double>>(
