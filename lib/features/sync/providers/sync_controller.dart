@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_collections_provider.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_reciter_favorites_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tafsir_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_view_provider.dart';
@@ -191,6 +192,7 @@ class SyncController extends StateNotifier<SyncState> {
     _ref.invalidate(mushafNotesProvider);
     _ref.invalidate(mushafSettingsProvider);
     _ref.invalidate(mushafShelfProvider);
+    _ref.invalidate(mushafReciterFavoritesProvider);
     _ref.invalidate(mushafTafsirFontsProvider);
     _ref.invalidate(mushafDisplayModeProvider);
     _ref.invalidate(prayerCalcProvider);

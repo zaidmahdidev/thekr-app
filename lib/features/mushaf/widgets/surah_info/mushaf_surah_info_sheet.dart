@@ -8,12 +8,15 @@ import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_audio_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_reader_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/features/mushaf/widgets/page/mushaf_line_view.dart';
+import 'package:thekr_app/features/mushaf/widgets/page/mushaf_surah_banner.dart';
 
-/// About a surah (opened from its banner): swipe sideways for the surahs
-/// before and after it.
+/// About a surah (opened from its banner): swipe sideways, or tap a
+/// neighbour's name, for the surahs before and after it.
 Future<void> showMushafSurahInfo(BuildContext context, int surah) {
   return showMushafModal<void>(
     context,
@@ -41,6 +44,12 @@ class _SurahInfoSheetState extends ConsumerState<_SurahInfoSheet> {
     super.dispose();
   }
 
+  void _turn(int surah) => _controller.animateToPage(
+    surah - 1,
+    duration: const Duration(milliseconds: 280),
+    curve: Curves.easeOutCubic,
+  );
+
   @override
   Widget build(BuildContext context) {
     final palette = ref.watch(mushafPaletteProvider);
@@ -49,27 +58,26 @@ class _SurahInfoSheetState extends ConsumerState<_SurahInfoSheet> {
       fill: true,
       padded: false,
       title: 'معلومات السورة',
-      child: Column(
-        children: [
-          Expanded(
-            child: PageView.builder(
-              controller: _controller,
-              itemCount: MushafEngine.surahCount,
-              itemBuilder: (context, i) =>
-                  _SurahPage(surah: i + 1, palette: palette),
-            ),
-          ),
-        ],
+      child: PageView.builder(
+        controller: _controller,
+        itemCount: MushafEngine.surahCount,
+        itemBuilder: (context, i) =>
+            _SurahPage(surah: i + 1, palette: palette, onTurn: _turn),
       ),
     );
   }
 }
 
 class _SurahPage extends ConsumerWidget {
-  const _SurahPage({required this.surah, required this.palette});
+  const _SurahPage({
+    required this.surah,
+    required this.palette,
+    required this.onTurn,
+  });
 
   final int surah;
   final MushafPalette palette;
+  final ValueChanged<int> onTurn;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -77,69 +85,123 @@ class _SurahPage extends ConsumerWidget {
     final info = MushafEngine.surahInfo(surah);
     if (s == null) return const SizedBox.shrink();
     final juz = MushafEngine.juzOfPage(s.startPage);
+    final first = MushafEngine.ayahOf(surah, 1);
+    final last = MushafEngine.ayahOf(surah, s.ayahCount);
+
+    // This surah being recited now: the button pauses and resumes it.
+    final audio = ref.watch(mushafAudioProvider);
+    final plan = audio.plan;
+    final hearing =
+        audio.active &&
+        plan != null &&
+        first != null &&
+        last != null &&
+        plan.fromUq >= first.uq &&
+        plan.toUq <= last.uq;
+
+    final previous = surah > 1 ? MushafEngine.surah(surah - 1) : null;
+    final next = surah < MushafEngine.surahCount
+        ? MushafEngine.surah(surah + 1)
+        : null;
 
     return ListView(
       padding: EdgeInsets.fromLTRB(
         context.insets.md,
-        context.insets.md,
+        context.insets.sm,
         context.insets.md,
         context.insets.lg + MediaQuery.paddingOf(context).bottom,
       ),
       children: [
+        // The banner a little larger than on a Mushaf page (laid out 13
+        // font sizes wide instead of the page's 17), so it is taller and its
+        // name bigger at the same width.
+        FittedBox(
+          child: SizedBox(
+            width: kMushafBaseFontSize * 13,
+            child: MushafSurahBanner(surah: surah, palette: palette),
+          ),
+        ),
+        // The neighbours, to step through the surahs.
         Row(
           children: [
-            // AppIcon mirrors these arrows in RTL ("left" is drawn pointing
-            // right): each arrow points outward, toward the surah it leads to.
-            _Arrow(
-              palette: palette,
-              icon: HugeIcons.strokeRoundedArrowLeft01,
-              visible: surah > 1,
-            ),
             Expanded(
-              child: Text(
-                '$surah',
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: MushafAssets.surahNameFont,
-                  package: MushafAssets.package,
-                  fontSize: 46.sp,
-                  height: 1.4,
-                  color: palette.brand,
-                ),
+              child: _Neighbour(
+                palette: palette,
+                name: previous?.plainName,
+                // AppIcon mirrors these arrows in RTL: each points outward,
+                // toward the surah it leads to.
+                icon: HugeIcons.strokeRoundedArrowLeft01,
+                onTap: () => onTurn(surah - 1),
               ),
             ),
-            _Arrow(
-              palette: palette,
-              icon: HugeIcons.strokeRoundedArrowRight01,
-              visible: surah < MushafEngine.surahCount,
+            Expanded(
+              child: Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: _Neighbour(
+                  palette: palette,
+                  name: next?.plainName,
+                  icon: HugeIcons.strokeRoundedArrowRight01,
+                  iconFirst: false,
+                  onTap: () => onTurn(surah + 1),
+                ),
+              ),
             ),
           ],
         ),
         SizedBox(height: context.insets.sm),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: context.insets.sm,
-          runSpacing: 6.h,
-          children: [
-            _Fact(palette: palette, text: 'السورة ${AppDigits.of(s.number)}'),
-            _Fact(palette: palette, text: s.isMeccan ? 'مكية' : 'مدنية'),
-            _Fact(palette: palette, text: '${AppDigits.of(s.ayahCount)} آية'),
-            _Fact(
-              palette: palette,
-              text: 'الصفحة ${AppDigits.of(s.startPage)}',
-            ),
-            _Fact(palette: palette, text: 'الجزء ${AppDigits.of(juz)}'),
+        _Facts(
+          palette: palette,
+          facts: [
+            ('نزولها', s.isMeccan ? 'مكية' : 'مدنية'),
+            ('آياتها', AppDigits.of(s.ayahCount)),
+            ('ترتيبها', AppDigits.of(s.number)),
+            ('الجزء', AppDigits.of(juz)),
+            ('الصفحة', AppDigits.of(s.startPage)),
           ],
         ),
         SizedBox(height: context.insets.md),
-        MushafButton(
-          label: 'اذهب إلى سورة ${s.plainName}',
-          onPressed: () {
-            Navigator.of(context).pop();
-            final first = MushafEngine.ayahOf(surah, 1);
-            if (first != null) mushafGoToAyah(ref, first.uq);
-          },
-          icon: HugeIcons.strokeRoundedBookOpen01,
+        Row(
+          children: [
+            Expanded(
+              child: MushafButton(
+                label: 'اقرأ',
+                icon: HugeIcons.strokeRoundedBookOpen01,
+                onPressed: first == null
+                    ? null
+                    : () {
+                        Navigator.of(context).pop();
+                        mushafGoToAyah(ref, first.uq);
+                      },
+              ),
+            ),
+            SizedBox(width: context.insets.sm),
+            Expanded(
+              child: MushafButton(
+                kind: MushafButtonKind.secondary,
+                label: hearing
+                    ? (audio.playing ? 'إيقاف مؤقت' : 'متابعة')
+                    : 'استمع',
+                icon: hearing && audio.playing
+                    ? HugeIcons.strokeRoundedPause
+                    : HugeIcons.strokeRoundedHeadphones,
+                onPressed: first == null || last == null
+                    ? null
+                    : () {
+                        final notifier = ref.read(mushafAudioProvider.notifier);
+                        if (hearing) {
+                          notifier.togglePause();
+                          return;
+                        }
+                        notifier.play(
+                          MushafPlayPlan(fromUq: first.uq, toUq: last.uq),
+                        );
+                        // Reading along: the surah's first page.
+                        Navigator.of(context).pop();
+                        mushafGoToAyah(ref, first.uq);
+                      },
+              ),
+            ),
+          ],
         ),
         if (info != null && info.names.isNotEmpty)
           _Section(
@@ -160,52 +222,101 @@ class _SurahPage extends ConsumerWidget {
   }
 }
 
-class _Arrow extends StatelessWidget {
-  const _Arrow({
+/// The surah before or after, by name: a tap turns to it.
+class _Neighbour extends StatelessWidget {
+  const _Neighbour({
     required this.palette,
+    required this.name,
     required this.icon,
-    required this.visible,
+    required this.onTap,
+    this.iconFirst = true,
   });
 
   final MushafPalette palette;
+  final String? name;
   final AppIconData icon;
-  final bool visible;
+  final VoidCallback onTap;
+  final bool iconFirst;
 
   @override
   Widget build(BuildContext context) {
-    // A hint that the sheet swipes to the neighbouring surahs.
-    return Opacity(
-      opacity: visible ? 0.5 : 0,
-      child: AppIcon(icon, size: 20.sp, color: palette.inkMuted),
+    if (name == null) return const SizedBox.shrink();
+    final arrow = AppIcon(icon, size: 16.sp, color: palette.inkMuted);
+    final label = Text(
+      name!,
+      style: context.textStyles.labelMedium?.copyWith(color: palette.inkMuted),
     );
-  }
-}
-
-class _Fact extends StatelessWidget {
-  const _Fact({required this.palette, required this.text});
-
-  final MushafPalette palette;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 5.h),
-      decoration: BoxDecoration(
-        color: palette.brand.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(context.corners.xl),
-      ),
-      child: Text(
-        text,
-        style: context.textStyles.labelLarge?.copyWith(
-          color: palette.brand,
-          fontWeight: FontWeight.w600,
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(context.corners.md),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 4.w, vertical: 6.h),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: iconFirst
+              ? [arrow, SizedBox(width: 2.w), label]
+              : [label, SizedBox(width: 2.w), arrow],
         ),
       ),
     );
   }
 }
 
+/// The surah's facts in one row: a small label over each value.
+class _Facts extends StatelessWidget {
+  const _Facts({required this.palette, required this.facts});
+
+  final MushafPalette palette;
+  final List<(String, String)> facts;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(vertical: 10.h),
+      decoration: BoxDecoration(
+        color: palette.card,
+        borderRadius: BorderRadius.circular(context.corners.lg),
+      ),
+      child: IntrinsicHeight(
+        child: Row(
+          children: [
+            for (var i = 0; i < facts.length; i++) ...[
+              if (i > 0)
+                VerticalDivider(
+                  width: 1,
+                  indent: 4.h,
+                  endIndent: 4.h,
+                  color: palette.frame.withValues(alpha: 0.18),
+                ),
+              Expanded(
+                child: Column(
+                  children: [
+                    Text(
+                      facts[i].$1,
+                      style: context.textStyles.labelSmall?.copyWith(
+                        color: palette.inkMuted,
+                      ),
+                    ),
+                    SizedBox(height: 2.h),
+                    Text(
+                      facts[i].$2,
+                      style: context.textStyles.titleSmall?.copyWith(
+                        color: palette.ink,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A titled text about the surah, whole.
 class _Section extends StatelessWidget {
   const _Section({
     required this.palette,
@@ -221,30 +332,40 @@ class _Section extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(top: context.insets.md),
-      padding: EdgeInsets.all(context.insets.md),
-      decoration: BoxDecoration(
-        color: palette.card,
-        borderRadius: BorderRadius.circular(context.corners.lg),
-      ),
+    return Padding(
+      padding: EdgeInsets.only(top: context.insets.lg),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
-            title,
-            style: context.textStyles.titleSmall?.copyWith(
-              color: palette.brand,
-              fontWeight: FontWeight.bold,
-            ),
+          Row(
+            children: [
+              Container(
+                width: 3.w,
+                height: 16.h,
+                decoration: BoxDecoration(
+                  color: palette.accent,
+                  borderRadius: BorderRadius.circular(context.corners.sm),
+                ),
+              ),
+              SizedBox(width: context.insets.sm),
+              Text(
+                title,
+                style: context.textStyles.titleSmall?.copyWith(
+                  color: palette.ink,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
           ),
           SizedBox(height: context.insets.sm),
           SelectableText(
             text,
             textAlign: TextAlign.justify,
             textDirection: TextDirection.rtl,
+            // Larger than body text: read at leisure, by every age.
             style: context.textStyles.bodyLarge?.copyWith(
               color: palette.ink,
+              fontSize: 17.sp,
               height: 1.9,
             ),
           ),

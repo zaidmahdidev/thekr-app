@@ -13,7 +13,7 @@ import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_reciter.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_audio_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
-import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_ayah_picker.dart';
+import 'package:thekr_app/features/mushaf/widgets/range/mushaf_range_picker.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_stepper.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_switch.dart';
@@ -69,32 +69,6 @@ class _MushafAudioPanelState extends ConsumerState<MushafAudioPanel> {
     return MushafEngine.ayahOf(surah.number, surah.ayahCount)?.uq ?? uq;
   }
 
-  String _label(int uq) {
-    final ayah = MushafEngine.ayah(uq);
-    if (ayah == null) return '';
-    final surah = MushafEngine.surah(ayah.surah);
-    return '${surah?.plainName ?? ''} ${AppDigits.of(ayah.number)}';
-  }
-
-  Future<void> _pick({required bool from}) async {
-    final picked = await showMushafAyahPicker(
-      context,
-      initialUq: from ? _from : _to,
-      title: from ? 'من آية' : 'إلى آية',
-      surahPicksEnd: !from,
-    );
-    if (picked == null) return;
-    setState(() {
-      if (from) {
-        _from = picked;
-        if (_to < _from) _to = _endOfSurah(_from);
-      } else {
-        _to = picked;
-        if (_to < _from) _from = _to;
-      }
-    });
-  }
-
   void _play() {
     ref
         .read(mushafAudioProvider.notifier)
@@ -113,7 +87,6 @@ class _MushafAudioPanelState extends ConsumerState<MushafAudioPanel> {
   Widget build(BuildContext context) {
     final palette = ref.watch(mushafPaletteProvider);
     final audio = ref.watch(mushafAudioProvider);
-    final count = _to - _from + 1;
 
     return MushafSheet(
       title: 'الاستماع',
@@ -126,38 +99,15 @@ class _MushafAudioPanelState extends ConsumerState<MushafAudioPanel> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: _Field(
-                  palette: palette,
-                  title: 'من',
-                  value: _label(_from),
-                  onTap: () => _pick(from: true),
-                ),
-              ),
-              SizedBox(width: context.insets.sm),
-              Expanded(
-                child: _Field(
-                  palette: palette,
-                  title: 'إلى',
-                  value: _label(_to),
-                  onTap: () => _pick(from: false),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 6.h),
-          Text(
-            count == 1
-                ? 'آية واحدة'
-                : count == 2
-                ? 'آيتان'
-                : '${AppDigits.of(count)} ${count <= 10 ? 'آيات' : 'آية'}',
-            textAlign: TextAlign.center,
-            style: context.textStyles.labelSmall?.copyWith(
-              color: palette.inkMuted,
-            ),
+          MushafRangePicker(
+            palette: palette,
+            fromUq: _from,
+            toUq: _to,
+            anchorUq: widget.startUq,
+            onChanged: (from, to) => setState(() {
+              _from = from;
+              _to = to;
+            }),
           ),
           SizedBox(height: context.insets.md),
           MushafStepper(
@@ -242,69 +192,6 @@ class _MushafAudioPanelState extends ConsumerState<MushafAudioPanel> {
           SizedBox(height: context.insets.sm),
           MushafDownloadsTile(palette: palette),
         ],
-      ),
-    );
-  }
-}
-
-class _Field extends StatelessWidget {
-  const _Field({
-    required this.palette,
-    required this.title,
-    required this.value,
-    required this.onTap,
-  });
-
-  final MushafPalette palette;
-  final String title;
-  final String value;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: palette.card,
-      borderRadius: BorderRadius.circular(context.corners.lg),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(context.corners.lg),
-        onTap: onTap,
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: context.insets.md,
-            vertical: 10.h,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: context.textStyles.labelSmall?.copyWith(
-                  color: palette.inkMuted,
-                ),
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      value,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.textStyles.titleSmall?.copyWith(
-                        color: palette.ink,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  AppIcon(
-                    HugeIcons.strokeRoundedArrowDown01,
-                    size: 18.sp,
-                    color: palette.inkMuted,
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
       ),
     );
   }

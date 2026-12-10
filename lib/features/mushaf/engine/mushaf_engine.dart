@@ -20,6 +20,9 @@ class MushafEngine {
   static const int surahCount = 114;
   static const int juzCount = 30;
 
+  /// Verses in the Quran.
+  static const int ayahCount = 6236;
+
   static QuranCtrl get _ctrl => QuranCtrl.instance;
 
   static Future<void>? _ready;

@@ -16,13 +16,12 @@ import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/core/utils/constants/app_icons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/core/widgets/toast_utils.dart';
-import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_tafsir_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tafsir_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_word_provider.dart';
-import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_ayah_picker.dart';
+import 'package:thekr_app/features/mushaf/widgets/range/mushaf_range_picker.dart';
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_card.dart';
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_content.dart';
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_preview.dart';
@@ -101,27 +100,9 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
     });
   }
 
-  String _label(int uq) {
-    final a = MushafEngine.ayah(uq);
-    if (a == null) return '';
-    return '${MushafEngine.surah(a.surah)?.plainName ?? ''} '
-        '${AppDigits.of(a.number)}';
-  }
-
-  Future<void> _pick({required bool from}) async {
-    final picked = await showMushafAyahPicker(
-      context,
-      initialUq: from ? _from : _to,
-      title: from ? 'من آية' : 'إلى آية',
-    );
-    if (picked == null) return;
-    if (from) {
-      _from = picked;
-      if (_to < _from) _to = _from;
-    } else {
-      _to = picked;
-      if (_to < _from) _from = _to;
-    }
+  void _setRange(int from, int to) {
+    _from = from;
+    _to = to;
     if (_to - _from + 1 > MushafShareContent.maxVerses) {
       _to = _from + MushafShareContent.maxVerses - 1;
       showToast(
@@ -234,13 +215,6 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
     }
   }
 
-  String get _countLabel {
-    final n = _to - _from + 1;
-    if (n == 1) return 'آية واحدة';
-    if (n == 2) return 'آيتان';
-    return '${AppDigits.of(n)} ${n <= 10 ? 'آيات' : 'آية'}';
-  }
-
   String get _shareLabel {
     if (!_asImage) return 'مشاركة كنص';
     final content = _content;
@@ -321,27 +295,12 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
                 _Group(
                   palette: palette,
                   title: 'الآيات',
-                  trailing: _countLabel,
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: _RangeField(
-                          palette: palette,
-                          title: 'من',
-                          value: _label(_from),
-                          onTap: () => _pick(from: true),
-                        ),
-                      ),
-                      SizedBox(width: context.insets.sm),
-                      Expanded(
-                        child: _RangeField(
-                          palette: palette,
-                          title: 'إلى',
-                          value: _label(_to),
-                          onTap: () => _pick(from: false),
-                        ),
-                      ),
-                    ],
+                  child: MushafRangePicker(
+                    palette: palette,
+                    fromUq: _from,
+                    toUq: _to,
+                    anchorUq: widget.fromUq,
+                    onChanged: _setRange,
                   ),
                 ),
                 SizedBox(height: context.insets.sm),
@@ -592,70 +551,6 @@ class _ModeSwitch extends StatelessWidget {
   }
 }
 
-class _RangeField extends StatelessWidget {
-  const _RangeField({
-    required this.palette,
-    required this.title,
-    required this.value,
-    required this.onTap,
-  });
-
-  final MushafPalette palette;
-  final String title;
-  final String value;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: palette.card,
-      borderRadius: BorderRadius.circular(context.corners.lg),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(context.corners.lg),
-        onTap: onTap,
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: context.insets.md,
-            vertical: 10.h,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: context.textStyles.labelSmall?.copyWith(
-                  color: palette.inkMuted,
-                ),
-              ),
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      value,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: context.textStyles.titleSmall?.copyWith(
-                        color: palette.ink,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  AppIcon(
-                    HugeIcons.strokeRoundedArrowDown01,
-                    size: 16.sp,
-                    color: palette.inkMuted,
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Downloaded tafsirs as chips; a picked chip shows its place in the order.
 class _BookChips extends StatelessWidget {
   const _BookChips({
     required this.palette,

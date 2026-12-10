@@ -285,23 +285,27 @@ class _MushafPageState extends ConsumerState<MushafPage> {
             ],
           );
 
+    // Landscape: the page fills the width, so it is taller than the screen.
+    final Widget landscapeColumn = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        MushafPageHeader(page: widget.page, palette: palette),
+        SizedBox(height: context.insets.sm),
+        body,
+        SizedBox(height: context.insets.sm),
+        MushafPageNumber(page: widget.page, palette: palette),
+        reserve,
+      ],
+    );
+
     final Widget content = flowing
         ? widget.inRun
               ? flowingColumn!
               : SingleChildScrollView(child: flowingColumn)
         : landscape
-        ? SingleChildScrollView(
-            child: Column(
-              children: [
-                MushafPageHeader(page: widget.page, palette: palette),
-                SizedBox(height: context.insets.sm),
-                body,
-                SizedBox(height: context.insets.sm),
-                MushafPageNumber(page: widget.page, palette: palette),
-                reserve,
-              ],
-            ),
-          )
+        ? widget.inRun
+              ? landscapeColumn
+              : SingleChildScrollView(child: landscapeColumn)
         : Column(
             children: [
               MushafPageHeader(page: widget.page, palette: palette),
