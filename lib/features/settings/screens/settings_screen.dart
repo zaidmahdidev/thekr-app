@@ -481,7 +481,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ),
                       SizedBox(height: context.insets.lg),
                       Text(
-                        'إصدار ${AppConstants.appVersion}',
+                        'إصدار ${AppConstants.versionLabel}',
                         style: context.textStyles.labelMedium?.copyWith(
                           color: context.colors.textPrimary.withValues(
                             alpha: 0.5,

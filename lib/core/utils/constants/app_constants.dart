@@ -4,11 +4,20 @@ class AppConstants {
   static const String appName = 'ذكر';
   static String appVersion = '';
 
+  /// The build number (the number after the "+" in pubspec's version).
+  static String buildNumber = '';
+
+  /// "1.4.0 (66)": the version with its build number, or just the version when
+  /// the build number is not known.
+  static String get versionLabel =>
+      buildNumber.isEmpty ? appVersion : '$appVersion ($buildNumber)';
+
   // Initialize app constants (to be called in main)
   static Future<void> init() async {
     try {
       final packageInfo = await PackageInfo.fromPlatform();
       appVersion = packageInfo.version;
+      buildNumber = packageInfo.buildNumber;
     } catch (e) {
       // Keep default if it fails
     }
