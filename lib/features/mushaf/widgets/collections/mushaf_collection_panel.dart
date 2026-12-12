@@ -320,6 +320,8 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
                   ),
                   const Spacer(),
                   MushafButton(
+                    // In a row: as wide as its label.
+                    expand: false,
                     label: 'حذف (${AppDigits.of(_selected.length)})',
                     onPressed: _selected.isEmpty
                         ? null
