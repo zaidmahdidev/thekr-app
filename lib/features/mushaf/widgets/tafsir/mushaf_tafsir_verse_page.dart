@@ -10,9 +10,9 @@ import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_card.dart
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_nav_bar.dart';
 import 'package:thekr_app/features/mushaf/widgets/verse/mushaf_verse_text.dart';
 
-/// One verse in the tafsir reader: the verse as in the Mushaf, the books as tabs that stay pinned while reading (the chosen one
-/// stays chosen from verse to verse), and that book's tafsir set like a
-/// book's page.
+/// One verse in the tafsir reader: the verse as in the Mushaf, the books
+/// as tabs that stay pinned while reading (the chosen one stays chosen from
+/// verse to verse), and that book's tafsir set like a book's page.
 class MushafTafsirVersePage extends ConsumerWidget {
   const MushafTafsirVersePage({
     super.key,

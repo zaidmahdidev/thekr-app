@@ -20,6 +20,7 @@ import 'package:thekr_app/features/mushaf/widgets/page/mushaf_surah_banner.dart'
 import 'package:thekr_app/features/mushaf/widgets/surah_info/mushaf_surah_info_sheet.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_zoom_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_flowing_page.dart';
+import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page_fill.dart';
 
 /// How long a press must last before it selects a verse. A little shorter
 /// than the platform default so selecting feels responsive.
@@ -403,17 +404,23 @@ class _PageBody extends StatelessWidget {
       }
     }
 
-    return RepaintBoundary(
-      child: FittedBox(
-        fit: fit,
-        child: IntrinsicWidth(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: children,
-          ),
-        ),
+    final page = IntrinsicWidth(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        // Given more height than it needs, the page shares it between its
+        // lines (see MushafPageFill).
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: children,
       ),
+    );
+
+    return RepaintBoundary(
+      child: fit == BoxFit.contain
+          // The page fills the screen top to bottom; the two short opening
+          // pages stay centred.
+          ? MushafPageFill(spread: layout.page > 2, child: page)
+          : FittedBox(fit: fit, child: page),
     );
   }
 }
