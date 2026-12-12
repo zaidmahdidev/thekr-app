@@ -16,9 +16,15 @@ import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_new_collect
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_saved_ayah_card.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_swipe_background.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/features/mushaf/screens/mushaf_tafsir_screen.dart';
+import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_ayah_sheet.dart';
+import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_chips.dart';
+import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_note_editor.dart';
 
 /// The open collection in the drawer: its header and actions, the sort
-/// toggle, selection mode, and its verses (swipe to delete, with undo).
+/// toggle, selection mode («تحديد»), and its verses: a tap goes to the
+/// verse, a long press opens its options (as everywhere), a swipe deletes
+/// it (with undo).
 class MushafCollectionPanel extends ConsumerStatefulWidget {
   const MushafCollectionPanel({
     super.key,
@@ -84,6 +90,23 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
       () => _notifier.restore(c.id, removed),
     );
   }
+
+  /// The verse's options, as after a long press in the Mushaf. «التفسير»
+  /// opens the tafsir over the drawer; coming back from it goes to the
+  /// verse the user stopped at.
+  void _options(int uq) => showMushafAyahSheet(
+    context,
+    ayahUqs: [uq],
+    hooks: MushafAyahSheetHooks(
+      collections: (uqs) => MushafCollectionChips(ayahUqs: uqs),
+      onNote: (context, uq) => showMushafNoteEditor(context, uq),
+      onTafsir: (sheetContext, uq) async {
+        Navigator.of(sheetContext).pop();
+        final last = await openMushafTafsir(context, uq);
+        if (mounted && last != null) widget.onJump(last);
+      },
+    ),
+  );
 
   Future<void> _deleteCollection(MushafCollection c) async {
     final n = c.entries.length;
@@ -168,14 +191,7 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
                           widget.onJump(e.ayahUq);
                         }
                       },
-                      onLongPress: single || _selecting
-                          ? null
-                          : () {
-                              setState(() {
-                                _selecting = true;
-                                _selected.add(e.ayahUq);
-                              });
-                            },
+                      onLongPress: _selecting ? null : () => _options(e.ayahUq),
                     );
                     if (_selecting) return card;
                     return Dismissible(
@@ -262,8 +278,8 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
     List<MushafCollectionEntry> entries,
   ) {
     final palette = widget.palette;
-    final label = context.textStyles.labelMedium?.copyWith(
-      fontWeight: FontWeight.w700,
+    final label = context.textStyles.labelSmall?.copyWith(
+      fontWeight: FontWeight.w600,
     );
     return Padding(
       padding: EdgeInsets.fromLTRB(
@@ -329,7 +345,7 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
                     },
                     icon: AppIcon(
                       HugeIcons.strokeRoundedTaskDone01,
-                      size: 18.sp,
+                      size: 15.sp,
                       color: palette.brand,
                     ),
                     label: Text(
@@ -354,7 +370,7 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
       onTap: () => _setSort(byMushaf),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 180),
-        padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 6.h),
+        padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
         decoration: BoxDecoration(
           color: active ? palette.brand : palette.card,
           borderRadius: BorderRadius.circular(context.corners.xl),
@@ -366,15 +382,15 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
               byMushaf
                   ? HugeIcons.strokeRoundedQuran01
                   : HugeIcons.strokeRoundedClock01,
-              size: 14.sp,
+              size: 12.sp,
               color: active ? palette.onBrand : palette.inkMuted,
             ),
             SizedBox(width: 4.w),
             Text(
               text,
-              style: context.textStyles.labelMedium?.copyWith(
+              style: context.textStyles.labelSmall?.copyWith(
                 color: active ? palette.onBrand : palette.ink,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ],
