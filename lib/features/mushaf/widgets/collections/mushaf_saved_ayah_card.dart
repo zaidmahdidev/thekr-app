@@ -8,8 +8,9 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_format.dart';
 
-/// A saved verse in the drawer: number badge, the verse in the Quran font,
-/// its surah and page, and when it was added. In selection mode the badge
+/// A saved verse in the drawer: number badge and the verse in the Quran
+/// font, then a small line across the card with its surah, page and when it
+/// was added. In selection mode the badge
 /// turns into a check.
 class MushafSavedAyahCard extends StatelessWidget {
   const MushafSavedAyahCard({
@@ -45,6 +46,7 @@ class MushafSavedAyahCard extends StatelessWidget {
     final radius = BorderRadius.circular(context.corners.lg);
     final muted = context.textStyles.labelSmall?.copyWith(
       color: palette.inkMuted,
+      fontSize: 10.sp,
     );
 
     return AnimatedContainer(
@@ -65,23 +67,23 @@ class MushafSavedAyahCard extends StatelessWidget {
           onLongPress: onLongPress,
           child: Padding(
             padding: EdgeInsets.all(context.insets.sm + 4.w),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 180),
-                  transitionBuilder: (child, a) =>
-                      ScaleTransition(scale: a, child: child),
-                  child: selecting
-                      ? _check(context)
-                      : _badge(context, ayah?.number),
-                ),
-                SizedBox(width: context.insets.sm + 4.w),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 180),
+                      transitionBuilder: (child, a) =>
+                          ScaleTransition(scale: a, child: child),
+                      child: selecting
+                          ? _check(context)
+                          : _badge(context, ayah?.number),
+                    ),
+                    SizedBox(width: context.insets.sm + 4.w),
+                    Expanded(
+                      child: Text(
                         ayah?.text ?? '…',
                         maxLines: maxLines,
                         overflow: TextOverflow.ellipsis,
@@ -94,56 +96,56 @@ class MushafSavedAyahCard extends StatelessWidget {
                           color: palette.ink,
                         ),
                       ),
-                      SizedBox(height: 6.h),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: ayah == null
-                                ? const SizedBox.shrink()
-                                : Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text:
-                                              MushafCollectionFormat.surahLine(
-                                                ayah,
-                                              ),
-                                          style: TextStyle(
-                                            color: palette.ink,
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text:
-                                              '  ·  ${MushafCollectionFormat.page(ayah.page)}',
-                                        ),
-                                      ],
+                    ),
+                  ],
+                ),
+                SizedBox(height: 6.h),
+                // Where and when, across the card from the badge's edge.
+                Row(
+                  children: [
+                    Expanded(
+                      child: ayah == null
+                          ? const SizedBox.shrink()
+                          : Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: MushafCollectionFormat.surahLine(
+                                      ayah,
                                     ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: muted,
+                                    style: TextStyle(
+                                      color: palette.ink,
+                                      fontWeight: FontWeight.w700,
+                                    ),
                                   ),
-                          ),
-                          if (hasNote) ...[
-                            SizedBox(width: 6.w),
-                            AppIcon(
-                              HugeIcons.strokeRoundedNote01,
-                              size: 14.sp,
-                              color: palette.accent,
-                            ),
-                          ],
-                          if (addedAt != null)
-                            Padding(
-                              padding: EdgeInsetsDirectional.only(start: 6.w),
-                              child: Text(
-                                MushafCollectionFormat.stamp(addedAt!),
-                                style: muted,
+                                  TextSpan(
+                                    text:
+                                        '  ·  ${MushafCollectionFormat.page(ayah.page)}',
+                                  ),
+                                ],
                               ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: muted,
                             ),
-                        ],
+                    ),
+                    if (hasNote) ...[
+                      SizedBox(width: 6.w),
+                      AppIcon(
+                        HugeIcons.strokeRoundedNote01,
+                        size: 13.sp,
+                        color: palette.accent,
                       ),
                     ],
-                  ),
+                    if (addedAt != null)
+                      Padding(
+                        padding: EdgeInsetsDirectional.only(start: 6.w),
+                        child: Text(
+                          MushafCollectionFormat.stamp(addedAt!),
+                          style: muted,
+                        ),
+                      ),
+                  ],
                 ),
               ],
             ),
