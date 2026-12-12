@@ -19,11 +19,15 @@ class MushafTafsirVersePage extends ConsumerWidget {
     required this.ayah,
     required this.palette,
     required this.onOpenLibrary,
+    required this.onVerseOptions,
   });
 
   final MushafAyah ayah;
   final MushafPalette palette;
   final VoidCallback onOpenLibrary;
+
+  /// A long press on the verse: its options sheet.
+  final VoidCallback onVerseOptions;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -43,14 +47,19 @@ class MushafTafsirVersePage extends ConsumerWidget {
             context.insets.md,
           ),
           sliver: SliverToBoxAdapter(
-            // The verse straight on the page, like the tafsir under it.
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: context.insets.sm),
-              child: MushafVerseText(
-                ayah: ayah,
-                palette: palette,
-                fontSize: quranSize.sp * 0.85,
-                height: 2,
+            // The verse straight on the page, like the tafsir under it; a
+            // long press opens its options, as in the Mushaf.
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onLongPress: onVerseOptions,
+              child: Padding(
+                padding: EdgeInsets.symmetric(vertical: context.insets.sm),
+                child: MushafVerseText(
+                  ayah: ayah,
+                  palette: palette,
+                  fontSize: quranSize.sp * 0.85,
+                  height: 2,
+                ),
               ),
             ),
           ),

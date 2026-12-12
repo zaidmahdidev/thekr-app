@@ -13,6 +13,9 @@ import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_library_s
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_nav_bar.dart';
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_top_bar.dart';
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_verse_page.dart';
+import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_ayah_sheet.dart';
+import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_chips.dart';
+import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_note_editor.dart';
 
 /// Opens the tafsir reader on [ayahUq]. Completes with the verse the user
 /// was on when closing, so the Mushaf can follow.
@@ -91,6 +94,17 @@ class _MushafTafsirScreenState extends ConsumerState<MushafTafsirScreen> {
 
   void _close() => Navigator.of(context).pop(_uq);
 
+  /// The verse's options, as after a long press in the Mushaf: marks,
+  /// note, copy, share, listening (no «التفسير»: it is open already).
+  void _options(int uq) => showMushafAyahSheet(
+    context,
+    ayahUqs: [uq],
+    hooks: MushafAyahSheetHooks(
+      collections: (uqs) => MushafCollectionChips(ayahUqs: uqs),
+      onNote: (context, uq) => showMushafNoteEditor(context, uq),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final palette = ref.watch(mushafPaletteProvider);
@@ -126,6 +140,7 @@ class _MushafTafsirScreenState extends ConsumerState<MushafTafsirScreen> {
                           : 'الآية ${AppDigits.of(ayah.number)} · ${mushafJuzName(ayah.juz)} · صفحة ${AppDigits.of(ayah.page)}',
                       onBack: _close,
                       onFonts: () => showMushafTafsirFonts(context),
+                      onOptions: () => _options(_uq),
                     ),
                     Expanded(
                       child: PageView.builder(
@@ -142,6 +157,7 @@ class _MushafTafsirScreenState extends ConsumerState<MushafTafsirScreen> {
                             palette: palette,
                             onOpenLibrary: () =>
                                 showMushafTafsirLibrary(context),
+                            onVerseOptions: () => _options(a.uq),
                           );
                         },
                       ),

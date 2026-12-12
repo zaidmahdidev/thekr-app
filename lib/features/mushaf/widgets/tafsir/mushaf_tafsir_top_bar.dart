@@ -6,7 +6,8 @@ import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 
 /// The tafsir reader's top bar, quiet like the page under it: back, the
-/// surah and where the verse is, and the text size.
+/// surah and where the verse is, the verse's options (the same sheet as a
+/// long press in the Mushaf) and the text size.
 class MushafTafsirTopBar extends StatelessWidget {
   const MushafTafsirTopBar({
     super.key,
@@ -15,6 +16,7 @@ class MushafTafsirTopBar extends StatelessWidget {
     required this.subtitle,
     required this.onBack,
     required this.onFonts,
+    required this.onOptions,
   });
 
   final MushafPalette palette;
@@ -22,6 +24,7 @@ class MushafTafsirTopBar extends StatelessWidget {
   final String subtitle;
   final VoidCallback onBack;
   final VoidCallback onFonts;
+  final VoidCallback onOptions;
 
   @override
   Widget build(BuildContext context) {
@@ -76,6 +79,12 @@ class MushafTafsirTopBar extends StatelessWidget {
                   ),
                 ),
               ),
+              round(
+                HugeIcons.strokeRoundedMoreHorizontal,
+                'خيارات الآية',
+                onOptions,
+              ),
+              SizedBox(width: 4.w),
               round(HugeIcons.strokeRoundedTextFont, 'حجم الخط', onFonts),
             ],
           ),
