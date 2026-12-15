@@ -191,6 +191,16 @@ class PrayerService {
   /// location on can take a while, and the user is waiting with a spinner.
   static const Duration _readingLimit = Duration(seconds: 60);
 
+  /// How the phone is asked for the position. The accuracy must be one that can
+  /// use the GPS: with `low` Android asks only the cell towers and Wi-Fi (Google's
+  /// location server), which needs the internet, so a new user without internet
+  /// waited the whole limit and got nothing. With `high` the GPS answers when the
+  /// network cannot, and when the network can, it answers first.
+  static const LocationSettings readingSettings = LocationSettings(
+    accuracy: LocationAccuracy.high,
+    timeLimit: _readingLimit,
+  );
+
   /// A last known position older than this is not used.
   static const Duration _lastKnownMaxAge = Duration(days: 3);
 
@@ -211,12 +221,8 @@ class PrayerService {
       }
       try {
         // The standard reading (Google Play services when the phone has them).
-        // City level is enough for prayer times, and works indoors.
         final position = await Geolocator.getCurrentPosition(
-          locationSettings: const LocationSettings(
-            accuracy: LocationAccuracy.low,
-            timeLimit: _readingLimit,
-          ),
+          locationSettings: readingSettings,
         );
         _saveLocationToCache(position.latitude, position.longitude);
         return true;
