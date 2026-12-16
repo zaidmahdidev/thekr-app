@@ -113,6 +113,14 @@ class _QiblahCompassState extends State<QiblahCompass> {
 
   get stream => _locationStreamController.stream;
 
+  /// The location check awaits permissions and GPS: the screen may close
+  /// meanwhile, and a closed stream takes no more events.
+  void _emit(LocationStatus status) {
+    if (!_locationStreamController.isClosed) {
+      _locationStreamController.add(status);
+    }
+  }
+
   Future<void> _checkLocationStatus() async {
     try {
       LocationPermission permission = await Geolocator.checkPermission();
@@ -131,15 +139,15 @@ class _QiblahCompassState extends State<QiblahCompass> {
       }
 
       final s = await FlutterQiblah.checkLocationStatus();
-      _locationStreamController.sink.add(s);
+      _emit(s);
     } catch (e) {
       debugPrint("Error checking location: $e");
       try {
         final s = await FlutterQiblah.checkLocationStatus();
-        _locationStreamController.sink.add(s);
+        _emit(s);
       } catch (e) {
         // Show the "enable location" message rather than crashing.
-        _locationStreamController.sink.add(
+        _emit(
           LocationStatus(false, LocationPermission.denied),
         );
       }

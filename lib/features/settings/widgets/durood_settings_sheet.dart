@@ -26,20 +26,22 @@ class _DuroodSettingsSheetState extends ConsumerState<DuroodSettingsSheet> {
 
   Future<void> _loadCurrentInterval() async {
     final interval = await SettingsService.getDuroodInterval();
+    if (!mounted) return;
     setState(() {
       _selectedInterval = interval;
     });
   }
 
   Future<void> _updateInterval(int minutes) async {
+    // Read before awaiting: the sheet may be closed when saving ends.
+    final settings = ref.read(settingsProvider.notifier);
     await SettingsService.setDuroodInterval(minutes);
-    ref.read(settingsProvider.notifier).updateDuroodInterval(minutes);
+    settings.updateDuroodInterval(minutes);
+    if (!mounted) return;
     setState(() {
       _selectedInterval = minutes;
     });
-    if (mounted) {
-      Navigator.pop(context);
-    }
+    Navigator.pop(context);
   }
 
   @override

@@ -43,17 +43,20 @@ final mushafWordInfoProvider = FutureProvider.autoDispose
 final mushafWordDownloadProvider =
     StateProvider<Map<MushafWordInfoKind, double>>((ref) => const {});
 
+/// Downloads one kind of word information. It runs on the app's
+/// [container], not a widget's ref: the sheet that started it may close
+/// before it ends.
 Future<bool> downloadMushafWordKind(
-  WidgetRef ref,
+  ProviderContainer container,
   MushafWordInfoKind kind,
 ) async {
-  final progress = ref.read(mushafWordDownloadProvider.notifier);
+  final progress = container.read(mushafWordDownloadProvider.notifier);
   progress.state = {...progress.state, kind: 0};
   final ok = await MushafWordEngine.download(
     kind,
     onProgress: (p) => progress.state = {...progress.state, kind: p},
   );
   progress.state = {...progress.state}..remove(kind);
-  ref.invalidate(mushafWordInfoProvider);
+  container.invalidate(mushafWordInfoProvider);
   return ok;
 }

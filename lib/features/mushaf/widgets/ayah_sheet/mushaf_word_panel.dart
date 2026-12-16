@@ -311,7 +311,10 @@ class _Body extends ConsumerWidget {
               child: MushafButton(
                 expand: false,
                 label: 'تحميل',
-                onPressed: () => downloadMushafWordKind(ref, kind),
+                onPressed: () => downloadMushafWordKind(
+                  ProviderScope.containerOf(context, listen: false),
+                  kind,
+                ),
                 icon: HugeIcons.strokeRoundedDownload04,
               ),
             ),

@@ -244,7 +244,10 @@ class _Downloads extends ConsumerWidget {
             onDownload: progress.containsKey(b.id)
                 ? null
                 : () async {
-                    final ok = await downloadMushafTafsir(ref, b);
+                    final ok = await downloadMushafTafsir(
+                      ProviderScope.containerOf(context, listen: false),
+                      b,
+                    );
                     showToast(
                       text: ok
                           ? 'تم تحميل ${b.name} وإضافته'

@@ -253,8 +253,21 @@ class RadioPlaybackService : Service() {
         }
 
         fun hide(context: Context) {
-            // Stopping a service that is not running is harmless.
-            context.stopService(Intent(context, RadioPlaybackService::class.java))
+            // Sent as a command, not stopService(): a show that was just sent
+            // must first reach startForeground(), or Android counts the
+            // stop as a broken startForegroundService() and crashes the app.
+            // Commands run in order, so the hide comes after the show.
+            try {
+                context.startService(
+                    Intent(context, RadioPlaybackService::class.java).setAction(ACTION_HIDE),
+                )
+            } catch (e: IllegalStateException) {
+                // The app is in the background and the service is not in the
+                // foreground (paused, or not running): nothing is pending, so
+                // stopping it directly is safe. Stopping one not running is
+                // harmless.
+                context.stopService(Intent(context, RadioPlaybackService::class.java))
+            }
         }
     }
 }

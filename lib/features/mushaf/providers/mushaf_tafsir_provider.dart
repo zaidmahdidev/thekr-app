@@ -107,20 +107,22 @@ final mushafTafsirDownloadsProvider = StateProvider<Map<String, double>>(
   (ref) => const {},
 );
 
+/// Downloads a tafsir book. It runs on the app's [container], not a
+/// widget's ref: the library sheet may close before it ends.
 Future<bool> downloadMushafTafsir(
-  WidgetRef ref,
+  ProviderContainer container,
   MushafTafsirSource source,
 ) async {
-  final downloads = ref.read(mushafTafsirDownloadsProvider.notifier);
+  final downloads = container.read(mushafTafsirDownloadsProvider.notifier);
   downloads.state = {...downloads.state, source.id: 0};
   final ok = await MushafTafsirEngine.download(
     source,
     onProgress: (v) => downloads.state = {...downloads.state, source.id: v},
   );
   downloads.state = {...downloads.state}..remove(source.id);
-  ref.read(mushafTafsirSourcesProvider.notifier).state =
+  container.read(mushafTafsirSourcesProvider.notifier).state =
       MushafTafsirEngine.sources();
-  if (ok) ref.read(mushafShelfProvider.notifier).add(source.id);
+  if (ok) container.read(mushafShelfProvider.notifier).add(source.id);
   return ok;
 }
 

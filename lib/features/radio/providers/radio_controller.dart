@@ -222,9 +222,12 @@ class RadioController extends StateNotifier<RadioState> {
     try {
       final session = await AudioSession.instance;
       await session.setActive(true);
-      await _player
-          .setAudioSource(AudioSource.uri(Uri.parse(station.url)))
-          .timeout(_connectTimeout);
+      final load = _player.setAudioSource(AudioSource.uri(Uri.parse(station.url)));
+      // When the timeout wins, the load goes on and may fail later
+      // ("Loading interrupted" by the next station, a retry or stop); with
+      // no one awaiting it any more, that error must be caught here.
+      unawaited(load.then<void>((_) {}, onError: (_) {}));
+      await load.timeout(_connectTimeout);
       if (!mounted || generation != _generation) return;
       // play() only completes when playback ends, so it must not be awaited.
       unawaited(_player.play());
