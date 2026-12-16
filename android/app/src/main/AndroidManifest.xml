@@ -53,22 +53,6 @@
             </intent-filter>
         </receiver>
         
-        <!-- The radio's own media session and notification. -->
-        <service
-            android:name=".radio.RadioPlaybackService"
-            android:exported="false"
-            android:foregroundServiceType="mediaPlayback" />
-        <receiver
-            android:name=".radio.RadioActionReceiver"
-            android:exported="false" />
-
-        <!-- Fallback notification of the radio, used only if the media session above cannot start. -->
-        <service
-            android:name="com.dexterous.flutterlocalnotifications.ForegroundService"
-            android:exported="false"
-            android:foregroundServiceType="mediaPlayback"
-            android:stopWithTask="true" />
-
         <!-- Icon and tint of the Firebase notifications shown while the app is in the background. -->
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"

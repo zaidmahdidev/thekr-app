@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:thekr_app/core/services/app_audio.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_tasmee_engine.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tasmee_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_tasmee_exit.dart';
@@ -216,7 +217,8 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
   }
 
   /// Recitation testing on the page on screen. It needs the Mushaf pages
-  /// and the microphone, so list mode, auto-scroll and playback stop first.
+  /// and the microphone, so list mode, auto-scroll and any playback (the
+  /// recitation, the radio) stop first.
   Future<void> _toggleTasmee() async {
     final tasmee = ref.read(mushafTasmeeProvider.notifier);
     if (ref.read(mushafTasmeeProvider).active) {
@@ -225,7 +227,8 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
     }
     ref.read(mushafDisplayModeProvider.notifier).set(MushafDisplayMode.page);
     ref.read(mushafAutoScrollProvider.notifier).stop();
-    await ref.read(mushafAudioProvider.notifier).stop();
+    // Silence for the microphone: the recitation and the radio stop.
+    await AppAudio.claim('tasmee');
     ref.read(mushafReaderProvider.notifier).setChrome(false);
     await tasmee.start(ref.read(mushafReaderProvider).page);
   }

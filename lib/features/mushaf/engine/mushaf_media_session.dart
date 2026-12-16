@@ -1,15 +1,17 @@
-import 'package:quran_library/quran_library.dart';
+import 'package:thekr_app/core/services/app_media_session.dart';
 
-/// The system media session (notification, lock screen, headset buttons)
-/// for the reader's recitation.
-///
-/// The app may run a single audio_service and `quran_library` owns it, so
-/// the reader's player borrows it while reciting: the notification shows the
-/// verse being recited and its buttons control the reader's player. This
-/// also keeps the recitation going with the screen locked or the app in the
-/// background.
+/// The recitation's part of the app's media session (the notification, the
+/// lock screen and the headset buttons): it holds the session while
+/// reciting, shows the verse with the app's cover and a seek bar, and its
+/// buttons drive the reader's player. Another player taking the session
+/// (the radio) silences its updates.
 class MushafMediaSession {
   MushafMediaSession._();
+
+  static const _cover = 'assets/images/logo.png';
+
+  static AppMediaSession? _session;
+  static Uri? _artwork;
 
   static void take({
     required Future<void> Function() onPlay,
@@ -17,18 +19,18 @@ class MushafMediaSession {
     required Future<void> Function() onStop,
     required Future<void> Function() onNext,
     required Future<void> Function() onPrevious,
+    required Future<void> Function(Duration position) onSeek,
   }) {
-    try {
-      QuranMediaSession.take(
-        ExternalMediaSession(
-          onPlay: onPlay,
-          onPause: onPause,
-          onStop: onStop,
-          onNext: onNext,
-          onPrevious: onPrevious,
-        ),
-      );
-    } catch (_) {}
+    _session = AppMediaSession.take(
+      onPlay: onPlay,
+      onPause: onPause,
+      onStop: onStop,
+      onNext: onNext,
+      onPrevious: onPrevious,
+      onSeek: onSeek,
+    );
+    // The cover file is ready by the next update.
+    AppMediaSession.artwork(_cover).then((uri) => _artwork = uri);
   }
 
   static void update({
@@ -38,29 +40,30 @@ class MushafMediaSession {
     required bool playing,
     required bool loading,
     required Duration position,
+    required Duration? duration,
+    required double speed,
     required bool hasNext,
     required bool hasPrevious,
   }) {
-    try {
-      QuranMediaSession.update(
-        item: MediaItem(
-          id: id,
-          title: title,
-          artist: subtitle,
-          album: 'القرآن الكريم',
-        ),
-        playing: playing,
-        loading: loading,
-        position: position,
-        hasNext: hasNext,
-        hasPrevious: hasPrevious,
-      );
-    } catch (_) {}
+    _session?.update(
+      id: id,
+      title: title,
+      subtitle: subtitle,
+      album: 'القرآن الكريم',
+      artwork: _artwork,
+      playing: playing,
+      loading: loading,
+      position: position,
+      duration: duration,
+      speed: speed,
+      canSeek: true,
+      hasNext: hasNext,
+      hasPrevious: hasPrevious,
+    );
   }
 
   static void release() {
-    try {
-      QuranMediaSession.release();
-    } catch (_) {}
+    _session?.release();
+    _session = null;
   }
 }

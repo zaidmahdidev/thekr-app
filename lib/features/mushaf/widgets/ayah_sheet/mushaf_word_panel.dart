@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:thekr_app/core/services/app_audio.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
@@ -49,14 +50,20 @@ class _MushafWordPanelState extends ConsumerState<MushafWordPanel> {
   final AudioPlayer _voice = AudioPlayer();
   bool _speaking = false;
 
+  /// Brings back what the word's sound paused (the recitation, the radio).
+  void Function()? _resume;
+
   @override
   void dispose() {
+    _resume?.call();
     _voice.dispose();
     super.dispose();
   }
 
   Future<void> _say(MushafWord word) async {
     setState(() => _speaking = true);
+    final resume = await AppAudio.interject();
+    _resume = resume;
     try {
       await _voice.setUrl(
         MushafWordEngine.wordAudioUrl(
@@ -69,6 +76,8 @@ class _MushafWordPanelState extends ConsumerState<MushafWordPanel> {
     } catch (_) {
       // No connection: the button simply goes back to idle.
     }
+    resume();
+    if (identical(_resume, resume)) _resume = null;
     if (mounted) setState(() => _speaking = false);
   }
 

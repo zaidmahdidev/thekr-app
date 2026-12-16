@@ -139,7 +139,13 @@ class AudioCtrl extends GetxController {
         builder: () => AudioHandler.instance,
         config: const AudioServiceConfig(
           androidNotificationChannelId: 'com.alheekmah.quranPackage.audio',
-          androidNotificationChannelName: 'Audio playback',
+          // Thekr: the name the user sees in the app's notification settings,
+          // and the app's own small icon (a launcher icon shows as a blank
+          // square in the status bar).
+          androidNotificationChannelName: 'التلاوة والإذاعة',
+          androidNotificationChannelDescription:
+              'يظهر أثناء الاستماع إلى القرآن أو الإذاعة للتحكم في التشغيل',
+          androidNotificationIcon: 'drawable/ic_stat_thekr',
           androidNotificationOngoing: true,
           androidStopForegroundOnPause: true,
         ),

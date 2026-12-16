@@ -27,6 +27,15 @@ class ExternalMediaSession {
 class QuranMediaSession {
   QuranMediaSession._();
 
+  /// The host app owns the system media session: the library's own surah
+  /// player never shows in it nor answers its buttons, so a headset press
+  /// with nothing playing does not start an old recitation, and the
+  /// notification only ever shows what the app plays.
+  static bool exclusive = false;
+
+  /// The session holding the notification now, if any.
+  static ExternalMediaSession? get current => AudioHandler.instance._external;
+
   /// Whether the system session is ready (audio_service initialised).
   static bool get isAvailable {
     try {
@@ -41,7 +50,9 @@ class QuranMediaSession {
   static void take(ExternalMediaSession session) =>
       AudioHandler.instance._external = session;
 
-  /// Shows what the host player is playing and its state.
+  /// Shows [item] and the playback state. With [owner], only while that
+  /// session still holds the notification: a source that lost it to
+  /// another cannot overwrite the other's notification.
   static void update({
     required MediaItem item,
     required bool playing,
@@ -49,9 +60,13 @@ class QuranMediaSession {
     required Duration position,
     bool hasNext = true,
     bool hasPrevious = true,
+    bool canSeek = false,
+    double speed = 1,
+    ExternalMediaSession? owner,
   }) {
     final h = AudioHandler.instance;
     if (h._external == null) return;
+    if (owner != null && !identical(h._external, owner)) return;
     h.mediaItem.add(item);
     final controls = [
       if (hasPrevious) MediaControl.skipToPrevious,
@@ -67,19 +82,24 @@ class QuranMediaSession {
           for (var i = 0; i < controls.length; i++)
             if (controls[i] != MediaControl.stop) i,
         ],
+        // The seek bar of the notification and the lock screen.
+        systemActions: canSeek ? const {MediaAction.seek} : const {},
         processingState: loading
             ? AudioProcessingState.buffering
             : AudioProcessingState.ready,
         playing: playing,
         updatePosition: position,
+        speed: speed,
       ),
     );
   }
 
-  /// The host player is done: the session goes idle and back to the package.
-  static void release() {
+  /// Takes the notification away. With [owner], only if that session still
+  /// holds it: a source releasing late cannot remove another's.
+  static void release({ExternalMediaSession? owner}) {
     final h = AudioHandler.instance;
     if (h._external == null) return;
+    if (owner != null && !identical(h._external, owner)) return;
     h._external = null;
     h.playbackState.add(
       PlaybackState(processingState: AudioProcessingState.idle),
@@ -104,7 +124,9 @@ class AudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
     // while it holds the session.
     surahCtrl.state.audioPlayer.playbackEventStream.listen(
       (event) {
-        if (_external == null) playbackState.add(_transformEvent(event));
+        if (_external == null && !QuranMediaSession.exclusive) {
+          playbackState.add(_transformEvent(event));
+        }
       },
       onError: (Object _) {},
     );
@@ -125,6 +147,7 @@ class AudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   @override
   Future<void> play() async {
     if (_external != null) return _external!.onPlay();
+    if (QuranMediaSession.exclusive) return;
     log('Surah is playing');
     surahCtrl.state.isPlaying.value = true;
     await surahCtrl.state.audioPlayer.play();
@@ -133,6 +156,7 @@ class AudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   @override
   Future<void> pause() async {
     if (_external != null) return _external!.onPause();
+    if (QuranMediaSession.exclusive) return;
     log('Surah is paused');
     surahCtrl.state.isPlaying.value = false;
     await surahCtrl.state.audioPlayer.pause();
@@ -141,6 +165,7 @@ class AudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   @override
   Future<void> skipToNext() async {
     if (_external != null) return _external!.onNext?.call();
+    if (QuranMediaSession.exclusive) return;
     if (surahCtrl.state.currentAudioListSurahNum.value < 114) {
       await surahCtrl.playNextSurah();
     }
@@ -149,6 +174,7 @@ class AudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   @override
   Future<void> skipToPrevious() async {
     if (_external != null) return _external!.onPrevious?.call();
+    if (QuranMediaSession.exclusive) return;
     if (surahCtrl.state.currentAudioListSurahNum.value > 1) {
       await surahCtrl.playPreviousSurah();
     }
@@ -157,12 +183,25 @@ class AudioHandler extends BaseAudioHandler with QueueHandler, SeekHandler {
   @override
   Future<void> seek(Duration position) async {
     if (_external != null) return _external!.onSeek?.call(position);
+    if (QuranMediaSession.exclusive) return;
     return surahCtrl.state.audioPlayer.seek(position);
+  }
+
+  /// The app was swiped away from the recent apps: a recitation that plays
+  /// goes on (as any audio app); a paused one ends, so its notification
+  /// does not stay behind with no app to return to.
+  @override
+  Future<void> onTaskRemoved() async {
+    final external = _external;
+    if (external != null && playbackState.value.playing != true) {
+      await external.onStop();
+    }
   }
 
   @override
   Future<void> stop() async {
     if (_external != null) return _external!.onStop();
+    if (QuranMediaSession.exclusive) return;
     await surahCtrl.state.audioPlayer.stop();
   }
 

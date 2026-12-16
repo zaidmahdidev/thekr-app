@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:thekr_app/core/services/app_audio.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
@@ -128,10 +129,30 @@ class MushafAudioNotifier extends StateNotifier<MushafAudioState> {
     _subs.addAll([
       _player.currentIndexStream.listen(_onIndex),
       _player.playerStateStream.listen(_onPlayerState),
+      // The notification's seek bar: the verse's length once known, and
+      // the place after a seek.
+      _player.durationStream.listen((_) => _publish()),
+      _player.positionDiscontinuityStream.listen((_) => _publish()),
     ]);
+    // One sound at a time: the radio starting stops the recitation, and a
+    // short sound (a word, a sample) pauses it for a moment.
+    AppAudio.register(
+      AppAudioSource(
+        id: appAudioId,
+        isPlaying: () => state.active && _player.playing,
+        stop: stop,
+        pause: _player.pause,
+        resume: () async {
+          if (state.active) unawaited(_player.play());
+        },
+      ),
+    );
     final speed = CacheHelper.getData(key: _speedKey);
     if (speed is double) state = state.copyWith(speed: speed);
   }
+
+  /// The recitation's name among the app's players ([AppAudio]).
+  static const appAudioId = 'quran';
 
   final Ref _ref;
   final AudioPlayer _player = AudioPlayer();
@@ -168,6 +189,8 @@ class MushafAudioNotifier extends StateNotifier<MushafAudioState> {
       }
     }
     if (sources.isEmpty) return;
+    // Whatever else plays (the radio) stops first.
+    await AppAudio.claim(appAudioId);
     _items = items;
     final startIndex = startUq == null
         ? 0
@@ -190,6 +213,7 @@ class MushafAudioNotifier extends StateNotifier<MushafAudioState> {
       onStop: stop,
       onNext: next,
       onPrevious: previous,
+      onSeek: seek,
     );
     _publish();
 
@@ -260,9 +284,22 @@ class MushafAudioNotifier extends StateNotifier<MushafAudioState> {
       playing: state.playing,
       loading: state.loading,
       position: _player.position,
-      hasNext: uq < plan.toUq,
+      duration: _player.duration,
+      speed: state.speed,
+      // «استمرار» goes on into the next surah.
+      hasNext: uq < plan.toUq || _goesOn(plan),
       hasPrevious: uq > plan.fromUq,
     );
+  }
+
+  /// The plan carries on past its range, surah by surah.
+  static bool _goesOn(MushafPlayPlan plan) =>
+      plan.onward && plan.toUq < MushafEngine.ayahCount;
+
+  /// «استمرار»: the next surah, the same way.
+  Future<void> _nextSurah(MushafPlayPlan plan) {
+    final next = plan.toUq + 1;
+    return play(plan.copyWith(fromUq: next, toUq: _endOfSurah(next)));
   }
 
   /// Jumps to the next / previous verse of the plan (skipping repeats).
@@ -284,7 +321,14 @@ class MushafAudioNotifier extends StateNotifier<MushafAudioState> {
         i--;
       }
     }
-    if (i < 0 || i >= _items.length) return;
+    if (i >= _items.length) {
+      final plan = state.plan;
+      if (direction > 0 && plan != null && _goesOn(plan)) {
+        await _nextSurah(plan);
+      }
+      return;
+    }
+    if (i < 0) return;
     await _player.seek(Duration.zero, index: i);
   }
 
@@ -292,6 +336,7 @@ class MushafAudioNotifier extends StateNotifier<MushafAudioState> {
     state = state.copyWith(speed: speed);
     CacheHelper.saveData(key: _speedKey, value: speed);
     await _player.setSpeed(speed);
+    _publish();
   }
 
   /// The recording of a verse: the downloaded file when there is one (works
@@ -399,10 +444,8 @@ class MushafAudioNotifier extends StateNotifier<MushafAudioState> {
       if (more) {
         state = state.copyWith(rangePass: state.rangePass + 1);
         _player.seek(Duration.zero, index: 0).then((_) => _player.play());
-      } else if (plan.onward && plan.toUq < MushafEngine.ayahCount) {
-        // The next surah, the same way.
-        final next = plan.toUq + 1;
-        play(plan.copyWith(fromUq: next, toUq: _endOfSurah(next)));
+      } else if (_goesOn(plan)) {
+        _nextSurah(plan);
       } else {
         stop();
       }
@@ -411,6 +454,7 @@ class MushafAudioNotifier extends StateNotifier<MushafAudioState> {
 
   @override
   void dispose() {
+    AppAudio.unregister(appAudioId);
     MushafMediaSession.release();
     for (final s in _subs) {
       s.cancel();

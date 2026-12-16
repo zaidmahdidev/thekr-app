@@ -70,6 +70,21 @@ class NotificationService {
         onNotificationClick?.call(response.payload);
       },
     );
+    _removeRetiredChannels();
+  }
+
+  /// Channels of notifications the app no longer posts, so they do not stay
+  /// in the app's notification settings: the radio once had its own (it now
+  /// shares the playback notification with the Quran recitation).
+  static void _removeRetiredChannels() {
+    final android = _notifications
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    if (android == null) return;
+    for (final id in const ['radio_session', 'radio_playback']) {
+      android.deleteNotificationChannel(channelId: id).catchError((_) {});
+    }
   }
 
   static Future<void> _initializeFCM() async {

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thekr_app/core/services/app_audio.dart';
 import 'package:thekr_app/features/settings/models/athan_voice.dart';
 
 /// Plays a muezzin's recording so the user can hear it before choosing.
@@ -23,8 +24,17 @@ class PlatformAthanPreviewPlayer implements AthanPreviewPlayer {
     _channel.setMethodCallHandler((call) async {
       if (call.method == 'completed' && call.arguments == _playing.value) {
         _playing.value = null;
+        _endPreview();
       }
     });
+  }
+
+  /// Brings back what the preview paused (the recitation, the radio).
+  void Function()? _resume;
+
+  void _endPreview() {
+    _resume?.call();
+    _resume = null;
   }
 
   static const MethodChannel _channel = MethodChannel('thekr/athan_preview');
@@ -40,17 +50,21 @@ class PlatformAthanPreviewPlayer implements AthanPreviewPlayer {
       await stop();
       return;
     }
+    // The voice must not play over the recitation or the radio.
+    _resume ??= await AppAudio.interject();
     try {
       await _channel.invokeMethod<void>('play', {'raw': voice.rawName});
       _playing.value = voice.id;
     } catch (_) {
       _playing.value = null; // the file is missing, or no sound could start
+      _endPreview();
     }
   }
 
   @override
   Future<void> stop() async {
     _playing.value = null;
+    _endPreview();
     try {
       await _channel.invokeMethod<void>('stop');
     } catch (_) {}

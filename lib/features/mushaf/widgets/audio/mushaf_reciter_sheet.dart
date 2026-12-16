@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:thekr_app/core/services/app_audio.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
@@ -37,12 +38,21 @@ class _ReciterSheetState extends ConsumerState<_ReciterSheet> {
   String? _sampling;
   bool _loading = false;
 
+  /// Brings back what the samples paused (the recitation, the radio).
+  void Function()? _resume;
+
+  void _endSample() {
+    _resume?.call();
+    _resume = null;
+  }
+
   @override
   void initState() {
     super.initState();
     _sample.playerStateStream.listen((s) {
       if (!mounted) return;
       if (s.processingState == ProcessingState.completed) {
+        _endSample();
         setState(() => _sampling = null);
       } else {
         setState(
@@ -56,6 +66,7 @@ class _ReciterSheetState extends ConsumerState<_ReciterSheet> {
 
   @override
   void dispose() {
+    _endSample();
     _sample.dispose();
     super.dispose();
   }
@@ -63,19 +74,20 @@ class _ReciterSheetState extends ConsumerState<_ReciterSheet> {
   Future<void> _toggleSample(MushafReciter r) async {
     if (_sampling == r.id) {
       await _sample.stop();
+      _endSample();
       setState(() => _sampling = null);
       return;
     }
-    // The sample would talk over a recitation that is playing.
-    final audio = ref.read(mushafAudioProvider);
-    if (audio.playing) {
-      await ref.read(mushafAudioProvider.notifier).togglePause();
-    }
+    // The sample must not talk over what plays: it pauses until the
+    // samples end (one sample after another keeps it paused).
+    _resume ??= await AppAudio.interject();
+    if (!mounted) return;
     setState(() => _sampling = r.id);
     try {
       await _sample.setUrl(r.urlOf(1, 1));
       await _sample.play();
     } catch (_) {
+      _endSample();
       if (mounted) setState(() => _sampling = null);
     }
   }

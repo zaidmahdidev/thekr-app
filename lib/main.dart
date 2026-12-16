@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_library/quran.dart';
+import 'package:thekr_app/core/services/app_media_session.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/core/services/notification_service.dart';
 import 'package:thekr_app/features/sync/services/sync_rules.dart';
@@ -76,6 +77,8 @@ void main() async {
     NotificationService.refreshScheduledNotifications();
 
     await QuranLibrary.init();
+    // The playing notification shows only what the app plays.
+    AppMediaSession.install();
     // Bookmarks and reading theme of the previous Quran reader.
     await MushafLegacyMigration.run();
     // Khatma reminders, as the stored khatmas ask.

@@ -5,10 +5,14 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:thekr_app/core/services/app_audio.dart';
+import 'package:thekr_app/core/services/app_media_session.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/core/utils/connectivity_utils.dart';
 import '../models/radio_station.dart';
-import '../services/radio_notification_service.dart';
+
+/// A button of the radio's notification (or the lock screen, or a headset).
+enum RadioCommand { play, pause, next, previous, stop }
 
 enum RadioStatus {
   /// Nothing has been started yet.
@@ -115,11 +119,39 @@ class RadioController extends StateNotifier<RadioState> {
   bool _notificationDismissed = false;
   String? _lastNotified;
 
+  /// The radio's hold on the app's media session (notification, lock
+  /// screen, headset buttons) while it plays or is paused.
+  AppMediaSession? _session;
+  Uri? _artwork;
+
+  static const _cover = 'assets/images/radio_art.png';
+
+  /// The radio's name among the app's players ([AppAudio]).
+  static const appAudioId = 'radio';
+
   Future<void> _init() async {
-    // The notification (and the foreground service behind it) follows what
-    // the screen shows, and its buttons drive the radio.
-    RadioNotificationService.onCommand = _onNotificationCommand;
+    // The notification follows what the screen shows, and its buttons
+    // drive the radio.
     addListener(_syncNotification, fireImmediately: false);
+    // One sound at a time: the Quran starting stops the radio (and its
+    // notification), and a short sound pauses it for a moment.
+    AppAudio.register(
+      AppAudioSource(
+        id: appAudioId,
+        isPlaying: () => state.isActive,
+        stop: () => _onNotificationCommand(RadioCommand.stop),
+        pause: pause,
+        resume: () async {
+          final station = state.station;
+          if (station != null && mounted) await play(station);
+        },
+      ),
+    );
+    AppMediaSession.artwork(_cover).then((uri) {
+      _artwork = uri;
+      _lastNotified = null;
+      if (mounted) _syncNotification(state);
+    });
     _subscriptions.add(
       _player.playerStateStream.listen(_onPlayerState, onError: (_) {}),
     );
@@ -140,7 +172,9 @@ class RadioController extends StateNotifier<RadioState> {
       _subscriptions.add(
         session.becomingNoisyEventStream.listen((_) => pause()),
       );
-      _subscriptions.add(session.interruptionEventStream.listen(_onInterruption));
+      _subscriptions.add(
+        session.interruptionEventStream.listen(_onInterruption),
+      );
     } catch (e) {
       debugPrint('Radio: audio session setup failed: $e');
     }
@@ -149,6 +183,9 @@ class RadioController extends StateNotifier<RadioState> {
   // --- Commands -------------------------------------------------------------
 
   Future<void> play(RadioStation station) async {
+    // Whatever else plays (the Quran) stops first.
+    await AppAudio.claim(appAudioId);
+    if (!mounted) return;
     final generation = ++_generation;
     _retryTimer?.cancel();
     _retries = 0;
@@ -157,7 +194,6 @@ class RadioController extends StateNotifier<RadioState> {
     state = state.copyWith(station: station, status: RadioStatus.connecting);
     await _start(station, generation);
   }
-
 
   Future<void> pause() async {
     _retryTimer?.cancel();
@@ -222,7 +258,9 @@ class RadioController extends StateNotifier<RadioState> {
     try {
       final session = await AudioSession.instance;
       await session.setActive(true);
-      final load = _player.setAudioSource(AudioSource.uri(Uri.parse(station.url)));
+      final load = _player.setAudioSource(
+        AudioSource.uri(Uri.parse(station.url)),
+      );
       // When the timeout wins, the load goes on and may fail later
       // ("Loading interrupted" by the next station, a retry or stop); with
       // no one awaiting it any more, that error must be caught here.
@@ -335,32 +373,48 @@ class RadioController extends StateNotifier<RadioState> {
     final station = s.station;
     if (station != null && s.isActive) {
       _notificationDismissed = false;
-      _notify(
-        station,
-        s.isPlaying
-            ? RadioNotificationState.playing
-            : RadioNotificationState.loading,
-      );
+      _notify(station, s);
     } else if (station != null &&
         s.status == RadioStatus.paused &&
         !_notificationDismissed) {
-      _notify(station, RadioNotificationState.paused);
+      _notify(station, s);
     } else {
-      _lastNotified = null;
-      RadioNotificationService.hide();
+      _hideNotification();
     }
   }
 
-  /// Sends a notification update only when something changed.
-  void _notify(RadioStation station, RadioNotificationState state) {
-    final signature = '${station.id}/${state.name}';
-    if (signature == _lastNotified) return;
+  /// Shows the station in the notification, only when something changed.
+  void _notify(RadioStation station, RadioState s) {
+    final signature = '${station.id}/${s.status.name}';
+    if (signature == _lastNotified && (_session?.isCurrent ?? false)) return;
     _lastNotified = signature;
-    RadioNotificationService.show(
+    final session = (_session?.isCurrent ?? false)
+        ? _session!
+        : _session = AppMediaSession.take(
+            onPlay: () => _onNotificationCommand(RadioCommand.play),
+            onPause: () => _onNotificationCommand(RadioCommand.pause),
+            onStop: () => _onNotificationCommand(RadioCommand.stop),
+            onNext: () => _onNotificationCommand(RadioCommand.next),
+            onPrevious: () => _onNotificationCommand(RadioCommand.previous),
+          );
+    session.update(
+      id: 'radio-${station.id}',
       title: station.name,
       subtitle: station.subtitle,
-      state: state,
+      album: 'الإذاعة',
+      artwork: _artwork,
+      // A live stream: no length, no seek bar.
+      playing: s.isActive,
+      loading: s.isLoading,
+      hasNext: true,
+      hasPrevious: true,
     );
+  }
+
+  void _hideNotification() {
+    _lastNotified = null;
+    _session?.release();
+    _session = null;
   }
 
   Future<void> _onNotificationCommand(RadioCommand command) async {
@@ -377,16 +431,18 @@ class RadioController extends StateNotifier<RadioState> {
         await previous(_queue);
       case RadioCommand.stop:
         _notificationDismissed = true;
+        // Stopped for good (swiped away, or the Quran started): a call that
+        // paused it earlier must not bring it back when it ends.
+        _resumeAfterInterruption = false;
         await pause();
-        _lastNotified = null;
-        await RadioNotificationService.hide();
+        _hideNotification();
     }
   }
 
   @override
   void dispose() {
-    RadioNotificationService.hide();
-    RadioNotificationService.onCommand = null;
+    AppAudio.unregister(appAudioId);
+    _hideNotification();
     _retryTimer?.cancel();
     _sleepTimer?.cancel();
     for (final subscription in _subscriptions) {
