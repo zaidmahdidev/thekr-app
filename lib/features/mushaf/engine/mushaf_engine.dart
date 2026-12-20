@@ -343,15 +343,24 @@ class MushafEngine {
     }
   }
 
-  /// Loads the pages around [page] in the background, nearest first.
+  static Timer? _prefetchTimer;
+  static int _prefetchRun = 0;
+
+  /// Readies the pages around [page] so turning to them is instant. It
+  /// waits until the page has settled (a page change is reported mid-swipe,
+  /// and loading then would stutter the swipe), then loads one page after
+  /// another, nearest first; a newer page change cancels what is left.
   static void prefetch(int page, {int radius = 2}) {
-    unawaited(() async {
+    _prefetchTimer?.cancel();
+    final run = ++_prefetchRun;
+    _prefetchTimer = Timer(const Duration(milliseconds: 450), () async {
       for (var d = 1; d <= radius; d++) {
         for (final p in [page + d, page - d]) {
+          if (run != _prefetchRun) return;
           if (p >= 1 && p <= pageCount) await loadPage(p);
         }
       }
-    }());
+    });
   }
 
   static List<MushafBlock> _mapBlocks(List<QpcV4RenderBlock> blocks) {

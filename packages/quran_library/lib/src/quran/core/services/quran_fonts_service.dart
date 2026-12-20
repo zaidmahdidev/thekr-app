@@ -291,36 +291,16 @@ class QuranFontsService {
           fontBytes = await _decompressFromAsset(page);
         }
 
-        // 1. خط فاتح أصلي
-        await loadFontFromList(fontBytes, fontFamily: familyName);
-
-        // 2. خط داكن: CPAL أسود → أبيض
-        final darkBytes = _modifyCpalBaseColor(
-          Uint8List.fromList(fontBytes),
-          const Color(0xFFFFFFFF),
-        );
-        await loadFontFromList(darkBytes, fontFamily: '${familyName}d');
-
-        // 3. بدون تجويد فاتح: كل الألوان → أسود
-        final ntBytes = _modifyCpalAllColors(
-          Uint8List.fromList(fontBytes),
-          const Color(0xFF000000),
-        );
-        await loadFontFromList(ntBytes, fontFamily: '${familyName}n');
-
-        // 4. بدون تجويد داكن: كل الألوان → أبيض
-        final ntdBytes = _modifyCpalAllColors(
-          Uint8List.fromList(fontBytes),
-          const Color(0xFFFFFFFF),
-        );
-        await loadFontFromList(ntdBytes, fontFamily: '${familyName}nd');
-
-        // 5. أحمر للخلاف (القراءات العشر): كل الألوان → أحمر
-        final nrBytes = _modifyCpalAllColors(
-          Uint8List.fromList(fontBytes),
-          const Color(0xFFFF0000),
-        );
-        await loadFontFromList(nrBytes, fontFamily: '${familyName}nr');
+        // The five colourings (light, dark, no tajweed light / dark, red)
+        // are made off the main isolate; only registering them is left here,
+        // one at a time, so frames keep coming between them.
+        final variants = await compute(_makeVariants, fontBytes);
+        for (var i = 0; i < variants.length; i++) {
+          await loadFontFromList(
+            variants[i],
+            fontFamily: '$familyName${_variantSuffixes[i]}',
+          );
+        }
 
         _loadedPages.add(page);
       } catch (e, st) {
@@ -330,13 +310,38 @@ class QuranFontsService {
     });
   }
 
+  /// Family suffixes of the colourings made by [_makeVariants], in order:
+  /// light, dark, no tajweed light, no tajweed dark, red.
+  static const List<String> _variantSuffixes = ['', 'd', 'n', 'nd', 'nr'];
+
+  /// The five colourings of a page font. Runs in a background isolate.
+  static List<Uint8List> _makeVariants(Uint8List fontBytes) => [
+        fontBytes,
+        // داكن: CPAL أسود → أبيض
+        _modifyCpalBaseColor(
+            Uint8List.fromList(fontBytes), const Color(0xFFFFFFFF)),
+        // بدون تجويد فاتح: كل الألوان → أسود
+        _modifyCpalAllColors(
+            Uint8List.fromList(fontBytes), const Color(0xFF000000)),
+        // بدون تجويد داكن: كل الألوان → أبيض
+        _modifyCpalAllColors(
+            Uint8List.fromList(fontBytes), const Color(0xFFFFFFFF)),
+        // أحمر للخلاف (القراءات العشر): كل الألوان → أحمر
+        _modifyCpalAllColors(
+            Uint8List.fromList(fontBytes), const Color(0xFFFF0000)),
+      ];
+
+  /// Unzips a page font. Runs in a background isolate.
+  static Uint8List _gunzip(Uint8List gzBytes) =>
+      Uint8List.fromList(const GZipDecoder().decodeBytes(gzBytes));
+
   /// فك ضغط ملف `.ttf.gz` من الـ assets.
   static Future<Uint8List> _decompressFromAsset(int page) async {
     final data = await rootBundle.load(_assetPath(page));
-    final gzBytes =
-        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-    final decompressed = const GZipDecoder().decodeBytes(gzBytes);
-    return Uint8List.fromList(decompressed);
+    final gzBytes = Uint8List.fromList(
+        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
+    // Off the main isolate: the pure-Dart unzip is slow.
+    return compute(_gunzip, gzBytes);
   }
 
   // ---------------------------------------------------------------------------
