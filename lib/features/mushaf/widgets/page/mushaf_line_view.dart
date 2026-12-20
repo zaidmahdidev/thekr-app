@@ -5,6 +5,8 @@ import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_tasmee_engine.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_collections_provider.dart';
+import 'package:thekr_app/features/mushaf/models/mushaf_mistake.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_mistakes_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_highlight_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tasmee_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_highlight_paragraph.dart';
@@ -92,10 +94,23 @@ class MushafLineView extends ConsumerWidget {
         ].join(','),
       ),
     );
+    // Pencil marks on this line's words (a string, so the line rebuilds
+    // only when they change).
+    final marked = ref.watch(
+      mushafVisibleMistakesProvider.select(
+        (all) => [
+          for (final w in line.words)
+            if (all[MushafMistake.keyOf(w.ayahUq, w.number)] case final m?)
+              '${m.key}/${m.kind.name}/${m.count}',
+        ].join(','),
+      ),
+    );
+    // Unsaid words are hidden with this page's own hidden font, once it is
+    // loaded (each page has one).
+    final hiddenReady =
+        testing && (ref.watch(mushafHiddenFontProvider(page)).value ?? false);
     final hideUnsaid =
-        testing &&
-        !MushafTasmeeEngine.showAllWords &&
-        MushafTasmeeEngine.hiddenFontReady;
+        testing && !MushafTasmeeEngine.showAllWords && hiddenReady;
     final statuses = testing
         ? [
             for (final w in line.words)
@@ -146,9 +161,31 @@ class MushafLineView extends ConsumerWidget {
       ..._runs(layers),
       if (testing) ..._tasmeeRuns(statuses),
       if (noted.isNotEmpty) ..._noteRuns(noted),
+      // Not during tasmee: they would tell where the words are, and where
+      // the reciter went wrong before.
+      if (marked.isNotEmpty && !testing)
+        ..._pencilRuns(ref.read(mushafMistakesProvider)),
     ];
     if (runs.isEmpty) return text;
     return MushafHighlightParagraph(runs: runs, child: text);
+  }
+
+  /// A teacher's pencil mark on each word with a mistake (the word's
+  /// letters only, not the verse number after it).
+  List<MushafHighlightRun> _pencilRuns(Map<String, MushafMistake> all) {
+    final ranges = wordRanges(line);
+    final color = palette.ink.withValues(alpha: 0.55);
+    return [
+      for (var i = 0; i < line.words.length; i++)
+        if (all[MushafMistake.keyOf(line.words[i].ayahUq, line.words[i].number)]
+            case final m?)
+          MushafHighlightRun(
+            ranges[i].$1,
+            ranges[i].$1 + line.words[i].glyphs.length,
+            color,
+            pencil: m,
+          ),
+    ];
   }
 
   /// A dot over the number of each verse that has a note.

@@ -32,7 +32,11 @@ class _MushafTasmeeBarState extends ConsumerState<MushafTasmeeBar> {
   bool _resultOpen = false;
 
   Future<void> _openResult() async {
+    // Leaving tasmee also ends the test: that is not a result to show.
+    // Wait a frame, so a test being left is seen as left.
+    await Future<void>.delayed(Duration.zero);
     if (_resultOpen || !mounted) return;
+    if (!ref.read(mushafTasmeeProvider).active) return;
     _resultOpen = true;
     final result = ref.read(mushafTasmeeSessionProvider.notifier).result();
     await showMushafTasmeeResult(context, result);

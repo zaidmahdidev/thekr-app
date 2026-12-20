@@ -8,6 +8,9 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_word_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
+import 'package:thekr_app/features/mushaf/models/mushaf_mistake.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_mistakes_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/mistakes/mushaf_pencil.dart';
 
 /// The verse on one line of fixed height, in the Mushaf's own glyphs,
 /// scrolling sideways: the sheet keeps its size whatever the verse's
@@ -54,6 +57,13 @@ class _MushafSheetVerseStripState extends ConsumerState<MushafSheetVerseStrip>
   @override
   void initState() {
     super.initState();
+    // Opened on a word inside the verse (the one long-pressed): show it,
+    // and do not glide away from it.
+    final start = widget.selectedWord;
+    if (start != null && start > 1) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _showFirst(start));
+      return;
+    }
     // A verse longer than the strip glides on to its end once, so it can be
     // read whole without swiping; a touch stops it at once.
     Future.delayed(const Duration(milliseconds: 800), () {
@@ -96,6 +106,30 @@ class _MushafSheetVerseStripState extends ConsumerState<MushafSheetVerseStrip>
     if (old.selectedWord != widget.selectedWord) _reveal();
   }
 
+  /// Brings [word] into view at once. The list lays out only the words near
+  /// the view, so a far word is first approached by its share of the
+  /// length, then centred once it is built.
+  void _showFirst(int word) {
+    if (!mounted || !_scroll.hasClients) return;
+    final target = _keys[word]?.currentContext;
+    if (target != null) {
+      Scrollable.ensureVisible(target, alignment: 0.5);
+      return;
+    }
+    final count = widget.words.length;
+    if (count > 1) {
+      _scroll.jumpTo(
+        _scroll.position.maxScrollExtent * (word - 1) / (count - 1),
+      );
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final built = _keys[word]?.currentContext;
+      if (mounted && built != null) {
+        Scrollable.ensureVisible(built, alignment: 0.5);
+      }
+    });
+  }
+
   void _reveal() {
     final word = widget.selectedWord;
     if (word == null) return;
@@ -116,6 +150,7 @@ class _MushafSheetVerseStripState extends ConsumerState<MushafSheetVerseStrip>
   Widget build(BuildContext context) {
     final palette = widget.palette;
     final tajweed = ref.watch(mushafSettingsProvider.select((s) => s.tajweed));
+    final mistakes = ref.watch(mushafVisibleMistakesProvider);
     final fade = palette.ink;
 
     return Container(
@@ -157,6 +192,11 @@ class _MushafSheetVerseStripState extends ConsumerState<MushafSheetVerseStrip>
                     ),
                     palette: palette,
                     selected: w.word.number == widget.selectedWord,
+                    mistake:
+                        mistakes[MushafMistake.keyOf(
+                          w.word.ayahUq,
+                          w.word.number,
+                        )],
                     onTap: () => widget.onWord(w.word),
                   ),
                 ),
@@ -175,6 +215,7 @@ class _Word extends StatelessWidget {
     required this.fontFamily,
     required this.palette,
     required this.selected,
+    required this.mistake,
     required this.onTap,
   });
 
@@ -182,6 +223,9 @@ class _Word extends StatelessWidget {
   final String fontFamily;
   final MushafPalette palette;
   final bool selected;
+
+  /// Its pencil mark, if a mistake is marked on it.
+  final MushafMistake? mistake;
   final VoidCallback onTap;
 
   @override
@@ -196,31 +240,64 @@ class _Word extends StatelessWidget {
           color: selected ? palette.selection : Colors.transparent,
           borderRadius: BorderRadius.circular(context.corners.md),
         ),
-        child: Text.rich(
-          TextSpan(
-            children: [
-              TextSpan(text: word.glyphs),
-              if (word.isAyahEnd)
-                TextSpan(
-                  text: MushafAssets.ayahNumberGlyphs(word.ayah),
-                  style: TextStyle(
-                    fontFamily: MushafAssets.ayahNumberFont,
-                    package: MushafAssets.package,
-                    fontSize: 30.sp,
-                    color: palette.brand,
-                  ),
-                ),
-            ],
-          ),
-          textDirection: TextDirection.rtl,
-          style: TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 28.sp,
-            height: 1.7,
-            color: palette.ink,
+        child: _text(),
+      ),
+    );
+  }
+
+  Widget _text() {
+    final style = TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 28.sp,
+      height: 1.7,
+      color: palette.ink,
+    );
+    final number = TextStyle(
+      fontFamily: MushafAssets.ayahNumberFont,
+      package: MushafAssets.package,
+      fontSize: 30.sp,
+      color: palette.brand,
+    );
+    final m = mistake;
+    if (m == null) {
+      return Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(text: word.glyphs),
+            if (word.isAyahEnd)
+              TextSpan(
+                text: MushafAssets.ayahNumberGlyphs(word.ayah),
+                style: number,
+              ),
+          ],
+        ),
+        textDirection: TextDirection.rtl,
+        style: style,
+      );
+    }
+    // A marked word: its letters carry the pencil mark, the verse number
+    // after it not.
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      textDirection: TextDirection.rtl,
+      crossAxisAlignment: CrossAxisAlignment.baseline,
+      textBaseline: TextBaseline.alphabetic,
+      children: [
+        MushafPencilMark(
+          mistake: m,
+          color: palette.ink.withValues(alpha: 0.55),
+          child: Text(
+            word.glyphs,
+            textDirection: TextDirection.rtl,
+            style: style,
           ),
         ),
-      ),
+        if (word.isAyahEnd)
+          Text(
+            MushafAssets.ayahNumberGlyphs(word.ayah),
+            style: number.copyWith(height: 1.7),
+          ),
+      ],
     );
   }
 }

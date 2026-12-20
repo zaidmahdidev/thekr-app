@@ -167,6 +167,18 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
     ref.read(mushafHighlightProvider.notifier).clearSelection();
     ref.read(mushafTasmeeProvider.notifier).setPage(page);
     MushafEngine.prefetch(page);
+    _readyHiddenFonts(page);
+  }
+
+  /// Tasmee: the hidden fonts of the pages either side, so turning to them
+  /// shows their words hidden at once.
+  void _readyHiddenFonts(int page) {
+    if (!ref.read(mushafTasmeeProvider).active) return;
+    for (final p in [page, page + 1, page - 1]) {
+      if (p >= 1 && p <= MushafEngine.pageCount) {
+        ref.read(mushafHiddenFontProvider(p).future).ignore();
+      }
+    }
   }
 
   void _onJump(MushafJumpRequest? previous, MushafJumpRequest? request) {
@@ -229,8 +241,10 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
     ref.read(mushafAutoScrollProvider.notifier).stop();
     // Silence for the microphone: the recitation and the radio stop.
     await AppAudio.claim('tasmee');
-    ref.read(mushafReaderProvider.notifier).setChrome(false);
+    // Its controls in view; a tap on the page hides and shows them.
+    ref.read(mushafReaderProvider.notifier).setChrome(true);
     await tasmee.start(ref.read(mushafReaderProvider).page);
+    _readyHiddenFonts(ref.read(mushafReaderProvider).page);
   }
 
   void _startAutoScroll() {
@@ -306,6 +320,12 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
     );
     final reciting = ref.watch(mushafAudioProvider.select((s) => s.active));
     final testing = ref.watch(mushafTasmeeProvider.select((t) => t.active));
+    // Tasmee controls: shown and hidden with a tap like the bars, and shown
+    // by themselves while a word waits to be corrected.
+    final correcting = ref.watch(
+      mushafTasmeeSessionProvider.select((t) => t.status.correction != null),
+    );
+    final tasmeeShown = testing && (chrome || correcting);
     final mode = ref.watch(mushafDisplayModeProvider);
     final autoScrolling = ref.watch(
       mushafAutoScrollProvider.select((s) => s.active),
@@ -391,8 +411,17 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
               ),
               if (mode == MushafDisplayMode.list && !chrome)
                 MushafSurahPill(palette: palette),
+              // Tasmee: the exit label comes and goes with the controls.
               if (testing)
-                MushafTasmeeExit(palette: palette, onExit: _toggleTasmee),
+                _Chrome(
+                  visible: tasmeeShown,
+                  alignment: Alignment.topCenter,
+                  hiddenOffset: const Offset(0, -1.5),
+                  child: MushafTasmeeExit(
+                    palette: palette,
+                    onExit: _toggleTasmee,
+                  ),
+                ),
               // Today's khatma portion, as a hair-thin line at the top.
               Positioned(
                 top: MediaQuery.paddingOf(context).top,
@@ -401,7 +430,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
                 child: MushafKhatmaProgressLine(palette: palette),
               ),
               _Chrome(
-                visible: chrome,
+                visible: chrome && !testing,
                 alignment: Alignment.topCenter,
                 hiddenOffset: const Offset(0, -1),
                 child: MushafTopBar(
@@ -432,7 +461,24 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
                           : const SizedBox(width: double.infinity),
                     ),
                     if (autoScrolling) MushafAutoScrollBar(palette: palette),
-                    if (testing) MushafTasmeeControls(isDark: palette.isDark),
+                    // Kept built while hidden: it opens the result when a
+                    // test finishes.
+                    if (testing)
+                      IgnorePointer(
+                        ignoring: !tasmeeShown,
+                        child: AnimatedSlide(
+                          offset: tasmeeShown
+                              ? Offset.zero
+                              : const Offset(0, 1.2),
+                          duration: const Duration(milliseconds: 220),
+                          curve: Curves.easeOutCubic,
+                          child: AnimatedOpacity(
+                            opacity: tasmeeShown ? 1 : 0,
+                            duration: const Duration(milliseconds: 180),
+                            child: MushafTasmeeControls(isDark: palette.isDark),
+                          ),
+                        ),
+                      ),
                     AnimatedSize(
                       duration: const Duration(milliseconds: 220),
                       curve: Curves.easeOutCubic,

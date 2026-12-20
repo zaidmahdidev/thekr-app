@@ -3,6 +3,7 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 
 /// What is highlighted on the pages, in separate layers so the verse being
 /// recited, the user's selection and a "you are here" pulse never overwrite
@@ -140,3 +141,8 @@ final mushafHighlightProvider =
     StateNotifierProvider<MushafHighlightNotifier, MushafHighlights>(
       (ref) => MushafHighlightNotifier(),
     );
+
+/// The word under the finger when a verse was long-pressed: the verse
+/// sheet opens on it rather than on the verse's first word. Read once by
+/// the sheet, which clears it.
+final mushafPressedWordProvider = StateProvider<MushafWord?>((ref) => null);

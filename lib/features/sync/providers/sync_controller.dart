@@ -30,6 +30,7 @@ import '../services/snapshot_service.dart';
 import '../services/sync_store.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_khatma_reminders.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_khatma_provider.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_mistakes_provider.dart';
 
 enum SyncPhase { idle, syncing, failed }
 
@@ -193,6 +194,8 @@ class SyncController extends StateNotifier<SyncState> {
     _ref.invalidate(mushafSettingsProvider);
     _ref.invalidate(mushafShelfProvider);
     _ref.invalidate(mushafReciterFavoritesProvider);
+    _ref.invalidate(mushafMistakesProvider);
+    _ref.invalidate(mushafShowMistakesProvider);
     _ref.invalidate(mushafTafsirFontsProvider);
     _ref.invalidate(mushafDisplayModeProvider);
     _ref.invalidate(prayerCalcProvider);

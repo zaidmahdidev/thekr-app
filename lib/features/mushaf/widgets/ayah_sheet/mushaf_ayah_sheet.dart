@@ -25,6 +25,7 @@ import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_reciter_sheet.dar
 import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_sheet_audio_bar.dart';
 import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_sheet_verse_strip.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_word_engine.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_highlight_provider.dart';
 
 /// Hooks the sheet calls into features that live elsewhere (collections,
 /// notes, tafsir), so the sheet does not depend on how they are built.
@@ -71,6 +72,21 @@ class MushafAyahSheet extends ConsumerStatefulWidget {
 
 class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
   MushafWord? _word;
+
+  @override
+  void initState() {
+    super.initState();
+    // Opened by a long press on a word: that word, not the verse's first.
+    final pressed = ref.read(mushafPressedWordProvider);
+    if (pressed != null &&
+        !_isRange &&
+        pressed.ayahUq == widget.ayahUqs.first) {
+      _word = pressed;
+    }
+    Future.microtask(() {
+      if (mounted) ref.read(mushafPressedWordProvider.notifier).state = null;
+    });
+  }
 
   List<MushafAyah> get _ayahs => [
     for (final uq in widget.ayahUqs) ?MushafEngine.ayah(uq),

@@ -79,6 +79,27 @@ class MushafTasmeeEngine {
   static String hiddenFontFamily(int page) =>
       QuranFontsService.getTransparentFontFamily(page - 1);
 
+  /// The hidden font of [page] is registered. Each page has its own: one
+  /// not loaded yet would draw the hidden words in a fallback font (wrong
+  /// letters, taller lines).
+  static bool hiddenFontReadyFor(int page) {
+    try {
+      return QuranFontsService.isTransparentPageReady(page);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Loads the hidden font of [page] (true once it is registered).
+  static Future<bool> loadHiddenFont(int page) async {
+    if (page < 1 || page > 604) return false;
+    try {
+      return await QuranFontsService.ensureTransparentFont(page);
+    } catch (_) {
+      return false;
+    }
+  }
+
   static bool get hiddenFontReady {
     try {
       return _ctrl.state.transparentFontsReady.value;

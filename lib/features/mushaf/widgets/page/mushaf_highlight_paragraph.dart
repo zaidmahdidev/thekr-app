@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
+import 'package:thekr_app/features/mushaf/models/mushaf_mistake.dart';
+import 'package:thekr_app/features/mushaf/widgets/mistakes/mushaf_pencil.dart';
 
 /// A run of characters of a line to paint behind, in one colour.
 @immutable
@@ -13,11 +15,16 @@ class MushafHighlightRun {
   /// has a note).
   final bool dot;
 
+  /// A teacher's pencil mark drawn over the run (a word with a mistake)
+  /// instead of a background.
+  final MushafMistake? pencil;
+
   const MushafHighlightRun(
     this.start,
     this.end,
     this.color, {
     this.dot = false,
+    this.pencil,
   });
 
   @override
@@ -26,10 +33,13 @@ class MushafHighlightRun {
       other.start == start &&
       other.end == end &&
       other.color == color &&
-      other.dot == dot;
+      other.dot == dot &&
+      other.pencil?.kind == pencil?.kind &&
+      other.pencil?.count == pencil?.count;
 
   @override
-  int get hashCode => Object.hash(start, end, color, dot);
+  int get hashCode =>
+      Object.hash(start, end, color, dot, pencil?.kind, pencil?.count);
 }
 
 /// Paints rounded highlights behind the characters of its [RichText] child.
@@ -75,7 +85,9 @@ class _RenderHighlightParagraph extends RenderProxyBox {
     if (paragraph is RenderParagraph && _runs.isNotEmpty) {
       final canvas = context.canvas;
       final paint = Paint()..style = PaintingStyle.fill;
+      // Backgrounds first (pencil marks are drawn after the text).
       for (final run in _runs) {
+        if (run.pencil != null) continue;
         final boxes = paragraph.getBoxesForSelection(
           TextSelection(baseOffset: run.start, extentOffset: run.end),
         );
@@ -116,5 +128,35 @@ class _RenderHighlightParagraph extends RenderProxyBox {
       }
     }
     super.paint(context, offset);
+    // Pencil marks go over the letters, as on paper.
+    if (paragraph is RenderParagraph) {
+      for (final run in _runs) {
+        final mistake = run.pencil;
+        if (mistake == null) continue;
+        final boxes = paragraph.getBoxesForSelection(
+          TextSelection(baseOffset: run.start, extentOffset: run.end),
+        );
+        if (boxes.isEmpty) continue;
+        var rect = boxes.first.toRect();
+        for (final b in boxes.skip(1)) {
+          rect = rect.expandToInclude(b.toRect());
+        }
+        // The line box is taller than the letters: keep to their band.
+        final inset = rect.height * 0.12;
+        MushafPencil.paint(
+          context.canvas,
+          Rect.fromLTRB(
+            rect.left,
+            rect.top + inset,
+            rect.right,
+            rect.bottom - inset,
+          ).shift(offset),
+          shape: mistake.kind.shape,
+          count: mistake.count,
+          color: run.color,
+          seed: MushafPencil.seedOf(mistake),
+        );
+      }
+    }
   }
 }

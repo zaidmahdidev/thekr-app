@@ -5,6 +5,9 @@ import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_word_provider.dart';
+import 'package:thekr_app/features/mushaf/models/mushaf_mistake.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_mistakes_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/mistakes/mushaf_pencil.dart';
 
 /// A verse exactly as on the Mushaf page: the page's own glyphs, coloured
 /// by tajweed when it is on, with its number in the verse circle. Used
@@ -21,7 +24,12 @@ class MushafVerseText extends ConsumerWidget {
     required this.fontSize,
     this.alignment = WrapAlignment.center,
     this.height = 1.9,
+    this.alwaysShowMistakes = false,
   });
+
+  /// Shows the pencil marks even while they are hidden on the pages (the
+  /// list of mistakes).
+  final bool alwaysShowMistakes;
 
   final MushafAyah ayah;
   final MushafPalette palette;
@@ -36,6 +44,12 @@ class MushafVerseText extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final words = ref.watch(mushafSheetWordsProvider(ayah));
     final tajweed = ref.watch(mushafSettingsProvider.select((s) => s.tajweed));
+    final mistakes = ref.watch(
+      alwaysShowMistakes
+          ? mushafMistakesProvider
+          : mushafVisibleMistakesProvider,
+    );
+    final pencil = palette.ink.withValues(alpha: 0.55);
     final list = words.valueOrNull;
     if (list == null || list.isEmpty) return _plain();
 
@@ -52,29 +66,65 @@ class MushafVerseText extends ConsumerWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         for (final w in list)
-          Text.rich(
-            TextSpan(
+          if (mistakes[MushafMistake.keyOf(w.word.ayahUq, w.word.number)]
+              case final m?)
+            // A marked word: its letters carry the pencil mark, the verse
+            // number after it not.
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              textDirection: TextDirection.rtl,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
               children: [
-                TextSpan(text: w.word.glyphs),
+                MushafPencilMark(
+                  mistake: m,
+                  color: pencil,
+                  child: Text(
+                    w.word.glyphs,
+                    textDirection: TextDirection.rtl,
+                    style: TextStyle(
+                      fontFamily: MushafEngine.fontFamily(
+                        w.page,
+                        dark: palette.isDark,
+                        tajweed: tajweed,
+                      ),
+                      fontSize: fontSize,
+                      height: height,
+                      color: palette.ink,
+                    ),
+                  ),
+                ),
                 if (w.word.isAyahEnd)
-                  TextSpan(
-                    text: MushafAssets.ayahNumberGlyphs(w.word.ayah),
+                  Text(
+                    MushafAssets.ayahNumberGlyphs(w.word.ayah),
                     style: number,
                   ),
               ],
-            ),
-            textDirection: TextDirection.rtl,
-            style: TextStyle(
-              fontFamily: MushafEngine.fontFamily(
-                w.page,
-                dark: palette.isDark,
-                tajweed: tajweed,
+            )
+          else
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: w.word.glyphs),
+                  if (w.word.isAyahEnd)
+                    TextSpan(
+                      text: MushafAssets.ayahNumberGlyphs(w.word.ayah),
+                      style: number,
+                    ),
+                ],
               ),
-              fontSize: fontSize,
-              height: height,
-              color: palette.ink,
+              textDirection: TextDirection.rtl,
+              style: TextStyle(
+                fontFamily: MushafEngine.fontFamily(
+                  w.page,
+                  dark: palette.isDark,
+                  tajweed: tajweed,
+                ),
+                fontSize: fontSize,
+                height: height,
+                color: palette.ink,
+              ),
             ),
-          ),
       ],
     );
   }

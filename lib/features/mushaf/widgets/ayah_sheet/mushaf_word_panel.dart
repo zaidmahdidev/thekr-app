@@ -13,6 +13,9 @@ import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_word_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/features/mushaf/models/mushaf_mistake.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_mistakes_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/mistakes/mushaf_mistake_sheet.dart';
 
 /// Information on the selected word, inside the verse sheet (no sheet over
 /// the sheet): tabs for meaning, tasreef, i'rab and the ten recitations, a
@@ -230,6 +233,11 @@ class _Body extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final downloading = ref.watch(mushafWordDownloadProvider)[kind];
+    final marked = ref.watch(
+      mushafMistakesProvider.select(
+        (all) => all.containsKey(MushafMistake.keyOf(word.ayahUq, word.number)),
+      ),
+    );
     final header = Row(
       children: [
         // Reading runs right to left: the previous word is on the right
@@ -260,6 +268,17 @@ class _Body extends ConsumerWidget {
                 : null,
           ),
         const Spacer(),
+        // A teacher's pencil mark on this word (gold once marked).
+        IconButton(
+          tooltip: marked ? 'تعديل علامة الخطأ' : 'علّم خطأً في هذه الكلمة',
+          visualDensity: VisualDensity.compact,
+          onPressed: () => showMushafMistakeSheet(context, word),
+          icon: AppIcon(
+            HugeIcons.strokeRoundedPencil,
+            size: 18.sp,
+            color: marked ? palette.accent : palette.inkMuted,
+          ),
+        ),
         InkWell(
           borderRadius: BorderRadius.circular(context.corners.xl),
           onTap: speaking ? null : onSay,

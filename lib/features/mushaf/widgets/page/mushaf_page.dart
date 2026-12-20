@@ -6,8 +6,6 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:thekr_app/features/mushaf/providers/mushaf_tasmee_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_highlight_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_reader_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
@@ -163,6 +161,7 @@ class _MushafPageState extends ConsumerState<MushafPage> {
     if (word == null) return;
     _anchor = word.ayahUq;
     _lastExtent = word.ayahUq;
+    ref.read(mushafPressedWordProvider.notifier).state = word;
     ref.read(mushafHighlightProvider.notifier).select(word.ayahUq);
     ref.read(mushafReaderProvider.notifier).setChrome(false);
   }
@@ -189,11 +188,6 @@ class _MushafPageState extends ConsumerState<MushafPage> {
   Widget build(BuildContext context) {
     final palette = ref.watch(mushafPaletteProvider);
     final tajweed = ref.watch(mushafSettingsProvider.select((s) => s.tajweed));
-    final testing = ref.watch(mushafTasmeeProvider.select((t) => t.active));
-    // A word waiting for correction shows a card above the tasmee bar.
-    final correcting = ref.watch(
-      mushafTasmeeSessionProvider.select((t) => t.status.correction != null),
-    );
     final layout = _layout;
 
     final landscape =
@@ -241,15 +235,6 @@ class _MushafPageState extends ConsumerState<MushafPage> {
             ),
           );
 
-    final reserve = AnimatedContainer(
-      duration: const Duration(milliseconds: 220),
-      curve: Curves.easeOutCubic,
-      // Room for the tasmee bar, so it never covers a line. The recitation
-      // player needs none: it shows only with the bars, above them, and
-      // hides with them, so the page keeps its full size.
-      height: testing ? (correcting ? 250.h : 110.h) : 0,
-    );
-
     // Pinched past the page's own size: the words flow onto more lines.
     final scale = ref.watch(mushafTextScaleProvider);
     final flowing = layout != null && scale > 1.05;
@@ -282,7 +267,6 @@ class _MushafPageState extends ConsumerState<MushafPage> {
               ),
               SizedBox(height: context.insets.sm),
               MushafPageNumber(page: widget.page, palette: palette),
-              reserve,
             ],
           );
 
@@ -295,7 +279,6 @@ class _MushafPageState extends ConsumerState<MushafPage> {
         body,
         SizedBox(height: context.insets.sm),
         MushafPageNumber(page: widget.page, palette: palette),
-        reserve,
       ],
     );
 
@@ -312,9 +295,6 @@ class _MushafPageState extends ConsumerState<MushafPage> {
               MushafPageHeader(page: widget.page, palette: palette),
               Expanded(child: body),
               MushafPageNumber(page: widget.page, palette: palette),
-              // Room for the recitation player, so it never covers a
-              // line.
-              reserve,
             ],
           );
 

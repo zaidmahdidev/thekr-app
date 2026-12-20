@@ -61,6 +61,14 @@ class MushafTasmeeNotifier extends StateNotifier<MushafTasmeeState> {
   }
 }
 
+/// The hidden font of a page is ready (loaded on first read): the page
+/// hides its unsaid words only once it is, and shows them until then.
+final mushafHiddenFontProvider = FutureProvider.family<bool, int>(
+  (ref, page) => MushafTasmeeEngine.hiddenFontReadyFor(page)
+      ? Future.value(true)
+      : MushafTasmeeEngine.loadHiddenFont(page),
+);
+
 final mushafTasmeeProvider =
     StateNotifierProvider<MushafTasmeeNotifier, MushafTasmeeState>(
       (ref) => MushafTasmeeNotifier(),

@@ -25,6 +25,8 @@ import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_notes_panel
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_undo_banner.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_khatma_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_panel.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_mistakes_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/mistakes/mushaf_mistakes_panel.dart';
 
 /// Slides the bookmarks drawer in from the right edge over a dimmed page.
 Future<void> showMushafCollections(BuildContext context) {
@@ -68,6 +70,7 @@ class _MushafCollectionsDrawerState
   static const _tabKey = 'mushaf.drawerTab';
   static const _lastTab = '_last';
   static const _notesTab = '_notes';
+  static const _mistakesTab = '_mistakes';
   static const _khatmaTab = '_khatma';
 
   late String _tab;
@@ -132,6 +135,7 @@ class _MushafCollectionsDrawerState
     final tab =
         (_tab == _lastTab ||
             _tab == _notesTab ||
+            _tab == _mistakesTab ||
             _tab == _khatmaTab ||
             collections.any((c) => c.id == _tab))
         ? _tab
@@ -255,6 +259,12 @@ class _MushafCollectionsDrawerState
           onJump: _jump,
           onUndoable: _showUndo,
         );
+      case _mistakesTab:
+        return MushafMistakesPanel(
+          palette: palette,
+          onJump: _jump,
+          onUndoable: _showUndo,
+        );
       default:
         return MushafCollectionPanel(
           collectionId: tab,
@@ -342,6 +352,9 @@ class _MushafCollectionsDrawerState
         .where((k) => !k.finished)
         .length;
     final page = ref.watch(mushafReaderProvider.select((s) => s.page));
+    final mistakesCount = ref.watch(
+      mushafMistakesProvider.select((m) => m.length),
+    );
 
     return SizedBox(
       height: 104.h,
@@ -401,6 +414,21 @@ class _MushafCollectionsDrawerState
                 selected: tab == _notesTab,
                 palette: palette,
                 onTap: () => _select(_notesTab),
+              ),
+              MushafDrawerTabCard(
+                leading: AppIcon(
+                  HugeIcons.strokeRoundedPencil,
+                  size: 22.sp,
+                  color: palette.inkMuted,
+                ),
+                title: 'الأخطاء',
+                subtitle: mistakesCount == 0
+                    ? 'لا أخطاء'
+                    : '${AppDigits.of(mistakesCount)} ${mistakesCount <= 10 && mistakesCount > 2 ? 'مواضع' : 'موضع'}',
+                color: palette.inkMuted,
+                selected: tab == _mistakesTab,
+                palette: palette,
+                onTap: () => _select(_mistakesTab),
               ),
             ],
           ),

@@ -7,6 +7,9 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_highlight_provider.da
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_basmala.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_line_view.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_surah_banner.dart';
+import 'package:thekr_app/features/mushaf/models/mushaf_mistake.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_mistakes_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/mistakes/mushaf_pencil.dart';
 
 /// A page with its text enlarged past the page's own size (pinched in):
 /// the same words in the same page font, but flowing onto as many lines as
@@ -41,6 +44,8 @@ class MushafFlowingPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final highlight = ref.watch(mushafHighlightProvider);
+    final mistakes = ref.watch(mushafVisibleMistakesProvider);
+    final pencil = palette.ink.withValues(alpha: 0.55);
 
     return LayoutBuilder(
       builder: (context, box) {
@@ -84,28 +89,65 @@ class MushafFlowingPage extends ConsumerWidget {
                   GestureDetector(
                     behavior: HitTestBehavior.opaque,
                     onTap: onTap,
-                    onLongPress: () => onLongPressAyah(w.ayahUq),
+                    onLongPress: () {
+                      ref.read(mushafPressedWordProvider.notifier).state = w;
+                      onLongPressAyah(w.ayahUq);
+                    },
                     child: Container(
                       color: tint(w.ayahUq),
-                      child: Text.rich(
-                        TextSpan(
+                      child: switch (mistakes[MushafMistake.keyOf(
+                        w.ayahUq,
+                        w.number,
+                      )]) {
+                        // A marked word: its letters carry the pencil mark,
+                        // the verse number after it not.
+                        final m? => Row(
+                          mainAxisSize: MainAxisSize.min,
+                          textDirection: TextDirection.rtl,
+                          crossAxisAlignment: CrossAxisAlignment.baseline,
+                          textBaseline: TextBaseline.alphabetic,
                           children: [
-                            TextSpan(text: w.glyphs),
+                            MushafPencilMark(
+                              mistake: m,
+                              color: pencil,
+                              child: Text(
+                                w.glyphs,
+                                textDirection: TextDirection.rtl,
+                                style: TextStyle(
+                                  fontFamily: fontFamily,
+                                  fontSize: size,
+                                  height: kMushafLineHeight,
+                                  color: palette.ink,
+                                ),
+                              ),
+                            ),
                             if (w.isAyahEnd)
-                              TextSpan(
-                                text: MushafAssets.ayahNumberGlyphs(w.ayah),
+                              Text(
+                                MushafAssets.ayahNumberGlyphs(w.ayah),
                                 style: number,
                               ),
                           ],
                         ),
-                        textDirection: TextDirection.rtl,
-                        style: TextStyle(
-                          fontFamily: fontFamily,
-                          fontSize: size,
-                          height: kMushafLineHeight,
-                          color: palette.ink,
+                        _ => Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(text: w.glyphs),
+                              if (w.isAyahEnd)
+                                TextSpan(
+                                  text: MushafAssets.ayahNumberGlyphs(w.ayah),
+                                  style: number,
+                                ),
+                            ],
+                          ),
+                          textDirection: TextDirection.rtl,
+                          style: TextStyle(
+                            fontFamily: fontFamily,
+                            fontSize: size,
+                            height: kMushafLineHeight,
+                            color: palette.ink,
+                          ),
                         ),
-                      ),
+                      },
                     ),
                   ),
               ],
