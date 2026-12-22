@@ -1,4 +1,10 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
+
+import 'package:firebase_auth/firebase_auth.dart' show User;
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_collections_provider.dart';
@@ -8,6 +14,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_tafsir_provider.dart'
 import 'package:thekr_app/features/mushaf/providers/mushaf_view_provider.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/core/services/notification_service.dart';
+import 'package:thekr_app/core/utils/connectivity_utils.dart';
 import 'package:thekr_app/core/utils/constants/app_constants.dart';
 import 'package:thekr_app/features/account/providers/account_provider.dart';
 import 'package:thekr_app/features/account/services/account_service.dart';
@@ -114,10 +121,40 @@ class SyncController extends StateNotifier<SyncState> {
     await syncNow();
   }
 
+  /// True when [error] only means there is no (working) internet right now.
+  /// That is not a failure of the backup: the card keeps showing the date of
+  /// the last one, and the next sync with a connection catches up.
+  @visibleForTesting
+  static bool isOfflineError(Object error) {
+    if (error is TimeoutException || error is SocketException) return true;
+    if (error is FirebaseException) {
+      return const {
+        'unavailable',
+        'deadline-exceeded',
+        'network-request-failed',
+      }.contains(error.code);
+    }
+    return false;
+  }
+
   Future<void> syncNow() async {
     final user = AccountService.instance.currentUser;
     if (user == null || _running) return;
     _running = true;
+    try {
+      // Without a connection there is nothing to try, so no "saving..." and no
+      // "failed": the last backup's date stays on the card.
+      if (!await ConnectivityUtils.hasInternet()) {
+        state = state.copyWith(phase: SyncPhase.idle);
+        return;
+      }
+      await _sync(user);
+    } finally {
+      _running = false;
+    }
+  }
+
+  Future<void> _sync(User user) async {
     state = state.copyWith(phase: SyncPhase.syncing);
 
     try {
@@ -166,10 +203,12 @@ class SyncController extends StateNotifier<SyncState> {
       );
       if (!result.isEmpty) _refreshApp();
       state = state.copyWith(phase: SyncPhase.idle, lastSyncAt: now);
-    } catch (_) {
-      state = state.copyWith(phase: SyncPhase.failed);
-    } finally {
-      _running = false;
+    } catch (error) {
+      // A connection that dropped, or never worked (Wi-Fi without internet), is
+      // not a failure to report.
+      state = state.copyWith(
+        phase: isOfflineError(error) ? SyncPhase.idle : SyncPhase.failed,
+      );
     }
   }
 

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/core/utils/constants/app_constants.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
@@ -114,45 +116,84 @@ class MushafShareContent {
     return out.toString().trim();
   }
 
-  /// Splits the content into images of about the same shape (close to
-  /// 4:5), so none is a long strip. Verses are packed together while they
-  /// fit; a long tafsir is cut at the end of a sentence and continues on the
-  /// next image. [fontSize] is the verse size chosen in the studio.
+  /// Splits the content into images no taller than a phone screen (about
+  /// 9:19), so a whole Mushaf page, or the longest verse, fits in one and
+  /// none is a long strip. Each part's height is worked out in the card's
+  /// own logical pixels (see MushafShareCard): verses by their words and
+  /// lines in the page glyphs, a tafsir by its lines. Verses are packed
+  /// together while they fit and never split; a long tafsir is cut at the
+  /// end of a sentence and continues on the next image. [fontSize] is the
+  /// verse size chosen in the studio.
   List<MushafShareContent> imageParts({required double fontSize}) {
-    final scale = (fontSize / 24) * (fontSize / 24);
-    // Cost of text in "tafsir characters at size 24": a verse character takes
-    // more room (bigger font, taller lines).
-    const budget = 820.0;
-    double verseCost(MushafAyah a) => a.text.length * 1.9 * scale;
-    double tafsirCost(String t) => (t.length + 40) * scale;
+    // The card: 400 wide, 22 on each side, at most a phone screen tall,
+    // less what every image has (paddings, banner, signature, part number).
+    const width = 400.0;
+    const textWidth = width - 44;
+    const maxHeight = width * 19 / 9;
+    const fixed = 20 + 14 + 40 + 10 + 14 + 45 + 16;
+    const budget = maxHeight - fixed;
+
+    // Verses: page glyphs at 0.88 of the size, lines 1.9 high. A Mushaf
+    // line is 17 sizes wide and holds about 8.5 words: 2 sizes a word
+    // (its number counts as one more).
+    final glyph = fontSize * 0.88;
+    final wordsPerLine = math.max(1, (textWidth / (glyph * 2)).floor());
+    final verseLine = glyph * 1.9;
+    int wordsOf(MushafAyah a) =>
+        a.text.split(' ').where((w) => w.trim().isNotEmpty).length + 1;
+    double versesHeight(int words) =>
+        words == 0 ? 0 : (words / wordsPerLine).ceil() * verseLine;
+
+    // Tafsir: 0.62 of the size, lines 1.8 high, in a box (12 padding, a
+    // title line, 12 above it).
+    final tafsirSize = fontSize * 0.62;
+    final charsPerLine = math.max(
+      10,
+      ((textWidth - 24) / (tafsirSize * 0.48)).floor(),
+    );
+    final tafsirLine = tafsirSize * 1.8;
+    const tafsirBox = 12 + 24 + 20 + 4;
+    double tafsirHeight(String t) =>
+        tafsirBox + (t.length / charsPerLine).ceil() * tafsirLine;
+    // Characters that fit in [room] pixels of a new tafsir box.
+    int charsIn(double room) =>
+        ((room - tafsirBox) / tafsirLine).floor() * charsPerLine;
 
     final parts = <MushafShareContent>[];
     var verses = <MushafShareVerse>[];
-    var used = 0.0;
+    var words = 0;
+    var tafsirs = 0.0;
+
+    double used() => versesHeight(words) + tafsirs;
 
     void flush() {
       if (verses.isNotEmpty) parts.add(MushafShareContent(verses));
       verses = [];
-      used = 0;
+      words = 0;
+      tafsirs = 0;
     }
 
     for (final v in this.verses) {
-      if (used > 0 && used + verseCost(v.ayah) > budget) flush();
+      // The next verse with what is here already: too tall, a new image.
+      if (verses.isNotEmpty &&
+          versesHeight(words + wordsOf(v.ayah)) + tafsirs > budget) {
+        flush();
+      }
       var current = MushafShareVerse(v.ayah, const []);
-      used += verseCost(v.ayah);
+      words += wordsOf(v.ayah);
 
       for (final t in v.tafsirs) {
         var rest = t.text;
         var continued = false;
         while (rest.isNotEmpty) {
-          final room = budget - used;
-          final fits = (room / scale - 40).floor();
-          if (tafsirCost(rest) <= room) {
+          final room = budget - used();
+          final fits = charsIn(room);
+          if (tafsirHeight(rest) <= room) {
             current = MushafShareVerse(current.ayah, [
               ...current.tafsirs,
               MushafShareTafsir(t.book, rest, continued: continued),
             ], showAyah: current.showAyah);
-            used += tafsirCost(rest);
+            tafsirs += tafsirHeight(rest);
             rest = '';
           } else if (fits >= 160) {
             final cut = _cutAt(rest, fits);
