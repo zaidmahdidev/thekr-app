@@ -31,6 +31,12 @@ class MushafTafsirSource {
   /// Shipped inside the app (no download, cannot be removed).
   final bool isBundled;
 
+  /// App asset holding a bundled book that is not the library's own.
+  final String? asset;
+
+  /// A book of word meanings (as-Siraj): each line is «word: meaning».
+  final bool wordMeanings;
+
   const MushafTafsirSource({
     required this.id,
     required this.name,
@@ -39,6 +45,8 @@ class MushafTafsirSource {
     required this.fileNames,
     required this.isDownloaded,
     required this.isBundled,
+    this.asset,
+    this.wordMeanings = false,
   });
 
   @override
@@ -82,11 +90,26 @@ class MushafTafsirEngine {
     return names.any((n) => File('$docs/$n').existsSync());
   }
 
+  /// As-Siraj fi Bayan Gharib al-Quran (Dr. Muhammad al-Khudairi): the
+  /// meanings of the uncommon words of each verse, short and plain. Ships
+  /// with the app (from Quranpedia, the encyclopedia of Osoul Center).
+  static const siraj = MushafTafsirSource(
+    id: 'siraj',
+    name: 'السراج',
+    book: 'السراج في بيان غريب القرآن · د. محمد الخضيري',
+    libraryIndex: -1,
+    fileNames: [],
+    isDownloaded: true,
+    isBundled: true,
+    asset: 'assets/data/siraj.json.gz',
+    wordMeanings: true,
+  );
+
   static List<MushafTafsirSource> sources() {
     try {
       final lib = QuranLibrary();
       final all = lib.tafsirAndTraslationsCollection;
-      return [
+      final books = [
         for (var i = 0; i < all.length; i++)
           // The library labels some Arabic tafsirs as "translations"
           // because their files use another layout; an Arabic name is what
@@ -105,6 +128,9 @@ class MushafTafsirEngine {
                   _onDisk(['${all[i].fileName}.json', all[i].databaseName]),
             ),
       ];
+      // As-Siraj right after al-Sa'di, which stays the default book.
+      final saadi = books.indexWhere((b) => b.isBundled);
+      return books..insert(saadi + 1, siraj);
     } catch (e) {
       debugPrint('MushafTafsirEngine.sources failed: $e');
       return const [];
@@ -154,7 +180,7 @@ class MushafTafsirEngine {
         final Uint8List bytes;
         if (source.isBundled) {
           final data = await rootBundle.load(
-            'packages/quran_library/assets/$_bundledFile',
+            source.asset ?? 'packages/quran_library/assets/$_bundledFile',
           );
           bytes = data.buffer.asUint8List();
         } else {

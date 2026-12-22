@@ -33,6 +33,21 @@ class MushafTafsirVersePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final books = ref.watch(mushafTafsirReaderBooksProvider);
     final book = ref.watch(mushafTafsirReaderBookProvider);
+    // Books with nothing on this verse. Only books of word meanings can
+    // be (and they are small): the full tafsirs are not loaded for this.
+    final empty = {
+      for (final b in books)
+        if (b.wordMeanings)
+          if (ref.watch(
+                mushafTafsirTextProvider((
+                  source: b,
+                  surah: ayah.surah,
+                  ayah: ayah.number,
+                )),
+              )
+              case AsyncData(:final value) when value == null)
+            b.id,
+    };
     final quranSize = ref.watch(
       mushafTafsirFontsProvider.select((f) => f.quran),
     );
@@ -71,6 +86,7 @@ class MushafTafsirVersePage extends ConsumerWidget {
               palette: palette,
               books: books,
               selectedId: book?.id,
+              empty: empty,
               onBook: (id) => setMushafTafsirReaderBook(ref, id),
               onLibrary: onOpenLibrary,
             ),

@@ -143,23 +143,33 @@ class _MushafTafsirScreenState extends ConsumerState<MushafTafsirScreen> {
                       onOptions: () => _options(_uq),
                     ),
                     Expanded(
-                      child: PageView.builder(
-                        controller: _controller,
-                        itemCount: _total,
-                        onPageChanged: (i) {
-                          setState(() => _uq = i + 1);
-                        },
-                        itemBuilder: (context, i) {
-                          final a = MushafEngine.ayah(i + 1);
-                          if (a == null) return const SizedBox.shrink();
-                          return MushafTafsirVersePage(
-                            ayah: a,
-                            palette: palette,
-                            onOpenLibrary: () =>
-                                showMushafTafsirLibrary(context),
-                            onVerseOptions: () => _options(a.uq),
-                          );
-                        },
+                      // A whole number of pixels wide: 6236 pages of a
+                      // fractional width add up to a rounding error that
+                      // Flutter's checks report (in debug builds).
+                      child: LayoutBuilder(
+                        builder: (context, box) => Center(
+                          child: SizedBox(
+                            width: box.maxWidth.floorToDouble(),
+                            child: PageView.builder(
+                              controller: _controller,
+                              itemCount: _total,
+                              onPageChanged: (i) {
+                                setState(() => _uq = i + 1);
+                              },
+                              itemBuilder: (context, i) {
+                                final a = MushafEngine.ayah(i + 1);
+                                if (a == null) return const SizedBox.shrink();
+                                return MushafTafsirVersePage(
+                                  ayah: a,
+                                  palette: palette,
+                                  onOpenLibrary: () =>
+                                      showMushafTafsirLibrary(context),
+                                  onVerseOptions: () => _options(a.uq),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ],

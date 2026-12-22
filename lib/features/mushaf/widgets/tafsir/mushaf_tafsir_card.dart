@@ -131,7 +131,9 @@ class MushafTafsirCard extends ConsumerWidget {
               data: (v) => v == null
                   ? _Muted(
                       palette: palette,
-                      text: 'لا يوجد تفسير لهذه الآية في هذا الكتاب',
+                      text: source.wordMeanings
+                          ? 'لا كلمات غريبة تحتاج بياناً في هذه الآية'
+                          : 'لا يوجد تفسير لهذه الآية في هذا الكتاب',
                     )
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -145,6 +147,7 @@ class MushafTafsirCard extends ConsumerWidget {
                             ),
                           ),
                         MushafTafsirText(
+                          wordMeanings: source.wordMeanings,
                           text: v,
                           palette: palette,
                           selectable: true,

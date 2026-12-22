@@ -17,6 +17,7 @@ class MushafTafsirBookTabs extends StatelessWidget {
     required this.selectedId,
     required this.onBook,
     required this.onLibrary,
+    this.empty = const {},
   });
 
   final MushafPalette palette;
@@ -24,6 +25,10 @@ class MushafTafsirBookTabs extends StatelessWidget {
   final String? selectedId;
   final ValueChanged<String> onBook;
   final VoidCallback onLibrary;
+
+  /// Books with nothing on this verse (as-Siraj when no word in it needs
+  /// explaining): their tabs are faded, so the reader knows before tapping.
+  final Set<String> empty;
 
   static double get height => 48.h;
 
@@ -49,6 +54,7 @@ class MushafTafsirBookTabs extends StatelessWidget {
                     palette: palette,
                     label: b.name,
                     selected: b.id == selectedId,
+                    empty: empty.contains(b.id),
                     onTap: () => onBook(b.id),
                   ),
               ],
@@ -69,33 +75,71 @@ class MushafTafsirBookTabs extends StatelessWidget {
   }
 }
 
-class _Tab extends StatelessWidget {
+class _Tab extends StatefulWidget {
   const _Tab({
     required this.palette,
     required this.label,
     required this.selected,
+    required this.empty,
     required this.onTap,
   });
 
   final MushafPalette palette;
   final String label;
   final bool selected;
+  final bool empty;
   final VoidCallback onTap;
 
   @override
+  State<_Tab> createState() => _TabState();
+}
+
+class _TabState extends State<_Tab> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.selected) _reveal(animate: false);
+  }
+
+  @override
+  void didUpdateWidget(_Tab old) {
+    super.didUpdateWidget(old);
+    if (widget.selected && !old.selected) _reveal(animate: true);
+  }
+
+  /// The chosen tab is always in view, even far along a long shelf.
+  void _reveal({required bool animate}) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      Scrollable.ensureVisible(
+        context,
+        alignment: 0.5,
+        duration: animate ? const Duration(milliseconds: 260) : Duration.zero,
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final palette = widget.palette;
+    final selected = widget.selected;
     return InkWell(
-      onTap: onTap,
+      onTap: widget.onTap,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 10.w),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Text(
-              label,
-              style: context.textStyles.labelLarge?.copyWith(
-                color: selected ? palette.brand : palette.inkMuted,
-                fontWeight: selected ? FontWeight.bold : FontWeight.w500,
+            AnimatedOpacity(
+              duration: const Duration(milliseconds: 200),
+              opacity: widget.empty && !selected ? 0.45 : 1,
+              child: Text(
+                widget.label,
+                style: context.textStyles.labelLarge?.copyWith(
+                  color: selected ? palette.brand : palette.inkMuted,
+                  fontWeight: selected ? FontWeight.bold : FontWeight.w500,
+                ),
               ),
             ),
             SizedBox(height: 8.h),

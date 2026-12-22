@@ -15,9 +15,21 @@ final mushafTafsirSourcesProvider = StateProvider<List<MushafTafsirSource>>(
 /// The books the reader shows, in the user's order (ids). Al-Sa'di, which
 /// ships with the app, is on by default.
 class MushafShelfNotifier extends StateNotifier<List<String>> {
-  MushafShelfNotifier() : super(_read());
+  MushafShelfNotifier() : super(_read()) {
+    // As-Siraj arrived with an update: put it on the shelf once, after
+    // al-Sa'di (a reader who then removes it keeps it removed).
+    if (CacheHelper.getData(key: _sirajKey) != true) {
+      CacheHelper.saveData(key: _sirajKey, value: true);
+      if (!state.contains(MushafTafsirEngine.siraj.id)) {
+        final at = state.indexOf('saadi.json.gz');
+        state = [...state]..insert(at + 1, MushafTafsirEngine.siraj.id);
+        _save();
+      }
+    }
+  }
 
   static const _key = 'mushaf.tafsir.shelf';
+  static const _sirajKey = 'mushaf.tafsir.sirajAdded';
 
   static List<String> _read() {
     try {

@@ -14,6 +14,9 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dar
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_line_view.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_surah_banner.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_surah_details_engine.dart';
+import 'package:thekr_app/features/mushaf/providers/mushaf_surah_details_provider.dart';
+import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_text.dart';
 
 /// About a surah (opened from its banner): swipe sideways, or tap a
 /// neighbour's name, for the surahs before and after it.
@@ -83,6 +86,9 @@ class _SurahPage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = MushafEngine.surah(surah);
     final info = MushafEngine.surahInfo(surah);
+    // The full information, section by section; the library's two texts
+    // stand in if it cannot be read.
+    final details = ref.watch(mushafSurahDetailsProvider(surah)).value;
     if (s == null) return const SizedBox.shrink();
     final juz = MushafEngine.juzOfPage(s.startPage);
     final first = MushafEngine.ayahOf(surah, 1);
@@ -203,20 +209,54 @@ class _SurahPage extends ConsumerWidget {
             ),
           ],
         ),
-        if (info != null && info.names.isNotEmpty)
-          _Section(
-            palette: palette,
-            title: 'أسماؤها',
-            text: info.names,
-            source: info.namesSource,
+        if (details != null &&
+            (details.descent != null || details.words != null)) ...[
+          SizedBox(height: context.insets.sm),
+          Text(
+            [
+              if (details.descent != null)
+                'ترتيب نزولها ${AppDigits.of(details.descent!)}',
+              if (details.words != null)
+                'كلماتها ${AppDigits.of(details.words!)}',
+            ].join(' · '),
+            textAlign: TextAlign.center,
+            style: context.textStyles.labelMedium?.copyWith(
+              color: palette.inkMuted,
+            ),
           ),
-        if (info != null && info.info.isNotEmpty)
-          _Section(
-            palette: palette,
-            title: 'عن السورة',
-            text: info.info,
-            source: info.infoSource,
+        ],
+        if (details != null && details.sections.isNotEmpty) ...[
+          for (final (i, (title, text)) in details.sections.indexed)
+            _Section(
+              palette: palette,
+              title: '${AppDigits.of(i + 1)}. $title',
+              text: text,
+              source: '',
+            ),
+          SizedBox(height: context.insets.lg),
+          Text(
+            'المصدر: ${MushafSurahDetailsEngine.source}',
+            textAlign: TextAlign.center,
+            style: context.textStyles.labelSmall?.copyWith(
+              color: palette.inkMuted,
+            ),
           ),
+        ] else ...[
+          if (info != null && info.names.isNotEmpty)
+            _Section(
+              palette: palette,
+              title: 'أسماؤها',
+              text: info.names,
+              source: info.namesSource,
+            ),
+          if (info != null && info.info.isNotEmpty)
+            _Section(
+              palette: palette,
+              title: 'عن السورة',
+              text: info.info,
+              source: info.infoSource,
+            ),
+        ],
       ],
     );
   }
@@ -351,17 +391,18 @@ class _Section extends StatelessWidget {
               Text(
                 title,
                 style: context.textStyles.titleSmall?.copyWith(
-                  color: palette.ink,
+                  color: palette.accent,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ],
           ),
           SizedBox(height: context.insets.sm),
-          SelectableText(
-            text,
-            textAlign: TextAlign.justify,
-            textDirection: TextDirection.rtl,
+          MushafTafsirText(
+            text: text,
+            palette: palette,
+            selectable: true,
+            hadith: true,
             // Larger than body text: read at leisure, by every age.
             style: context.textStyles.bodyLarge?.copyWith(
               color: palette.ink,

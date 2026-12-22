@@ -163,6 +163,7 @@ class _MushafListVerseState extends ConsumerState<MushafListVerse> {
                   _Tafsir(
                     palette: palette,
                     bookName: book.name,
+                    wordMeanings: book.wordMeanings,
                     span: mushafTafsirSpanLabel(span),
                     text: ref.watch(
                       mushafTafsirTextProvider((
@@ -228,6 +229,7 @@ class _Tafsir extends StatelessWidget {
   const _Tafsir({
     required this.palette,
     required this.bookName,
+    required this.wordMeanings,
     required this.span,
     required this.text,
     required this.size,
@@ -240,6 +242,9 @@ class _Tafsir extends StatelessWidget {
   final String bookName;
   final AsyncValue<String?> text;
   final double size;
+
+  /// A book of word meanings (as-Siraj).
+  final bool wordMeanings;
 
   /// «تفسير الآيات ٢–٣ معًا» for a commentary shared by several verses.
   final String? span;
@@ -339,6 +344,7 @@ class _Tafsir extends StatelessWidget {
                       child: MushafTafsirText(
                         text: value,
                         palette: palette,
+                        wordMeanings: wordMeanings,
                         maxLines: expanded || !long ? null : _foldedLines,
                         style: style,
                       ),

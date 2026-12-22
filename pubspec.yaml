@@ -124,6 +124,8 @@ flutter:
     - assets/images/
     - assets/images/logo.png
     - assets/lang/
+    # As-Siraj (word meanings) and surah information, from Quranpedia.
+    - assets/data/
     - shorebird.yaml
 
   fonts:
