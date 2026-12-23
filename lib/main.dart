@@ -18,7 +18,7 @@ import 'package:thekr_app/my_app.dart';
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'package:thekr_app/core/utils/constants/app_constants.dart';
-import 'package:thekr_app/firebase_options.dart';
+import 'package:thekr_app/core/config/app_firebase_options.dart';
 import 'package:thekr_app/core/services/remote_config_service.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_legacy_migration.dart';
@@ -37,11 +37,12 @@ void main() async {
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
   try {
-    await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+    await Firebase.initializeApp(options: appFirebaseOptions);
 
     // Debug runs (and their assertion errors) should not show up as crashes.
-    await FirebaseCrashlytics.instance
-        .setCrashlyticsCollectionEnabled(!kDebugMode);
+    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
+      !kDebugMode,
+    );
 
     FlutterError.onError = (errorDetails) {
       if (kDebugMode) FlutterError.presentError(errorDetails);
@@ -70,7 +71,7 @@ void main() async {
       SyncRules.needsStamp,
     );
     await NotificationService.initialize();
-    
+
     // طلب الصلاحيات وجدولة الإشعارات لا ينبغي أن توقف التطبيق
     NotificationService.startupPermissions =
         NotificationService.requestPermissions();

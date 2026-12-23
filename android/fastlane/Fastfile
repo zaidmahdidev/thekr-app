@@ -19,7 +19,7 @@ platform :android do
   desc "Deploy a new version to the Google Play Internal Track"
   lane :deploy do
     # Find the AAB file dynamically
-    aab_files = Dir.glob("../**/app-release.aab")
+    aab_files = Dir.glob("../**/app-prod-release.aab")
     
     if aab_files.empty?
       UI.user_error!("No AAB file found in the project")

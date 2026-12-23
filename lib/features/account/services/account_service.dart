@@ -1,3 +1,4 @@
+import 'package:thekr_app/core/config/app_firebase_options.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -15,8 +16,10 @@ class AccountService {
   /// in google-services.json, shown under Authentication > Google). With it
   /// the sign-in uses the phone's own account chooser. Without it the sign-in
   /// falls back to Firebase's browser-based Google flow.
-  static const String googleServerClientId =
-      '620286182402-db2v7u7ltpnau9e9kfj5o96chlf7jcpc.apps.googleusercontent.com';
+  /// The test app (dev flavor) has its own Firebase project, so its own ID.
+  static String get googleServerClientId => isDevFlavor
+      ? '1069984036001-kdphi1o3r5481rgm4afc1p2pk7t29dvd.apps.googleusercontent.com'
+      : '620286182402-db2v7u7ltpnau9e9kfj5o96chlf7jcpc.apps.googleusercontent.com';
 
   bool get isAvailable => Firebase.apps.isNotEmpty;
 

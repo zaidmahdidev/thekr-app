@@ -44,7 +44,7 @@ jobs:
         run: flutter pub get
 
       - name: Build Android App Bundle (AAB)
-        run: flutter build appbundle --release --verbose
+        run: flutter build appbundle --release --flavor prod --verbose
 
       - name: Verify AAB file exists and show build structure
         run: |
@@ -56,7 +56,7 @@ jobs:
           ls -la build/app/outputs/ || echo "No build/app/outputs directory"
           ls -la build/app/outputs/bundle/ || echo "No build/app/outputs/bundle directory"
           ls -la build/app/outputs/bundle/release/ || echo "No build/app/outputs/bundle/release directory"
-          if [ ! -f "build/app/outputs/bundle/release/app-release.aab" ]; then
+          if [ ! -f "build/app/outputs/bundle/prodRelease/app-prod-release.aab" ]; then
             echo "AAB file not found at expected location!"
             exit 1
           fi
@@ -103,7 +103,7 @@ jobs:
       - name: Copy AAB to expected location (if needed)
         run: |
           # Find the actual AAB file location
-          AAB_FILE=$(find . -name "app-release.aab" -type f | head -1)
+          AAB_FILE=$(find . -name "app-prod-release.aab" -type f | head -1)
           if [ -n "$AAB_FILE" ]; then
             echo "Found AAB file at: $AAB_FILE"
             # Create the expected directory structure

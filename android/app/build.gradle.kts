@@ -54,14 +54,22 @@ android {
             storePassword = keystoreProperties["storePassword"] as String
         }
     }
-    buildTypes {
-        debug {
-            // A debug build installs next to the app from the store instead of
-            // replacing it (and so deleting its data): another application id,
-            // and a name that tells them apart.
-            applicationIdSuffix = ".debug"
+    // Two apps from one code: "prod" is the app in the store, "dev" is the
+    // test app (its own application id, name and Firebase project; see
+    // src/dev/google-services.json). `flutter build` without --flavor builds prod.
+    flavorDimensions += "env"
+    productFlavors {
+        create("prod") {
+            dimension = "env"
+        }
+        create("dev") {
+            dimension = "env"
+            applicationIdSuffix = ".dev"
             manifestPlaceholders["appLabel"] = "ذكر (تجريبي)"
         }
+    }
+
+    buildTypes {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -71,6 +79,16 @@ android {
             )
             signingConfig = signingConfigs.getByName("release")
         }
+    }
+}
+
+// A debug build of the store app installs next to it instead of replacing it
+// (and so deleting its data): another application id, and a name that tells
+// them apart. The dev app is already separate, so it is left alone.
+androidComponents {
+    onVariants(selector().withBuildType("debug").withFlavor("env" to "prod")) { variant ->
+        variant.applicationId.set(variant.applicationId.get() + ".debug")
+        variant.manifestPlaceholders.put("appLabel", "ذكر (محلي)")
     }
 }
 
