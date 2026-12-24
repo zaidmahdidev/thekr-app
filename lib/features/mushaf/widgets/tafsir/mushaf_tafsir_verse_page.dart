@@ -33,11 +33,12 @@ class MushafTafsirVersePage extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final books = ref.watch(mushafTafsirReaderBooksProvider);
     final book = ref.watch(mushafTafsirReaderBookProvider);
-    // Books with nothing on this verse. Only books of word meanings can
-    // be (and they are small): the full tafsirs are not loaded for this.
+    // Books with nothing on this verse. Only the books of word meanings
+    // and of the reasons of revelation can be (and they are small): the
+    // full tafsirs are not loaded for this.
     final empty = {
       for (final b in books)
-        if (b.wordMeanings)
+        if (b.wordMeanings || b.reasons)
           if (ref.watch(
                 mushafTafsirTextProvider((
                   source: b,

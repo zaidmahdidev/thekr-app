@@ -37,6 +37,10 @@ class MushafTafsirSource {
   /// A book of word meanings (as-Siraj): each line is «word: meaning».
   final bool wordMeanings;
 
+  /// A book of the reasons of revelation (al-Wahidi): narrations with
+  /// their chains of narrators.
+  final bool reasons;
+
   const MushafTafsirSource({
     required this.id,
     required this.name,
@@ -47,6 +51,7 @@ class MushafTafsirSource {
     required this.isBundled,
     this.asset,
     this.wordMeanings = false,
+    this.reasons = false,
   });
 
   @override
@@ -105,6 +110,21 @@ class MushafTafsirEngine {
     wordMeanings: true,
   );
 
+  /// Asbab al-Nuzul of al-Wahidi: what is narrated of the occasions on
+  /// which verses came down, with its chains. Ships with the app (from
+  /// Quranpedia). Its narrations are not all sound, and the reader says so.
+  static const asbab = MushafTafsirSource(
+    id: 'asbab',
+    name: 'أسباب النزول',
+    book: 'أسباب نزول القرآن · الواحدي',
+    libraryIndex: -1,
+    fileNames: [],
+    isDownloaded: true,
+    isBundled: true,
+    asset: 'assets/data/asbab_wahidi.json.gz',
+    reasons: true,
+  );
+
   static List<MushafTafsirSource> sources() {
     try {
       final lib = QuranLibrary();
@@ -130,7 +150,7 @@ class MushafTafsirEngine {
       ];
       // As-Siraj right after al-Sa'di, which stays the default book.
       final saadi = books.indexWhere((b) => b.isBundled);
-      return books..insert(saadi + 1, siraj);
+      return books..insertAll(saadi + 1, [siraj, asbab]);
     } catch (e) {
       debugPrint('MushafTafsirEngine.sources failed: $e');
       return const [];

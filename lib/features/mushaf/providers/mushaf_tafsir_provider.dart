@@ -16,20 +16,28 @@ final mushafTafsirSourcesProvider = StateProvider<List<MushafTafsirSource>>(
 /// ships with the app, is on by default.
 class MushafShelfNotifier extends StateNotifier<List<String>> {
   MushafShelfNotifier() : super(_read()) {
-    // As-Siraj arrived with an update: put it on the shelf once, after
-    // al-Sa'di (a reader who then removes it keeps it removed).
-    if (CacheHelper.getData(key: _sirajKey) != true) {
-      CacheHelper.saveData(key: _sirajKey, value: true);
-      if (!state.contains(MushafTafsirEngine.siraj.id)) {
-        final at = state.indexOf('saadi.json.gz');
-        state = [...state]..insert(at + 1, MushafTafsirEngine.siraj.id);
-        _save();
-      }
-    }
+    // Books that arrived with an update go on the shelf once, after the
+    // book before them (a reader who then removes one keeps it removed).
+    _addOnce(_sirajKey, MushafTafsirEngine.siraj.id, after: 'saadi.json.gz');
+    _addOnce(
+      _asbabKey,
+      MushafTafsirEngine.asbab.id,
+      after: MushafTafsirEngine.siraj.id,
+    );
+  }
+
+  void _addOnce(String flag, String id, {required String after}) {
+    if (CacheHelper.getData(key: flag) == true) return;
+    CacheHelper.saveData(key: flag, value: true);
+    if (state.contains(id)) return;
+    final at = state.indexOf(after);
+    state = [...state]..insert(at + 1, id);
+    _save();
   }
 
   static const _key = 'mushaf.tafsir.shelf';
   static const _sirajKey = 'mushaf.tafsir.sirajAdded';
+  static const _asbabKey = 'mushaf.tafsir.asbabAdded';
 
   static List<String> _read() {
     try {
@@ -137,6 +145,24 @@ Future<bool> downloadMushafTafsir(
   if (ok) container.read(mushafShelfProvider.notifier).add(source.id);
   return ok;
 }
+
+/// The reasons of revelation show their chains of narrators (off by
+/// default: the narrations read on their own; kept).
+class MushafChainsNotifier extends StateNotifier<bool> {
+  MushafChainsNotifier() : super(CacheHelper.getData(key: _key) == true);
+
+  static const _key = 'mushaf.asbab.chains';
+
+  void toggle() {
+    state = !state;
+    CacheHelper.saveData(key: _key, value: state);
+  }
+}
+
+final mushafShowChainsProvider =
+    StateNotifierProvider<MushafChainsNotifier, bool>(
+      (ref) => MushafChainsNotifier(),
+    );
 
 /// Text sizes of the tafsir reader.
 class MushafTafsirFonts {

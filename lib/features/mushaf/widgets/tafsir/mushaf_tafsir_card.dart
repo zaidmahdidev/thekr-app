@@ -58,6 +58,7 @@ class MushafTafsirCard extends ConsumerWidget {
           )
           .value,
     );
+    final showChains = ref.watch(mushafShowChainsProvider);
     final raw = text.value;
     final value = raw == null ? null : MushafTafsirQuotes.plain(raw);
 
@@ -133,6 +134,8 @@ class MushafTafsirCard extends ConsumerWidget {
                       palette: palette,
                       text: source.wordMeanings
                           ? 'لا كلمات غريبة تحتاج بياناً في هذه الآية'
+                          : source.reasons
+                          ? 'لا يذكر الواحدي سبب نزول لهذه الآية'
                           : 'لا يوجد تفسير لهذه الآية في هذا الكتاب',
                     )
                   : Column(
@@ -148,6 +151,8 @@ class MushafTafsirCard extends ConsumerWidget {
                           ),
                         MushafTafsirText(
                           wordMeanings: source.wordMeanings,
+                          hideChains: source.reasons && !showChains,
+                          hadith: source.reasons,
                           text: v,
                           palette: palette,
                           selectable: true,
@@ -157,6 +162,32 @@ class MushafTafsirCard extends ConsumerWidget {
                             height: 2.0,
                           ),
                         ),
+                        if (source.reasons) ...[
+                          Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: TextButton(
+                              onPressed: () => ref
+                                  .read(mushafShowChainsProvider.notifier)
+                                  .toggle(),
+                              style: TextButton.styleFrom(
+                                visualDensity: VisualDensity.compact,
+                                padding: EdgeInsets.zero,
+                                foregroundColor: palette.brand,
+                              ),
+                              child: Text(
+                                showChains
+                                    ? 'إخفاء الأسانيد'
+                                    : 'إظهار الأسانيد',
+                              ),
+                            ),
+                          ),
+                          Text(
+                            'روايات الواحدي بأسانيدها، وفيها الصحيح وغيره.',
+                            style: context.textStyles.labelSmall?.copyWith(
+                              color: palette.inkMuted,
+                            ),
+                          ),
+                        ],
                       ],
                     ),
             ),

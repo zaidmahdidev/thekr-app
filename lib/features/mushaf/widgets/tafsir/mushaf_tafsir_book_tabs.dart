@@ -111,8 +111,14 @@ class _TabState extends State<_Tab> {
   void _reveal({required bool animate}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      Scrollable.ensureVisible(
-        context,
+      // The tabs' own strip only: Scrollable.ensureVisible would also move
+      // every scrollable around it, the verses' pager among them, and pull
+      // a page in the middle of a swipe.
+      final strip = Scrollable.maybeOf(context)?.position;
+      final tab = context.findRenderObject();
+      if (strip == null || tab == null) return;
+      strip.ensureVisible(
+        tab,
         alignment: 0.5,
         duration: animate ? const Duration(milliseconds: 260) : Duration.zero,
         curve: Curves.easeOutCubic,

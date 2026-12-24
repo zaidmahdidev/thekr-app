@@ -18,7 +18,27 @@ class MushafTafsirText extends StatelessWidget {
     this.maxLines,
     this.wordMeanings = false,
     this.hadith = false,
+    this.hideChains = false,
   });
+
+  /// Leaves out the lines that are only a chain of narrators («أخبرنا
+  /// فلان… قال:»), keeping every word of what is narrated.
+  final bool hideChains;
+
+  /// A line that is only a chain: it starts as one and ends with «:», the
+  /// narration following on its own line.
+  /// Who told it, from a chain: its last link («عن ابن عباس، أنه قال:»).
+  /// Null when there is no short one.
+  static String? _teller(String chain) {
+    final at = chain.lastIndexOf('عن ');
+    if (at < 0) return null;
+    final last = chain.substring(at).trim();
+    return last.length <= 60 ? last : null;
+  }
+
+  static final RegExp _chain = RegExp(
+    r'^(و|ف)?(أخبر|حدث|حدّث|حدَّث|أنبأ)[^\n]*:\s*$',
+  );
 
   /// Lines of «word: meaning» (as-Siraj): the word stands out.
   final bool wordMeanings;
@@ -38,6 +58,17 @@ class MushafTafsirText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // A chain gives way to its last link, so the narration keeps who told
+    // it.
+    final text = hideChains
+        ? [
+            for (final line in this.text.split('\n'))
+              if (!_chain.hasMatch(line.trim()))
+                line
+              else if (_teller(line) case final teller?)
+                teller,
+          ].join('\n')
+        : this.text;
     final quran = style?.copyWith(
       color: palette.brand,
       fontWeight: FontWeight.w600,

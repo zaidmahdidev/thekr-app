@@ -164,6 +164,7 @@ class _MushafListVerseState extends ConsumerState<MushafListVerse> {
                     palette: palette,
                     bookName: book.name,
                     wordMeanings: book.wordMeanings,
+                    reasons: book.reasons,
                     span: mushafTafsirSpanLabel(span),
                     text: ref.watch(
                       mushafTafsirTextProvider((
@@ -230,6 +231,7 @@ class _Tafsir extends StatelessWidget {
     required this.palette,
     required this.bookName,
     required this.wordMeanings,
+    required this.reasons,
     required this.span,
     required this.text,
     required this.size,
@@ -245,6 +247,10 @@ class _Tafsir extends StatelessWidget {
 
   /// A book of word meanings (as-Siraj).
   final bool wordMeanings;
+
+  /// The reasons of revelation: under the verses, the narrations without
+  /// their chains (the tafsir screen can show them).
+  final bool reasons;
 
   /// «تفسير الآيات ٢–٣ معًا» for a commentary shared by several verses.
   final String? span;
@@ -345,6 +351,8 @@ class _Tafsir extends StatelessWidget {
                         text: value,
                         palette: palette,
                         wordMeanings: wordMeanings,
+                        hideChains: reasons,
+                        hadith: reasons,
                         maxLines: expanded || !long ? null : _foldedLines,
                         style: style,
                       ),
