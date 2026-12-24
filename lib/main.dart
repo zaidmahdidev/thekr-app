@@ -77,7 +77,14 @@ void main() async {
         NotificationService.requestPermissions();
     NotificationService.refreshScheduledNotifications();
 
-    await QuranLibrary.init();
+    // A failure here must not skip what follows; the reader loads the
+    // Quran data itself when opened.
+    try {
+      await QuranLibrary.init();
+    } catch (e, stack) {
+      debugPrint('QuranLibrary.init failed: $e');
+      FirebaseCrashlytics.instance.recordError(e, stack);
+    }
     // The playing notification shows only what the app plays.
     AppMediaSession.install();
     // Bookmarks and reading theme of the previous Quran reader.

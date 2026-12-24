@@ -106,7 +106,7 @@ class MushafTafsirEngine {
     fileNames: [],
     isDownloaded: true,
     isBundled: true,
-    asset: 'assets/data/siraj.json.gz',
+    asset: 'packages/quran_library/assets/data/siraj.json.gz',
     wordMeanings: true,
   );
 
@@ -121,7 +121,7 @@ class MushafTafsirEngine {
     fileNames: [],
     isDownloaded: true,
     isBundled: true,
-    asset: 'assets/data/asbab_wahidi.json.gz',
+    asset: 'packages/quran_library/assets/data/asbab_wahidi.json.gz',
     reasons: true,
   );
 

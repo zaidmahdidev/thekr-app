@@ -10,7 +10,7 @@ import 'package:thekr_app/features/mushaf/models/mushaf_surah_details.dart';
 class MushafSurahDetailsEngine {
   MushafSurahDetailsEngine._();
 
-  static const _asset = 'assets/data/surah_info.json.gz';
+  static const _asset = 'packages/quran_library/assets/data/surah_info.json.gz';
 
   /// Where the information comes from, as shown under it.
   static const source = 'الموسوعة القرآنية (quranpedia.net)';
