@@ -32,7 +32,6 @@ import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_note_editor
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_index_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/search/mushaf_search_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_top_bar.dart';
-import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_welcome_sheet.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_banner_art.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page.dart';
@@ -113,10 +112,6 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
       ref.read(mushafZoomedProvider.notifier).state = false;
       _khatmas.rollDay();
       _visit(ref.read(mushafReaderProvider).page);
-      // First visit after the update: what is new, where bookmarks went.
-      Future.delayed(const Duration(milliseconds: 500), () {
-        if (mounted) showMushafWelcomeOnce(context);
-      });
     });
     // Saved recitations are found by path, so the folder is resolved early.
     MushafAudioDownloads.init();
