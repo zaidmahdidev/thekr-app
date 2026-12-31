@@ -9,6 +9,7 @@ import 'package:thekr_app/core/widgets/toast_utils.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Pill showing the current dhikr. Tap to choose another one from a sheet that
 /// also shows how many times each dhikr was counted.
@@ -90,9 +91,9 @@ class _ZikrSheet extends ConsumerWidget {
 
   void _delete(BuildContext context, WidgetRef ref, Zikr zikr) {
     context.showConfirmDialog(
-      title: 'حذف الذكر',
-      message: 'هل تريد حذف «${zikr.label}» وعدّاده؟',
-      confirmLabel: 'حذف',
+      title: context.l10n.misbahaDeleteTitle,
+      message: context.l10n.misbahaDeleteMessage(zikr.label),
+      confirmLabel: context.l10n.commonDelete,
       onYes: () {
         Navigator.of(context).pop();
         ref.read(misbahaProvider.notifier).deleteCustom(zikr);
@@ -131,7 +132,7 @@ class _ZikrSheet extends ConsumerWidget {
                 ),
               ),
               Text(
-                'اختر الذكر',
+                context.l10n.misbahaPick,
                 style: context.textStyles.titleSmall?.copyWith(
                   color: context.colors.primary,
                   fontWeight: FontWeight.bold,
@@ -169,7 +170,7 @@ class _ZikrSheet extends ConsumerWidget {
                       : context.colors.textSecondary,
                 ),
                 label: Text(
-                  canAdd ? 'إضافة ذكر خاص' : 'وصلت إلى الحد الأعلى',
+                  canAdd ? context.l10n.misbahaAddCustom : context.l10n.misbahaLimitShort,
                   style: context.textStyles.titleSmall?.copyWith(
                     color: canAdd
                         ? context.colors.primary
@@ -251,7 +252,7 @@ class _ZikrTile extends StatelessWidget {
                 ),
                 if (onDelete != null)
                   IconButton(
-                    tooltip: 'حذف',
+                    tooltip: context.l10n.commonDelete,
                     visualDensity: VisualDensity.compact,
                     onPressed: onDelete,
                     icon: AppIcon(

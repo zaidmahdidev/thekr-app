@@ -9,6 +9,7 @@ import 'package:thekr_app/core/services/prayer_service.dart';
 import 'package:thekr_app/core/theme/tokens/design_tokens.dart';
 import 'package:thekr_app/core/utils/enums/prayer_enum.dart';
 import 'package:thekr_app/features/settings/models/athan_voice.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -269,8 +270,8 @@ class NotificationService {
   static Future<void> scheduleMorningAzkar(TimeOfDay time) async {
     await _notifications.zonedSchedule(
       id: 1,
-      title: '🌅 أذكار الصباح',
-      body: 'حان وقت أذكار الصباح، ابدأ يومك بذكر الله',
+      title: AppLanguage.l10n.notifMorningTitle,
+      body: AppLanguage.l10n.notifMorningBody,
       scheduledDate: _nextInstanceOfTime(time),
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
@@ -293,8 +294,8 @@ class NotificationService {
   static Future<void> scheduleEveningAzkar(TimeOfDay time) async {
     await _notifications.zonedSchedule(
       id: 2,
-      title: '🌙 أذكار المساء',
-      body: 'حان وقت أذكار المساء، اختتم يومك بذكر الله',
+      title: AppLanguage.l10n.notifEveningTitle,
+      body: AppLanguage.l10n.notifEveningBody,
       scheduledDate: _nextInstanceOfTime(time),
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
@@ -317,8 +318,8 @@ class NotificationService {
   static Future<void> scheduleFridayKahf(TimeOfDay time) async {
     await _notifications.zonedSchedule(
       id: 3,
-      title: '📖 سورة الكهف',
-      body: 'يوم الجمعة، لا تنسَ قراءة سورة الكهف، نورٌ ما بين الجمعتين',
+      title: AppLanguage.l10n.notifKahfTitle,
+      body: AppLanguage.l10n.notifKahfBody,
       scheduledDate: _nextInstanceOfFriday(time),
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
@@ -341,9 +342,9 @@ class NotificationService {
   static Future<void> scheduleWirdNotification(TimeOfDay time) async {
     await _notifications.zonedSchedule(
       id: 4,
-      title: '📖 الورد اليومي',
+      title: AppLanguage.l10n.notifWirdTitle,
       body:
-          'تذكير بقراءة الورد اليومي من القرآن الكريم، اجعل لك نصيباً من كتاب الله',
+          AppLanguage.l10n.notifWirdBody,
       scheduledDate: _nextInstanceOfTime(time),
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
@@ -537,40 +538,40 @@ class NotificationService {
       if (await SettingsService.isFajrAthanEnabled()) {
         await scheduleAthan(
           10,
-          'صلاة ${AppPrayer.fajr.nameArabic}',
-          'حان الآن موعد صلاة ${AppPrayer.fajr.nameArabic}',
+          AppLanguage.l10n.notifPrayerTitle(AppPrayer.fajr.label),
+          AppLanguage.l10n.notifPrayerBody(AppPrayer.fajr.label),
           times.fajr,
         );
       }
       if (await SettingsService.isDhuhrAthanEnabled()) {
         await scheduleAthan(
           11,
-          'صلاة ${AppPrayer.dhuhr.nameArabic}',
-          'حان الآن موعد صلاة ${AppPrayer.dhuhr.nameArabic}',
+          AppLanguage.l10n.notifPrayerTitle(AppPrayer.dhuhr.label),
+          AppLanguage.l10n.notifPrayerBody(AppPrayer.dhuhr.label),
           times.dhuhr,
         );
       }
       if (await SettingsService.isAsrAthanEnabled()) {
         await scheduleAthan(
           12,
-          'صلاة ${AppPrayer.asr.nameArabic}',
-          'حان الآن موعد صلاة ${AppPrayer.asr.nameArabic}',
+          AppLanguage.l10n.notifPrayerTitle(AppPrayer.asr.label),
+          AppLanguage.l10n.notifPrayerBody(AppPrayer.asr.label),
           times.asr,
         );
       }
       if (await SettingsService.isMaghribAthanEnabled()) {
         await scheduleAthan(
           13,
-          'صلاة ${AppPrayer.maghrib.nameArabic}',
-          'حان الآن موعد موعد صلاة ${AppPrayer.maghrib.nameArabic}',
+          AppLanguage.l10n.notifPrayerTitle(AppPrayer.maghrib.label),
+          AppLanguage.l10n.notifPrayerBody(AppPrayer.maghrib.label),
           times.maghrib,
         );
       }
       if (await SettingsService.isIshaAthanEnabled()) {
         await scheduleAthan(
           14,
-          'صلاة ${AppPrayer.isha.nameArabic}',
-          'حان الآن موعد صلاة ${AppPrayer.isha.nameArabic}',
+          AppLanguage.l10n.notifPrayerTitle(AppPrayer.isha.label),
+          AppLanguage.l10n.notifPrayerBody(AppPrayer.isha.label),
           times.isha,
         );
       }
@@ -637,7 +638,7 @@ class NotificationService {
     await _notifications.zonedSchedule(
       id: id,
       title: 'ﷺ',
-      body: 'صلِّ على من بكى شوقاً لرؤيتك',
+      body: AppLanguage.l10n.notifDuroodBody,
       scheduledDate: scheduledDate,
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(

@@ -10,6 +10,7 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:quran_library/quran.dart';
 import 'package:thekr_app/core/services/app_media_session.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/core/services/notification_service.dart';
 import 'package:thekr_app/features/sync/services/sync_rules.dart';
@@ -62,8 +63,12 @@ void main() async {
     RemoteConfigService().init();
     await AppConstants.init();
     await initializeDateFormatting('ar', null);
+    await initializeDateFormatting('en', null);
 
     await CacheHelper.init();
+    // Before anything else is saved: a first install is told apart by an
+    // empty store.
+    AppLanguage.init();
     // Records when each backed-up key changes, so a later sync can tell which
     // device has the newer value. Does nothing visible.
     await SyncMeta.install(

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/utils/constants/app_assets.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The standard "Sign in with Google" button: the four-colour "G" and the
 /// label on a plain surface with a thin border, as people know it from other
@@ -54,7 +55,7 @@ class GoogleSignInButton extends StatelessWidget {
                   ),
                   SizedBox(width: context.insets.md),
                   Text(
-                    'تسجيل الدخول باستخدام Google',
+                    context.l10n.accountGoogleSignIn,
                     style: (context.textStyles.bodyMedium ?? const TextStyle())
                         .copyWith(
                           fontWeight: FontWeight.bold,

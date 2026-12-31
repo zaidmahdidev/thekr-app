@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:thekr_app/core/theme/tokens/app_fonts.dart';
 import 'package:thekr_app/core/utils/constants/app_assets.dart';
 import 'package:thekr_app/core/utils/constants/app_constants.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// App watermark shown at the bottom of every shared image (share cards and
 /// Quran ayah images), so all of them carry the exact same signature.
@@ -20,8 +21,8 @@ class ShareCardSignature extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final label = isCustomText
-        ? 'نص مخصص بواسطة تطبيق ${AppConstants.appName}'
-        : 'بواسطة تطبيق ${AppConstants.appName}';
+        ? context.l10n.cardSignatureCustom(AppConstants.appName)
+        : context.l10n.cardSignature(AppConstants.appName);
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Column(

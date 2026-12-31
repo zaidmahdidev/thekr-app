@@ -1,81 +1,88 @@
+import 'package:thekr_app/core/localization/app_language.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/core/utils/enums/prayer_enum.dart';
 
 /// How prayer times are calculated. These are the methods the `adhan` library
-/// offers; the screens only use this enum, never the library.
+/// offers; the screens only use this enum, never the library. [detail] is the
+/// angles it uses, shown under the name.
 enum PrayerCalcMethod {
-  ummAlQura(
-    title: 'أم القرى (مكة المكرمة)',
-    detail: 'الفجر 18.5° والعشاء بعد المغرب بـ 90 دقيقة',
-  ),
-  muslimWorldLeague(
-    title: 'رابطة العالم الإسلامي',
-    detail: 'الفجر 18° والعشاء 17°',
-  ),
-  egyptian(
-    title: 'الهيئة المصرية العامة للمساحة',
-    detail: 'الفجر 19.5° والعشاء 17.5°',
-  ),
-  karachi(
-    title: 'جامعة العلوم الإسلامية - كراتشي',
-    detail: 'الفجر 18° والعشاء 18°',
-  ),
-  northAmerica(
-    title: 'أمريكا الشمالية (ISNA)',
-    detail: 'الفجر 15° والعشاء 15°',
-  ),
-  dubai(title: 'دبي', detail: 'الفجر 18.2° والعشاء 18.2°'),
-  kuwait(title: 'الكويت', detail: 'الفجر 18° والعشاء 17.5°'),
-  qatar(
-    title: 'قطر',
-    detail: 'الفجر 18° والعشاء بعد المغرب بـ 90 دقيقة',
-  ),
-  singapore(title: 'سنغافورة', detail: 'الفجر 20° والعشاء 18°'),
-  turkey(
-    title: 'تركيا (رئاسة الشؤون الدينية)',
-    detail: 'الفجر 18° والعشاء 17°',
-  ),
-  tehran(
-    title: 'طهران (معهد الجيوفيزياء)',
-    detail: 'الفجر 17.7° والعشاء 14° والمغرب 4.5°',
-  ),
-  moonSighting(
-    title: 'لجنة رؤية الهلال',
-    detail: 'الفجر 18° والعشاء 18°',
-  );
+  ummAlQura,
+  muslimWorldLeague,
+  egyptian,
+  karachi,
+  northAmerica,
+  dubai,
+  kuwait,
+  qatar,
+  singapore,
+  turkey,
+  tehran,
+  moonSighting;
 
-  const PrayerCalcMethod({required this.title, required this.detail});
+  String get title => switch (this) {
+    ummAlQura => AppLanguage.l10n.calcMethodUmmAlQura,
+    muslimWorldLeague => AppLanguage.l10n.calcMethodMuslimWorldLeague,
+    egyptian => AppLanguage.l10n.calcMethodEgyptian,
+    karachi => AppLanguage.l10n.calcMethodKarachi,
+    northAmerica => AppLanguage.l10n.calcMethodNorthAmerica,
+    dubai => AppLanguage.l10n.calcMethodDubai,
+    kuwait => AppLanguage.l10n.calcMethodKuwait,
+    qatar => AppLanguage.l10n.calcMethodQatar,
+    singapore => AppLanguage.l10n.calcMethodSingapore,
+    turkey => AppLanguage.l10n.calcMethodTurkey,
+    tehran => AppLanguage.l10n.calcMethodTehran,
+    moonSighting => AppLanguage.l10n.calcMethodMoonSighting,
+  };
 
-  final String title;
-
-  /// The angles it uses, shown under the name.
-  final String detail;
+  String get detail => switch (this) {
+    ummAlQura => AppLanguage.l10n.calcMethodUmmAlQuraDetail,
+    muslimWorldLeague => AppLanguage.l10n.calcMethodMuslimWorldLeagueDetail,
+    egyptian => AppLanguage.l10n.calcMethodEgyptianDetail,
+    karachi => AppLanguage.l10n.calcMethodKarachiDetail,
+    northAmerica => AppLanguage.l10n.calcMethodNorthAmericaDetail,
+    dubai => AppLanguage.l10n.calcMethodDubaiDetail,
+    kuwait => AppLanguage.l10n.calcMethodKuwaitDetail,
+    qatar => AppLanguage.l10n.calcMethodQatarDetail,
+    singapore => AppLanguage.l10n.calcMethodSingaporeDetail,
+    turkey => AppLanguage.l10n.calcMethodTurkeyDetail,
+    tehran => AppLanguage.l10n.calcMethodTehranDetail,
+    moonSighting => AppLanguage.l10n.calcMethodMoonSightingDetail,
+  };
 }
 
 /// Which shadow length decides the start of Asr.
 enum AsrMadhab {
-  jumhur(
-    title: 'الجمهور',
-    detail: 'الشافعي والمالكي والحنبلي: ظل الشيء مثله',
-  ),
-  hanafi(title: 'الحنفي', detail: 'ظل الشيء مثليه، فيتأخر وقت العصر');
+  jumhur,
+  hanafi;
 
-  const AsrMadhab({required this.title, required this.detail});
+  String get title => switch (this) {
+    jumhur => AppLanguage.l10n.asrMadhabJumhur,
+    hanafi => AppLanguage.l10n.asrMadhabHanafi,
+  };
 
-  final String title;
-  final String detail;
+  String get detail => switch (this) {
+    jumhur => AppLanguage.l10n.asrMadhabJumhurDetail,
+    hanafi => AppLanguage.l10n.asrMadhabHanafiDetail,
+  };
 }
 
 /// How Fajr and Isha are limited where the night is very short (far north).
 enum HighLatitudeMode {
-  middleOfNight(title: 'منتصف الليل', detail: 'الفجر والعشاء لا يتجاوزان منتصف الليل'),
-  seventhOfNight(title: 'سُبع الليل', detail: 'يُحدَّد بسُبع الليل من أوله وآخره'),
-  twilightAngle(title: 'زاوية الشفق', detail: 'نسبة الزاوية إلى 60° من الليل');
+  middleOfNight,
+  seventhOfNight,
+  twilightAngle;
 
-  const HighLatitudeMode({required this.title, required this.detail});
+  String get title => switch (this) {
+    middleOfNight => AppLanguage.l10n.highLatMiddleOfNight,
+    seventhOfNight => AppLanguage.l10n.highLatSeventhOfNight,
+    twilightAngle => AppLanguage.l10n.highLatTwilightAngle,
+  };
 
-  final String title;
-  final String detail;
+  String get detail => switch (this) {
+    middleOfNight => AppLanguage.l10n.highLatMiddleOfNightDetail,
+    seventhOfNight => AppLanguage.l10n.highLatSeventhOfNightDetail,
+    twilightAngle => AppLanguage.l10n.highLatTwilightAngleDetail,
+  };
 }
 
 /// The user's choices for calculating prayer times. The defaults are exactly

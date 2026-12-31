@@ -10,6 +10,7 @@ import 'package:thekr_app/features/settings/widgets/settings_tile.dart';
 import 'package:thekr_app/features/sync/providers/sync_controller.dart';
 import '../services/account_service.dart';
 import 'account_sync_text.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// What the account card hides because it is rarely needed: saving by hand,
 /// the automatic backup switch, signing out and deleting the account.
@@ -25,12 +26,12 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
 
   void _confirmSignOut() {
     context.showConfirmDialog(
-      title: 'تسجيل الخروج',
-      confirmLabel: 'تسجيل الخروج',
+      title: context.l10n.accountSignOut,
+      confirmLabel: context.l10n.accountSignOut,
       icon: HugeIcons.strokeRoundedLogout01,
       destructive: false,
       message:
-          'ستبقى بياناتك محفوظة على هذا الجهاز، ويمكنك الدخول مجدداً في أي وقت.',
+          context.l10n.accountSignOutMessage,
       onYes: () async {
         context.pop();
         await AccountService.instance.signOut();
@@ -41,11 +42,10 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
 
   void _confirmDelete() {
     context.showConfirmDialog(
-      title: 'حذف حسابي وبياناتي',
-      confirmLabel: 'حذف الحساب',
+      title: context.l10n.accountDelete,
+      confirmLabel: context.l10n.accountDeleteConfirm,
       message:
-          'سيُحذف حسابك والنسخة المحفوظة في السحابة نهائياً، وتبقى بياناتك '
-          'على هذا الجهاز. لا يمكن التراجع عن هذا.',
+          context.l10n.accountDeleteMessage,
       onYes: () {
         context.pop();
         _deleteAccount();
@@ -60,8 +60,8 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
     setState(() => _busy = false);
     showToast(
       text: ok
-          ? 'تم حذف حسابك وبياناتك السحابية'
-          : 'تعذّر حذف الحساب، حاول مجدداً',
+          ? context.l10n.accountDeleted
+          : context.l10n.accountDeleteFailed,
       state: ok ? ToastStates.SUCCESS : ToastStates.ERROR,
     );
     if (ok) context.pop();
@@ -78,12 +78,12 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
       child: SettingsSection(
         children: [
           SettingsTile(
-            title: 'النسخ الاحتياطي',
+            title: context.l10n.accountBackup,
             subtitle: accountSyncText(sync),
             icon: HugeIcons.strokeRoundedCloudSavingDone01,
             iconColor: colors.success,
             trailing: AppButton(
-              text: 'احفظ الآن',
+              text: context.l10n.accountBackupNow,
               size: AppButtonSize.small,
               variant: AppButtonVariant.secondary,
               isFullWidth: false,
@@ -92,25 +92,25 @@ class _AccountSheetState extends ConsumerState<AccountSheet> {
             ),
           ),
           SettingsTile(
-            title: 'النسخ التلقائي',
+            title: context.l10n.accountAutoBackup,
             subtitle: sync.autoSync
-                ? 'عند فتح التطبيق وتركه'
-                : 'متوقف، احفظ يدوياً عند الحاجة',
+                ? context.l10n.accountAutoBackupOn
+                : context.l10n.accountAutoBackupOff,
             icon: HugeIcons.strokeRoundedRefresh,
             iconColor: colors.secondary,
             switchValue: sync.autoSync,
             onSwitchChanged: controller.setAutoSync,
           ),
           SettingsTile(
-            title: 'تسجيل الخروج',
-            subtitle: 'تبقى بياناتك على هذا الجهاز',
+            title: context.l10n.accountSignOut,
+            subtitle: context.l10n.accountSignOutHint,
             icon: HugeIcons.strokeRoundedLogout01,
             iconColor: colors.primary,
             onTap: _busy ? null : _confirmSignOut,
           ),
           SettingsTile(
-            title: 'حذف حسابي وبياناتي',
-            subtitle: 'يحذف الحساب والنسخة السحابية نهائياً',
+            title: context.l10n.accountDelete,
+            subtitle: context.l10n.accountDeleteHint,
             icon: HugeIcons.strokeRoundedDelete02,
             iconColor: colors.error,
             onTap: _busy ? null : _confirmDelete,

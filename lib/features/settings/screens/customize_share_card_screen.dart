@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -17,6 +18,7 @@ import 'package:thekr_app/features/settings/widgets/share_studio/share_text_pane
 import 'package:thekr_app/core/utils/constants/app_icons.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Share card studio: live preview on top, editing panels at the bottom.
 @RoutePage()
@@ -30,17 +32,17 @@ class CustomizeShareCardScreen extends ConsumerStatefulWidget {
 
 class _CustomizeShareCardScreenState
     extends ConsumerState<CustomizeShareCardScreen> {
-  static const _tabs = [
-    ShareStudioTab(icon: HugeIcons.strokeRoundedNoteEdit, label: 'النص'),
-    ShareStudioTab(icon: HugeIcons.strokeRoundedPalette, label: 'القالب'),
-    ShareStudioTab(icon: HugeIcons.strokeRoundedSettings05, label: 'التنسيق'),
+  List<ShareStudioTab> get _tabs => [
+    ShareStudioTab(icon: HugeIcons.strokeRoundedNoteEdit, label: context.l10n.shareTabText),
+    ShareStudioTab(icon: HugeIcons.strokeRoundedPalette, label: context.l10n.shareTabTemplate),
+    ShareStudioTab(icon: HugeIcons.strokeRoundedSettings05, label: context.l10n.shareTabFormat),
   ];
 
   final TextEditingController _contentController = TextEditingController(
     text: '﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ﴾',
   );
   final TextEditingController _sourceController = TextEditingController(
-    text: 'سورة البقرة - آية 152',
+    text: AppLanguage.l10n.shareDefaultSource,
   );
 
   int _tab = 0;
@@ -61,7 +63,7 @@ class _CustomizeShareCardScreenState
 
   Future<void> _shareImage() async {
     if (_content.isEmpty) {
-      showToast(text: 'يرجى كتابة نص أولاً', state: ToastStates.WARNING);
+      showToast(text: context.l10n.shareWriteFirst, state: ToastStates.WARNING);
       return;
     }
     FocusScope.of(context).unfocus();
@@ -79,7 +81,7 @@ class _CustomizeShareCardScreenState
 
   void _shareText() {
     if (_content.isEmpty) {
-      showToast(text: 'يرجى كتابة نص أولاً', state: ToastStates.WARNING);
+      showToast(text: context.l10n.shareWriteFirst, state: ToastStates.WARNING);
       return;
     }
     ShareService.shareAsText(context, _content, _source, isCustomText: true);
@@ -89,7 +91,7 @@ class _CustomizeShareCardScreenState
     if (_content.isEmpty) return;
     final text = _source == null ? _content : '$_content\n\n$_source';
     await Clipboard.setData(ClipboardData(text: text));
-    showToast(text: 'تم نسخ النص');
+    showToast(text: context.l10n.textCopied);
   }
 
   @override
@@ -98,7 +100,7 @@ class _CustomizeShareCardScreenState
     final style = ref.watch(shareCardStyleProvider);
 
     return AppScaffold(
-      title: 'بطاقة المشاركة',
+      title: context.l10n.settingsShareCard,
       body: LayoutBuilder(
         builder: (context, constraints) {
           return Column(
@@ -234,7 +236,7 @@ class _Preview extends StatelessWidget {
                         ),
                         child: ShareCardView(
                           template: template,
-                          content: text.isEmpty ? 'اكتب نصك هنا...' : text,
+                          content: text.isEmpty ? context.l10n.shareWriteHere : text,
                           subtitle: sourceController.text,
                           style: style,
                           isCustomText: true,
@@ -304,19 +306,19 @@ class _ActionRow extends StatelessWidget {
       children: [
         _SquareAction(
           icon: HugeIcons.strokeRoundedCopy01,
-          tooltip: 'نسخ النص',
+          tooltip: context.l10n.copyText,
           onTap: onCopy,
         ),
         SizedBox(width: context.insets.sm),
         _SquareAction(
           icon: HugeIcons.strokeRoundedNote01,
-          tooltip: 'مشاركة كنص',
+          tooltip: context.l10n.shareAsText,
           onTap: onShareText,
         ),
         SizedBox(width: context.insets.sm),
         Expanded(
           child: AppButton(
-            text: 'مشاركة كصورة',
+            text: context.l10n.shareAsImage,
             icon: AppIcons.share,
             isLoading: sharing,
             onTap: onShareImage,

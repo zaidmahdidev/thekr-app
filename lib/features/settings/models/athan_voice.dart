@@ -1,3 +1,5 @@
+import 'package:thekr_app/core/localization/app_language.dart';
+
 /// A muezzin's recording the athan notification can use.
 ///
 /// To add a voice: put the file in `android/app/src/main/res/raw/` (lowercase
@@ -12,7 +14,13 @@ class AthanVoice {
 
   /// Saved with the user's settings and in the backup. Never change it.
   final String id;
+
+  /// The name in Arabic.
   final String name;
+
+  /// The name in the app's language.
+  String get label =>
+      AppLanguage.isArabic ? name : (_latinNames[id] ?? name);
 
   /// The file name in `res/raw`, without the extension.
   final String rawName;
@@ -27,6 +35,22 @@ class AthanVoice {
   String get channelId =>
       id == athanVoices.first.id ? 'athan_channel' : 'athan_channel_$id';
 }
+
+/// The voices' names in Latin letters, for the other languages.
+const Map<String, String> _latinNames = {
+  'default': 'Islam Sobhi',
+  'makkah': 'Masjid al-Haram',
+  'alaqsa': 'Al-Aqsa Mosque',
+  'egypt': 'Egyptian adhan',
+  'mishari': 'Mishary Alafasy',
+  'abdulbasit': 'Abdul Basit Abdul Samad',
+  'qatami': 'Nasser Al-Qatami',
+  'ghamdi': 'Saad Al-Ghamdi',
+  'nufais': 'Ahmad Al-Nufais',
+  'hussary': 'Mahmoud Khalil Al-Husary',
+  'minshawi': 'Muhammad Siddiq Al-Minshawi',
+  'suraihi': 'Abdul Majeed Al-Suraihi',
+};
 
 /// The key the choice is saved under.
 const String athanVoiceKey = 'athan_voice';

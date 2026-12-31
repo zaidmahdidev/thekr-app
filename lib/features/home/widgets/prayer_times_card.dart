@@ -8,6 +8,7 @@ import 'package:thekr_app/core/widgets/app_button.dart';
 import 'package:thekr_app/features/home/models/app_prayer_times.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 class PrayerTimesCard extends StatelessWidget {
   const PrayerTimesCard({
@@ -84,7 +85,7 @@ class PrayerTimesCard extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.only(bottom: 8.h),
                 child: AppButton(
-                  text: locationButtonLabel ?? 'سماح للموقع',
+                  text: locationButtonLabel ?? context.l10n.locationAllow,
                   icon: HugeIcons.strokeRoundedLocation01,
                   size: AppButtonSize.small,
                   isFullWidth: false,
@@ -147,7 +148,7 @@ class _PrayerCell extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                item.prayer.nameArabic,
+                item.prayer.label,
                 style: context.textStyles.bodySmall?.copyWith(
                   color: item.isNext
                       ? colors.secondary

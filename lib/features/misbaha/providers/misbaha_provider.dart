@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import '../models/misbaha_models.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 export '../models/misbaha_models.dart';
 
@@ -137,12 +138,12 @@ class MisbahaNotifier extends StateNotifier<MisbahaState> {
   /// added, or null when it was.
   String? addCustom(String text) {
     final label = cleanLabel(text);
-    if (label.isEmpty) return 'اكتب الذكر أولاً';
+    if (label.isEmpty) return AppLanguage.l10n.misbahaWriteFirst;
     if (state.customAzkar.length >= maxCustomAzkar) {
-      return 'وصلت إلى الحد الأعلى (${maxCustomAzkar.toString()} أذكار)، احذف ذكراً أولاً';
+      return AppLanguage.l10n.misbahaLimit(maxCustomAzkar);
     }
     if (state.azkar.any((z) => z.label == label)) {
-      return 'هذا الذكر موجود بالفعل';
+      return AppLanguage.l10n.misbahaExists;
     }
     final zikr = Zikr(
       'c${DateTime.now().millisecondsSinceEpoch}',

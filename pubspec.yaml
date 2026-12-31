@@ -112,6 +112,7 @@ flutter_launcher_icons:
 
 # The following section is specific to Flutter packages.
 flutter:
+  generate: true
 
   # Without --flavor the store app ("prod") is built. The test app is "dev".
   default-flavor: prod
@@ -126,7 +127,6 @@ flutter:
     - assets/
     - assets/images/
     - assets/images/logo.png
-    - assets/lang/
     # As-Siraj (word meanings) and surah information, from Quranpedia.
     - shorebird.yaml
 

@@ -12,7 +12,7 @@ extension UIExtension on BuildContext {
     String? message,
     required VoidCallback onYes,
     VoidCallback? onCancel,
-    String confirmLabel = 'تأكيد',
+    String? confirmLabel,
     AppIconData icon = HugeIcons.strokeRoundedDelete02,
     bool destructive = true,
   }) {

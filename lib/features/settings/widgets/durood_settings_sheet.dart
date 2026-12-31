@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 class DuroodSettingsSheet extends ConsumerStatefulWidget {
   const DuroodSettingsSheet({super.key});
@@ -81,7 +82,7 @@ class _DuroodSettingsSheetState extends ConsumerState<DuroodSettingsSheet> {
                   ),
 
                   Text(
-                    'التذكير بالصلاة على النبي',
+                    context.l10n.duroodTitle,
                     style: context.textStyles.titleSmall?.copyWith(
                       color: context.colors.primary,
                       fontWeight: FontWeight.bold,
@@ -91,7 +92,7 @@ class _DuroodSettingsSheetState extends ConsumerState<DuroodSettingsSheet> {
                   SizedBox(height: context.insets.sm),
 
                   Text(
-                    'اختر معدل تكرار التذكير الذي يناسبك، الإشعارات ستعمل في الخلفية لتذكيرك دائماً.',
+                    context.l10n.duroodHint,
                     textAlign: TextAlign.center,
                     style: context.textStyles.bodySmall?.copyWith(
                       color: context.colors.textSecondary,
@@ -101,37 +102,37 @@ class _DuroodSettingsSheetState extends ConsumerState<DuroodSettingsSheet> {
                   SizedBox(height: context.insets.lg),
 
                   _buildOption(
-                    title: 'كل نصف ساعة',
+                    title: context.l10n.duroodHalfHour,
                     minutes: 30,
                     icon: HugeIcons.strokeRoundedTimer02,
                   ),
                   _buildOption(
-                    title: 'كل ساعة',
+                    title: context.l10n.duroodHour,
                     minutes: 60,
                     icon: HugeIcons.strokeRoundedHourglass,
                   ),
                   _buildOption(
-                    title: 'كل 3 ساعات',
+                    title: context.l10n.duroodThreeHours,
                     minutes: 180,
                     icon: HugeIcons.strokeRoundedClock01,
                   ),
                   _buildOption(
-                    title: 'كل 6 ساعات',
+                    title: context.l10n.duroodSixHours,
                     minutes: 360,
                     icon: HugeIcons.strokeRoundedTimer02,
                   ),
                   _buildOption(
-                    title: 'مرة يومياً',
+                    title: context.l10n.duroodDaily,
                     minutes: 1440,
                     icon: HugeIcons.strokeRoundedCalendar03,
                   ),
                   _buildOption(
-                    title: 'يوم الجمعة فقط',
+                    title: context.l10n.duroodFriday,
                     minutes: 10080,
                     icon: HugeIcons.strokeRoundedSparkles,
                   ),
                   _buildOption(
-                    title: 'إيقاف التذكير',
+                    title: context.l10n.duroodStop,
                     minutes: 0,
                     icon: HugeIcons.strokeRoundedNotificationOff01,
                     isDestructive: true,

@@ -11,6 +11,7 @@ import 'package:thekr_app/features/home/widgets/inspiration_reading.dart';
 import 'package:thekr_app/core/utils/constants/app_icons.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Full text of a daily inspiration with its source, copy and share.
 class InspirationDetailSheet extends ConsumerWidget {
@@ -132,7 +133,7 @@ class InspirationDetailSheet extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: AppButton(
-                      text: 'نسخ',
+                      text: context.l10n.commonCopy,
                       icon: HugeIcons.strokeRoundedCopy01,
                       variant: AppButtonVariant.outline,
                       onTap: () {
@@ -142,14 +143,14 @@ class InspirationDetailSheet extends ConsumerWidget {
                           ),
                         );
                         Navigator.pop(context);
-                        showToast(text: 'تم النسخ');
+                        showToast(text: context.l10n.commonCopied);
                       },
                     ),
                   ),
                   SizedBox(width: context.insets.sm),
                   Expanded(
                     child: AppButton(
-                      text: 'مشاركة',
+                      text: context.l10n.commonShare,
                       icon: AppIcons.share,
                       onTap: () => ShareService.showShareSheet(
                         context,

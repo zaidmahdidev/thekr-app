@@ -11,6 +11,7 @@ import 'package:thekr_app/core/utils/enums/prayer_enum.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/core/widgets/hero_pattern.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 class HomeAppBar extends StatelessWidget {
   final DateTime currentTime;
@@ -292,7 +293,7 @@ class HomeAppBar extends StatelessWidget {
             padding: EdgeInsetsDirectional.only(end: context.insets.sm),
             child: Center(
               child: Tooltip(
-                message: 'الإعدادات',
+                message: context.l10n.settingsTitle,
                 child: ClipOval(
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),

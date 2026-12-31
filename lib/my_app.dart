@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:thekr_app/core/theme/app_theme.dart';
 import 'package:thekr_app/core/utils/app_scroll_behavior.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:thekr_app/core/localization/app_localizations.dart';
+import 'package:thekr_app/l10n/gen/l10n.dart';
 import 'package:thekr_app/main.dart';
 
 import 'package:thekr_app/core/router/app_router.dart';
@@ -107,28 +106,14 @@ class _MyAppState extends ConsumerState<MyApp> with WidgetsBindingObserver {
       splitScreenMode: true,
       builder: (context, child) {
         return MaterialApp.router(
-          title: 'ذِكر',
+          onGenerateTitle: (context) => L10n.of(context).appName,
           theme: AppTheme.light(settings.appTheme),
           darkTheme: AppTheme.dark(settings.appTheme),
           themeMode: themeMode,
           scrollBehavior: const AppScrollBehavior(),
-          locale: const Locale('ar'),
-          supportedLocales: const [Locale('ar'), Locale('en')],
-          localizationsDelegates: const [
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          localeResolutionCallback: (deviceLocale, supportedLocales) {
-            for (var locale in supportedLocales) {
-              if (deviceLocale != null &&
-                  deviceLocale.languageCode == locale.languageCode) {
-                return deviceLocale;
-              }
-            }
-            return supportedLocales.first;
-          },
+          locale: Locale(settings.languageCode),
+          supportedLocales: L10n.supportedLocales,
+          localizationsDelegates: L10n.localizationsDelegates,
           debugShowCheckedModeBanner: false,
           scaffoldMessengerKey: scaffoldMessengerKey,
           routerConfig: _appRouter.config(

@@ -1,3 +1,4 @@
+import 'package:thekr_app/core/localization/app_language.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -14,6 +15,7 @@ import 'package:thekr_app/features/home/providers/prayer_provider.dart';
 import 'package:thekr_app/features/prayer_times/providers/prayer_times_providers.dart';
 import 'package:thekr_app/features/prayer_times/widgets/prayer_location_notice.dart';
 import 'package:thekr_app/features/prayer_times/widgets/prayer_month_table.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Prayer times timetable of the month (Gregorian + Hijri), opened on today.
 /// Times are calculated on the device, so everything works without internet.
@@ -24,7 +26,7 @@ class PrayerTimesScreen extends ConsumerWidget {
   Future<void> _requestLocation(WidgetRef ref) async {
     final permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.deniedForever) {
-      showToast(text: 'يرجى تفعيل صلاحية الموقع من إعدادات الهاتف');
+      showToast(text: AppLanguage.l10n.locationPermissionHint);
       return;
     }
     await Geolocator.requestPermission();
@@ -42,11 +44,11 @@ class PrayerTimesScreen extends ConsumerWidget {
 
     return AppScaffold(
       appBar: BaseAppBar(
-        title: 'مواقيت الصلاة',
+        title: context.l10n.prayerTimes,
         showBlur: true,
         actions: [
           IconButton(
-            tooltip: 'إعدادات الأذان',
+            tooltip: context.l10n.athanSettings,
             onPressed: () => context.pushRoute(const AthanSettingsRoute()),
             icon: const AppIcon(HugeIcons.strokeRoundedSettings02),
           ),

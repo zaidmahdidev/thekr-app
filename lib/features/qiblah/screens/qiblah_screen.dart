@@ -15,6 +15,7 @@ import 'package:thekr_app/core/widgets/app_scaffold.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/qiblah/services/magnetic_declination.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 @RoutePage()
 class QiblahScreen extends StatefulWidget {
@@ -30,7 +31,7 @@ class _QiblahScreenState extends State<QiblahScreen> {
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      title: 'اتجاه القبلة',
+      title: context.l10n.qiblaTitle,
       body: FutureBuilder(
         future: _deviceSupport,
         builder: (_, AsyncSnapshot<bool?> snapshot) {
@@ -90,7 +91,7 @@ class LocationErrorWidget extends StatelessWidget {
           ),
           const SizedBox(height: 32),
           ElevatedButton(
-            child: const Text("أعد المحاولة"),
+            child: Text(context.l10n.commonRetry),
             onPressed: () {
               if (callback != null) callback!();
             },
@@ -186,12 +187,12 @@ class _QiblahCompassState extends State<QiblahCompass> {
 
               case LocationPermission.denied:
                 return LocationErrorWidget(
-                  error: "تم رفض إذن خدمة الموقع",
+                  error: context.l10n.locationDenied,
                   callback: _checkLocationStatus,
                 );
               case LocationPermission.deniedForever:
                 return LocationErrorWidget(
-                  error: "يجب تشغيل خدمة الموقع",
+                  error: context.l10n.locationMustEnable,
                   callback: _checkLocationStatus,
                 );
               default:
@@ -199,7 +200,7 @@ class _QiblahCompassState extends State<QiblahCompass> {
             }
           } else {
             return LocationErrorWidget(
-              error: "الرجاء تمكين خدمة الموقع",
+              error: context.l10n.locationPleaseEnable,
               callback: _checkLocationStatus,
             );
           }
@@ -288,7 +289,7 @@ class _QiblahCompassWidgetState extends State<QiblahCompassWidget> {
             (qiblahDirection == null &&
                 snapshot.connectionState == ConnectionState.done)) {
           return LocationErrorWidget(
-            error: 'تعذّر تحديد الاتجاه، تأكد من الموقع والبوصلة',
+            error: context.l10n.qiblaError,
             callback: _retry,
           );
         }
@@ -383,8 +384,8 @@ class _QiblahCompassWidgetState extends State<QiblahCompassWidget> {
                   SizedBox(width: context.insets.sm),
                   Text(
                     isAligned
-                        ? 'أنت في اتجاه القبلة'
-                        : 'أدر هاتفك نحو الكعبة المشرفة',
+                        ? context.l10n.qiblaFacing
+                        : context.l10n.qiblaTurn,
                     style: context.textStyles.bodyMedium?.copyWith(
                       color: accent,
                       fontWeight: FontWeight.bold,
@@ -396,7 +397,7 @@ class _QiblahCompassWidgetState extends State<QiblahCompassWidget> {
             SizedBox(height: context.insets.md),
             Text(
               qiblahDirection.offset.isFinite
-                  ? '${qiblahDirection.offset.toStringAsFixed(1)}° عن الشمال'
+                  ? context.l10n.qiblaFromNorth(qiblahDirection.offset.toStringAsFixed(1))
                   : '...',
               style: context.textStyles.bodyMedium?.copyWith(
                 color: colors.textSecondary,
@@ -405,7 +406,7 @@ class _QiblahCompassWidgetState extends State<QiblahCompassWidget> {
             if (_needsCalibration) ...[
               SizedBox(height: context.insets.sm),
               Text(
-                'البوصلة غير دقيقة، حرّك هاتفك على شكل ٨ لمعايرتها',
+                context.l10n.qiblaCalibrate,
                 textAlign: TextAlign.center,
                 style: context.textStyles.bodySmall?.copyWith(
                   color: colors.error,

@@ -14,6 +14,7 @@ import 'account_badge.dart';
 import 'account_sheet.dart';
 import 'account_sync_text.dart';
 import 'google_sign_in_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Top of the settings screen. Signed out it invites the user to sign in; signed
 /// in it is one row (who, and how the backup is doing) that opens the rest.
@@ -41,19 +42,19 @@ class _AccountCardState extends ConsumerState<AccountCard> {
         break;
       case SignInResult.notAvailable:
         showToast(
-          text: 'الخدمة غير متاحة الآن، حاول لاحقاً',
+          text: context.l10n.accountUnavailable,
           state: ToastStates.WARNING,
         );
       case SignInResult.failed:
         showToast(
-          text: 'تعذّر تسجيل الدخول، تأكد من الإنترنت وحاول مجدداً',
+          text: context.l10n.accountSignInFailed,
           state: ToastStates.ERROR,
         );
     }
   }
 
   void _openSheet() {
-    context.showSheet<void>(title: 'حسابي', child: const AccountSheet());
+    context.showSheet<void>(title: context.l10n.accountMine, child: const AccountSheet());
   }
 
   @override
@@ -100,7 +101,7 @@ class _AccountCardState extends ConsumerState<AccountCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'احفظ بياناتك',
+                    context.l10n.accountSaveData,
                     style: (styles.bodyLarge ?? const TextStyle()).copyWith(
                       fontWeight: FontWeight.bold,
                       color: colors.textPrimary,
@@ -108,7 +109,7 @@ class _AccountCardState extends ConsumerState<AccountCard> {
                   ),
                   SizedBox(height: 2.h),
                   Text(
-                    'اختياري. تبقى أذكارك وتقدّمك معك على أي جهاز',
+                    context.l10n.accountSaveDataHint,
                     style: (styles.bodySmall ?? const TextStyle()).copyWith(
                       color: colors.textSecondary.withValues(alpha: 0.7),
                     ),
@@ -153,7 +154,7 @@ class _AccountCardState extends ConsumerState<AccountCard> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                name.isEmpty ? (user.email ?? 'مرحباً بك') : name,
+                name.isEmpty ? (user.email ?? context.l10n.accountWelcome) : name,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: (styles.bodyLarge ?? const TextStyle()).copyWith(

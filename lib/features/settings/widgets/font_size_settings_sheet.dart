@@ -6,6 +6,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_button.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 class FontSizeSettingsSheet extends ConsumerWidget {
   const FontSizeSettingsSheet({super.key});
@@ -58,7 +59,7 @@ class FontSizeSettingsSheet extends ConsumerWidget {
                 ),
                 SizedBox(width: context.insets.md),
                 Text(
-                  'حجم الخط في القراءة',
+                  context.l10n.settingsReadingFontSize,
                   style: (context.textStyles.bodyLarge ?? const TextStyle())
                       .copyWith(
                         fontWeight: FontWeight.bold,
@@ -76,7 +77,7 @@ class FontSizeSettingsSheet extends ConsumerWidget {
                     borderRadius: BorderRadius.circular(context.corners.sm),
                   ),
                   child: Text(
-                    '${fontSize.toInt()} نقطة',
+                    context.l10n.settingsFontPoints(fontSize.toInt()),
                     style: (context.textStyles.bodySmall ?? const TextStyle())
                         .copyWith(
                           color: context.colors.primary,
@@ -149,7 +150,7 @@ class FontSizeSettingsSheet extends ConsumerWidget {
               children: [
                 Expanded(
                   child: AppButton(
-                    text: 'الافتراضي (${SettingsState.defaultFontSize.toInt()})',
+                    text: context.l10n.fontDefaultValue(SettingsState.defaultFontSize.toInt()),
                     variant: AppButtonVariant.secondary,
                     onTap: () => ref
                         .read(settingsProvider.notifier)
@@ -159,7 +160,7 @@ class FontSizeSettingsSheet extends ConsumerWidget {
                 SizedBox(width: context.insets.md),
                 Expanded(
                   child: AppButton(
-                    text: 'تم',
+                    text: context.l10n.commonDone,
                     onTap: () => Navigator.pop(context),
                   ),
                 ),

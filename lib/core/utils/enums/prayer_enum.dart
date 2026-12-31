@@ -1,4 +1,5 @@
 import 'package:adhan/adhan.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 enum AppPrayer {
   fajr,
@@ -8,20 +9,20 @@ enum AppPrayer {
   maghrib,
   isha;
 
-  String get nameArabic {
+  String get label {
     switch (this) {
       case fajr:
-        return 'الفجر';
+        return AppLanguage.l10n.prayerFajr;
       case sunrise:
-        return 'الشروق';
+        return AppLanguage.l10n.prayerSunrise;
       case dhuhr:
-        return 'الظهر';
+        return AppLanguage.l10n.prayerDhuhr;
       case asr:
-        return 'العصر';
+        return AppLanguage.l10n.prayerAsr;
       case maghrib:
-        return 'المغرب';
+        return AppLanguage.l10n.prayerMaghrib;
       case isha:
-        return 'العشاء';
+        return AppLanguage.l10n.prayerIsha;
     }
   }
 

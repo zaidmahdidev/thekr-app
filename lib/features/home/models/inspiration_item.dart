@@ -1,5 +1,6 @@
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 enum InspirationType {
   ayah,
@@ -9,11 +10,11 @@ enum InspirationType {
   String get label {
     switch (this) {
       case InspirationType.ayah:
-        return 'آية اليوم';
+        return AppLanguage.l10n.ayahOfDay;
       case InspirationType.hadith:
-        return 'حديث اليوم';
+        return AppLanguage.l10n.hadithOfDay;
       case InspirationType.dhikr:
-        return 'ذكر اليوم';
+        return AppLanguage.l10n.dhikrOfDay;
     }
   }
 

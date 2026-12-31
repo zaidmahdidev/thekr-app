@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 class HomeDynamicSections extends StatelessWidget {
   const HomeDynamicSections({super.key});
@@ -36,15 +37,15 @@ class FridaySunanCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _BaseDynamicCard(
-      title: 'سنن يوم الجمعة',
-      subtitle: 'نور ما بين الجمعتين',
+      title: context.l10n.fridaySunan,
+      subtitle: context.l10n.fridayLight,
       icon: HugeIcons.strokeRoundedSparkles,
       color: Colors.amber.shade700,
-      items: const [
-        'قراءة سورة الكهف',
-        'كثرة الصلاة على النبي ﷺ',
-        'الاغتسال والتطيب',
-        'ساعة الاستجابة',
+      items: [
+        context.l10n.fridayKahf,
+        context.l10n.fridaySalawat,
+        context.l10n.fridayGhusl,
+        context.l10n.fridayHour,
       ],
     );
   }
@@ -56,14 +57,14 @@ class FastingReminderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dayName = isForMonday ? 'الاثنين' : 'الخميس';
+    final dayName = isForMonday ? context.l10n.monday : context.l10n.thursday;
     return _BaseDynamicCard(
-      title: 'تذكير بصيام غدٍ',
-      subtitle: 'صيام يوم $dayName',
+      title: context.l10n.fastTomorrow,
+      subtitle: context.l10n.fastDay(dayName),
       icon: HugeIcons.strokeRoundedSun03,
       color: context.colors.secondary,
       description:
-          'عن النبي ﷺ قال: "تُعْرَضُ الأعمالُ يومَ الاثنين والخميس، فَأُحِبُّ أَنْ يُعْرَضَ عَملي وأنا صائم".',
+          context.l10n.fastHadith,
     );
   }
 }

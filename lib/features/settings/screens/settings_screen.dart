@@ -22,6 +22,10 @@ import 'package:thekr_app/features/settings/widgets/theme_settings_sheet.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/core/utils/constants/app_icons.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:thekr_app/features/settings/widgets/language_sheet.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
+import 'package:thekr_app/core/extensions/ui_extension.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 @RoutePage()
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -42,7 +46,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   String _formatTime(TimeOfDay time) {
     final hour = time.hourOfPeriod == 0 ? 12 : time.hourOfPeriod;
-    final period = time.period == DayPeriod.am ? 'ص' : 'م';
+    final period = time.period == DayPeriod.am ? context.l10n.timeAm : context.l10n.timePm;
     final minute = time.minute.toString().padLeft(2, '0');
     return '$hour:$minute $period';
   }
@@ -50,11 +54,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   String _getThemeName(AppThemeType type) {
     switch (type) {
       case AppThemeType.defaultTheme:
-        return 'الزمردي (الافتراضي)';
+        return context.l10n.themeEmerald;
       case AppThemeType.desert:
-        return 'الصحراوي الدافئ';
+        return context.l10n.themeDesert;
       case AppThemeType.forest:
-        return 'الزيتي الهادئ';
+        return context.l10n.themeForest;
     }
   }
 
@@ -62,8 +66,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final TimeOfDay? picked = await showTimePicker(
       context: context,
       initialTime: currentTime,
-      builder: (context, child) =>
-          Directionality(textDirection: TextDirection.rtl, child: child!),
     );
     if (picked != null) {
       ref.read(settingsProvider.notifier).updateMorningTime(picked);
@@ -74,8 +76,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final TimeOfDay? picked = await showTimePicker(
       context: context,
       initialTime: currentTime,
-      builder: (context, child) =>
-          Directionality(textDirection: TextDirection.rtl, child: child!),
     );
     if (picked != null) {
       ref.read(settingsProvider.notifier).updateEveningTime(picked);
@@ -85,27 +85,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _updateMorningNotification(bool val) async {
     ref.read(settingsProvider.notifier).toggleMorningNotification(val);
     if (val) {
-      showToast(text: 'تم تفعيل تذكير أذكار الصباح');
+      showToast(text: context.l10n.settingsMorningOn);
     } else {
-      showToast(text: 'تم إلغاء تذكير أذكار الصباح');
+      showToast(text: context.l10n.settingsMorningOff);
     }
   }
 
   Future<void> _updateEveningNotification(bool val) async {
     ref.read(settingsProvider.notifier).toggleEveningNotification(val);
     if (val) {
-      showToast(text: 'تم تفعيل تذكير أذكار المساء');
+      showToast(text: context.l10n.settingsEveningOn);
     } else {
-      showToast(text: 'تم إلغاء تذكير أذكار المساء');
+      showToast(text: context.l10n.settingsEveningOff);
     }
   }
 
   Future<void> _updateFridayNotification(bool val) async {
     ref.read(settingsProvider.notifier).toggleFridayNotification(val);
     if (val) {
-      showToast(text: 'تم تفعيل تذكير سورة الكهف');
+      showToast(text: context.l10n.settingsKahfOn);
     } else {
-      showToast(text: 'تم إلغاء تذكير سورة الكهف');
+      showToast(text: context.l10n.settingsKahfOff);
     }
   }
 
@@ -113,8 +113,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final TimeOfDay? picked = await showTimePicker(
       context: context,
       initialTime: currentTime,
-      builder: (context, child) =>
-          Directionality(textDirection: TextDirection.rtl, child: child!),
     );
     if (picked != null) {
       ref.read(settingsProvider.notifier).updateWirdTime(picked);
@@ -124,9 +122,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   Future<void> _updateWirdNotification(bool val) async {
     ref.read(settingsProvider.notifier).toggleWirdNotification(val);
     if (val) {
-      showToast(text: 'تم تفعيل تذكير الورد اليومي');
+      showToast(text: context.l10n.settingsWirdOn);
     } else {
-      showToast(text: 'تم إلغاء تذكير الورد اليومي');
+      showToast(text: context.l10n.settingsWirdOff);
     }
   }
 
@@ -135,7 +133,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final settings = ref.watch(settingsProvider);
 
     return AppScaffold(
-      title: 'الإعدادات',
+      title: context.l10n.settingsTitle,
       body: _isLoading
           ? Center(
               child: CircularProgressIndicator(color: context.colors.primary),
@@ -150,14 +148,26 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const AccountCard(),
-                  const SectionHeader(title: 'المظهر والتخصيص'),
+                  SectionHeader(title: context.l10n.settingsLookSection),
                   SettingsSection(
                     children: [
                       SettingsTile(
-                        title: 'الوضع الليلي',
+                        title: context.l10n.settingsLanguage,
+                        subtitle:
+                            AppLanguage.names[settings.languageCode] ??
+                            settings.languageCode,
+                        icon: HugeIcons.strokeRoundedLanguageSkill,
+                        iconColor: context.colors.primary,
+                        onTap: () => context.showSheet<void>(
+                          title: context.l10n.settingsLanguage,
+                          child: const LanguageSheet(),
+                        ),
+                      ),
+                      SettingsTile(
+                        title: context.l10n.settingsDarkMode,
                         subtitle: Theme.of(context).brightness == Brightness.dark
-                            ? 'مفعل'
-                            : 'متوقف',
+                            ? context.l10n.commonOn
+                            : context.l10n.commonOff,
                         icon: HugeIcons.strokeRoundedMoon02,
                         iconColor: context.colors.primary,
                         switchValue:
@@ -167,7 +177,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             .toggleTheme(val ? ThemeMode.dark : ThemeMode.light),
                       ),
                       SettingsTile(
-                        title: 'ألوان التطبيق',
+                        title: context.l10n.settingsAppColors,
                         subtitle: _getThemeName(settings.appTheme),
                         icon: HugeIcons.strokeRoundedPalette,
                         iconColor: context.colors.secondary,
@@ -229,9 +239,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         },
                       ),
                       SettingsTile(
-                        title: 'حجم الخط في القراءة',
+                        title: context.l10n.settingsReadingFontSize,
                         subtitle:
-                            '${settings.fontSize.toInt()} نقطة ',
+                            context.l10n.settingsFontPoints(settings.fontSize.toInt()),
                         icon: HugeIcons.strokeRoundedTextFont,
                         iconColor: context.colors.primary,
                         onTap: () {
@@ -244,8 +254,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         },
                       ),
                       SettingsTile(
-                        title: 'ترتيب الشاشة الرئيسية',
-                        subtitle: 'تحكم في مكان ظهور العناصر في الرئيسية',
+                        title: context.l10n.settingsHomeLayout,
+                        subtitle: context.l10n.settingsHomeLayoutHint,
                         icon: HugeIcons.strokeRoundedDashboardSquare01,
                         iconColor: context.colors.primary,
                         onTap: () => context.router.push(
@@ -253,8 +263,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         ),
                       ),
                       SettingsTile(
-                        title: 'بطاقة المشاركة',
-                        subtitle: 'تخصيص شكل ومحتوى بطاقة المشاركة',
+                        title: context.l10n.settingsShareCard,
+                        subtitle: context.l10n.settingsShareCardHint,
                         icon: HugeIcons.strokeRoundedSparkles,
                         iconColor: context.colors.secondary,
                         onTap: () =>
@@ -263,8 +273,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       Padding(
                         padding: EdgeInsets.only(bottom: context.insets.sm),
                         child: SettingsTile(
-                          title: 'أذكاري الخاصة',
-                          subtitle: 'أضف أذكارك الشخصية وشاركها',
+                          title: context.l10n.settingsMyAdhkar,
+                          subtitle: context.l10n.settingsMyAdhkarHint,
                           icon: HugeIcons.strokeRoundedBookmarkCheck01,
                           iconColor: context.colors.primary,
                           onTap: () =>
@@ -274,15 +284,15 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ],
                   ),
                   SizedBox(height: context.insets.md),
-                  const SectionHeader(title: 'التنبيهات والأذان'),
+                  SectionHeader(title: context.l10n.settingsAlertsSection),
                   SettingsSection(
                     children: [
                       NewFeatureBadge(
                         featureId: 'prayer_alerts',
                         addedInVersion: '1.3.1',
                         child: SettingsTile(
-                          title: 'تنبيه الصلوات',
-                          subtitle: 'تخصيص تنبيه الأذان لكل صلاة بشكل منفصل واختيار صوت المؤذن.',
+                          title: context.l10n.settingsPrayerAlerts,
+                          subtitle: context.l10n.settingsPrayerAlertsHint,
                           icon: HugeIcons.strokeRoundedNotification01,
                           iconColor: context.colors.primary,
                           onTap: () {
@@ -295,18 +305,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         featureId: 'durood_reminder',
                         addedInVersion: '1.3.1',
                         child: SettingsTile(
-                          title: 'التذكير بالصلاة على النبي',
+                          title: context.l10n.duroodTitle,
                           subtitle: settings.duroodInterval == 0 
-                              ? 'التذكير متوقف'
+                              ? context.l10n.reminderOff
                               : settings.duroodInterval == 30
-                                  ? 'كل نصف ساعة' 
+                                  ? context.l10n.duroodHalfHour 
                               : settings.duroodInterval == 60 
-                                  ? 'كل ساعة' 
+                                  ? context.l10n.duroodHour 
                                   : settings.duroodInterval == 10080 
-                                      ? 'يوم الجمعة فقط' 
+                                      ? context.l10n.duroodFriday 
                                       : settings.duroodInterval == 1440 
-                                          ? 'مرة يومياً' 
-                                          : 'كل ${settings.duroodInterval ~/ 60} ساعات',
+                                          ? context.l10n.duroodDaily 
+                                          : context.l10n.duroodEveryHours(settings.duroodInterval ~/ 60),
                           icon: HugeIcons.strokeRoundedMosque01,
                           iconColor: Colors.teal,
                           onTap: () {
@@ -321,10 +331,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         ),
                       ),
                       SettingsTile(
-                        title: 'أذكار الصباح',
+                        title: context.l10n.morningAdhkar,
                         subtitle: settings.morningNotificationEnabled
-                            ? 'تذكير يومي'
-                            : 'التذكير متوقف',
+                            ? context.l10n.reminderDaily
+                            : context.l10n.reminderOff,
                         icon: HugeIcons.strokeRoundedSun03,
                         iconColor: Colors.orange,
                         switchValue: settings.morningNotificationEnabled,
@@ -336,10 +346,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             _selectMorningTime(settings.morningNotificationTime),
                       ),
                       SettingsTile(
-                        title: 'أذكار المساء',
+                        title: context.l10n.eveningAdhkar,
                         subtitle: settings.eveningNotificationEnabled
-                            ? 'تذكير يومي'
-                            : 'التذكير متوقف',
+                            ? context.l10n.reminderDaily
+                            : context.l10n.reminderOff,
                         icon: HugeIcons.strokeRoundedMoon02,
                         iconColor: Colors.blueAccent,
                         switchValue: settings.eveningNotificationEnabled,
@@ -351,10 +361,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             _selectEveningTime(settings.eveningNotificationTime),
                       ),
                       SettingsTile(
-                        title: 'تذكير الورد اليومي',
+                        title: context.l10n.settingsWirdReminder,
                         subtitle: settings.wirdNotificationEnabled
-                            ? 'تذكير يومي'
-                            : 'التذكير متوقف',
+                            ? context.l10n.reminderDaily
+                            : context.l10n.reminderOff,
                         icon: HugeIcons.strokeRoundedBookOpen01,
                         iconColor: context.colors.primary,
                         switchValue: settings.wirdNotificationEnabled,
@@ -366,10 +376,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             _selectWirdTime(settings.wirdNotificationTime),
                       ),
                       SettingsTile(
-                        title: 'تذكير سورة الكهف',
+                        title: context.l10n.settingsKahfReminder,
                         subtitle: settings.fridayNotificationEnabled
-                            ? 'كل يوم جمعة صباحاً'
-                            : 'التذكير متوقف',
+                            ? context.l10n.settingsKahfWhen
+                            : context.l10n.reminderOff,
                         icon: HugeIcons.strokeRoundedBookOpenText,
                         iconColor: Colors.green,
                         switchValue: settings.fridayNotificationEnabled,
@@ -378,33 +388,33 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ],
                   ),
                   SizedBox(height: context.insets.md),
-                  const SectionHeader(title: 'الدعم والمعلومات'),
+                  SectionHeader(title: context.l10n.settingsSupportSection),
                   SettingsSection(
                     children: [
                       SettingsTile(
-                        title: 'تقييم التطبيق',
+                        title: context.l10n.settingsRate,
                         icon: HugeIcons.strokeRoundedStar,
                         iconColor: Colors.amber,
                         onTap: () => ReviewService.requestManualReview(),
                       ),
                       SettingsTile(
-                        title: 'تواصل معنا',
+                        title: context.l10n.settingsContact,
                         icon: HugeIcons.strokeRoundedWhatsapp,
                         iconColor: Colors.teal,
                         onTap: () => UrlHelper.launchWhatsApp(
                           phone: AppConstants.whatsappNumber,
-                          message: 'السلام عليكم، لدي استفسار بخصوص تطبيق ذكر',
+                          message: context.l10n.settingsContactMessage,
                         ),
                       ),
                       SettingsTile(
-                        title: 'سياسة الخصوصية',
+                        title: context.l10n.settingsPrivacy,
                         icon: HugeIcons.strokeRoundedSecurityCheck,
                         iconColor: Colors.redAccent,
                         onTap: () =>
                             UrlHelper.launchURL(AppConstants.privacyPolicyUrl),
                       ),
                       SettingsTile(
-                        title: 'شارك التطبيق',
+                        title: context.l10n.settingsShareApp,
                         icon: AppIcons.share,
                         iconColor: Colors.purple,
                         onTap: () {
@@ -422,7 +432,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   Column(
                     children: [
                       Text(
-                        'تم التطوير بكل ❤️ بواسطة',
+                        context.l10n.settingsMadeBy,
                         style: context.textStyles.labelMedium?.copyWith(
                           color: context.colors.textSecondary,
                         ),
@@ -481,7 +491,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ),
                       SizedBox(height: context.insets.lg),
                       Text(
-                        'إصدار ${AppConstants.versionLabel}',
+                        context.l10n.settingsVersion(AppConstants.versionLabel),
                         style: context.textStyles.labelMedium?.copyWith(
                           color: context.colors.textPrimary.withValues(
                             alpha: 0.5,

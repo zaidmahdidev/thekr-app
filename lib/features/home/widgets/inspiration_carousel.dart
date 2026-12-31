@@ -1,3 +1,5 @@
+import 'package:thekr_app/core/localization/app_language.dart';
+import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
@@ -5,6 +7,7 @@ import 'package:thekr_app/features/home/data/daily_content_data.dart';
 import 'package:thekr_app/features/home/models/inspiration_item.dart';
 import 'package:thekr_app/features/home/widgets/inspiration_card.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// "إلهامات يومية": today's verse, hadith and dhikr. Swipe the card or tap the
 /// small tabs in the header. The selection rotates by day of year, so it is
@@ -29,14 +32,14 @@ class _InspirationCarouselState extends State<InspirationCarousel> {
     final hadith = dailyHadiths[dayOfYear % dailyHadiths.length];
     final dhikr = dailyAdhkars[dayOfYear % dailyAdhkars.length];
 
-    final ayahSource = 'سورة ${ayah.surah} - آية ${ayah.ayahNumber}';
+    final ayahSource = AppLanguage.l10n.surahAyahRef(MushafEngine.surahName(ayah.surahNumber, fallback: ayah.surah), ayah.ayahNumber);
 
     return [
       InspirationItem(
         type: InspirationType.ayah,
         content: '﴿${ayah.text}﴾',
         footer: ayahSource,
-        source: '$ayahSource - صفحة ${ayah.page}',
+        source: AppLanguage.l10n.sourceWithPage(ayahSource, ayah.page),
         ayah: AyahRef(
           surah: ayah.surahNumber,
           ayah: ayah.ayahNumber,
@@ -98,7 +101,7 @@ class _InspirationCarouselState extends State<InspirationCarousel> {
                 ),
                 SizedBox(width: context.insets.sm),
                 Text(
-                  'إلهامات يومية',
+                  context.l10n.homeDailyInspiration,
                   style: context.textStyles.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),

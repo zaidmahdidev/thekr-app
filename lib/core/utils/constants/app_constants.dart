@@ -1,7 +1,8 @@
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 class AppConstants {
-  static const String appName = 'ذكر';
+  static String get appName => AppLanguage.l10n.appNameShort;
   static String appVersion = '';
 
   /// The build number (the number after the "+" in pubspec's version).
@@ -38,13 +39,12 @@ class AppConstants {
   static const String developerNumber = '+966559291894';
 
   // Sharing Text
-  static const String shareMessage =
-      'حمّل تطبيق "ذكر" الآن، رفيقك في الأذكار والعبادات:\n$playStoreUrl';
+  static String get shareMessage => AppLanguage.l10n.shareAppMessage(playStoreUrl);
 
   // Social Links
   static const String websiteUrl = 'https://zaidmahdi.vercel.app';
   static const String githubUrl = 'https://github.com/zaidmahdidev/thekr-app';
-  static const String developerName = 'م.زيد مهدي';
+  static String get developerName => AppLanguage.l10n.developerName;
   static const String privacyPolicyUrl =
       'https://zaidmahdidev.github.io/privacy-policy-thekr/';
 }

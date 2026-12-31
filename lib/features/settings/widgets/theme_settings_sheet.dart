@@ -7,6 +7,8 @@ import 'package:thekr_app/core/theme/tokens/design_tokens.dart';
 import 'package:thekr_app/core/widgets/app_button.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 class ThemeSettingsSheet extends ConsumerWidget {
   const ThemeSettingsSheet({super.key});
@@ -44,22 +46,22 @@ class ThemeSettingsSheet extends ConsumerWidget {
   String _getThemeTitle(AppThemeType type) {
     switch (type) {
       case AppThemeType.defaultTheme:
-        return 'الزمردي (الافتراضي)';
+        return AppLanguage.l10n.themeEmerald;
       case AppThemeType.desert:
-        return 'الصحراوي الدافئ';
+        return AppLanguage.l10n.themeDesert;
       case AppThemeType.forest:
-        return 'الزيتي الهادئ';
+        return AppLanguage.l10n.themeForest;
     }
   }
 
   String _getThemeDescription(AppThemeType type) {
     switch (type) {
       case AppThemeType.defaultTheme:
-        return 'أناقة الزمرد مع لمسات ذهبية مشرقة';
+        return AppLanguage.l10n.themeEmeraldHint;
       case AppThemeType.desert:
-        return 'دفء ألوان الصحراء والرمال الذهبية';
+        return AppLanguage.l10n.themeDesertHint;
       case AppThemeType.forest:
-        return 'سكينة الطبيعة بدرجات الزيتي والزيتوني';
+        return AppLanguage.l10n.themeForestHint;
     }
   }
 
@@ -124,7 +126,7 @@ class ThemeSettingsSheet extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'ألوان التطبيق',
+                        context.l10n.settingsAppColors,
                         style: (context.textStyles.bodyLarge ??
                                 const TextStyle())
                             .copyWith(
@@ -133,7 +135,7 @@ class ThemeSettingsSheet extends ConsumerWidget {
                         ),
                       ),
                       Text(
-                        'اختر الطابع اللوني المفضل لواجهة التطبيق',
+                        context.l10n.themePickHint,
                         style: (context.textStyles.labelLarge ??
                                 const TextStyle())
                             .copyWith(
@@ -312,7 +314,7 @@ class ThemeSettingsSheet extends ConsumerWidget {
 
             // Done Button
             AppButton(
-              text: 'إغلاق',
+              text: context.l10n.commonClose,
               variant: AppButtonVariant.primary,
               onTap: () => Navigator.of(context).pop(),
             ),

@@ -9,6 +9,7 @@ import 'package:thekr_app/core/services/share_service.dart';
 import 'package:thekr_app/core/utils/constants/app_icons.dart';
 import 'package:thekr_app/features/settings/widgets/app_qr_code.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 class AppShareSheet extends StatelessWidget {
   const AppShareSheet({super.key});
@@ -51,7 +52,7 @@ class AppShareSheet extends StatelessWidget {
                   ),
 
                   Text(
-                    'مشاركة التطبيق',
+                    context.l10n.shareTheApp,
                     style: context.textStyles.titleSmall?.copyWith(
                       color: context.colors.primary,
                       fontWeight: FontWeight.bold,
@@ -76,7 +77,7 @@ class AppShareSheet extends StatelessWidget {
                         ),
                         SizedBox(height: context.insets.sm),
                         Text(
-                          'امسح الكود لتحميل التطبيق',
+                          context.l10n.shareScanQr,
                           style: context.textStyles.labelMedium?.copyWith(
                             color: context.colors.textSecondary,
                           ),
@@ -88,7 +89,7 @@ class AppShareSheet extends StatelessWidget {
                   SizedBox(height: context.insets.lg),
 
                   Text(
-                    'انسخ الرابط أو شاركه مباشرة عبر تطبيقات التواصل الاجتماعي لنشر الخير',
+                    context.l10n.shareAppHint,
                     textAlign: TextAlign.center,
                     style: context.textStyles.bodyMedium?.copyWith(
                       color: context.colors.textSecondary,
@@ -99,7 +100,7 @@ class AppShareSheet extends StatelessWidget {
                   SizedBox(height: context.insets.lg),
 
                   AppButton(
-                    text: 'مشاركة التطبيق الآن',
+                    text: context.l10n.shareAppNow,
                     icon: AppIcons.share,
                     onTap: () {
                       Navigator.pop(context);
@@ -115,7 +116,7 @@ class AppShareSheet extends StatelessWidget {
                   SizedBox(height: context.insets.sm),
 
                   AppButton(
-                    text: 'نسخ الرابط',
+                    text: context.l10n.copyLink,
                     icon: HugeIcons.strokeRoundedCopy01,
                     variant: AppButtonVariant.outline,
                     onTap: () {
@@ -123,7 +124,7 @@ class AppShareSheet extends StatelessWidget {
                         const ClipboardData(text: AppConstants.playStoreUrl),
                       );
                       Navigator.pop(context);
-                      showToast(text: 'تم نسخ رابط التطبيق');
+                      showToast(text: context.l10n.shareLinkCopied);
                     },
                   ),
 

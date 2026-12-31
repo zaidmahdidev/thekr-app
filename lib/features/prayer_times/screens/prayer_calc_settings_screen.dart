@@ -16,6 +16,7 @@ import 'package:thekr_app/features/prayer_times/widgets/prayer_choice_tile.dart'
 import 'package:thekr_app/features/prayer_times/widgets/prayer_method_sheet.dart';
 import 'package:thekr_app/features/settings/widgets/settings_section.dart';
 import 'package:thekr_app/features/settings/widgets/settings_tile.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// How prayer times are calculated: method, Asr school, high latitudes and
 /// minute adjustments, with the times shown live above.
@@ -45,7 +46,7 @@ class PrayerCalcSettingsScreen extends ConsumerWidget {
         settings.highLatitude != HighLatitudeMode.middleOfNight;
 
     return AppScaffold(
-      title: 'حساب المواقيت',
+      title: context.l10n.calcTitle,
       body: ListView(
         physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.all(context.insets.lg),
@@ -54,7 +55,7 @@ class PrayerCalcSettingsScreen extends ConsumerWidget {
           if (!settings.isDefault) PrayerCalcResetBar(onReset: notifier.reset),
           SizedBox(height: context.insets.lg),
 
-          const SectionHeader(title: 'طريقة الحساب'),
+          SectionHeader(title: context.l10n.calcMethod),
           SettingsSection(
             children: [
               SettingsTile(
@@ -63,14 +64,14 @@ class PrayerCalcSettingsScreen extends ConsumerWidget {
                 icon: HugeIcons.strokeRoundedCalculator,
                 iconColor: colors.primary,
                 onTap: () => context.showSheet<void>(
-                  title: 'طريقة الحساب',
+                  title: context.l10n.calcMethod,
                   child: const PrayerMethodSheet(),
                 ),
               ),
               if (settings.method == PrayerCalcMethod.ummAlQura)
                 SettingsTile(
-                  title: 'عشاء رمضان بعد 120 دقيقة',
-                  subtitle: 'يكون العشاء بعد المغرب بساعتين في رمضان، كما في التقويم الرسمي',
+                  title: context.l10n.calcRamadanIsha,
+                  subtitle: context.l10n.calcRamadanIshaHint,
                   icon: HugeIcons.strokeRoundedMoon02,
                   iconColor: colors.secondary,
                   switchValue: settings.ramadanIsha,
@@ -80,7 +81,7 @@ class PrayerCalcSettingsScreen extends ConsumerWidget {
           ),
           SizedBox(height: context.insets.lg),
 
-          const SectionHeader(title: 'وقت العصر'),
+          SectionHeader(title: context.l10n.calcAsr),
           SettingsSection(
             children: [
               for (final madhab in AsrMadhab.values)
@@ -94,14 +95,14 @@ class PrayerCalcSettingsScreen extends ConsumerWidget {
           ),
           SizedBox(height: context.insets.lg),
 
-          const SectionHeader(title: 'تعديل بالدقائق'),
+          SectionHeader(title: context.l10n.calcAdjust),
           Padding(
             padding: EdgeInsets.only(
               right: context.insets.sm,
               bottom: context.insets.sm,
             ),
             child: Text(
-              'لمطابقة مسجدك: قدّم الوقت أو أخّره بدقائق قليلة.',
+              context.l10n.calcAdjustHint,
               style: (context.textStyles.bodySmall ?? const TextStyle())
                   .copyWith(color: colors.textSecondary),
             ),
@@ -110,7 +111,7 @@ class PrayerCalcSettingsScreen extends ConsumerWidget {
             children: [
               for (final prayer in AppPrayer.values)
                 PrayerAdjustmentRow(
-                  name: prayer.nameArabic,
+                  name: prayer.label,
                   minutes: settings.adjustmentOf(prayer),
                   onChanged: (delta) => notifier.adjust(prayer, delta),
                 ),
@@ -119,14 +120,14 @@ class PrayerCalcSettingsScreen extends ConsumerWidget {
 
           if (showHighLatitude) ...[
             SizedBox(height: context.insets.lg),
-            const SectionHeader(title: 'المناطق الشمالية'),
+            SectionHeader(title: context.l10n.calcHighLat),
             Padding(
               padding: EdgeInsets.only(
                 right: context.insets.sm,
                 bottom: context.insets.sm,
               ),
               child: Text(
-                'للبلاد التي يقصر فيها الليل جداً في الصيف، فيضيع الفجر أو العشاء.',
+                context.l10n.calcHighLatHint,
                 style: (context.textStyles.bodySmall ?? const TextStyle())
                     .copyWith(color: colors.textSecondary),
               ),

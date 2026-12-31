@@ -4,6 +4,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/features/settings/models/share_card_style.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Format tab: image shape, text size and the app signature.
 class ShareFormatPanel extends StatelessWidget {
@@ -26,7 +27,7 @@ class ShareFormatPanel extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _SectionLabel('شكل الصورة'),
+        _SectionLabel(context.l10n.shareImageShape),
         SizedBox(height: context.insets.sm),
         Row(
           children: [
@@ -48,7 +49,7 @@ class ShareFormatPanel extends StatelessWidget {
           ],
         ),
         SizedBox(height: context.insets.md),
-        _SectionLabel('حجم الخط'),
+        _SectionLabel(context.l10n.fontSize),
         Row(
           children: [
             AppIcon(
@@ -80,7 +81,7 @@ class ShareFormatPanel extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  'إظهار توقيع التطبيق',
+                  context.l10n.shareShowSignature,
                   style: context.textStyles.bodyMedium?.copyWith(
                     fontWeight: FontWeight.w600,
                   ),

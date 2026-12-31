@@ -10,6 +10,7 @@ import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/habit_tracker/models/daily_habit_model.dart';
 import 'package:thekr_app/features/habit_tracker/providers/habit_tracker_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// A slim strip for the home screen: the five prayers of today as round
 /// buttons, ticked with one tap, and a link to the full record.
@@ -52,8 +53,8 @@ class HomeHabitsCard extends ConsumerWidget {
                       Flexible(
                         child: Text(
                           habit.isFardComplete
-                              ? 'أتممتَ صلواتك، تقبّل الله'
-                              : 'صلواتك اليوم',
+                              ? context.l10n.habitsAllDone
+                              : context.l10n.homeTodayPrayers,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: context.textStyles.titleSmall?.copyWith(
@@ -82,7 +83,7 @@ class HomeHabitsCard extends ConsumerWidget {
                       vertical: 4.h,
                     ),
                     child: Text(
-                      'السجل',
+                      context.l10n.habitsLog,
                       style: context.textStyles.bodySmall?.copyWith(
                         color: colors.secondary,
                         fontWeight: FontWeight.bold,
@@ -207,7 +208,7 @@ class _Count extends StatelessWidget {
         borderRadius: BorderRadius.circular(context.corners.xl),
       ),
       child: Text(
-        '${AppDigits.of(done)} من ${AppDigits.of(5)}',
+        context.l10n.xOfY(AppDigits.of(done), AppDigits.of(5)),
         style: context.textStyles.labelSmall?.copyWith(
           color: colors.primary,
           fontWeight: FontWeight.bold,

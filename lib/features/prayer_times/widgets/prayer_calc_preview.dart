@@ -35,7 +35,7 @@ class PrayerCalcPreview extends ConsumerWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          prayer.nameArabic,
+                          prayer.label,
                           style: (context.textStyles.bodySmall ??
                                   const TextStyle())
                               .copyWith(color: colors.textSecondary),

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Colours of a [CustomDialog] when it must follow something other than the
 /// app theme (the Quran reader's reading theme).
@@ -34,7 +35,8 @@ class CustomDialog extends StatelessWidget {
   final VoidCallback onCancel;
 
   /// The action's own word («حذف», «تصفير», «تسجيل الخروج»…).
-  final String confirmLabel;
+  /// The confirm button's text; «Confirm» in the app's language when null.
+  final String? confirmLabel;
   final AppIconData icon;
 
   /// Deleting or losing something: the icon and the action turn red.
@@ -49,7 +51,7 @@ class CustomDialog extends StatelessWidget {
     this.message,
     required this.onYes,
     required this.onCancel,
-    this.confirmLabel = 'تأكيد',
+    this.confirmLabel,
     this.icon = HugeIcons.strokeRoundedDelete02,
     this.destructive = true,
     this.colors,
@@ -69,7 +71,7 @@ class CustomDialog extends StatelessWidget {
     final radius = BorderRadius.circular(context.corners.lg);
 
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: Directionality.of(context),
       child: Dialog(
         backgroundColor: surface,
         surfaceTintColor: Colors.transparent,
@@ -131,7 +133,7 @@ class CustomDialog extends StatelessWidget {
                         shape: RoundedRectangleBorder(borderRadius: radius),
                       ),
                       child: Text(
-                        'إلغاء',
+                        context.l10n.commonCancel,
                         style: context.textStyles.labelLarge?.copyWith(
                           color: text,
                         ),
@@ -148,7 +150,7 @@ class CustomDialog extends StatelessWidget {
                         shape: RoundedRectangleBorder(borderRadius: radius),
                       ),
                       child: Text(
-                        confirmLabel,
+                        confirmLabel ?? context.l10n.commonConfirm,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.textStyles.labelLarge?.copyWith(

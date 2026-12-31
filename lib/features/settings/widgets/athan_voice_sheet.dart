@@ -8,6 +8,7 @@ import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/settings/models/athan_voice.dart';
 import 'package:thekr_app/features/settings/providers/athan_voice_provider.dart';
 import 'package:thekr_app/features/settings/services/athan_preview_player.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Opens the list of muezzins: tap the play button to listen, tap the row to
 /// choose. The sound stops when the sheet is closed.
@@ -15,7 +16,7 @@ Future<void> showAthanVoiceSheet(BuildContext context, WidgetRef ref) async {
   final player = ref.read(athanPreviewProvider);
   await AppBottomSheet.show<void>(
     context: context,
-    title: 'صوت المؤذن',
+    title: context.l10n.athanVoice,
     // A height limit: without it the sheet fills the page, and the list inside
     // a column of unknown height cannot scroll.
     child: ConstrainedBox(
@@ -40,7 +41,7 @@ class AthanVoiceList extends ConsumerWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          'اضغط ▶ للاستماع، واضغط على الصف لاختياره.',
+          context.l10n.athanVoiceHint,
           textAlign: TextAlign.center,
           style: context.textStyles.bodySmall?.copyWith(
             color: context.colors.textSecondary,
@@ -120,7 +121,7 @@ class _VoiceRow extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        voice.name,
+                        voice.label,
                         style: context.textStyles.bodyLarge?.copyWith(
                           color: colors.textPrimary,
                           fontWeight: selected
@@ -130,7 +131,7 @@ class _VoiceRow extends StatelessWidget {
                       ),
                       if (selected)
                         Text(
-                          'المختار',
+                          context.l10n.commonSelected,
                           style: context.textStyles.bodySmall?.copyWith(
                             color: colors.primary,
                             fontWeight: FontWeight.bold,
@@ -140,7 +141,7 @@ class _VoiceRow extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  tooltip: playing ? 'إيقاف' : 'استماع',
+                  tooltip: playing ? context.l10n.commonStop : context.l10n.commonListen,
                   onPressed: onPlay,
                   style: IconButton.styleFrom(
                     backgroundColor: colors.primary.withValues(alpha: 0.12),

@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/core/providers/feature_badge_provider.dart';
 import 'package:thekr_app/core/widgets/new_feature_badge.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 class HomeFeaturesGrid extends StatelessWidget {
   const HomeFeaturesGrid({super.key});
@@ -48,61 +49,61 @@ class HomeFeaturesGrid extends StatelessWidget {
             ),
             delegate: SliverChildListDelegate([
               _FeatureItem(
-                title: "القرآن الكريم",
+                title: context.l10n.featureQuran,
                 imagePath: AppAssets.fQuran,
                 color: const Color(0xff27ae60),
                 route: MushafRoute(),
               ),
               _FeatureItem(
-                title: "الأذكار",
+                title: context.l10n.featureAdhkar,
                 imagePath: AppAssets.fAzkar,
                 color: const Color(0xfff39c12),
                 route: const AzkarRoute(),
               ),
               _FeatureItem(
-                title: "حصن المسلم",
+                title: context.l10n.featureHisn,
                 imagePath: AppAssets.fHusn,
                 color: const Color(0xff2c3e50),
                 route: const HusinAlMuslimRoute(),
               ),
               _FeatureItem(
-                title: "الأربعين النووية",
+                title: context.l10n.featureNawawi,
                 imagePath: AppAssets.fHadith,
                 color: const Color(0xffc0392b),
                 route: const HadithNawawiRoute(),
               ),
               _FeatureItem(
-                title: "أسماء الله",
+                title: context.l10n.featureNames,
                 imagePath: AppAssets.fAsmaAllah,
                 color: const Color(0xff8e44ad),
                 route: AsmaAllahRoute(),
               ),
               _FeatureItem(
-                title: "القبلة",
+                title: context.l10n.featureQibla,
                 imagePath: AppAssets.fQiblah,
                 color: const Color(0xff16a085),
                 route: const QiblahRoute(),
               ),
               _FeatureItem(
-                title: "قصص الأنبياء",
+                title: context.l10n.featureProphets,
                 imagePath: AppAssets.fProphets,
                 color: const Color(0xff795548),
                 route: const ProphetsListRoute(),
               ),
               _FeatureItem(
-                title: "المسبحة الالكترونية",
+                title: context.l10n.featureMisbaha,
                 imagePath: AppAssets.fMisbaha,
                 color: const Color(0xff5d2c01),
                 route: const MisbahaRoute(),
               ),
               _FeatureItem(
-                title: "بث مباشر",
+                title: context.l10n.featureLive,
                 imagePath: AppAssets.fLive,
                 color: const Color(0xffe74c3c),
                 route: const LiveStreamRoute(),
               ),
               _FeatureItem(
-                title: "الإذاعة",
+                title: context.l10n.featureRadio,
                 imagePath: AppAssets.fRadio,
                 color: const Color(0xff1abc9c),
                 route: const RadioRoute(),
@@ -110,7 +111,7 @@ class HomeFeaturesGrid extends StatelessWidget {
                 addedInVersion: '1.3.3',
               ),
               _FeatureItem(
-                title: "دليل المعتمر",
+                title: context.l10n.featureUmrah,
                 imagePath: AppAssets.fUmrah,
                 color: const Color(0xffd4a017),
                 route: const UmrahRoute(),
@@ -126,7 +127,7 @@ class HomeFeaturesGrid extends StatelessWidget {
               //   addedInVersion: '1.3.3',
               // ),
               _FeatureItem(
-                title: "التقويم الإسلامي",
+                title: context.l10n.featureCalendar,
                 imagePath: AppAssets.fCalendar,
                 color: const Color(0xff009688),
                 route: const CalendarRoute(),
@@ -134,7 +135,7 @@ class HomeFeaturesGrid extends StatelessWidget {
                 addedInVersion: '1.3.1',
               ),
               _FeatureItem(
-                title: "متتبع العبادات",
+                title: context.l10n.featureTracker,
                 imagePath: AppAssets.fHabitTracker,
                 color: const Color(0xff3498db),
                 route: const HabitTrackerRoute(),
@@ -142,7 +143,7 @@ class HomeFeaturesGrid extends StatelessWidget {
                 addedInVersion: '1.3.1',
               ),
               _FeatureItem(
-                title: "الإعدادات",
+                title: context.l10n.settingsTitle,
                 imagePath: AppAssets.fSettings,
                 color: const Color(0xff95a5a6),
                 route: const SettingsRoute(),
@@ -193,7 +194,7 @@ class _FeatureItem extends ConsumerWidget {
         if (route != null) {
           context.router.push(route!);
         } else {
-          showToast(text: 'قريباً إن شاء الله');
+          showToast(text: context.l10n.comingSoon);
         }
       },
     );

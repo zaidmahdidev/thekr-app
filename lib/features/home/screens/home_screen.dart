@@ -1,3 +1,4 @@
+import 'package:thekr_app/core/localization/app_language.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -26,6 +27,7 @@ import 'package:thekr_app/features/home/widgets/share_app_card.dart';
 import 'package:thekr_app/core/widgets/toast_utils.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
 import 'package:thekr_app/features/home/widgets/branded_refresh_header.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 @RoutePage()
 class HomeScreen extends ConsumerStatefulWidget {
@@ -55,7 +57,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     try {
       var permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.deniedForever) {
-        showToast(text: 'يرجى تفعيل صلاحية الموقع من إعدادات الهاتف');
+        showToast(text: AppLanguage.l10n.locationPermissionHint);
         return;
       }
       if (permission == LocationPermission.denied) {
@@ -67,7 +69,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       }
       final ok = await PrayerService.refreshLocation();
       if (!ok && mounted) {
-        showToast(text: 'تعذّر تحديد موقعك، تأكد من تشغيل الموقع وحاول مجدداً');
+        showToast(text: AppLanguage.l10n.locationFailed);
       }
     } finally {
       if (mounted) setState(() => _locating = false);
@@ -81,7 +83,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    HijriCalendar.setLocal('ar');
+    HijriCalendar.setLocal(AppLanguage.code);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _checkForUpdate();
       _askForLocation();
@@ -152,7 +154,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       timeForNext = prayerTimes.getTimeFor(actualNext);
     }
 
-    final name = actualNext.nameArabic;
+    final name = actualNext.label;
     final diff = timeForNext.difference(now);
     if (diff.isNegative) return "";
 
@@ -160,7 +162,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
     final minutes = diff.inMinutes.remainder(60);
     final seconds = diff.inSeconds.remainder(60);
 
-    return "متبقي ${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')} على صلاة $name";
+    return AppLanguage.l10n.homeRemaining('${hours.toString().padLeft(2, '0')}:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}', name);
   }
 
   @override
@@ -180,16 +182,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       tomorrowTimes,
       currentTime,
     );
-    // Arabic day and month names, Western digits (same as the clock and the prayer times).
-    final dayName = intl.DateFormat('EEEE', 'ar').format(currentTime);
-    final todayDate =
-        '${currentTime.day} ${intl.DateFormat('MMMM', 'ar').format(currentTime)} '
-        '${currentTime.year} م';
+    // Day and month names in the app's language, digits 0-9 (as the clock).
+    final dayName = intl.DateFormat('EEEE', AppLanguage.code).format(currentTime);
+    final todayDate = context.l10n.gregorianDate(
+      currentTime.day,
+      intl.DateFormat('MMMM', AppLanguage.code).format(currentTime),
+      currentTime.year,
+    );
 
     // Hijri Date Calculation
     final hijriNow = HijriCalendar.fromDate(currentTime);
-    final hijriDate =
-        '${hijriNow.hDay} ${hijriNow.getLongMonthName()} ${hijriNow.hYear} هـ';
+    final hijriDate = context.l10n.hijriDate(
+      hijriNow.hDay,
+      hijriNow.getLongMonthName(),
+      hijriNow.hYear,
+    );
 
     final nextPrayer = prayerTimes?.nextPrayer(currentTime);
     final settings = ref.watch(settingsProvider);
@@ -243,7 +250,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                       onRequestLocation: _getLocation,
                       isLocating: _locating,
                       locationButtonLabel: locationUnknown
-                          ? 'تحديد موقعي'
+                          ? context.l10n.locationSetMine
                           : null,
                     ),
                   );
@@ -284,7 +291,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
 
     if (backButtonHasNotBeenPressedOrSnackBarHasClosed) {
       _lastPressedAt = now;
-      showToast(text: 'اضغط مرة أخرى للخروج');
+      showToast(text: context.l10n.pressAgainToExit);
     } else {
       SystemNavigator.pop();
     }

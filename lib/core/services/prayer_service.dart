@@ -6,6 +6,7 @@ import 'package:thekr_app/core/services/location_name_service.dart';
 import 'package:thekr_app/core/utils/enums/prayer_enum.dart';
 import 'package:thekr_app/features/home/models/app_prayer_times.dart';
 import 'package:thekr_app/features/prayer_times/models/prayer_calc_settings.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// The place prayer times are calculated for.
 class PrayerLocation {
@@ -294,19 +295,19 @@ class PrayerService {
   static String getPrayerName(Prayer prayer) {
     switch (prayer) {
       case Prayer.fajr:
-        return 'الفجر';
+        return AppLanguage.l10n.prayerFajr;
       case Prayer.sunrise:
-        return 'الشروق';
+        return AppLanguage.l10n.prayerSunrise;
       case Prayer.dhuhr:
-        return 'الظهر';
+        return AppLanguage.l10n.prayerDhuhr;
       case Prayer.asr:
-        return 'العصر';
+        return AppLanguage.l10n.prayerAsr;
       case Prayer.maghrib:
-        return 'المغرب';
+        return AppLanguage.l10n.prayerMaghrib;
       case Prayer.isha:
-        return 'العشاء';
+        return AppLanguage.l10n.prayerIsha;
       default:
-        return 'الفجر';
+        return AppLanguage.l10n.prayerFajr;
     }
   }
 }

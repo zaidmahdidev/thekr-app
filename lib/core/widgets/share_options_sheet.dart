@@ -4,6 +4,8 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_bottom_sheet.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 class ShareOption {
   final AppIconData icon;
@@ -15,7 +17,7 @@ class ShareOption {
   factory ShareOption.text({required VoidCallback onTap}) {
     return ShareOption(
       icon: HugeIcons.strokeRoundedTextFont,
-      label: 'مشاركة كنص',
+      label: AppLanguage.l10n.shareAsText,
       onTap: onTap,
     );
   }
@@ -23,7 +25,7 @@ class ShareOption {
   factory ShareOption.image({required VoidCallback onTap}) {
     return ShareOption(
       icon: HugeIcons.strokeRoundedImage01,
-      label: 'مشاركة كصورة',
+      label: AppLanguage.l10n.shareAsImage,
       onTap: onTap,
     );
   }
@@ -57,8 +59,8 @@ class ShareOptionsSheet extends StatelessWidget {
     final isText = option.icon == HugeIcons.strokeRoundedTextFont;
     final color = isText ? Colors.blue : Colors.amber;
     final subtitle = isText
-        ? 'نسخ النص أو مشاركته مباشرة'
-        : 'توليد صورة احترافية';
+        ? context.l10n.shareAsTextHint
+        : context.l10n.shareAsImageHint;
 
     return InkWell(
       onTap: () {
@@ -118,11 +120,11 @@ class ShareOptionsSheet extends StatelessWidget {
   static Future<void> show({
     required BuildContext context,
     required List<ShareOption> options,
-    String title = 'خيارات المشاركة',
+    String? title,
   }) {
     return AppBottomSheet.show(
       context: context,
-      title: title,
+      title: title ?? context.l10n.shareOptions,
       child: ShareOptionsSheet(options: options),
     );
   }

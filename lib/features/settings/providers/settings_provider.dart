@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/core/services/notification_service.dart';
 
@@ -18,17 +19,17 @@ enum HomeSection {
   String get title {
     switch (this) {
       case HomeSection.prayerTimes:
-        return 'مواقيت الصلاة';
+        return AppLanguage.l10n.prayerTimes;
       case HomeSection.inspiration:
-        return 'إلهامات يومية';
+        return AppLanguage.l10n.homeDailyInspiration;
       case HomeSection.features:
-        return 'الخدمات الأساسية';
+        return AppLanguage.l10n.homeMainServices;
       case HomeSection.habits:
-        return 'صلواتك اليوم';
+        return AppLanguage.l10n.homeTodayPrayers;
       case HomeSection.dynamicSections:
-        return 'أقسام متنوعة (الجمعة/الصيام)';
+        return AppLanguage.l10n.homeDynamicSections;
       case HomeSection.shareCard:
-        return 'مشاركة التطبيق';
+        return AppLanguage.l10n.shareTheApp;
     }
   }
 }
@@ -44,17 +45,17 @@ enum ShareTemplate {
   String get title {
     switch (this) {
       case ShareTemplate.classic:
-        return 'الكلاسيكي الهادئ';
+        return AppLanguage.l10n.templateClassic;
       case ShareTemplate.luxury:
-        return 'الداكن الفاخر';
+        return AppLanguage.l10n.templateLuxury;
       case ShareTemplate.spiritual:
-        return 'الروحاني الحديث';
+        return AppLanguage.l10n.templateSpiritual;
       case ShareTemplate.emerald:
-        return 'الزمردي';
+        return AppLanguage.l10n.templateEmerald;
       case ShareTemplate.dawn:
-        return 'الفجر';
+        return AppLanguage.l10n.templateDawn;
       case ShareTemplate.minimal:
-        return 'البسيط';
+        return AppLanguage.l10n.templateMinimal;
     }
   }
 }
@@ -222,6 +223,7 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
           ishaAthanEnabled: CacheHelper.getData(key: 'isha_athan_enabled') ?? true,
           duroodInterval: CacheHelper.getData(key: 'durood_interval_minutes') ?? 0,
           shareTemplate: _getInitialShareTemplate(),
+          languageCode: AppLanguage.code,
         ),
       );
 
@@ -303,6 +305,15 @@ class SettingsNotifier extends StateNotifier<SettingsState> {
   void updateAppTheme(AppThemeType theme) {
     state = state.copyWith(appTheme: theme);
     CacheHelper.saveData(key: 'appTheme', value: theme.name);
+  }
+
+  /// Switches the app's language. Scheduled reminders are written again,
+  /// as their text is set when they are scheduled.
+  void setLanguage(String code) {
+    if (code == state.languageCode) return;
+    AppLanguage.set(code);
+    state = state.copyWith(languageCode: code);
+    NotificationService.refreshScheduledNotifications();
   }
 
   void toggleNotifications(bool enabled) {

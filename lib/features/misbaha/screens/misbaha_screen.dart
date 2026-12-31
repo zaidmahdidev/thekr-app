@@ -16,6 +16,7 @@ import '../widgets/bead_color_picker.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Electronic tasbih: tap anywhere to count. Beads slide along the string, the
 /// ring fills up to the round target and a strong vibration marks each round.
@@ -52,9 +53,9 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
 
   void _handleReset() {
     context.showConfirmDialog(
-      title: 'تصفير العداد',
-      message: 'هل تريد تصفير عدّاد هذا الذكر؟',
-      confirmLabel: 'تصفير',
+      title: context.l10n.misbahaResetTitle,
+      message: context.l10n.misbahaResetMessage,
+      confirmLabel: context.l10n.misbahaReset,
       icon: HugeIcons.strokeRoundedRefresh,
       onYes: () {
         Navigator.of(context).pop();
@@ -82,7 +83,7 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
           HapticFeedback.heavyImpact,
         );
         showToast(
-          text: 'أتممت ${AppDigits.of(state.target)} تسبيحة',
+          text: context.l10n.misbahaCompleted(AppDigits.of(state.target)),
           backgroundColor: context.colors.secondary,
           textColor: Colors.white,
         );
@@ -112,7 +113,7 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
     final rounds = state.target > 0 ? state.count ~/ state.target : 0;
 
     return AppScaffold(
-      title: 'المسبحة الإلكترونية',
+      title: context.l10n.misbahaTitle,
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {
@@ -161,8 +162,8 @@ class _MisbahaScreenState extends ConsumerState<MisbahaScreen>
                             child: _InfoChip(
                               icon: HugeIcons.strokeRoundedFlag01,
                               label: state.target > 0
-                                  ? 'الهدف ${AppDigits.of(state.target)}'
-                                  : 'بدون هدف',
+                                  ? context.l10n.misbahaTarget(AppDigits.of(state.target))
+                                  : context.l10n.misbahaNoTarget,
                               onTap: () => _pickTarget(state.target),
                             ),
                           ),
@@ -279,7 +280,7 @@ class _TargetSheet extends StatelessWidget {
                 ),
               ),
               Text(
-                'هدف الجولة',
+                context.l10n.misbahaRoundTarget,
                 style: context.textStyles.titleSmall?.copyWith(
                   color: context.colors.primary,
                   fontWeight: FontWeight.bold,
@@ -294,7 +295,7 @@ class _TargetSheet extends StatelessWidget {
                   for (final value in misbahaTargets)
                     ChoiceChip(
                       label: Text(
-                        value == 0 ? 'بدون هدف' : AppDigits.of(value),
+                        value == 0 ? context.l10n.misbahaNoTarget : AppDigits.of(value),
                       ),
                       selected: value == current,
                       selectedColor: context.colors.primary,

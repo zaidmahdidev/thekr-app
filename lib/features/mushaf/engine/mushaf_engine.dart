@@ -64,6 +64,7 @@ class MushafEngine {
             number: s.surahNumber,
             name: s.arabicName,
             plainName: _displayName(s.arabicName),
+            englishName: s.englishName,
             ayahCount: meta?.ayahsNumber ?? s.ayahs.length,
             isMeccan: _isMeccan(meta?.revelationType ?? s.revelationType),
             startPage: s.ayahs.isEmpty ? 1 : s.ayahs.first.page,
@@ -75,6 +76,14 @@ class MushafEngine {
       debugPrint('MushafEngine.surahs failed: $e');
       return const [];
     }
+  }
+
+  /// Surah [number]'s name in the app's language; [fallback] when the
+  /// Quran data is not read yet.
+  static String surahName(int number, {String fallback = ''}) {
+    final all = surahs();
+    if (number < 1 || number > all.length) return fallback;
+    return all[number - 1].displayName;
   }
 
   /// About a surah: its names and its introduction, each with its source.

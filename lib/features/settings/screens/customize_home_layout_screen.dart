@@ -7,6 +7,7 @@ import 'package:thekr_app/features/settings/providers/settings_provider.dart';
 import 'package:thekr_app/core/utils/constants/app_icons.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 @RoutePage()
 class CustomizeHomeLayoutScreen extends ConsumerStatefulWidget {
@@ -34,7 +35,7 @@ class _CustomizeHomeLayoutScreenState
   Widget build(BuildContext context) {
     return AppScaffold(
       backgroundColor: context.colors.background,
-      title: 'ترتيب الشاشة الرئيسية',
+      title: context.l10n.settingsHomeLayout,
       bottomNavigationBar: Padding(
         padding: EdgeInsets.all(context.insets.sm),
         child: Row(
@@ -59,9 +60,9 @@ class _CustomizeHomeLayoutScreenState
                     borderRadius: BorderRadius.circular(context.corners.md),
                   ),
                 ),
-                child: const Text(
-                  'حفظ الترتيب',
-                  style: TextStyle(fontWeight: FontWeight.bold),
+                child: Text(
+                  context.l10n.homeLayoutSave,
+                  style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
             ),
@@ -82,7 +83,7 @@ class _CustomizeHomeLayoutScreenState
                   ),
                 ),
                 child: Text(
-                  'الافتراضي',
+                  context.l10n.commonDefault,
                   style: TextStyle(
                     color: context.colors.primary,
                     fontWeight: FontWeight.bold,
@@ -111,7 +112,7 @@ class _CustomizeHomeLayoutScreenState
                 SizedBox(width: context.insets.md),
                 Expanded(
                   child: Text(
-                    'قم بسحب العناصر وترتيبها حسب رغبتك، سيظهر هذا الترتيب في الشاشة الرئيسية.',
+                    context.l10n.homeLayoutHint,
                     style: context.textStyles.bodySmall?.copyWith(
                       color: context.colors.primary,
                       fontWeight: FontWeight.w500,

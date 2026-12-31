@@ -12,6 +12,8 @@ import 'package:thekr_app/features/home/widgets/inspiration_reading.dart';
 import 'package:thekr_app/core/utils/constants/app_icons.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Daily inspiration card with a FIXED size: one font size per type, at most
 /// three lines. Longer text is cut with "قراءة المزيد" and opens the full text in
@@ -25,7 +27,7 @@ class InspirationCard extends ConsumerWidget {
 
   void _copy() {
     Clipboard.setData(ClipboardData(text: '${item.content}\n\n${item.source}'));
-    showToast(text: 'تم النسخ');
+    showToast(text: AppLanguage.l10n.commonCopied);
   }
 
   void _share(BuildContext context, WidgetRef ref) {
@@ -89,13 +91,13 @@ class InspirationCard extends ConsumerWidget {
                         const Spacer(),
                         _RoundButton(
                           icon: HugeIcons.strokeRoundedCopy01,
-                          tooltip: 'نسخ',
+                          tooltip: context.l10n.commonCopy,
                           style: style,
                           onTap: _copy,
                         ),
                         _RoundButton(
                           icon: AppIcons.share,
-                          tooltip: 'مشاركة',
+                          tooltip: context.l10n.commonShare,
                           style: style,
                           onTap: () => _share(context, ref),
                         ),
@@ -183,7 +185,7 @@ class _Footer extends StatelessWidget {
         ),
         if (showReadMore)
           Text(
-            'قراءة المزيد',
+            context.l10n.readMore,
             style: label?.copyWith(
               color: style.accent,
               fontWeight: FontWeight.bold,

@@ -4,6 +4,8 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_button.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Explains which place the times are for and offers to turn the location on.
 class PrayerLocationNotice extends StatelessWidget {
@@ -21,8 +23,8 @@ class PrayerLocationNotice extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final message = isDefaultLocation
-        ? 'موقعك غير محدد بعد، فعّل الموقع لتظهر أوقات مدينتك.'
-        : 'خدمة الموقع غير مفعّلة، والأوقات حسب آخر موقع محفوظ في جهازك.';
+        ? AppLanguage.l10n.locationUnset
+        : AppLanguage.l10n.locationOffSaved;
 
     return Container(
       padding: EdgeInsets.all(context.insets.md),
@@ -55,7 +57,7 @@ class PrayerLocationNotice extends StatelessWidget {
           ),
           SizedBox(height: context.insets.sm),
           AppButton(
-            text: 'تفعيل الموقع',
+            text: context.l10n.locationTurnOn,
             icon: HugeIcons.strokeRoundedLocation01,
             size: AppButtonSize.small,
             isFullWidth: false,

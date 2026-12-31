@@ -6,6 +6,7 @@ import 'package:thekr_app/core/widgets/brand_surface.dart';
 import 'package:thekr_app/features/settings/widgets/app_share_sheet.dart';
 import 'package:thekr_app/core/utils/constants/app_icons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Slim home banner that invites the user to share the app (sadaqah jariyah).
 /// The whole banner is tappable. Colors adapt to light / dark mode.
@@ -70,7 +71,7 @@ class ShareAppCard extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'الدال على الخير كفاعله',
+                          context.l10n.shareCardTitle,
                           style: context.textStyles.titleSmall?.copyWith(
                             color: style.text,
                             fontWeight: FontWeight.bold,
@@ -78,7 +79,7 @@ class ShareAppCard extends StatelessWidget {
                         ),
                         SizedBox(height: 2.h),
                         Text(
-                          'شارك التطبيق ليكون صدقة جارية لك ولنا',
+                          context.l10n.shareCardHint,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: context.textStyles.labelMedium?.copyWith(
@@ -108,7 +109,7 @@ class ShareAppCard extends StatelessWidget {
                         ),
                         SizedBox(width: 5.w),
                         Text(
-                          'شارك',
+                          context.l10n.shareVerb,
                           style: context.textStyles.labelLarge?.copyWith(
                             color: style.ctaForeground,
                             fontWeight: FontWeight.bold,

@@ -14,6 +14,7 @@ import 'package:thekr_app/core/widgets/share_options_sheet.dart';
 import 'package:thekr_app/features/settings/models/share_card_style.dart';
 import 'package:thekr_app/features/settings/providers/share_card_style_provider.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 class ShareService {
   static final ScreenshotController _screenshotController =
@@ -76,20 +77,20 @@ class ShareService {
 
       if (includeSignature && !shareText.contains(AppConstants.playStoreUrl)) {
         final signature = isCustomText
-            ? 'ذكر مخصص عبر تطبيق ${AppConstants.appName}'
-            : 'تمت المشاركة بواسطة تطبيق "${AppConstants.appName}"';
+            ? AppLanguage.l10n.shareSignatureCustom(AppConstants.appName)
+            : AppLanguage.l10n.shareSignature(AppConstants.appName);
         shareText += '\n\n$signature:';
         shareText += '\n${AppConstants.playStoreUrl}';
       }
 
       await Share.share(
         shareText,
-        subject: 'مشاركة من ${AppConstants.appName}',
+        subject: AppLanguage.l10n.shareSubject(AppConstants.appName),
       );
     } catch (e) {
       Clipboard.setData(ClipboardData(text: content));
       showToast(
-        text: 'تم نسخ النص',
+        text: AppLanguage.l10n.textCopied,
         textColor: context.colors.primary,
         backgroundColor: Colors.white,
       );
@@ -139,7 +140,7 @@ class ShareService {
 
       await Share.shareXFiles([XFile(imagePath.path)]);
     } catch (e) {
-      showToast(text: 'حدث خطأ أثناء المشاركة');
+      showToast(text: AppLanguage.l10n.shareError);
     }
   }
 

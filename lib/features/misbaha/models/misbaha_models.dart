@@ -1,3 +1,4 @@
+import 'package:thekr_app/core/localization/app_language.dart';
 import 'package:flutter/material.dart';
 
 /// A dhikr the misbaha can count: one of the built-in ones, or one the user
@@ -38,41 +39,49 @@ enum BeadMaterial { wood, gem, metal }
 /// Bead looks: [colors] are the highlight, body and shadow tones (the colors
 /// are artwork, not UI colors, so they are fixed).
 enum BeadType {
-  wood('خشبي', [
+  wood([
     Color(0xFFC9895F),
     Color(0xFF7A4A2B),
     Color(0xFF2B1810),
   ], BeadMaterial.wood),
-  amber('كهرماني', [
+  amber([
     Color(0xFFFFC857),
     Color(0xFFD98A12),
     Color(0xFF6B3A05),
   ], BeadMaterial.gem),
-  emerald('زمردي', [
+  emerald([
     Color(0xFF6FE3A1),
     Color(0xFF0FA566),
     Color(0xFF023B35),
   ], BeadMaterial.gem),
-  ruby('ياقوتي', [
+  ruby([
     Color(0xFFFF4F86),
     Color(0xFFB3123A),
     Color(0xFF45030F),
   ], BeadMaterial.gem),
-  onyx('عقيق أسود', [
+  onyx([
     Color(0xFF6B6F7A),
     Color(0xFF23252C),
     Color(0xFF05060A),
   ], BeadMaterial.gem),
-  silver('فضي', [
+  silver([
     Color(0xFFF2F2F4),
     Color(0xFFA7A9B0),
     Color(0xFF3A3C42),
   ], BeadMaterial.metal);
 
-  final String label;
   final List<Color> colors;
   final BeadMaterial material;
-  const BeadType(this.label, this.colors, this.material);
+  const BeadType(this.colors, this.material);
+
+  String get label => switch (this) {
+    wood => AppLanguage.l10n.beadWood,
+    amber => AppLanguage.l10n.beadAmber,
+    emerald => AppLanguage.l10n.beadEmerald,
+    ruby => AppLanguage.l10n.beadRuby,
+    onyx => AppLanguage.l10n.beadOnyx,
+    silver => AppLanguage.l10n.beadSilver,
+  };
 }
 
 /// Round sizes offered in the target picker (0 = no target).

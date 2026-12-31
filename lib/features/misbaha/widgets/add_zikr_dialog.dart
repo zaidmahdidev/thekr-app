@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import '../models/misbaha_models.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Asks for the user's own dhikr. Returns the text, or null if cancelled.
 /// The field is one short line: the limit is enforced while typing.
@@ -42,7 +43,7 @@ class _AddZikrDialogState extends State<_AddZikrDialog> {
         borderRadius: BorderRadius.circular(context.corners.xl),
       ),
       title: Text(
-        'إضافة ذكر',
+        context.l10n.misbahaAdd,
         style: context.textStyles.titleMedium?.copyWith(
           color: colors.primary,
           fontWeight: FontWeight.bold,
@@ -59,17 +60,17 @@ class _AddZikrDialogState extends State<_AddZikrDialog> {
         style: context.textStyles.bodyLarge?.copyWith(
           color: colors.textPrimary,
         ),
-        decoration: const InputDecoration(hintText: 'مثال: اللهم صلِّ على محمد'),
+        decoration: InputDecoration(hintText: context.l10n.misbahaAddHint),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text('إلغاء', style: TextStyle(color: colors.textSecondary)),
+          child: Text(context.l10n.commonCancel, style: TextStyle(color: colors.textSecondary)),
         ),
         TextButton(
           onPressed: _submit,
           child: Text(
-            'إضافة',
+            context.l10n.commonAdd,
             style: TextStyle(
               color: colors.primary,
               fontWeight: FontWeight.bold,

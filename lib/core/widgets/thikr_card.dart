@@ -11,6 +11,7 @@ import 'package:thekr_app/core/utils/quran_text.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/core/widgets/toast_utils.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// A small round button shown at the top of a [ThikrCard].
 class ThikrAction {
@@ -35,21 +36,21 @@ class ThikrAction {
     required String text,
     String? footnote,
     bool isCustomText = false,
-    String copiedMessage = 'تم النسخ',
+    String? copiedMessage,
   }) {
     return [
       ThikrAction(
         icon: HugeIcons.strokeRoundedCopy01,
-        tooltip: 'نسخ',
+        tooltip: context.l10n.commonCopy,
         onTap: () {
           HapticFeedback.lightImpact();
           Clipboard.setData(ClipboardData(text: text));
-          showToast(text: copiedMessage);
+          showToast(text: copiedMessage ?? context.l10n.commonCopied);
         },
       ),
       ThikrAction(
         icon: AppIcons.share,
-        tooltip: 'مشاركة',
+        tooltip: context.l10n.commonShare,
         onTap: () => ShareService.showShareSheet(
           context,
           ref,
@@ -222,8 +223,8 @@ class _ThikrCardState extends ConsumerState<ThikrCard> {
         trimLines: 2,
         textAlign: TextAlign.justify,
         trimMode: TrimMode.Line,
-        trimCollapsedText: 'قراءة المزيد',
-        trimExpandedText: ' قراءة أقل',
+        trimCollapsedText: context.l10n.readMore,
+        trimExpandedText: context.l10n.readLess,
         lessStyle: link,
         moreStyle: link,
         style: context.textStyles.bodyMedium?.copyWith(
@@ -293,7 +294,7 @@ class _ThikrCardState extends ConsumerState<ThikrCard> {
         ),
         SizedBox(width: context.insets.sm),
         Text(
-          done ? 'تم بحمد الله' : 'من $total',
+          done ? context.l10n.thikrDone : context.l10n.ofTotal(total),
           style: context.textStyles.bodySmall?.copyWith(
             color: done ? colors.success : colors.textSecondary,
             fontWeight: done ? FontWeight.bold : FontWeight.normal,

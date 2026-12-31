@@ -1,4 +1,5 @@
 import 'package:hijri/hijri_calendar.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 import 'package:thekr_app/features/calendar/models/islamic_occasion.dart';
 
 /// One day of the calendar with everything the UI shows for it.
@@ -48,7 +49,15 @@ class CalendarService {
   static const int minHijriYear = 1357;
   static const int maxHijriYear = 1500;
 
-  static const List<String> weekdayNames = [
+  /// Weekday names from Saturday, in the app's language.
+  static List<String> get weekdayNames =>
+      AppLanguage.isArabic ? _weekdaysAr : _weekdaysEn;
+
+  /// Gregorian month names from January, in the app's language.
+  static List<String> get gregorianMonths =>
+      AppLanguage.isArabic ? _monthsAr : _monthsEn;
+
+  static const List<String> _weekdaysAr = [
     'السبت',
     'الأحد',
     'الاثنين',
@@ -58,7 +67,17 @@ class CalendarService {
     'الجمعة',
   ];
 
-  static const List<String> gregorianMonths = [
+  static const List<String> _weekdaysEn = [
+    'Saturday',
+    'Sunday',
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+  ];
+
+  static const List<String> _monthsAr = [
     'يناير',
     'فبراير',
     'مارس',
@@ -71,6 +90,21 @@ class CalendarService {
     'أكتوبر',
     'نوفمبر',
     'ديسمبر',
+  ];
+
+  static const List<String> _monthsEn = [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
   ];
 
   static const List<IslamicOccasion> occasions = [
@@ -156,7 +190,7 @@ class CalendarService {
   // ------------------------------------------------------------- conversion
 
   static HijriCalendar hijriOf(DateTime date) {
-    HijriCalendar.setLocal('ar');
+    HijriCalendar.setLocal(AppLanguage.code);
     return HijriCalendar.fromDate(date);
   }
 
@@ -167,7 +201,7 @@ class CalendarService {
       HijriCalendar().hijriToGregorian(hYear, hMonth, hDay);
 
   static String hijriMonthName(int month) {
-    HijriCalendar.setLocal('ar');
+    HijriCalendar.setLocal(AppLanguage.code);
     final h = HijriCalendar()
       ..hYear = 1447
       ..hMonth = month

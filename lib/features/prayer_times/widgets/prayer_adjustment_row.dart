@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// One prayer with a minus and a plus to move it by minutes.
 class PrayerAdjustmentRow extends StatelessWidget {
@@ -50,7 +51,7 @@ class PrayerAdjustmentRow extends StatelessWidget {
           ),
           _StepButton(
             icon: HugeIcons.strokeRoundedMinusSign,
-            tooltip: 'أبكر بدقيقة',
+            tooltip: context.l10n.adjustEarlier,
             onTap: () => onChanged(-1),
           ),
           SizedBox(
@@ -68,7 +69,7 @@ class PrayerAdjustmentRow extends StatelessWidget {
           ),
           _StepButton(
             icon: HugeIcons.strokeRoundedAdd01,
-            tooltip: 'أخّر بدقيقة',
+            tooltip: context.l10n.adjustLater,
             onTap: () => onChanged(1),
           ),
         ],

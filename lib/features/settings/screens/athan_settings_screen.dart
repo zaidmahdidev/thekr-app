@@ -15,6 +15,7 @@ import 'package:thekr_app/features/prayer_times/providers/prayer_calc_provider.d
 import 'package:thekr_app/features/settings/providers/athan_voice_provider.dart';
 import 'package:thekr_app/features/settings/widgets/athan_voice_sheet.dart';
 import 'package:hugeicons/hugeicons.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 @RoutePage()
 class AthanSettingsScreen extends ConsumerWidget {
@@ -29,7 +30,7 @@ class AthanSettingsScreen extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
 
     return AppScaffold(
-      title: 'تنبيه الصلوات',
+      title: context.l10n.settingsPrayerAlerts,
       body: ListView(
         padding: EdgeInsets.all(context.insets.lg),
         physics: const BouncingScrollPhysics(),
@@ -37,7 +38,7 @@ class AthanSettingsScreen extends ConsumerWidget {
           SettingsSection(
             children: [
               SettingsTile(
-                title: 'حساب المواقيت',
+                title: context.l10n.calcTitle,
                 subtitle: ref.watch(prayerCalcProvider).method.title,
                 icon: HugeIcons.strokeRoundedCalculator,
                 iconColor: context.colors.primary,
@@ -45,8 +46,8 @@ class AthanSettingsScreen extends ConsumerWidget {
                     context.router.push(const PrayerCalcSettingsRoute()),
               ),
               SettingsTile(
-                title: 'صوت المؤذن',
-                subtitle: ref.watch(athanVoiceProvider).name,
+                title: context.l10n.athanVoice,
+                subtitle: ref.watch(athanVoiceProvider).label,
                 icon: HugeIcons.strokeRoundedVolumeHigh,
                 iconColor: context.colors.secondary,
                 onTap: () => showAthanVoiceSheet(context, ref),
@@ -57,7 +58,7 @@ class AthanSettingsScreen extends ConsumerWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: context.insets.sm),
             child: Text(
-              'تفعيل الأذان لكل صلاة',
+              context.l10n.athanPerPrayer,
               style: context.textStyles.titleMedium?.copyWith(
                 color: context.colors.primary,
                 fontWeight: FontWeight.bold,
@@ -68,7 +69,7 @@ class AthanSettingsScreen extends ConsumerWidget {
           SettingsSection(
             children: [
               SettingsTile(
-                title: 'صلاة الفجر',
+                title: context.l10n.fajrPrayer,
                 icon: HugeIcons.strokeRoundedMoon02,
                 iconColor: Colors.indigo,
                 switchValue: settings.fajrAthanEnabled,
@@ -78,7 +79,7 @@ class AthanSettingsScreen extends ConsumerWidget {
                 },
               ),
               SettingsTile(
-                title: 'صلاة الظهر',
+                title: context.l10n.dhuhrPrayer,
                 icon: HugeIcons.strokeRoundedSun03,
                 iconColor: Colors.orange,
                 switchValue: settings.dhuhrAthanEnabled,
@@ -88,7 +89,7 @@ class AthanSettingsScreen extends ConsumerWidget {
                 },
               ),
               SettingsTile(
-                title: 'صلاة العصر',
+                title: context.l10n.asrPrayer,
                 icon: HugeIcons.strokeRoundedSun01,
                 iconColor: Colors.amber,
                 switchValue: settings.asrAthanEnabled,
@@ -98,7 +99,7 @@ class AthanSettingsScreen extends ConsumerWidget {
                 },
               ),
               SettingsTile(
-                title: 'صلاة المغرب',
+                title: context.l10n.maghribPrayer,
                 icon: HugeIcons.strokeRoundedMoon02,
                 iconColor: Colors.deepOrange,
                 switchValue: settings.maghribAthanEnabled,
@@ -108,7 +109,7 @@ class AthanSettingsScreen extends ConsumerWidget {
                 },
               ),
               SettingsTile(
-                title: 'صلاة العشاء',
+                title: context.l10n.ishaPrayer,
                 icon: HugeIcons.strokeRoundedStar,
                 iconColor: Colors.deepPurple,
                 switchValue: settings.ishaAthanEnabled,

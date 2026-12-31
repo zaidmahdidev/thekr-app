@@ -1,0 +1,580 @@
+{
+  "@@locale": "ar",
+  "appName": "ذِكر",
+  "timeAm": "ص",
+  "timePm": "م",
+  "themeEmerald": "الزمردي (الافتراضي)",
+  "themeDesert": "الصحراوي الدافئ",
+  "themeForest": "الزيتي الهادئ",
+  "settingsMorningOn": "تم تفعيل تذكير أذكار الصباح",
+  "settingsMorningOff": "تم إلغاء تذكير أذكار الصباح",
+  "settingsEveningOn": "تم تفعيل تذكير أذكار المساء",
+  "settingsEveningOff": "تم إلغاء تذكير أذكار المساء",
+  "settingsKahfOn": "تم تفعيل تذكير سورة الكهف",
+  "settingsKahfOff": "تم إلغاء تذكير سورة الكهف",
+  "settingsWirdOn": "تم تفعيل تذكير الورد اليومي",
+  "settingsWirdOff": "تم إلغاء تذكير الورد اليومي",
+  "settingsTitle": "الإعدادات",
+  "settingsLookSection": "المظهر والتخصيص",
+  "settingsDarkMode": "الوضع الليلي",
+  "commonOn": "مفعل",
+  "commonOff": "متوقف",
+  "settingsAppColors": "ألوان التطبيق",
+  "settingsReadingFontSize": "حجم الخط في القراءة",
+  "settingsFontPoints": "{size} نقطة",
+  "@settingsFontPoints": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsHomeLayout": "ترتيب الشاشة الرئيسية",
+  "settingsHomeLayoutHint": "تحكم في مكان ظهور العناصر في الرئيسية",
+  "settingsShareCard": "بطاقة المشاركة",
+  "settingsShareCardHint": "تخصيص شكل ومحتوى بطاقة المشاركة",
+  "settingsMyAdhkar": "أذكاري الخاصة",
+  "settingsMyAdhkarHint": "أضف أذكارك الشخصية وشاركها",
+  "settingsAlertsSection": "التنبيهات والأذان",
+  "settingsPrayerAlerts": "تنبيه الصلوات",
+  "settingsPrayerAlertsHint": "تخصيص تنبيه الأذان لكل صلاة بشكل منفصل واختيار صوت المؤذن.",
+  "duroodTitle": "التذكير بالصلاة على النبي",
+  "reminderOff": "التذكير متوقف",
+  "duroodHalfHour": "كل نصف ساعة",
+  "duroodHour": "كل ساعة",
+  "duroodFriday": "يوم الجمعة فقط",
+  "duroodDaily": "مرة يومياً",
+  "duroodEveryHours": "كل {hours} ساعات",
+  "@duroodEveryHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "morningAdhkar": "أذكار الصباح",
+  "reminderDaily": "تذكير يومي",
+  "eveningAdhkar": "أذكار المساء",
+  "settingsWirdReminder": "تذكير الورد اليومي",
+  "settingsKahfReminder": "تذكير سورة الكهف",
+  "settingsKahfWhen": "كل يوم جمعة صباحاً",
+  "settingsSupportSection": "الدعم والمعلومات",
+  "settingsRate": "تقييم التطبيق",
+  "settingsContact": "تواصل معنا",
+  "settingsContactMessage": "السلام عليكم، لدي استفسار بخصوص تطبيق ذكر",
+  "settingsPrivacy": "سياسة الخصوصية",
+  "settingsShareApp": "شارك التطبيق",
+  "settingsMadeBy": "تم التطوير بكل ❤️ بواسطة",
+  "settingsVersion": "إصدار {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "themeEmeraldHint": "أناقة الزمرد مع لمسات ذهبية مشرقة",
+  "themeDesertHint": "دفء ألوان الصحراء والرمال الذهبية",
+  "themeForestHint": "سكينة الطبيعة بدرجات الزيتي والزيتوني",
+  "themePickHint": "اختر الطابع اللوني المفضل لواجهة التطبيق",
+  "commonClose": "إغلاق",
+  "prayerTimes": "مواقيت الصلاة",
+  "homeDailyInspiration": "إلهامات يومية",
+  "homeMainServices": "الخدمات الأساسية",
+  "homeTodayPrayers": "صلواتك اليوم",
+  "homeDynamicSections": "أقسام متنوعة (الجمعة/الصيام)",
+  "shareTheApp": "مشاركة التطبيق",
+  "templateClassic": "الكلاسيكي الهادئ",
+  "templateLuxury": "الداكن الفاخر",
+  "templateSpiritual": "الروحاني الحديث",
+  "templateEmerald": "الزمردي",
+  "templateDawn": "الفجر",
+  "templateMinimal": "البسيط",
+  "prayerFajr": "الفجر",
+  "prayerSunrise": "الشروق",
+  "prayerDhuhr": "الظهر",
+  "prayerAsr": "العصر",
+  "prayerMaghrib": "المغرب",
+  "prayerIsha": "العشاء",
+  "ratioSquare": "مربع",
+  "ratioPortrait": "عمودي",
+  "ratioStory": "ستوري",
+  "homeLayoutSave": "حفظ الترتيب",
+  "commonDefault": "الافتراضي",
+  "homeLayoutHint": "قم بسحب العناصر وترتيبها حسب رغبتك، سيظهر هذا الترتيب في الشاشة الرئيسية.",
+  "shareTabText": "النص",
+  "shareTabTemplate": "القالب",
+  "shareTabFormat": "التنسيق",
+  "shareDefaultSource": "سورة البقرة - آية 152",
+  "shareWriteFirst": "يرجى كتابة نص أولاً",
+  "textCopied": "تم نسخ النص",
+  "shareWriteHere": "اكتب نصك هنا...",
+  "copyText": "نسخ النص",
+  "shareAsText": "مشاركة كنص",
+  "shareAsImage": "مشاركة كصورة",
+  "shareScanQr": "امسح الكود لتحميل التطبيق",
+  "shareAppHint": "انسخ الرابط أو شاركه مباشرة عبر تطبيقات التواصل الاجتماعي لنشر الخير",
+  "shareAppNow": "مشاركة التطبيق الآن",
+  "copyLink": "نسخ الرابط",
+  "shareLinkCopied": "تم نسخ رابط التطبيق",
+  "athanVoice": "صوت المؤذن",
+  "athanVoiceHint": "اضغط ▶ للاستماع، واضغط على الصف لاختياره.",
+  "commonSelected": "المختار",
+  "commonStop": "إيقاف",
+  "commonListen": "استماع",
+  "duroodHint": "اختر معدل تكرار التذكير الذي يناسبك، الإشعارات ستعمل في الخلفية لتذكيرك دائماً.",
+  "duroodThreeHours": "كل 3 ساعات",
+  "duroodSixHours": "كل 6 ساعات",
+  "duroodStop": "إيقاف التذكير",
+  "fontDefaultValue": "الافتراضي ({size})",
+  "@fontDefaultValue": {
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "commonDone": "تم",
+  "shareImageShape": "شكل الصورة",
+  "fontSize": "حجم الخط",
+  "shareShowSignature": "إظهار توقيع التطبيق",
+  "surahAyahRef": "سورة {surah} - آية {ayah}",
+  "@surahAyahRef": {
+    "placeholders": {
+      "surah": {
+        "type": "Object"
+      },
+      "ayah": {
+        "type": "Object"
+      }
+    }
+  },
+  "shareRandomAyah": "آية عشوائية",
+  "shareHadith": "حديث",
+  "shareDhikr": "ذكر",
+  "shareTextHint": "اكتب آية أو حديثاً أو خاطرة إيمانية...",
+  "shareSourceHint": "المصدر (اختياري) مثل: سورة البقرة - آية 152",
+  "accountUnavailable": "الخدمة غير متاحة الآن، حاول لاحقاً",
+  "accountSignInFailed": "تعذّر تسجيل الدخول، تأكد من الإنترنت وحاول مجدداً",
+  "accountMine": "حسابي",
+  "accountSaveData": "احفظ بياناتك",
+  "accountSaveDataHint": "اختياري. تبقى أذكارك وتقدّمك معك على أي جهاز",
+  "accountWelcome": "مرحباً بك",
+  "accountSignOut": "تسجيل الخروج",
+  "accountSignOutMessage": "ستبقى بياناتك محفوظة على هذا الجهاز، ويمكنك الدخول مجدداً في أي وقت.",
+  "accountDelete": "حذف حسابي وبياناتي",
+  "accountDeleteConfirm": "حذف الحساب",
+  "accountDeleteMessage": "سيُحذف حسابك والنسخة المحفوظة في السحابة نهائياً، وتبقى بياناتك على هذا الجهاز. لا يمكن التراجع عن هذا.",
+  "accountDeleted": "تم حذف حسابك وبياناتك السحابية",
+  "accountDeleteFailed": "تعذّر حذف الحساب، حاول مجدداً",
+  "accountBackup": "النسخ الاحتياطي",
+  "accountBackupNow": "احفظ الآن",
+  "accountAutoBackup": "النسخ التلقائي",
+  "accountAutoBackupOn": "عند فتح التطبيق وتركه",
+  "accountAutoBackupOff": "متوقف، احفظ يدوياً عند الحاجة",
+  "accountSignOutHint": "تبقى بياناتك على هذا الجهاز",
+  "accountDeleteHint": "يحذف الحساب والنسخة السحابية نهائياً",
+  "syncSaving": "جارٍ الحفظ…",
+  "syncFailed": "تعذّرت المزامنة، سنحاول لاحقاً",
+  "syncNever": "لم تُحفظ نسخة بعد",
+  "syncLast": "آخر نسخة: {time}",
+  "@syncLast": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDateFormat": "d MMM، h:mm a",
+  "accountGoogleSignIn": "تسجيل الدخول باستخدام Google",
+  "settingsLanguage": "اللغة · Language",
+  "notifMorningTitle": "🌅 أذكار الصباح",
+  "notifMorningBody": "حان وقت أذكار الصباح، ابدأ يومك بذكر الله",
+  "notifEveningTitle": "🌙 أذكار المساء",
+  "notifEveningBody": "حان وقت أذكار المساء، اختتم يومك بذكر الله",
+  "notifKahfTitle": "📖 سورة الكهف",
+  "notifKahfBody": "يوم الجمعة، لا تنسَ قراءة سورة الكهف، نورٌ ما بين الجمعتين",
+  "notifWirdTitle": "📖 الورد اليومي",
+  "notifWirdBody": "تذكير بقراءة الورد اليومي من القرآن الكريم، اجعل لك نصيباً من كتاب الله",
+  "notifPrayerTitle": "صلاة {prayer}",
+  "@notifPrayerTitle": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPrayerBody": "حان الآن موعد صلاة {prayer}",
+  "@notifPrayerBody": {
+    "placeholders": {
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDuroodBody": "صلِّ على من بكى شوقاً لرؤيتك",
+  "shareSignatureCustom": "ذكر مخصص عبر تطبيق {app}",
+  "@shareSignatureCustom": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "shareSignature": "تمت المشاركة بواسطة تطبيق \"{app}\"",
+  "@shareSignature": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "shareSubject": "مشاركة من {app}",
+  "@shareSubject": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "shareError": "حدث خطأ أثناء المشاركة",
+  "cardSignatureCustom": "نص مخصص بواسطة تطبيق {app}",
+  "@cardSignatureCustom": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "cardSignature": "بواسطة تطبيق {app}",
+  "@cardSignature": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "appNameShort": "ذكر",
+  "shareAppMessage": "حمّل تطبيق \"ذكر\" الآن، رفيقك في الأذكار والعبادات:\n{url}",
+  "@shareAppMessage": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "developerName": "م.زيد مهدي",
+  "commonCancel": "إلغاء",
+  "commonNew": "جديد",
+  "shareAsTextHint": "نسخ النص أو مشاركته مباشرة",
+  "shareAsImageHint": "توليد صورة احترافية",
+  "shareOptions": "خيارات المشاركة",
+  "commonCopy": "نسخ",
+  "commonShare": "مشاركة",
+  "readMore": "قراءة المزيد",
+  "readLess": " قراءة أقل",
+  "thikrDone": "تم بحمد الله",
+  "ofTotal": "من {total}",
+  "@ofTotal": {
+    "placeholders": {
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "calcTitle": "حساب المواقيت",
+  "calcMethod": "طريقة الحساب",
+  "calcRamadanIsha": "عشاء رمضان بعد 120 دقيقة",
+  "calcRamadanIshaHint": "يكون العشاء بعد المغرب بساعتين في رمضان، كما في التقويم الرسمي",
+  "calcAsr": "وقت العصر",
+  "calcAdjust": "تعديل بالدقائق",
+  "calcAdjustHint": "لمطابقة مسجدك: قدّم الوقت أو أخّره بدقائق قليلة.",
+  "calcHighLat": "المناطق الشمالية",
+  "calcHighLatHint": "للبلاد التي يقصر فيها الليل جداً في الصيف، فيضيع الفجر أو العشاء.",
+  "locationPermissionHint": "يرجى تفعيل صلاحية الموقع من إعدادات الهاتف",
+  "athanSettings": "إعدادات الأذان",
+  "adjustEarlier": "أبكر بدقيقة",
+  "adjustLater": "أخّر بدقيقة",
+  "calcCustom": "إعدادات مخصّصة",
+  "commonReset": "إعادة الضبط",
+  "locationUnset": "موقعك غير محدد بعد، فعّل الموقع لتظهر أوقات مدينتك.",
+  "locationOffSaved": "خدمة الموقع غير مفعّلة، والأوقات حسب آخر موقع محفوظ في جهازك.",
+  "locationTurnOn": "تفعيل الموقع",
+  "hijriMonthYear": "{month} {year} هـ",
+  "@hijriMonthYear": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "Object"
+      }
+    }
+  },
+  "hijriTwoMonths": "{from} - {to} {year} هـ",
+  "@hijriTwoMonths": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "year": {
+        "type": "Object"
+      }
+    }
+  },
+  "hijriTwoYears": "{from} {fromYear} - {to} {toYear} هـ",
+  "@hijriTwoYears": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "fromYear": {
+        "type": "Object"
+      },
+      "to": {
+        "type": "String"
+      },
+      "toYear": {
+        "type": "Object"
+      }
+    }
+  },
+  "monthPrevious": "الشهر السابق",
+  "gregorianMonthYear": "{month} {year} م",
+  "@gregorianMonthYear": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "Object"
+      }
+    }
+  },
+  "monthNext": "الشهر التالي",
+  "backToToday": "العودة لليوم",
+  "gregorian": "ميلادي",
+  "hijri": "هجري",
+  "qiblaTitle": "اتجاه القبلة",
+  "commonRetry": "أعد المحاولة",
+  "locationDenied": "تم رفض إذن خدمة الموقع",
+  "locationMustEnable": "يجب تشغيل خدمة الموقع",
+  "locationPleaseEnable": "الرجاء تمكين خدمة الموقع",
+  "qiblaError": "تعذّر تحديد الاتجاه، تأكد من الموقع والبوصلة",
+  "qiblaFacing": "أنت في اتجاه القبلة",
+  "qiblaTurn": "أدر هاتفك نحو الكعبة المشرفة",
+  "qiblaFromNorth": "{degrees}° عن الشمال",
+  "@qiblaFromNorth": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaCalibrate": "البوصلة غير دقيقة، حرّك هاتفك على شكل ٨ لمعايرتها",
+  "misbahaWriteFirst": "اكتب الذكر أولاً",
+  "misbahaLimit": "وصلت إلى الحد الأعلى ({max} أذكار)، احذف ذكراً أولاً",
+  "@misbahaLimit": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "misbahaExists": "هذا الذكر موجود بالفعل",
+  "misbahaResetTitle": "تصفير العداد",
+  "misbahaResetMessage": "هل تريد تصفير عدّاد هذا الذكر؟",
+  "misbahaReset": "تصفير",
+  "misbahaCompleted": "أتممت {count} تسبيحة",
+  "@misbahaCompleted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "misbahaTitle": "المسبحة الإلكترونية",
+  "misbahaTarget": "الهدف {count}",
+  "@misbahaTarget": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "misbahaNoTarget": "بدون هدف",
+  "misbahaRoundTarget": "هدف الجولة",
+  "misbahaAdd": "إضافة ذكر",
+  "misbahaAddHint": "مثال: اللهم صلِّ على محمد",
+  "commonAdd": "إضافة",
+  "misbahaTasbih": "تسبيحة",
+  "misbahaDeleteTitle": "حذف الذكر",
+  "misbahaDeleteMessage": "هل تريد حذف «{dhikr}» وعدّاده؟",
+  "@misbahaDeleteMessage": {
+    "placeholders": {
+      "dhikr": {
+        "type": "String"
+      }
+    }
+  },
+  "commonDelete": "حذف",
+  "misbahaPick": "اختر الذكر",
+  "misbahaAddCustom": "إضافة ذكر خاص",
+  "misbahaLimitShort": "وصلت إلى الحد الأعلى",
+  "commonConfirm": "تأكيد",
+  "commonCopied": "تم النسخ",
+  "calcMethodUmmAlQura": "أم القرى (مكة المكرمة)",
+  "calcMethodUmmAlQuraDetail": "الفجر 18.5° والعشاء بعد المغرب بـ 90 دقيقة",
+  "calcMethodMuslimWorldLeague": "رابطة العالم الإسلامي",
+  "calcMethodMuslimWorldLeagueDetail": "الفجر 18° والعشاء 17°",
+  "calcMethodEgyptian": "الهيئة المصرية العامة للمساحة",
+  "calcMethodEgyptianDetail": "الفجر 19.5° والعشاء 17.5°",
+  "calcMethodKarachi": "جامعة العلوم الإسلامية - كراتشي",
+  "calcMethodKarachiDetail": "الفجر 18° والعشاء 18°",
+  "calcMethodNorthAmerica": "أمريكا الشمالية (ISNA)",
+  "calcMethodNorthAmericaDetail": "الفجر 15° والعشاء 15°",
+  "calcMethodDubai": "دبي",
+  "calcMethodDubaiDetail": "الفجر 18.2° والعشاء 18.2°",
+  "calcMethodKuwait": "الكويت",
+  "calcMethodKuwaitDetail": "الفجر 18° والعشاء 17.5°",
+  "calcMethodQatar": "قطر",
+  "calcMethodQatarDetail": "الفجر 18° والعشاء بعد المغرب بـ 90 دقيقة",
+  "calcMethodSingapore": "سنغافورة",
+  "calcMethodSingaporeDetail": "الفجر 20° والعشاء 18°",
+  "calcMethodTurkey": "تركيا (رئاسة الشؤون الدينية)",
+  "calcMethodTurkeyDetail": "الفجر 18° والعشاء 17°",
+  "calcMethodTehran": "طهران (معهد الجيوفيزياء)",
+  "calcMethodTehranDetail": "الفجر 17.7° والعشاء 14° والمغرب 4.5°",
+  "calcMethodMoonSighting": "لجنة رؤية الهلال",
+  "calcMethodMoonSightingDetail": "الفجر 18° والعشاء 18°",
+  "asrMadhabJumhur": "الجمهور",
+  "asrMadhabJumhurDetail": "الشافعي والمالكي والحنبلي: ظل الشيء مثله",
+  "asrMadhabHanafi": "الحنفي",
+  "asrMadhabHanafiDetail": "ظل الشيء مثليه، فيتأخر وقت العصر",
+  "highLatMiddleOfNight": "منتصف الليل",
+  "highLatMiddleOfNightDetail": "الفجر والعشاء لا يتجاوزان منتصف الليل",
+  "highLatSeventhOfNight": "سُبع الليل",
+  "highLatSeventhOfNightDetail": "يُحدَّد بسُبع الليل من أوله وآخره",
+  "highLatTwilightAngle": "زاوية الشفق",
+  "highLatTwilightAngleDetail": "نسبة الزاوية إلى 60° من الليل",
+  "beadWood": "خشبي",
+  "beadAmber": "كهرماني",
+  "beadEmerald": "زمردي",
+  "beadRuby": "ياقوتي",
+  "beadOnyx": "عقيق أسود",
+  "beadSilver": "فضي",
+  "ayahOfDay": "آية اليوم",
+  "hadithOfDay": "حديث اليوم",
+  "dhikrOfDay": "ذكر اليوم",
+  "locationFailed": "تعذّر تحديد موقعك، تأكد من تشغيل الموقع وحاول مجدداً",
+  "homeRemaining": "متبقي {time} على صلاة {prayer}",
+  "@homeRemaining": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "prayer": {
+        "type": "String"
+      }
+    }
+  },
+  "gregorianDate": "{day} {month} {year} م",
+  "@gregorianDate": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "hijriDate": "{day} {month} {year} هـ",
+  "@hijriDate": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "locationSetMine": "تحديد موقعي",
+  "pressAgainToExit": "اضغط مرة أخرى للخروج",
+  "fridaySunan": "سنن يوم الجمعة",
+  "fridayLight": "نور ما بين الجمعتين",
+  "fridayKahf": "قراءة سورة الكهف",
+  "fridaySalawat": "كثرة الصلاة على النبي ﷺ",
+  "fridayGhusl": "الاغتسال والتطيب",
+  "fridayHour": "ساعة الاستجابة",
+  "monday": "الاثنين",
+  "thursday": "الخميس",
+  "fastTomorrow": "تذكير بصيام غدٍ",
+  "fastDay": "صيام يوم {day}",
+  "@fastDay": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "fastHadith": "عن النبي ﷺ قال: \"تُعْرَضُ الأعمالُ يومَ الاثنين والخميس، فَأُحِبُّ أَنْ يُعْرَضَ عَملي وأنا صائم\".",
+  "featureQuran": "القرآن الكريم",
+  "featureAdhkar": "الأذكار",
+  "featureHisn": "حصن المسلم",
+  "featureNawawi": "الأربعين النووية",
+  "featureNames": "أسماء الله",
+  "featureQibla": "القبلة",
+  "featureProphets": "قصص الأنبياء",
+  "featureMisbaha": "المسبحة الالكترونية",
+  "featureLive": "بث مباشر",
+  "featureRadio": "الإذاعة",
+  "featureUmrah": "دليل المعتمر",
+  "featureCalendar": "التقويم الإسلامي",
+  "featureTracker": "متتبع العبادات",
+  "comingSoon": "قريباً إن شاء الله",
+  "habitsAllDone": "أتممتَ صلواتك، تقبّل الله",
+  "habitsLog": "السجل",
+  "xOfY": "{done} من {total}",
+  "@xOfY": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceWithPage": "{source} - صفحة {page}",
+  "@sourceWithPage": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "page": {
+        "type": "Object"
+      }
+    }
+  },
+  "locationAllow": "سماح للموقع",
+  "shareCardTitle": "الدال على الخير كفاعله",
+  "shareCardHint": "شارك التطبيق ليكون صدقة جارية لك ولنا",
+  "shareVerb": "شارك",
+  "athanPerPrayer": "تفعيل الأذان لكل صلاة",
+  "fajrPrayer": "صلاة الفجر",
+  "dhuhrPrayer": "صلاة الظهر",
+  "asrPrayer": "صلاة العصر",
+  "maghribPrayer": "صلاة المغرب",
+  "ishaPrayer": "صلاة العشاء"
+}

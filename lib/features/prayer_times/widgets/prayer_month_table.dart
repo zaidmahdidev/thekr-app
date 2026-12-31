@@ -10,6 +10,7 @@ import 'package:thekr_app/features/prayer_times/models/prayer_day.dart';
 import 'package:thekr_app/features/prayer_times/providers/prayer_times_providers.dart';
 import 'package:thekr_app/features/prayer_times/utils/prayer_formatters.dart';
 import 'package:thekr_app/features/prayer_times/widgets/prayer_nav_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Month timetable with Gregorian and Hijri dates. The column titles stay on
 /// top while the days scroll, and the month opens scrolled to today.
@@ -70,10 +71,10 @@ class _PrayerMonthTableState extends ConsumerState<PrayerMonthTable> {
     final last = CalendarService.hijriOf(days.last.date);
     final a = CalendarService.hijriMonthName(first.hMonth);
     final b = CalendarService.hijriMonthName(last.hMonth);
-    if (first.hMonth == last.hMonth) return '$a ${first.hYear} هـ';
+    if (first.hMonth == last.hMonth) return context.l10n.hijriMonthYear(a, first.hYear);
     return first.hYear == last.hYear
-        ? '$a - $b ${last.hYear} هـ'
-        : '$a ${first.hYear} - $b ${last.hYear} هـ';
+        ? context.l10n.hijriTwoMonths(a, b, last.hYear)
+        : context.l10n.hijriTwoYears(a, first.hYear, b, last.hYear);
   }
 
   @override
@@ -89,14 +90,14 @@ class _PrayerMonthTableState extends ConsumerState<PrayerMonthTable> {
           children: [
             PrayerNavButton(
               icon: HugeIcons.strokeRoundedArrowLeft01,
-              tooltip: 'الشهر السابق',
+              tooltip: context.l10n.monthPrevious,
               onTap: () => _shift(-1),
             ),
             Expanded(
               child: Column(
                 children: [
                   Text(
-                    '${CalendarService.gregorianMonths[_month.month - 1]} ${_month.year} م',
+                    context.l10n.gregorianMonthYear(CalendarService.gregorianMonths[_month.month - 1], _month.year),
                     textAlign: TextAlign.center,
                     style: context.textStyles.titleLarge?.copyWith(
                       color: colors.primary,
@@ -118,7 +119,7 @@ class _PrayerMonthTableState extends ConsumerState<PrayerMonthTable> {
             ),
             PrayerNavButton(
               icon: HugeIcons.strokeRoundedArrowRight01,
-              tooltip: 'الشهر التالي',
+              tooltip: context.l10n.monthNext,
               onTap: () => _shift(1),
             ),
           ],
@@ -127,7 +128,7 @@ class _PrayerMonthTableState extends ConsumerState<PrayerMonthTable> {
           TextButton.icon(
             onPressed: _goToToday,
             icon: AppIcon(HugeIcons.strokeRoundedCalendar03, size: 18.sp),
-            label: const Text('العودة لليوم'),
+            label: Text(context.l10n.backToToday),
             style: TextButton.styleFrom(foregroundColor: colors.secondary),
           ),
         SizedBox(height: context.insets.sm),
@@ -200,10 +201,10 @@ class _HeaderRow extends StatelessWidget {
       padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 4.w),
       child: Row(
         children: [
-          cell('ميلادي', _gregorianFlex),
-          cell('هجري', _hijriFlex),
+          cell(context.l10n.gregorian, _gregorianFlex),
+          cell(context.l10n.hijri, _hijriFlex),
           for (final prayer in AppPrayer.values)
-            cell(prayer.nameArabic, _timeFlex),
+            cell(prayer.label, _timeFlex),
         ],
       ),
     );

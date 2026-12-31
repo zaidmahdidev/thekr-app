@@ -1,8 +1,11 @@
+
 /// App-side models of the Quran text and Mushaf layout.
 ///
 /// Widgets only ever see these; `MushafEngine` builds them from the
 /// `quran_library` data, so the library stays behind one door.
 library;
+
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// A surah as the index, headers and pickers need it.
 class MushafSurah {
@@ -13,6 +16,9 @@ class MushafSurah {
 
   /// The name without "سورة" and diacritics, for search ("البقرة").
   final String plainName;
+
+  /// The name in Latin letters ("Al-Baqara"), for the other languages.
+  final String englishName;
   final int ayahCount;
   final bool isMeccan;
   final int startPage;
@@ -21,10 +27,15 @@ class MushafSurah {
     required this.number,
     required this.name,
     required this.plainName,
+    this.englishName = '',
     required this.ayahCount,
     required this.isMeccan,
     required this.startPage,
   });
+
+  /// The name to show: Arabic in Arabic, in Latin letters otherwise.
+  String get displayName =>
+      AppLanguage.isArabic || englishName.isEmpty ? plainName : englishName;
 }
 
 /// Texts about a surah, from the books the library quotes.

@@ -1,5 +1,6 @@
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Output shape of the shared card image.
 enum ShareCardRatio {
@@ -22,11 +23,11 @@ enum ShareCardRatio {
   String get label {
     switch (this) {
       case ShareCardRatio.square:
-        return 'مربع';
+        return AppLanguage.l10n.ratioSquare;
       case ShareCardRatio.portrait:
-        return 'عمودي';
+        return AppLanguage.l10n.ratioPortrait;
       case ShareCardRatio.story:
-        return 'ستوري';
+        return AppLanguage.l10n.ratioStory;
     }
   }
 

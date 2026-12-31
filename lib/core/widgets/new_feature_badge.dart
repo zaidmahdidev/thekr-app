@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/providers/feature_badge_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 class NewFeatureBadge extends ConsumerWidget {
   final Widget child;
@@ -57,7 +58,7 @@ class NewFeatureBadge extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'جديد',
+                  context.l10n.commonNew,
                   style: context.textStyles.labelMedium?.copyWith(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,

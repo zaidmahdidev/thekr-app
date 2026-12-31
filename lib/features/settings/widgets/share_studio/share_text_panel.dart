@@ -1,12 +1,14 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/utils/quran_text.dart';
 import 'package:thekr_app/features/home/data/daily_content_data.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Text tab: write your own text or fill it with a random verse / hadith / dhikr.
 class ShareTextPanel extends StatelessWidget {
@@ -28,7 +30,7 @@ class ShareTextPanel extends StatelessWidget {
 
   void _randomAyah() {
     final ayah = dailyAyahs[_random.nextInt(dailyAyahs.length)];
-    _fill('﴿${ayah.text}﴾', 'سورة ${ayah.surah} - آية ${ayah.ayahNumber}');
+    _fill('﴿${ayah.text}﴾', AppLanguage.l10n.surahAyahRef(ayah.surah, ayah.ayahNumber));
   }
 
   void _randomHadith() {
@@ -87,17 +89,17 @@ class ShareTextPanel extends StatelessWidget {
             children: [
               _QuickChip(
                 icon: HugeIcons.strokeRoundedBookOpen01,
-                label: 'آية عشوائية',
+                label: context.l10n.shareRandomAyah,
                 onTap: _randomAyah,
               ),
               _QuickChip(
                 icon: HugeIcons.strokeRoundedQuoteDown,
-                label: 'حديث',
+                label: context.l10n.shareHadith,
                 onTap: _randomHadith,
               ),
               _QuickChip(
                 icon: HugeIcons.strokeRoundedSparkles,
-                label: 'ذكر',
+                label: context.l10n.shareDhikr,
                 onTap: _randomDhikr,
               ),
             ],
@@ -120,7 +122,7 @@ class ShareTextPanel extends StatelessWidget {
             ),
             decoration: _decoration(
               context,
-              hint: 'اكتب آية أو حديثاً أو خاطرة إيمانية...',
+              hint: context.l10n.shareTextHint,
             ),
           ),
         ),
@@ -132,7 +134,7 @@ class ShareTextPanel extends StatelessWidget {
           style: context.textStyles.bodySmall,
           decoration: _decoration(
             context,
-            hint: 'المصدر (اختياري) مثل: سورة البقرة - آية 152',
+            hint: context.l10n.shareSourceHint,
           ),
         ),
       ],
