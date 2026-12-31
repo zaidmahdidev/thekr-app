@@ -10,6 +10,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dar
 import 'package:thekr_app/features/mushaf/providers/mushaf_tasmee_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.dart';
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_action_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The offline model: ready (with a way to remove it), downloading (with
 /// its progress), or not downloaded yet (with its size and a download
@@ -38,7 +39,7 @@ class MushafTasmeeModelTile extends ConsumerWidget {
             children: [
               Expanded(
                 child: Text(
-                  'جارٍ تنزيل النموذج…',
+                  context.l10n.qDownloadingTheModel,
                   style: context.textStyles.labelLarge?.copyWith(
                     color: palette.ink,
                     fontWeight: FontWeight.w600,
@@ -70,7 +71,7 @@ class MushafTasmeeModelTile extends ConsumerWidget {
           ),
           SizedBox(height: 6.h),
           Text(
-            'يمكنك إغلاق هذه النافذة، يستمر التنزيل',
+            context.l10n.qYouCanCloseThisThe,
             style: context.textStyles.labelSmall?.copyWith(
               color: palette.inkMuted,
             ),
@@ -92,14 +93,14 @@ class MushafTasmeeModelTile extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'النموذج جاهز',
+                  context.l10n.qTheModelIsReady,
                   style: context.textStyles.labelLarge?.copyWith(
                     color: palette.ink,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 Text(
-                  'التسميع يعمل دون إنترنت · نحو $size ميغابايت',
+                  context.l10n.modelOffline(size),
                   style: context.textStyles.labelSmall?.copyWith(
                     color: palette.inkMuted,
                   ),
@@ -109,7 +110,7 @@ class MushafTasmeeModelTile extends ConsumerWidget {
           ),
           MushafTasmeeActionButton(
             palette: palette,
-            label: 'حذف',
+            label: context.l10n.commonDelete,
             icon: HugeIcons.strokeRoundedDelete02,
             style: MushafTasmeeActionStyle.plain,
             onTap: status.busy
@@ -117,10 +118,10 @@ class MushafTasmeeModelTile extends ConsumerWidget {
                 : () async {
                     final ok = await showMushafConfirm(
                       context,
-                      title: 'حذف نموذج التسميع؟',
+                      title: context.l10n.qDeleteTheRecitationModel,
                       message:
-                          'يُحرَّر نحو $size ميغابايت، وتحتاج إلى تنزيله مجددًا قبل التسميع القادم.',
-                      confirmLabel: 'حذف',
+                          context.l10n.modelFrees(size),
+                      confirmLabel: context.l10n.commonDelete,
                     );
                     if (ok) await notifier.deleteModel();
                   },
@@ -133,7 +134,7 @@ class MushafTasmeeModelTile extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'يُنزَّل النموذج مرة واحدة (نحو $size ميغابايت)، ثم يعمل التسميع دون إنترنت.',
+            context.l10n.modelDownloadOnce(size),
             style: context.textStyles.labelMedium?.copyWith(
               color: palette.inkMuted,
             ),
@@ -150,7 +151,7 @@ class MushafTasmeeModelTile extends ConsumerWidget {
           SizedBox(height: context.insets.sm),
           MushafTasmeeActionButton(
             palette: palette,
-            label: 'تنزيل النموذج',
+            label: context.l10n.qDownloadTheModel,
             icon: HugeIcons.strokeRoundedDownload04,
             style: MushafTasmeeActionStyle.filled,
             onTap: notifier.downloadModel,

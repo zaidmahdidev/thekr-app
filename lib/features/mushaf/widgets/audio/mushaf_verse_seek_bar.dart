@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_audio_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Where the recitation is in the verse, and a way to move in it: drag to
 /// any point (the time follows the finger; the jump happens on release),
@@ -97,7 +98,7 @@ class _MushafVerseSeekBarState extends ConsumerState<MushafVerseSeekBar> {
               if (widget.steps)
                 _Step(
                   icon: HugeIcons.strokeRoundedGoBackward5Sec,
-                  tip: 'رجوع ٥ ثوانٍ',
+                  tip: context.l10n.qBack5Seconds,
                   color: widget.text,
                   onTap: () => step(-5),
                 ),
@@ -107,7 +108,7 @@ class _MushafVerseSeekBarState extends ConsumerState<MushafVerseSeekBar> {
               if (widget.steps)
                 _Step(
                   icon: HugeIcons.strokeRoundedGoForward5Sec,
-                  tip: 'تقديم ٥ ثوانٍ',
+                  tip: context.l10n.qForward5Seconds,
                   color: widget.text,
                   onTap: () => step(5),
                 ),

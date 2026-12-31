@@ -12,6 +12,8 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_media_session.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_reciter.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_highlight_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_reader_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// How to play: which verses, how many times, how fast, by whom.
 @immutable
@@ -226,7 +228,7 @@ class MushafAudioNotifier extends StateNotifier<MushafAudioState> {
       state = state.copyWith(
         loading: false,
         playing: false,
-        error: () => 'تعذّر تشغيل التلاوة، تحقّق من الاتصال بالإنترنت',
+        error: () => AppLanguage.l10n.qCouldNotPlayTheRecitation,
       );
     }
   }
@@ -276,11 +278,11 @@ class MushafAudioNotifier extends StateNotifier<MushafAudioState> {
     if (uq == null || plan == null) return;
     final ayah = MushafEngine.ayah(uq);
     if (ayah == null) return;
-    final surah = MushafEngine.surah(ayah.surah)?.plainName ?? '';
+    final surah = MushafEngine.surah(ayah.surah)?.displayName ?? '';
     MushafMediaSession.update(
       id: 'mushaf-$uq',
-      title: 'سورة $surah · آية ${AppDigits.of(ayah.number)}',
-      subtitle: state.reciter.name,
+      title: AppLanguage.l10n.surahAyah(surah, AppDigits.of(ayah.number)),
+      subtitle: state.reciter.displayName,
       playing: state.playing,
       loading: state.loading,
       position: _player.position,

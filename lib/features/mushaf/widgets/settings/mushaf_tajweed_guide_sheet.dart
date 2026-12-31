@@ -9,6 +9,7 @@ import 'package:thekr_app/features/mushaf/models/mushaf_tajweed_rule.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_word_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// What each tajweed colour of the Mushaf means. Eight small colour chips;
 /// the chosen one shows a real word from the Mushaf, in its own glyphs and
@@ -35,8 +36,8 @@ class _GuideState extends ConsumerState<_Guide> {
     final rule = _rules[_selected];
 
     return MushafSheet(
-      title: 'ألوان التجويد',
-      subtitle: 'اختر لونًا لترى مثاله من المصحف',
+      title: context.l10n.qTajweedColoursGuide,
+      subtitle: context.l10n.qChooseAColourToSee,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -74,7 +75,7 @@ class _GuideState extends ConsumerState<_Guide> {
           ),
           SizedBox(height: context.insets.sm),
           Text(
-            'الألوان تُعين على القراءة، وإتقان الأحكام بالتلقّي على معلّم.',
+            context.l10n.qTheColoursHelpWithReading,
             textAlign: TextAlign.center,
             style: context.textStyles.labelSmall?.copyWith(
               color: palette.inkMuted,

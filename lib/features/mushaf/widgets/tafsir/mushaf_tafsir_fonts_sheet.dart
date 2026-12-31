@@ -8,6 +8,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tafsir_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Text sizes of the tafsir reader, each with a live preview.
 Future<void> showMushafTafsirFonts(BuildContext context) {
@@ -24,12 +25,12 @@ class _FontsSheet extends ConsumerWidget {
     final notifier = ref.read(mushafTafsirFontsProvider.notifier);
 
     return MushafSheet(
-      title: 'حجم الخط',
+      title: context.l10n.fontSize,
       actions: [
         TextButton(
           onPressed: notifier.reset,
           child: Text(
-            'الافتراضي',
+            context.l10n.commonDefault,
             style: context.textStyles.labelLarge?.copyWith(
               color: palette.brand,
             ),
@@ -42,7 +43,7 @@ class _FontsSheet extends ConsumerWidget {
         children: [
           _SizeRow(
             palette: palette,
-            title: 'نص القرآن',
+            title: context.l10n.qQuranText,
             value: fonts.quran,
             min: 18,
             max: 44,
@@ -63,7 +64,7 @@ class _FontsSheet extends ConsumerWidget {
           SizedBox(height: context.insets.md),
           _SizeRow(
             palette: palette,
-            title: 'نص التفسير',
+            title: context.l10n.qTafsirText,
             value: fonts.tafsir,
             min: 13,
             max: 30,

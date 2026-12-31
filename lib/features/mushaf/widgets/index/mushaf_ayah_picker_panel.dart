@@ -10,6 +10,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_search_provider.dart'
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_ayah_picker_row.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_sheet_search_field.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_surah_tile.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The inline «اختر آية» panel under a surah row: a filter box (verse number
 /// or words) and the surah's verses.
@@ -191,7 +192,7 @@ class _MushafAyahPickerPanelState extends State<MushafAyahPickerPanel> {
             controller: _controller,
             focusNode: _focus,
             palette: palette,
-            hint: 'رقم الآية أو كلمة منها',
+            hint: context.l10n.qVerseNumberOrAWord,
             compact: true,
             onChanged: _filter,
             onSubmitted: (_) {
@@ -208,8 +209,8 @@ class _MushafAyahPickerPanelState extends State<MushafAyahPickerPanel> {
                   ? Center(
                       child: Text(
                         _ayahs.isEmpty
-                            ? 'تعذّر تحميل الآيات'
-                            : 'لا توجد آية بهذا الرقم أو النص',
+                            ? context.l10n.qCouldNotLoadTheVerses
+                            : context.l10n.qNoVerseWithThisNumber,
                         style: context.textStyles.bodyMedium?.copyWith(
                           color: palette.inkMuted,
                         ),

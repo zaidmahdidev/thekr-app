@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// How a teacher marks a mistake in pencil: a line under the word, or a
 /// ring around it.
@@ -6,17 +7,25 @@ enum MushafPencilShape { underline, ring }
 
 /// What went wrong in a word, as a memorisation teacher notes it.
 enum MushafMistakeKind {
-  haraka('حركة', MushafPencilShape.underline),
-  letter('حرف', MushafPencilShape.underline),
-  word('كلمة', MushafPencilShape.underline),
-  tajweed('تجويد', MushafPencilShape.underline),
-  forgot('نسيان', MushafPencilShape.ring),
-  stop('وقف وابتداء', MushafPencilShape.ring);
+  haraka(MushafPencilShape.underline),
+  letter(MushafPencilShape.underline),
+  word(MushafPencilShape.underline),
+  tajweed(MushafPencilShape.underline),
+  forgot(MushafPencilShape.ring),
+  stop(MushafPencilShape.ring);
 
-  const MushafMistakeKind(this.title, this.shape);
+  const MushafMistakeKind(this.shape);
 
-  final String title;
   final MushafPencilShape shape;
+
+  String get title => switch (this) {
+    haraka => AppLanguage.l10n.mistakeHaraka,
+    letter => AppLanguage.l10n.mistakeLetter,
+    word => AppLanguage.l10n.mistakeWord,
+    tajweed => AppLanguage.l10n.mistakeTajweed,
+    forgot => AppLanguage.l10n.mistakeForgot,
+    stop => AppLanguage.l10n.mistakeStop,
+  };
 
   static MushafMistakeKind byName(String? name) => values.firstWhere(
     (k) => k.name == name,

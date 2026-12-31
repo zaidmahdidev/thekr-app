@@ -8,6 +8,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_search_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// «انتقل إلى …»: shown when the query names a verse directly ("2:255",
 /// "البقرة 255"), so one tap lands on it.
@@ -64,7 +65,7 @@ class MushafSearchJumpCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'انتقل إلى $title · الآية ${QuranText.digits(ayah.number)}',
+                      context.l10n.goToVerse(title, QuranText.digits(ayah.number)),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.textStyles.titleSmall?.copyWith(
@@ -90,7 +91,7 @@ class MushafSearchJumpCard extends StatelessWidget {
               ),
               SizedBox(width: context.insets.sm),
               Text(
-                'ص ${QuranText.digits(ayah.page)}',
+                context.l10n.pageShort(QuranText.digits(ayah.page)),
                 style: context.textStyles.labelSmall?.copyWith(
                   color: palette.inkMuted,
                 ),

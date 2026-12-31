@@ -8,6 +8,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_reader_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_bar_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Top bar of the reader (shown with a tap on the page): getting around.
 ///
@@ -50,13 +51,13 @@ class MushafTopBar extends ConsumerWidget {
               // right, the way back in Arabic.
               MushafBarButton(
                 icon: HugeIcons.strokeRoundedArrowLeft01,
-                tooltip: 'رجوع',
+                tooltip: context.l10n.qBack,
                 color: palette.onBrand,
                 onTap: onBack,
               ),
               MushafBarButton(
                 icon: HugeIcons.strokeRoundedMenu01,
-                tooltip: 'الفهرس',
+                tooltip: context.l10n.qIndex,
                 color: palette.onBrand,
                 onTap: onIndex,
               ),
@@ -70,7 +71,7 @@ class MushafTopBar extends ConsumerWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          surah == null ? '' : 'سورة ${surah.plainName}',
+                          surah == null ? '' : context.l10n.surahTitle(surah.displayName),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: context.textStyles.titleSmall?.copyWith(
@@ -79,8 +80,10 @@ class MushafTopBar extends ConsumerWidget {
                           ),
                         ),
                         Text(
-                          'صفحة ${AppDigits.of(page)} · الجزء '
-                          '${AppDigits.of(MushafEngine.juzOfPage(page))}',
+                          context.l10n.pageJuz(
+                            AppDigits.of(page),
+                            AppDigits.of(MushafEngine.juzOfPage(page)),
+                          ),
                           maxLines: 1,
                           style: context.textStyles.labelSmall?.copyWith(
                             color: palette.onBrand.withValues(alpha: 0.8),
@@ -93,13 +96,13 @@ class MushafTopBar extends ConsumerWidget {
               ),
               MushafBarButton(
                 icon: HugeIcons.strokeRoundedSearch01,
-                tooltip: 'بحث',
+                tooltip: context.l10n.qSearch,
                 color: palette.onBrand,
                 onTap: onSearch,
               ),
               MushafBarButton(
                 icon: HugeIcons.strokeRoundedBookmark02,
-                tooltip: 'العلامات',
+                tooltip: context.l10n.qBookmarks,
                 color: palette.onBrand,
                 onTap: onBookmarks,
               ),

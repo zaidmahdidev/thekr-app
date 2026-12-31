@@ -11,6 +11,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_tafsir_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tafsir_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The tafsir library: "كتبي" (books on the device: show/hide, drag to set
 /// their order) and "تحميل" (books to download, with progress).
@@ -48,7 +49,7 @@ class _LibrarySheetState extends ConsumerState<_LibrarySheet> {
     return MushafSheet(
       fill: true,
       padded: false,
-      title: 'مكتبة التفاسير',
+      title: context.l10n.qTafsirLibrary,
       child: Column(
         children: [
           Padding(
@@ -58,7 +59,7 @@ class _LibrarySheetState extends ConsumerState<_LibrarySheet> {
                 Expanded(
                   child: _Tab(
                     palette: palette,
-                    title: 'كتبي (${AppDigits.of(mine.length)})',
+                    title: context.l10n.myBooks(AppDigits.of(mine.length)),
                     icon: HugeIcons.strokeRoundedLibrary,
                     selected: !_downloads,
                     onTap: () => setState(() => _downloads = false),
@@ -68,7 +69,7 @@ class _LibrarySheetState extends ConsumerState<_LibrarySheet> {
                 Expanded(
                   child: _Tab(
                     palette: palette,
-                    title: 'تحميل (${AppDigits.of(available.length)})',
+                    title: context.l10n.downloadTab(AppDigits.of(available.length)),
                     icon: HugeIcons.strokeRoundedDownload04,
                     selected: _downloads,
                     onTap: () => setState(() => _downloads = true),
@@ -164,7 +165,7 @@ class _MyBooks extends ConsumerWidget {
       slivers: [
         _Hint(
           palette: palette,
-          text: 'المعروضة تظهر تحت كل آية بهذا الترتيب، اسحب من المقبض لتغييره',
+          text: context.l10n.qShownBooksAppearUnderEach,
         ),
         SliverReorderableList(
           itemCount: on.length,
@@ -193,7 +194,7 @@ class _MyBooks extends ConsumerWidget {
             onToggle: () => notifier.toggle(on[i].id),
           ),
         ),
-        if (off.isNotEmpty) _Hint(palette: palette, text: 'مخفية'),
+        if (off.isNotEmpty) _Hint(palette: palette, text: context.l10n.qHidden),
         SliverList.list(
           children: [
             for (final b in off)
@@ -224,7 +225,7 @@ class _Downloads extends ConsumerWidget {
     if (books.isEmpty) {
       return Center(
         child: Text(
-          'كل التفاسير محمّلة على جهازك',
+          context.l10n.qAllTafsirsAreDownloadedOn,
           style: context.textStyles.bodyMedium?.copyWith(
             color: palette.inkMuted,
           ),
@@ -250,8 +251,8 @@ class _Downloads extends ConsumerWidget {
                     );
                     showToast(
                       text: ok
-                          ? 'تم تحميل ${b.name} وإضافته'
-                          : 'تعذّر التحميل، تحقّق من الاتصال',
+                          ? context.l10n.tafsirAdded(b.name)
+                          : context.l10n.qDownloadFailedCheckYourConnection,
                       state: ok ? ToastStates.SUCCESS : ToastStates.ERROR,
                     );
                   },
@@ -373,7 +374,7 @@ class _BookRow extends StatelessWidget {
                   ),
                   if (onToggle != null)
                     IconButton(
-                      tooltip: shown ? 'إخفاء' : 'إظهار',
+                      tooltip: shown ? context.l10n.qHide : context.l10n.qShow,
                       onPressed: () {
                         onToggle!();
                       },
@@ -386,7 +387,7 @@ class _BookRow extends StatelessWidget {
                     ),
                   if (book.isDownloaded == false)
                     IconButton(
-                      tooltip: 'تحميل',
+                      tooltip: context.l10n.qDownload,
                       onPressed: onDownload,
                       icon: progress != null
                           ? SizedBox.square(

@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Reading themes of the new reader.
 enum MushafTheme {
-  cream('كريمي'),
-  green('أخضر'),
-  sepia('ورقي'),
-  dark('ليلي'),
-  midnight('كحلي');
+  cream,
+  green,
+  sepia,
+  dark,
+  midnight;
 
-  final String title;
-  const MushafTheme(this.title);
+  String get title => switch (this) {
+    cream => AppLanguage.l10n.readingThemeCream,
+    green => AppLanguage.l10n.readingThemeGreen,
+    sepia => AppLanguage.l10n.readingThemeSepia,
+    dark => AppLanguage.l10n.readingThemeDark,
+    midnight => AppLanguage.l10n.readingThemeMidnight,
+  };
 
   bool get isDark => this == dark || this == midnight;
 }

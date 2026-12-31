@@ -6,6 +6,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_search_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_ayah_number_badge.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// A verse the search found: number, surah and page on top, and the verse
 /// with every match highlighted. Long verses are cut around the first match
@@ -58,7 +59,7 @@ class MushafSearchResultCard extends StatelessWidget {
                     SizedBox(width: context.insets.sm),
                     Expanded(
                       child: Text(
-                        'سورة $title',
+                        context.l10n.surahTitle(title),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: context.textStyles.labelLarge?.copyWith(
@@ -68,7 +69,7 @@ class MushafSearchResultCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'الصفحة ${QuranText.digits(hit.page)}',
+                      context.l10n.pageNumber(QuranText.digits(hit.page)),
                       style: context.textStyles.labelSmall?.copyWith(
                         color: palette.inkMuted,
                       ),

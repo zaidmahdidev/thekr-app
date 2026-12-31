@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// What the big round button of the tasmee bar does now.
 enum MushafRecordButtonKind {
@@ -86,11 +87,11 @@ class _MushafTasmeeRecordButtonState extends State<MushafTasmeeRecordButton>
   }
 
   String get _tooltip => switch (widget.kind) {
-    MushafRecordButtonKind.record => 'ابدأ التسميع',
-    MushafRecordButtonKind.stop => 'إيقاف',
-    MushafRecordButtonKind.busy => 'انتظر قليلًا',
-    MushafRecordButtonKind.download => 'تنزيل نموذج التسميع',
-    MushafRecordButtonKind.downloading => 'جارٍ التنزيل',
+    MushafRecordButtonKind.record => context.l10n.qStartReciting,
+    MushafRecordButtonKind.stop => context.l10n.commonStop,
+    MushafRecordButtonKind.busy => context.l10n.qPleaseWait,
+    MushafRecordButtonKind.download => context.l10n.qDownloadTheRecitationModel,
+    MushafRecordButtonKind.downloading => context.l10n.qDownloading,
   };
 
   @override

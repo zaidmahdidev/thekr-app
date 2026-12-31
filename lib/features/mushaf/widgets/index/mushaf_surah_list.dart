@@ -8,6 +8,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_search_provider.dart'
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_index_providers.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_sheet_empty_state.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_surah_tile.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The 114 surahs, filtered by [query], opening centred on the current one.
 class MushafSurahList extends ConsumerStatefulWidget {
@@ -118,11 +119,11 @@ class _MushafSurahListState extends ConsumerState<MushafSurahList> {
         icon: HugeIcons.strokeRoundedSearchRemove,
         palette: palette,
         title: widget.query.trim().isEmpty
-            ? 'جارٍ تحميل الفهرس…'
-            : 'لا توجد سورة بهذا الاسم',
+            ? context.l10n.qLoadingTheIndex
+            : context.l10n.qNoSurahWithThisName,
         message: widget.query.trim().isEmpty
             ? null
-            : 'جرّب جزءاً من الاسم مثل «بقرة» أو رقم السورة مثل ١٨',
+            : context.l10n.qTryPartOfTheName,
       );
     }
 

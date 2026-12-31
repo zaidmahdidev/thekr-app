@@ -14,6 +14,7 @@ import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.d
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_switch.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_format.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// A khatma in full: its numbers, a calendar of its days, and its
 /// settings (name, reminder, what a missed day does), with delete.
@@ -31,16 +32,16 @@ class _Details extends ConsumerWidget {
     final next = await showDialog<String>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('اسم الختمة'),
+        title: Text(context.l10n.qKhatmaName),
         content: TextField(controller: controller, autofocus: true),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(c).pop(),
-            child: const Text('إلغاء'),
+            child: Text(context.l10n.commonCancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(c).pop(controller.text),
-            child: const Text('حفظ'),
+            child: Text(context.l10n.qSave),
           ),
         ],
       ),
@@ -64,11 +65,11 @@ class _Details extends ConsumerWidget {
     return MushafSheet(
       title: k.name,
       subtitle: k.finished
-          ? 'ختمت بحمد الله يوم ${MushafKhatmaFormat.date(k.finishedAt!)}'
-          : 'بدأت ${MushafKhatmaFormat.date(k.startDate)} · الختم ${MushafKhatmaFormat.date(MushafKhatmaPlanner.expectedEnd(k, now))}',
+          ? context.l10n.khatmaFinishedOn(MushafKhatmaFormat.date(k.finishedAt!))
+          : context.l10n.khatmaStartedEnds(MushafKhatmaFormat.date(k.startDate), MushafKhatmaFormat.date(MushafKhatmaPlanner.expectedEnd(k, now))),
       actions: [
         IconButton(
-          tooltip: 'تعديل الاسم',
+          tooltip: context.l10n.qRename,
           onPressed: () => _rename(context, ref, k.name),
           icon: AppIcon(
             HugeIcons.strokeRoundedPencilEdit01,
@@ -86,23 +87,23 @@ class _Details extends ConsumerWidget {
               _Stat(
                 palette: palette,
                 value: '${AppDigits.of((k.progress * 100).floor())}%',
-                label: 'التقدّم',
+                label: context.l10n.qProgress,
               ),
               _Stat(
                 palette: palette,
                 value: AppDigits.of(k.readCount),
-                label: 'من ${AppDigits.of(k.totalPages)} صفحة',
+                label: context.l10n.ofPages(AppDigits.of(k.totalPages)),
               ),
               _Stat(
                 palette: palette,
                 value: AppDigits.of(MushafKhatmaPlanner.streak(k, now)),
-                label: 'أيام متتالية',
+                label: context.l10n.qDaysInARow,
               ),
             ],
           ),
           SizedBox(height: context.insets.md),
           Text(
-            'الأيام',
+            context.l10n.qDays,
             style: context.textStyles.labelLarge?.copyWith(
               color: palette.inkMuted,
               fontWeight: FontWeight.w600,
@@ -122,7 +123,7 @@ class _Details extends ConsumerWidget {
           if (!k.finished) ...[
             SizedBox(height: context.insets.md),
             Text(
-              'إذا فاتك يوم',
+              context.l10n.qIfYouMissADay,
               style: context.textStyles.labelLarge?.copyWith(
                 color: palette.inkMuted,
                 fontWeight: FontWeight.w600,
@@ -161,14 +162,14 @@ class _Details extends ConsumerWidget {
                 ),
                 onTap: () => notifier.setContinuous(id, !k.continuous),
                 title: Text(
-                  'ختمة مستمرة',
+                  context.l10n.qContinuousKhatma,
                   style: context.textStyles.titleSmall?.copyWith(
                     color: palette.ink,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
                 subtitle: Text(
-                  'عند إتمامها تبدأ ختمة جديدة بنفس الإعدادات تلقائيًا',
+                  context.l10n.qWhenItIsDoneA,
                   style: context.textStyles.labelSmall?.copyWith(
                     color: palette.inkMuted,
                   ),
@@ -205,7 +206,7 @@ class _Details extends ConsumerWidget {
                         }
                       },
                 title: Text(
-                  'تذكير يومي',
+                  context.l10n.reminderDaily,
                   style: context.textStyles.titleSmall?.copyWith(
                     color: palette.ink,
                     fontWeight: FontWeight.w600,
@@ -213,8 +214,8 @@ class _Details extends ConsumerWidget {
                 ),
                 subtitle: Text(
                   minutes == null
-                      ? 'بدون تذكير'
-                      : 'الساعة ${TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60).format(context)} · اضغط للتغيير',
+                      ? context.l10n.qNoReminder
+                      : context.l10n.reminderAt(TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60).format(context)),
                   style: context.textStyles.labelSmall?.copyWith(
                     color: palette.inkMuted,
                   ),
@@ -232,8 +233,8 @@ class _Details extends ConsumerWidget {
             onPressed: () async {
               final ok = await showMushafConfirm(
                 context,
-                title: 'حذف «${k.name}»؟',
-                message: 'يُحذف تقدّمك في هذه الختمة.',
+                title: context.l10n.deleteNamedQ(k.name),
+                message: context.l10n.qYourProgressInThisKhatma,
               );
               if (!ok || !context.mounted) return;
               notifier.delete(id);
@@ -245,7 +246,7 @@ class _Details extends ConsumerWidget {
               color: context.colors.error,
             ),
             label: Text(
-              'حذف الختمة',
+              context.l10n.qDeleteKhatma,
               style: context.textStyles.labelLarge?.copyWith(
                 color: context.colors.error,
               ),
@@ -375,10 +376,10 @@ class _Legend extends StatelessWidget {
       spacing: context.insets.md,
       runSpacing: 4.h,
       children: [
-        item(palette.brand, 'مكتمل'),
-        item(palette.brand.withValues(alpha: 0.35), 'جزئي'),
-        item(context.colors.error.withValues(alpha: 0.4), 'فائت'),
-        item(palette.accent, 'اليوم'),
+        item(palette.brand, context.l10n.qComplete),
+        item(palette.brand.withValues(alpha: 0.35), context.l10n.qPartial),
+        item(context.colors.error.withValues(alpha: 0.4), context.l10n.qMissed),
+        item(palette.accent, context.l10n.khatmaDayToday),
       ],
     );
   }

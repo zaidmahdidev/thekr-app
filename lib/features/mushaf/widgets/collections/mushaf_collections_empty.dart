@@ -6,6 +6,7 @@ import 'package:thekr_app/features/mushaf/models/mushaf_collection.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_bookmark_glyph.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Shown while the user has no collection: what collections are for, with a
 /// one-tap "create".
@@ -54,7 +55,7 @@ class MushafCollectionsEmpty extends StatelessWidget {
           ),
           SizedBox(height: context.insets.sm),
           Text(
-            'صنّف آياتك',
+            context.l10n.qCollectYourVerses,
             style: context.textStyles.titleMedium?.copyWith(
               color: palette.ink,
               fontWeight: FontWeight.w700,
@@ -62,8 +63,7 @@ class MushafCollectionsEmpty extends StatelessWidget {
           ),
           SizedBox(height: 4.h),
           Text(
-            'اجمع آيات للتدبر أو الحفظ، أو ضع علامة «وصلت هنا» تنتقل معك. '
-            'كل تصنيف يلوّن آياته في الصفحة.',
+            context.l10n.collectionsEmptyHint,
             textAlign: TextAlign.center,
             style: context.textStyles.bodySmall?.copyWith(
               color: palette.inkMuted,
@@ -73,7 +73,7 @@ class MushafCollectionsEmpty extends StatelessWidget {
           SizedBox(height: context.insets.md),
           MushafButton(
             expand: false,
-            label: 'إنشاء تصنيف',
+            label: context.l10n.qCreateACollection,
             onPressed: onCreate,
             icon: HugeIcons.strokeRoundedBookmarkAdd02,
           ),

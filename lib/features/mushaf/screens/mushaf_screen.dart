@@ -43,6 +43,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_khatma_provider.dart'
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_done_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_progress_line.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_zoom_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The new Quran reader («قرآن»): Mushaf pages full screen, bars on a tap.
 @RoutePage()
@@ -73,7 +74,7 @@ class _MushafScreenState extends ConsumerState<MushafScreen> {
     if (!mounted) return;
     switch (event) {
       case MushafWirdDone():
-        showToast(text: 'أتممت ورد اليوم من «${event.khatma.name}»');
+        showToast(text: context.l10n.wirdDoneFrom(event.khatma.name));
       case MushafKhatmaFinished():
         showKhatmaDone(context, event.khatma, next: event.next);
     }

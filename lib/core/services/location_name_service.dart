@@ -1,6 +1,7 @@
 import 'dart:ui' show Locale;
 
 import 'package:geocoding/geocoding.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/features/sync/services/sync_rules.dart';
 
@@ -18,7 +19,10 @@ class LocationNameService {
   /// saved for (nearly) the same place.
   static Future<void> refresh(double lat, double lng) async {
     try {
-      final tag = '${lat.toStringAsFixed(2)},${lng.toStringAsFixed(2)}';
+      // The language is part of the tag: names are looked up again in a
+      // newly chosen language.
+      final tag =
+          '${AppLanguage.code}:${lat.toStringAsFixed(2)},${lng.toStringAsFixed(2)}';
       final alreadyDone =
           CacheHelper.getData(key: _resolvedForKey) == tag &&
           CacheHelper.getData(key: SyncRules.cityKey) != null;
@@ -27,7 +31,7 @@ class LocationNameService {
       final places = await Geocoding().placemarkFromCoordinates(
         lat,
         lng,
-        locale: const Locale('ar'),
+        locale: Locale(AppLanguage.code),
       );
       if (places.isEmpty) return;
 

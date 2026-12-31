@@ -5,6 +5,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_tafsir_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The books on the shelf as underlined tabs, and the library at the end.
 /// Pinned under the verse, so another book is a tap away even deep in a
@@ -61,7 +62,7 @@ class MushafTafsirBookTabs extends StatelessWidget {
             ),
           ),
           IconButton(
-            tooltip: 'مكتبة التفاسير',
+            tooltip: context.l10n.qTafsirLibrary,
             onPressed: onLibrary,
             icon: AppIcon(
               HugeIcons.strokeRoundedLibrary,

@@ -2028,6 +2028,3168 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'صلاة العشاء'**
   String get ishaPrayer;
+
+  /// No description provided for @collectionKindMultiple.
+  ///
+  /// In ar, this message translates to:
+  /// **'متعدد'**
+  String get collectionKindMultiple;
+
+  /// No description provided for @collectionKindMultipleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجموعة آيات تجمعها للتدبر أو الحفظ أو التصنيف، وتبقى كلها محفوظة.'**
+  String get collectionKindMultipleHint;
+
+  /// No description provided for @collectionKindSingle.
+  ///
+  /// In ar, this message translates to:
+  /// **'فردي'**
+  String get collectionKindSingle;
+
+  /// No description provided for @collectionKindSingleHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'موضع واحد ينتقل معك، مثل «وصلت هنا»: إضافة آية تنقل العلامة إليها.'**
+  String get collectionKindSingleHint;
+
+  /// No description provided for @colorBlue.
+  ///
+  /// In ar, this message translates to:
+  /// **'أزرق'**
+  String get colorBlue;
+
+  /// No description provided for @colorOrange.
+  ///
+  /// In ar, this message translates to:
+  /// **'برتقالي'**
+  String get colorOrange;
+
+  /// No description provided for @colorGrey.
+  ///
+  /// In ar, this message translates to:
+  /// **'رمادي'**
+  String get colorGrey;
+
+  /// No description provided for @colorRed.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحمر'**
+  String get colorRed;
+
+  /// No description provided for @colorGreen.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخضر'**
+  String get colorGreen;
+
+  /// No description provided for @khatmaSplitPages.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالصفحات'**
+  String get khatmaSplitPages;
+
+  /// No description provided for @khatmaSplitPagesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد متساوٍ من الصفحات كل يوم'**
+  String get khatmaSplitPagesHint;
+
+  /// No description provided for @khatmaSplitQuarters.
+  ///
+  /// In ar, this message translates to:
+  /// **'على الأرباع'**
+  String get khatmaSplitQuarters;
+
+  /// No description provided for @khatmaSplitQuartersHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'ينتهي الورد عند نهاية ربع الحزب'**
+  String get khatmaSplitQuartersHint;
+
+  /// No description provided for @khatmaCatchUpRedistribute.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة توزيع'**
+  String get khatmaCatchUpRedistribute;
+
+  /// No description provided for @khatmaCatchUpRedistributeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُقسَّم الباقي على الأيام المتبقية ويبقى موعد الختم'**
+  String get khatmaCatchUpRedistributeHint;
+
+  /// No description provided for @khatmaCatchUpExtend.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمديد'**
+  String get khatmaCatchUpExtend;
+
+  /// No description provided for @khatmaCatchUpExtendHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبقى الورد اليومي كما هو ويتأخر موعد الختم'**
+  String get khatmaCatchUpExtendHint;
+
+  /// No description provided for @mistakeHaraka.
+  ///
+  /// In ar, this message translates to:
+  /// **'حركة'**
+  String get mistakeHaraka;
+
+  /// No description provided for @mistakeLetter.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرف'**
+  String get mistakeLetter;
+
+  /// No description provided for @mistakeWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمة'**
+  String get mistakeWord;
+
+  /// No description provided for @mistakeTajweed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجويد'**
+  String get mistakeTajweed;
+
+  /// No description provided for @mistakeForgot.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسيان'**
+  String get mistakeForgot;
+
+  /// No description provided for @mistakeStop.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقف وابتداء'**
+  String get mistakeStop;
+
+  /// No description provided for @readingThemeCream.
+  ///
+  /// In ar, this message translates to:
+  /// **'كريمي'**
+  String get readingThemeCream;
+
+  /// No description provided for @readingThemeGreen.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخضر'**
+  String get readingThemeGreen;
+
+  /// No description provided for @readingThemeSepia.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورقي'**
+  String get readingThemeSepia;
+
+  /// No description provided for @readingThemeDark.
+  ///
+  /// In ar, this message translates to:
+  /// **'ليلي'**
+  String get readingThemeDark;
+
+  /// No description provided for @readingThemeMidnight.
+  ///
+  /// In ar, this message translates to:
+  /// **'كحلي'**
+  String get readingThemeMidnight;
+
+  /// No description provided for @tasmeeModeTasmee.
+  ///
+  /// In ar, this message translates to:
+  /// **'تسميع'**
+  String get tasmeeModeTasmee;
+
+  /// No description provided for @tasmeeModeTasmeeHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلمات مخفية وتظهر مع التلاوة'**
+  String get tasmeeModeTasmeeHint;
+
+  /// No description provided for @tasmeeModeCorrector.
+  ///
+  /// In ar, this message translates to:
+  /// **'مصحّح'**
+  String get tasmeeModeCorrector;
+
+  /// No description provided for @tasmeeModeCorrectorHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلمات ظاهرة ويُنبَّه على الخطأ'**
+  String get tasmeeModeCorrectorHint;
+
+  /// No description provided for @tasmeeModeTeacher.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلّم'**
+  String get tasmeeModeTeacher;
+
+  /// No description provided for @tasmeeModeTeacherHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتلو القارئ الآية ثم تعيدها بعده'**
+  String get tasmeeModeTeacherHint;
+
+  /// No description provided for @tasmeeMistakePronunciation.
+  ///
+  /// In ar, this message translates to:
+  /// **'نطق'**
+  String get tasmeeMistakePronunciation;
+
+  /// No description provided for @tasmeeMistakeTashkeel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشكيل'**
+  String get tasmeeMistakeTashkeel;
+
+  /// No description provided for @tasmeeMistakeTajweed.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجويد'**
+  String get tasmeeMistakeTajweed;
+
+  /// No description provided for @wordInfoMeaning.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعنى'**
+  String get wordInfoMeaning;
+
+  /// No description provided for @wordInfoTasreef.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصريف'**
+  String get wordInfoTasreef;
+
+  /// No description provided for @wordInfoEerab.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإعراب'**
+  String get wordInfoEerab;
+
+  /// No description provided for @wordInfoRecitations.
+  ///
+  /// In ar, this message translates to:
+  /// **'القراءات'**
+  String get wordInfoRecitations;
+
+  /// No description provided for @surahSectionIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبذة عنها'**
+  String get surahSectionIntro;
+
+  /// No description provided for @surahSectionNames.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسماؤها'**
+  String get surahSectionNames;
+
+  /// No description provided for @surahSectionPurposes.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقاصدها'**
+  String get surahSectionPurposes;
+
+  /// No description provided for @surahSectionTopics.
+  ///
+  /// In ar, this message translates to:
+  /// **'موضوعاتها'**
+  String get surahSectionTopics;
+
+  /// No description provided for @surahSectionRevelation.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسباب نزولها'**
+  String get surahSectionRevelation;
+
+  /// No description provided for @surahSectionGrace.
+  ///
+  /// In ar, this message translates to:
+  /// **'فضلها'**
+  String get surahSectionGrace;
+
+  /// No description provided for @surahSectionProphet.
+  ///
+  /// In ar, this message translates to:
+  /// **'من هدي النبي ﷺ فيها'**
+  String get surahSectionProphet;
+
+  /// No description provided for @reciterMurattal.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرتل'**
+  String get reciterMurattal;
+
+  /// No description provided for @reciterMujawwad.
+  ///
+  /// In ar, this message translates to:
+  /// **'مجود'**
+  String get reciterMujawwad;
+
+  /// No description provided for @reciterMuallim.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصحف المعلم'**
+  String get reciterMuallim;
+
+  /// No description provided for @tajweedLazimShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدّ ٦'**
+  String get tajweedLazimShort;
+
+  /// No description provided for @tajweedLazimTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدّ لازم: ست حركات'**
+  String get tajweedLazimTitle;
+
+  /// No description provided for @tajweedLazimHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرف مدّ بعده سكون لازم.'**
+  String get tajweedLazimHint;
+
+  /// No description provided for @tajweedMuttasilShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدّ ٤–٥'**
+  String get tajweedMuttasilShort;
+
+  /// No description provided for @tajweedMuttasilTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدّ متصل أو منفصل: أربع أو خمس حركات'**
+  String get tajweedMuttasilTitle;
+
+  /// No description provided for @tajweedMuttasilHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرف مدّ بعده همزة، في الكلمة نفسها (متصل) أو في أول التي تليها (منفصل).'**
+  String get tajweedMuttasilHint;
+
+  /// No description provided for @tajweedJaizShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدّ ٢–٤–٦'**
+  String get tajweedJaizShort;
+
+  /// No description provided for @tajweedJaizTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدّ جائز: حركتان أو أربع أو ست'**
+  String get tajweedJaizTitle;
+
+  /// No description provided for @tajweedJaizHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'كالمدّ العارض للسكون عند الوقف على آخر الكلمة.'**
+  String get tajweedJaizHint;
+
+  /// No description provided for @tajweedTwoShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدّ ٢'**
+  String get tajweedTwoShort;
+
+  /// No description provided for @tajweedTwoTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدّ حركتان'**
+  String get tajweedTwoTitle;
+
+  /// No description provided for @tajweedTwoHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُمدّ الحرف بمقدار حركتين.'**
+  String get tajweedTwoHint;
+
+  /// No description provided for @tajweedGhunnaShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'غُنّة'**
+  String get tajweedGhunnaShort;
+
+  /// No description provided for @tajweedGhunnaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء ومواضع الغُنّة'**
+  String get tajweedGhunnaTitle;
+
+  /// No description provided for @tajweedGhunnaHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'صوت من الأنف بمقدار حركتين، كالنون والميم المشدّدتين والإخفاء.'**
+  String get tajweedGhunnaHint;
+
+  /// No description provided for @tajweedQalqalaShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'قلقلة'**
+  String get tajweedQalqalaShort;
+
+  /// No description provided for @tajweedQalqalaTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'قلقلة'**
+  String get tajweedQalqalaTitle;
+
+  /// No description provided for @tajweedQalqalaHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'نبرة في الصوت عند النطق بأحد حروف «قطب جد» ساكنًا.'**
+  String get tajweedQalqalaHint;
+
+  /// No description provided for @tajweedTafkhimShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفخيم'**
+  String get tajweedTafkhimShort;
+
+  /// No description provided for @tajweedTafkhimTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفخيم'**
+  String get tajweedTafkhimTitle;
+
+  /// No description provided for @tajweedTafkhimHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرف يُنطق بصوت ممتلئ مفخَّم.'**
+  String get tajweedTafkhimHint;
+
+  /// No description provided for @tajweedSilentShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يُلفظ'**
+  String get tajweedSilentShort;
+
+  /// No description provided for @tajweedSilentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إدغام، وما لا يُلفظ'**
+  String get tajweedSilentTitle;
+
+  /// No description provided for @tajweedSilentHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرف يُكتب ولا يُنطق، كهمزة الوصل واللام الشمسية، أو يُدغم فيما بعده.'**
+  String get tajweedSilentHint;
+
+  /// No description provided for @tasmeeErrMic.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسمح للتطبيق باستخدام الميكروفون من إعدادات الجهاز ثم أعد المحاولة'**
+  String get tasmeeErrMic;
+
+  /// No description provided for @tasmeeErrNoSound.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم يصل صوت من الميكروفون، تأكّد من السماح للتطبيق باستخدامه'**
+  String get tasmeeErrNoSound;
+
+  /// No description provided for @tasmeeErrDownload.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تنزيل نموذج التسميع، تحقّق من الاتصال وحاول مجددًا'**
+  String get tasmeeErrDownload;
+
+  /// No description provided for @tasmeeErrInit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تجهيز محرّك التسميع، حاول مجددًا'**
+  String get tasmeeErrInit;
+
+  /// No description provided for @tasmeeErrEval.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تقييم التلاوة، أعد المحاولة'**
+  String get tasmeeErrEval;
+
+  /// No description provided for @tasmeeErrRecord.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر بدء التسجيل، تأكّد من إذن الميكروفون وحاول مجددًا'**
+  String get tasmeeErrRecord;
+
+  /// No description provided for @tasmeeErrPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تجهيز هذه الصفحة للتسميع، حاول بعد لحظات'**
+  String get tasmeeErrPage;
+
+  /// No description provided for @tasmeeErrNoServer.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدخل عنوان خادم التسميع من الإعدادات قبل البدء'**
+  String get tasmeeErrNoServer;
+
+  /// No description provided for @tasmeeErrServer.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الوصول إلى خادم التسميع، تحقّق من العنوان والاتصال'**
+  String get tasmeeErrServer;
+
+  /// No description provided for @tasmeeErrGeneric.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر إكمال التسميع، حاول مجددًا'**
+  String get tasmeeErrGeneric;
+
+  /// No description provided for @tasmeeErrUnclear.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم نتمكّن من تمييز التلاوة، اقرأ بصوت أوضح وقرّب الهاتف منك'**
+  String get tasmeeErrUnclear;
+
+  /// No description provided for @notifKhatmaBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'حان وقت وردك اليوم من القرآن الكريم'**
+  String get notifKhatmaBody;
+
+  /// No description provided for @qCouldNotPlayTheRecitation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تشغيل التلاوة، تحقّق من الاتصال بالإنترنت'**
+  String get qCouldNotPlayTheRecitation;
+
+  /// No description provided for @qLastRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'آخر قراءة'**
+  String get qLastRead;
+
+  /// No description provided for @qKhatma.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمة'**
+  String get qKhatma;
+
+  /// No description provided for @qHorizontal.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفقي'**
+  String get qHorizontal;
+
+  /// No description provided for @qGoToVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتقل إلى آية'**
+  String get qGoToVerse;
+
+  /// No description provided for @qListen.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاستماع'**
+  String get qListen;
+
+  /// No description provided for @qPlay.
+  ///
+  /// In ar, this message translates to:
+  /// **'تشغيل'**
+  String get qPlay;
+
+  /// No description provided for @qRepeatEachVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكرار كل آية'**
+  String get qRepeatEachVerse;
+
+  /// No description provided for @qOnce.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرة'**
+  String get qOnce;
+
+  /// No description provided for @qRepeatThePassage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكرار المقطع'**
+  String get qRepeatThePassage;
+
+  /// No description provided for @qNonStop.
+  ///
+  /// In ar, this message translates to:
+  /// **'بلا توقف'**
+  String get qNonStop;
+
+  /// No description provided for @qRepeatThePassageNonStop.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكرار المقطع بلا توقف'**
+  String get qRepeatThePassageNonStop;
+
+  /// No description provided for @qSpeed.
+  ///
+  /// In ar, this message translates to:
+  /// **'السرعة'**
+  String get qSpeed;
+
+  /// No description provided for @qChange.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيير'**
+  String get qChange;
+
+  /// No description provided for @qSearchASurahByName.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن سورة بالاسم أو الرقم'**
+  String get qSearchASurahByName;
+
+  /// No description provided for @qDownloadRecitations.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحميل التلاوات'**
+  String get qDownloadRecitations;
+
+  /// No description provided for @qToListenOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'للاستماع دون إنترنت'**
+  String get qToListenOffline;
+
+  /// No description provided for @qDownload.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحميل'**
+  String get qDownload;
+
+  /// No description provided for @qFromSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'من سورة'**
+  String get qFromSurah;
+
+  /// No description provided for @qToSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى سورة'**
+  String get qToSurah;
+
+  /// No description provided for @qReciter.
+  ///
+  /// In ar, this message translates to:
+  /// **'القارئ'**
+  String get qReciter;
+
+  /// No description provided for @qTheDownloadStoppedCheckYour.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقف التحميل، تحقّق من الاتصال ثم أعد المحاولة. ما حُمّل محفوظ.'**
+  String get qTheDownloadStoppedCheckYour;
+
+  /// No description provided for @qNoDownloadedRecitationsYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد تلاوات محمّلة بعد'**
+  String get qNoDownloadedRecitationsYet;
+
+  /// No description provided for @qDeleteAllDownloadedRecitations.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف كل التلاوات المحمّلة؟'**
+  String get qDeleteAllDownloadedRecitations;
+
+  /// No description provided for @qYouWillNeedTheInternet.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستحتاج إلى الإنترنت للاستماع إليها مجددًا.'**
+  String get qYouWillNeedTheInternet;
+
+  /// No description provided for @qDeleteAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الكل'**
+  String get qDeleteAll;
+
+  /// No description provided for @qDeleteThisReciterSRecitations.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف تلاوات هذا القارئ'**
+  String get qDeleteThisReciterSRecitations;
+
+  /// No description provided for @qChooseVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختيار الآية'**
+  String get qChooseVerse;
+
+  /// No description provided for @qPreviousVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية السابقة'**
+  String get qPreviousVerse;
+
+  /// No description provided for @qPause.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف مؤقت'**
+  String get qPause;
+
+  /// No description provided for @qNextVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية التالية'**
+  String get qNextVerse;
+
+  /// No description provided for @qEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء'**
+  String get qEnd;
+
+  /// No description provided for @qRecitationFinished.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهت التلاوة'**
+  String get qRecitationFinished;
+
+  /// No description provided for @qOneVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'آية واحدة'**
+  String get qOneVerse;
+
+  /// No description provided for @qGoToVerse2.
+  ///
+  /// In ar, this message translates to:
+  /// **'الانتقال إلى آية'**
+  String get qGoToVerse2;
+
+  /// No description provided for @qFavourites.
+  ///
+  /// In ar, this message translates to:
+  /// **'المفضّلون'**
+  String get qFavourites;
+
+  /// No description provided for @qAllReciters.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل القرّاء'**
+  String get qAllReciters;
+
+  /// No description provided for @qStopSample.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف العينة'**
+  String get qStopSample;
+
+  /// No description provided for @qListenToASample.
+  ///
+  /// In ar, this message translates to:
+  /// **'استمع لعينة'**
+  String get qListenToASample;
+
+  /// No description provided for @qRemoveFromFavourites.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة من المفضّلين'**
+  String get qRemoveFromFavourites;
+
+  /// No description provided for @qAddToFavourites.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة إلى المفضّلين'**
+  String get qAddToFavourites;
+
+  /// No description provided for @qChooseTheSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر السورة'**
+  String get qChooseTheSurah;
+
+  /// No description provided for @qPassage.
+  ///
+  /// In ar, this message translates to:
+  /// **'المقطع'**
+  String get qPassage;
+
+  /// No description provided for @qBack5Seconds.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع ٥ ثوانٍ'**
+  String get qBack5Seconds;
+
+  /// No description provided for @qForward5Seconds.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقديم ٥ ثوانٍ'**
+  String get qForward5Seconds;
+
+  /// No description provided for @qVersesCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ الآيات'**
+  String get qVersesCopied;
+
+  /// No description provided for @qVerseCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ الآية'**
+  String get qVerseCopied;
+
+  /// No description provided for @qNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة'**
+  String get qNote;
+
+  /// No description provided for @qTafsir.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفسير'**
+  String get qTafsir;
+
+  /// No description provided for @qVerses.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآيات'**
+  String get qVerses;
+
+  /// No description provided for @qVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية'**
+  String get qVerse;
+
+  /// No description provided for @qContinue.
+  ///
+  /// In ar, this message translates to:
+  /// **'استمرار'**
+  String get qContinue;
+
+  /// No description provided for @qFromTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'من… إلى'**
+  String get qFromTo;
+
+  /// No description provided for @qTapAnyWordInThe.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على أي كلمة في الآية لترى معناها وتسمع نطقها'**
+  String get qTapAnyWordInThe;
+
+  /// No description provided for @qPreviousWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلمة السابقة'**
+  String get qPreviousWord;
+
+  /// No description provided for @qNextWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلمة التالية'**
+  String get qNextWord;
+
+  /// No description provided for @qEditTheMistakeMark.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل علامة الخطأ'**
+  String get qEditTheMistakeMark;
+
+  /// No description provided for @qMarkAMistakeInThis.
+  ///
+  /// In ar, this message translates to:
+  /// **'علّم خطأً في هذه الكلمة'**
+  String get qMarkAMistakeInThis;
+
+  /// No description provided for @qListen2.
+  ///
+  /// In ar, this message translates to:
+  /// **'استمع'**
+  String get qListen2;
+
+  /// No description provided for @qCouldNotShowThisInformation.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر عرض المعلومة'**
+  String get qCouldNotShowThisInformation;
+
+  /// No description provided for @commonResume.
+  ///
+  /// In ar, this message translates to:
+  /// **'متابعة'**
+  String get commonResume;
+
+  /// No description provided for @qStopScrolling.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف التمرير'**
+  String get qStopScrolling;
+
+  /// No description provided for @qRecite.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسميع'**
+  String get qRecite;
+
+  /// No description provided for @qMushafView.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض المصحف'**
+  String get qMushafView;
+
+  /// No description provided for @qVersesWithTafsir.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآيات مع التفسير'**
+  String get qVersesWithTafsir;
+
+  /// No description provided for @qAutoScroll.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمرير تلقائي'**
+  String get qAutoScroll;
+
+  /// No description provided for @qReadingSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات القراءة'**
+  String get qReadingSettings;
+
+  /// No description provided for @qRecitationMode.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع التسميع'**
+  String get qRecitationMode;
+
+  /// No description provided for @qBack.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get qBack;
+
+  /// No description provided for @qIndex.
+  ///
+  /// In ar, this message translates to:
+  /// **'الفهرس'**
+  String get qIndex;
+
+  /// No description provided for @qSearch.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث'**
+  String get qSearch;
+
+  /// No description provided for @qBookmarks.
+  ///
+  /// In ar, this message translates to:
+  /// **'العلامات'**
+  String get qBookmarks;
+
+  /// No description provided for @qYourCollectionsAndNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصنيفاتك وملاحظاتك'**
+  String get qYourCollectionsAndNotes;
+
+  /// No description provided for @qNewCollection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصنيف جديد'**
+  String get qNewCollection;
+
+  /// No description provided for @qKhatmas.
+  ///
+  /// In ar, this message translates to:
+  /// **'الختمات'**
+  String get qKhatmas;
+
+  /// No description provided for @qStartAKhatma.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ ختمة'**
+  String get qStartAKhatma;
+
+  /// No description provided for @qNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاحظات'**
+  String get qNotes;
+
+  /// No description provided for @qNoNotes.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا ملاحظات'**
+  String get qNoNotes;
+
+  /// No description provided for @qMistakes.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأخطاء'**
+  String get qMistakes;
+
+  /// No description provided for @qNoMistakes.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أخطاء'**
+  String get qNoMistakes;
+
+  /// No description provided for @qCollectYourVerses.
+  ///
+  /// In ar, this message translates to:
+  /// **'صنّف آياتك'**
+  String get qCollectYourVerses;
+
+  /// No description provided for @qCreateACollection.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنشاء تصنيف'**
+  String get qCreateACollection;
+
+  /// No description provided for @qToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get qToday;
+
+  /// No description provided for @qYesterday.
+  ///
+  /// In ar, this message translates to:
+  /// **'أمس'**
+  String get qYesterday;
+
+  /// No description provided for @qNoVerses.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا آيات'**
+  String get qNoVerses;
+
+  /// No description provided for @qTwoVerses.
+  ///
+  /// In ar, this message translates to:
+  /// **'آيتان'**
+  String get qTwoVerses;
+
+  /// No description provided for @qManyVerses.
+  ///
+  /// In ar, this message translates to:
+  /// **'آيات كثيرة'**
+  String get qManyVerses;
+
+  /// No description provided for @qOnePlace.
+  ///
+  /// In ar, this message translates to:
+  /// **'موضع واحد'**
+  String get qOnePlace;
+
+  /// No description provided for @qAVerseWasRemoved.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذفت آية'**
+  String get qAVerseWasRemoved;
+
+  /// No description provided for @qTheCollectionIsEmptyAnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصنيف فارغ، وسيُحذف.'**
+  String get qTheCollectionIsEmptyAnd;
+
+  /// No description provided for @qSingleOnePlace.
+  ///
+  /// In ar, this message translates to:
+  /// **'فردي · موضع واحد'**
+  String get qSingleOnePlace;
+
+  /// No description provided for @qEditCollection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل التصنيف'**
+  String get qEditCollection;
+
+  /// No description provided for @qDeleteCollection.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف التصنيف'**
+  String get qDeleteCollection;
+
+  /// No description provided for @qClearAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الكل'**
+  String get qClearAll;
+
+  /// No description provided for @qSelectAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد الكل'**
+  String get qSelectAll;
+
+  /// No description provided for @qDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'التاريخ'**
+  String get qDate;
+
+  /// No description provided for @qMushafOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصحف'**
+  String get qMushafOrder;
+
+  /// No description provided for @qSelect.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحديد'**
+  String get qSelect;
+
+  /// No description provided for @qASingleMarkItMoves.
+  ///
+  /// In ar, this message translates to:
+  /// **'علامة فردية: تنتقل إلى أي آية تضيفها إليها، فتبقى دائماً حيث وصلت.'**
+  String get qASingleMarkItMoves;
+
+  /// No description provided for @qYouHaveNotPlacedThe.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تضع العلامة بعد'**
+  String get qYouHaveNotPlacedThe;
+
+  /// No description provided for @qYouAreNowAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنت الآن في'**
+  String get qYouAreNowAt;
+
+  /// No description provided for @qYourPlaces.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواضعك'**
+  String get qYourPlaces;
+
+  /// No description provided for @qReflection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تدبر'**
+  String get qReflection;
+
+  /// No description provided for @collectionPresetMemorise.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get collectionPresetMemorise;
+
+  /// No description provided for @qReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة'**
+  String get qReview;
+
+  /// No description provided for @qDuas.
+  ///
+  /// In ar, this message translates to:
+  /// **'أدعية'**
+  String get qDuas;
+
+  /// No description provided for @qIReachedHere.
+  ///
+  /// In ar, this message translates to:
+  /// **'وصلت هنا'**
+  String get qIReachedHere;
+
+  /// No description provided for @qTodaySPortion.
+  ///
+  /// In ar, this message translates to:
+  /// **'ورد اليوم'**
+  String get qTodaySPortion;
+
+  /// No description provided for @qKhatma2.
+  ///
+  /// In ar, this message translates to:
+  /// **'الختمة'**
+  String get qKhatma2;
+
+  /// No description provided for @qWriteANameForThe.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب اسماً للتصنيف'**
+  String get qWriteANameForThe;
+
+  /// No description provided for @qYouAlreadyHaveACollection.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك تصنيف بهذا الاسم'**
+  String get qYouAlreadyHaveACollection;
+
+  /// No description provided for @qCollectionName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم التصنيف'**
+  String get qCollectionName;
+
+  /// No description provided for @qType.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوع'**
+  String get qType;
+
+  /// No description provided for @qColour.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللون'**
+  String get qColour;
+
+  /// No description provided for @qEGReflectionMemorising.
+  ///
+  /// In ar, this message translates to:
+  /// **'مثل: تدبر، حفظ...'**
+  String get qEGReflectionMemorising;
+
+  /// No description provided for @qOk.
+  ///
+  /// In ar, this message translates to:
+  /// **'موافق'**
+  String get qOk;
+
+  /// No description provided for @qNoNotesYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا ملاحظات بعد'**
+  String get qNoNotesYet;
+
+  /// No description provided for @qLongPressAVerseThen.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط مطوّلاً على آية، ثم «ملاحظة» لتكتب تدبّرك أو فائدة تعود إليها.'**
+  String get qLongPressAVerseThen;
+
+  /// No description provided for @qNoteDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذفت الملاحظة'**
+  String get qNoteDeleted;
+
+  /// No description provided for @qEditNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الملاحظة'**
+  String get qEditNote;
+
+  /// No description provided for @qDiscardChanges.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاهل التعديلات؟'**
+  String get qDiscardChanges;
+
+  /// No description provided for @qTheNoteIsNotSaved.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُحفظ الملاحظة بعد.'**
+  String get qTheNoteIsNotSaved;
+
+  /// No description provided for @qDiscard.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجاهل'**
+  String get qDiscard;
+
+  /// No description provided for @qDeleteTheNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الملاحظة؟'**
+  String get qDeleteTheNote;
+
+  /// No description provided for @qDeleteNote.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الملاحظة'**
+  String get qDeleteNote;
+
+  /// No description provided for @qSave.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ'**
+  String get qSave;
+
+  /// No description provided for @qWriteYourReflectionOrA.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب تدبّرك أو فائدة عن هذه الآية...'**
+  String get qWriteYourReflectionOrA;
+
+  /// No description provided for @qUndo.
+  ///
+  /// In ar, this message translates to:
+  /// **'تراجع'**
+  String get qUndo;
+
+  /// No description provided for @qHide.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء'**
+  String get qHide;
+
+  /// No description provided for @qVerseNumberOrAWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الآية أو كلمة منها'**
+  String get qVerseNumberOrAWord;
+
+  /// No description provided for @qCouldNotLoadTheVerses.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر تحميل الآيات'**
+  String get qCouldNotLoadTheVerses;
+
+  /// No description provided for @qNoVerseWithThisNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد آية بهذا الرقم أو النص'**
+  String get qNoVerseWithThisNumber;
+
+  /// No description provided for @qSurahs.
+  ///
+  /// In ar, this message translates to:
+  /// **'السور'**
+  String get qSurahs;
+
+  /// No description provided for @qJuz.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأجزاء'**
+  String get qJuz;
+
+  /// No description provided for @qHideQuarters.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء الأرباع'**
+  String get qHideQuarters;
+
+  /// No description provided for @qShowQuarters.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض الأرباع'**
+  String get qShowQuarters;
+
+  /// No description provided for @qChooseAVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر آية'**
+  String get qChooseAVerse;
+
+  /// No description provided for @qCloseTheVerseList.
+  ///
+  /// In ar, this message translates to:
+  /// **'إغلاق قائمة الآيات'**
+  String get qCloseTheVerseList;
+
+  /// No description provided for @qClear.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح'**
+  String get qClear;
+
+  /// No description provided for @qLoadingTheIndex.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تحميل الفهرس…'**
+  String get qLoadingTheIndex;
+
+  /// No description provided for @qNoSurahWithThisName.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد سورة بهذا الاسم'**
+  String get qNoSurahWithThisName;
+
+  /// No description provided for @qTryPartOfTheName.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب جزءاً من الاسم مثل «بقرة» أو رقم السورة مثل ١٨'**
+  String get qTryPartOfTheName;
+
+  /// No description provided for @qMeccan.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكية'**
+  String get qMeccan;
+
+  /// No description provided for @qMedinan.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدنية'**
+  String get qMedinan;
+
+  /// No description provided for @qTodaySPortionDone.
+  ///
+  /// In ar, this message translates to:
+  /// **'أتممت ورد اليوم'**
+  String get qTodaySPortionDone;
+
+  /// No description provided for @qContinueReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابع القراءة'**
+  String get qContinueReading;
+
+  /// No description provided for @qStartReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ القراءة'**
+  String get qStartReading;
+
+  /// No description provided for @qKhatmaName.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الختمة'**
+  String get qKhatmaName;
+
+  /// No description provided for @qRename.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الاسم'**
+  String get qRename;
+
+  /// No description provided for @qProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقدّم'**
+  String get qProgress;
+
+  /// No description provided for @qDaysInARow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام متتالية'**
+  String get qDaysInARow;
+
+  /// No description provided for @qDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأيام'**
+  String get qDays;
+
+  /// No description provided for @qIfYouMissADay.
+  ///
+  /// In ar, this message translates to:
+  /// **'إذا فاتك يوم'**
+  String get qIfYouMissADay;
+
+  /// No description provided for @qContinuousKhatma.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمة مستمرة'**
+  String get qContinuousKhatma;
+
+  /// No description provided for @qWhenItIsDoneA.
+  ///
+  /// In ar, this message translates to:
+  /// **'عند إتمامها تبدأ ختمة جديدة بنفس الإعدادات تلقائيًا'**
+  String get qWhenItIsDoneA;
+
+  /// No description provided for @qNoReminder.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون تذكير'**
+  String get qNoReminder;
+
+  /// No description provided for @qYourProgressInThisKhatma.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُحذف تقدّمك في هذه الختمة.'**
+  String get qYourProgressInThisKhatma;
+
+  /// No description provided for @qDeleteKhatma.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف الختمة'**
+  String get qDeleteKhatma;
+
+  /// No description provided for @qComplete.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتمل'**
+  String get qComplete;
+
+  /// No description provided for @qPartial.
+  ///
+  /// In ar, this message translates to:
+  /// **'جزئي'**
+  String get qPartial;
+
+  /// No description provided for @qMissed.
+  ///
+  /// In ar, this message translates to:
+  /// **'فائت'**
+  String get qMissed;
+
+  /// No description provided for @khatmaDayToday.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get khatmaDayToday;
+
+  /// No description provided for @qDuaForCompletingTheQuran.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعاء ختم القران'**
+  String get qDuaForCompletingTheQuran;
+
+  /// No description provided for @qDuaForCompletingTheQuran2.
+  ///
+  /// In ar, this message translates to:
+  /// **'دعاء ختم القرآن'**
+  String get qDuaForCompletingTheQuran2;
+
+  /// No description provided for @qStartANewKhatma.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ ختمة جديدة'**
+  String get qStartANewKhatma;
+
+  /// No description provided for @qLessThanHalfAJuz.
+  ///
+  /// In ar, this message translates to:
+  /// **'أقل من نصف جزء يوميًا'**
+  String get qLessThanHalfAJuz;
+
+  /// No description provided for @qAboutHalfAJuzA.
+  ///
+  /// In ar, this message translates to:
+  /// **'حوالي نصف جزء يوميًا'**
+  String get qAboutHalfAJuzA;
+
+  /// No description provided for @qAboutOneJuzADay.
+  ///
+  /// In ar, this message translates to:
+  /// **'حوالي جزء يوميًا'**
+  String get qAboutOneJuzADay;
+
+  /// No description provided for @qAboutOneAndAHalf.
+  ///
+  /// In ar, this message translates to:
+  /// **'حوالي جزء ونصف يوميًا'**
+  String get qAboutOneAndAHalf;
+
+  /// No description provided for @qCompleteTheQuranWithA.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختم القرآن بخطة تناسبك'**
+  String get qCompleteTheQuranWithA;
+
+  /// No description provided for @qNewKhatma.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمة جديدة'**
+  String get qNewKhatma;
+
+  /// No description provided for @qKhatmasYouCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمات أتممتها'**
+  String get qKhatmasYouCompleted;
+
+  /// No description provided for @qStartTheKhatma.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ الختمة'**
+  String get qStartTheKhatma;
+
+  /// No description provided for @qKhatmaNameEGRamadan.
+  ///
+  /// In ar, this message translates to:
+  /// **'اسم الختمة (مثل: ختمة رمضان)'**
+  String get qKhatmaNameEGRamadan;
+
+  /// No description provided for @qDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'المدة'**
+  String get qDuration;
+
+  /// No description provided for @qOtherDuration.
+  ///
+  /// In ar, this message translates to:
+  /// **'مدة أخرى'**
+  String get qOtherDuration;
+
+  /// No description provided for @qNumberOfDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد الأيام'**
+  String get qNumberOfDays;
+
+  /// No description provided for @qStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'البداية'**
+  String get qStart;
+
+  /// No description provided for @qFromAlFatiha.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الفاتحة'**
+  String get qFromAlFatiha;
+
+  /// No description provided for @qPortionSplit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقسيم الورد'**
+  String get qPortionSplit;
+
+  /// No description provided for @qTafsirUnderTheVerses.
+  ///
+  /// In ar, this message translates to:
+  /// **'التفسير تحت الآيات'**
+  String get qTafsirUnderTheVerses;
+
+  /// No description provided for @qNoTafsir.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون تفسير'**
+  String get qNoTafsir;
+
+  /// No description provided for @qOtherTafsirsFromTheLibrary.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاسير أخرى من المكتبة'**
+  String get qOtherTafsirsFromTheLibrary;
+
+  /// No description provided for @qNote2.
+  ///
+  /// In ar, this message translates to:
+  /// **'الملاحظة'**
+  String get qNote2;
+
+  /// No description provided for @qListenFromThisVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'استماع من هذه الآية'**
+  String get qListenFromThisVerse;
+
+  /// No description provided for @qVerseOptions.
+  ///
+  /// In ar, this message translates to:
+  /// **'خيارات الآية'**
+  String get qVerseOptions;
+
+  /// No description provided for @qShowLess.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض أقل'**
+  String get qShowLess;
+
+  /// No description provided for @qMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'المزيد'**
+  String get qMore;
+
+  /// No description provided for @qNoMarkedMistakes.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أخطاء معلّمة'**
+  String get qNoMarkedMistakes;
+
+  /// No description provided for @qLongPressAVerseThen2.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط مطوّلاً على آية، ثم القلم بجانب الكلمة لتعلّم خطأً فيها.'**
+  String get qLongPressAVerseThen2;
+
+  /// No description provided for @qShowThemOnThePages.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهارها في الصفحات'**
+  String get qShowThemOnThePages;
+
+  /// No description provided for @qTheVerseSMarksWere.
+  ///
+  /// In ar, this message translates to:
+  /// **'مُسحت علامات الآية'**
+  String get qTheVerseSMarksWere;
+
+  /// No description provided for @qMistakeMark.
+  ///
+  /// In ar, this message translates to:
+  /// **'علامة خطأ'**
+  String get qMistakeMark;
+
+  /// No description provided for @qEditTheMark.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل العلامة'**
+  String get qEditTheMark;
+
+  /// No description provided for @qPlaceTheMark.
+  ///
+  /// In ar, this message translates to:
+  /// **'ضع العلامة'**
+  String get qPlaceTheMark;
+
+  /// No description provided for @qClearIt.
+  ///
+  /// In ar, this message translates to:
+  /// **'امسحها'**
+  String get qClearIt;
+
+  /// No description provided for @qMistakeType.
+  ///
+  /// In ar, this message translates to:
+  /// **'نوع الخطأ'**
+  String get qMistakeType;
+
+  /// No description provided for @qTimes.
+  ///
+  /// In ar, this message translates to:
+  /// **'عدد المرات'**
+  String get qTimes;
+
+  /// No description provided for @qNoteOptional.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملاحظة (اختياري)'**
+  String get qNoteOptional;
+
+  /// No description provided for @qTheLastReadMarkWas.
+  ///
+  /// In ar, this message translates to:
+  /// **'أُزيلت علامة آخر قراءة'**
+  String get qTheLastReadMarkWas;
+
+  /// No description provided for @qTheLastReadMarkWas2.
+  ///
+  /// In ar, this message translates to:
+  /// **'وُضعت علامة آخر قراءة على هذه الصفحة'**
+  String get qTheLastReadMarkWas2;
+
+  /// No description provided for @qRemoveTheLastReadMark.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة علامة آخر قراءة'**
+  String get qRemoveTheLastReadMark;
+
+  /// No description provided for @qPlaceTheLastReadMark.
+  ///
+  /// In ar, this message translates to:
+  /// **'وضع علامة آخر قراءة'**
+  String get qPlaceTheLastReadMark;
+
+  /// No description provided for @qSurahInformation.
+  ///
+  /// In ar, this message translates to:
+  /// **'معلومات السورة'**
+  String get qSurahInformation;
+
+  /// No description provided for @qFromVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'من آية'**
+  String get qFromVerse;
+
+  /// No description provided for @qToVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى آية'**
+  String get qToVerse;
+
+  /// No description provided for @qPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة'**
+  String get qPage;
+
+  /// No description provided for @qSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'السورة'**
+  String get qSurah;
+
+  /// No description provided for @qFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'من'**
+  String get qFrom;
+
+  /// No description provided for @qTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلى'**
+  String get qTo;
+
+  /// No description provided for @qRecentSearches.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمليات البحث الأخيرة'**
+  String get qRecentSearches;
+
+  /// No description provided for @qSearchForAVerseOr.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن آية أو سورة'**
+  String get qSearchForAVerseOr;
+
+  /// No description provided for @qSearchTheHolyQuran.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث في القرآن الكريم'**
+  String get qSearchTheHolyQuran;
+
+  /// No description provided for @qKeepTyping.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل الكتابة'**
+  String get qKeepTyping;
+
+  /// No description provided for @qTypeAtLeastTwoLetters.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب حرفين على الأقل للبحث في الآيات.'**
+  String get qTypeAtLeastTwoLetters;
+
+  /// No description provided for @qCheckTheWordOrTry.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكد من الكلمة، أو جرّب جزءاً منها.'**
+  String get qCheckTheWordOrTry;
+
+  /// No description provided for @qTurnOffExactMatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف البحث المطابق'**
+  String get qTurnOffExactMatch;
+
+  /// No description provided for @qOccurrences.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكرار الكلمة'**
+  String get qOccurrences;
+
+  /// No description provided for @qExactMatch.
+  ///
+  /// In ar, this message translates to:
+  /// **'بحث مطابق'**
+  String get qExactMatch;
+
+  /// No description provided for @qAppearance.
+  ///
+  /// In ar, this message translates to:
+  /// **'المظهر'**
+  String get qAppearance;
+
+  /// No description provided for @qReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'القراءة'**
+  String get qReading;
+
+  /// No description provided for @qTajweedColours.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلوين التجويد'**
+  String get qTajweedColours;
+
+  /// No description provided for @qColourTheLettersByThe.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلوين الحروف حسب أحكام التجويد'**
+  String get qColourTheLettersByThe;
+
+  /// No description provided for @qTajweedColoursGuide.
+  ///
+  /// In ar, this message translates to:
+  /// **'ألوان التجويد'**
+  String get qTajweedColoursGuide;
+
+  /// No description provided for @qLearnWhatEachColourMeans.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعرّف على معنى كل لون'**
+  String get qLearnWhatEachColourMeans;
+
+  /// No description provided for @qPageTurning.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقليب الصفحات'**
+  String get qPageTurning;
+
+  /// No description provided for @qKeepTheScreenOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'إبقاء الشاشة مضاءة'**
+  String get qKeepTheScreenOn;
+
+  /// No description provided for @qTheScreenStaysOnWhile.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تنطفئ الشاشة أثناء القراءة'**
+  String get qTheScreenStaysOnWhile;
+
+  /// No description provided for @qRecitations.
+  ///
+  /// In ar, this message translates to:
+  /// **'التلاوات'**
+  String get qRecitations;
+
+  /// No description provided for @qRestoreTheDefaultSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة الإعدادات الافتراضية؟'**
+  String get qRestoreTheDefaultSettings;
+
+  /// No description provided for @qRestore.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة'**
+  String get qRestore;
+
+  /// No description provided for @qRestoreDefaultSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعادة الإعدادات الافتراضية'**
+  String get qRestoreDefaultSettings;
+
+  /// No description provided for @qChooseAColourToSee.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر لونًا لترى مثاله من المصحف'**
+  String get qChooseAColourToSee;
+
+  /// No description provided for @qTheColoursHelpWithReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'الألوان تُعين على القراءة، وإتقان الأحكام بالتلقّي على معلّم.'**
+  String get qTheColoursHelpWithReading;
+
+  /// No description provided for @shareContinued.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابع'**
+  String get shareContinued;
+
+  /// No description provided for @qCouldNotCreateTheImage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر إنشاء الصورة'**
+  String get qCouldNotCreateTheImage;
+
+  /// No description provided for @qNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدون'**
+  String get qNone;
+
+  /// No description provided for @qInTheOrderYouChoose.
+  ///
+  /// In ar, this message translates to:
+  /// **'بالترتيب الذي تختاره'**
+  String get qInTheOrderYouChoose;
+
+  /// No description provided for @qDownloadATafsirFromThe.
+  ///
+  /// In ar, this message translates to:
+  /// **'حمّل تفسيراً من مكتبة التفاسير ليظهر هنا'**
+  String get qDownloadATafsirFromThe;
+
+  /// No description provided for @qOptions.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخيارات'**
+  String get qOptions;
+
+  /// No description provided for @qAppSignature.
+  ///
+  /// In ar, this message translates to:
+  /// **'توقيع التطبيق'**
+  String get qAppSignature;
+
+  /// No description provided for @qImage.
+  ///
+  /// In ar, this message translates to:
+  /// **'صورة'**
+  String get qImage;
+
+  /// No description provided for @qText.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص'**
+  String get qText;
+
+  /// No description provided for @qRevelation.
+  ///
+  /// In ar, this message translates to:
+  /// **'نزولها'**
+  String get qRevelation;
+
+  /// No description provided for @qVerses2.
+  ///
+  /// In ar, this message translates to:
+  /// **'آياتها'**
+  String get qVerses2;
+
+  /// No description provided for @qOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيبها'**
+  String get qOrder;
+
+  /// No description provided for @qJuz2.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزء'**
+  String get qJuz2;
+
+  /// No description provided for @qRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقرأ'**
+  String get qRead;
+
+  /// No description provided for @qAboutTheSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'عن السورة'**
+  String get qAboutTheSurah;
+
+  /// No description provided for @qTafsirLibrary.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتبة التفاسير'**
+  String get qTafsirLibrary;
+
+  /// No description provided for @qTafsirCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ التفسير'**
+  String get qTafsirCopied;
+
+  /// No description provided for @qCouldNotReadThisTafsir.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر قراءة هذا التفسير'**
+  String get qCouldNotReadThisTafsir;
+
+  /// No description provided for @qNoUnusualWordsThatNeed.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا كلمات غريبة تحتاج بياناً في هذه الآية'**
+  String get qNoUnusualWordsThatNeed;
+
+  /// No description provided for @qAlWahidiMentionsNoReason.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يذكر الواحدي سبب نزول لهذه الآية'**
+  String get qAlWahidiMentionsNoReason;
+
+  /// No description provided for @qThisBookHasNoTafsir.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد تفسير لهذه الآية في هذا الكتاب'**
+  String get qThisBookHasNoTafsir;
+
+  /// No description provided for @qHideTheChains.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء الأسانيد'**
+  String get qHideTheChains;
+
+  /// No description provided for @qShowTheChains.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار الأسانيد'**
+  String get qShowTheChains;
+
+  /// No description provided for @qAlWahidiSNarrationsWith.
+  ///
+  /// In ar, this message translates to:
+  /// **'روايات الواحدي بأسانيدها، وفيها الصحيح وغيره.'**
+  String get qAlWahidiSNarrationsWith;
+
+  /// No description provided for @qQuranText.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص القرآن'**
+  String get qQuranText;
+
+  /// No description provided for @qTafsirText.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص التفسير'**
+  String get qTafsirText;
+
+  /// No description provided for @qShownBooksAppearUnderEach.
+  ///
+  /// In ar, this message translates to:
+  /// **'المعروضة تظهر تحت كل آية بهذا الترتيب، اسحب من المقبض لتغييره'**
+  String get qShownBooksAppearUnderEach;
+
+  /// No description provided for @qHidden.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخفية'**
+  String get qHidden;
+
+  /// No description provided for @qAllTafsirsAreDownloadedOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل التفاسير محمّلة على جهازك'**
+  String get qAllTafsirsAreDownloadedOn;
+
+  /// No description provided for @qDownloadFailedCheckYourConnection.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر التحميل، تحقّق من الاتصال'**
+  String get qDownloadFailedCheckYourConnection;
+
+  /// No description provided for @qShow.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار'**
+  String get qShow;
+
+  /// No description provided for @qListenToTheVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'استمع إلى الآية'**
+  String get qListenToTheVerse;
+
+  /// No description provided for @qBackToTheMushaf.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع إلى المصحف'**
+  String get qBackToTheMushaf;
+
+  /// No description provided for @qAccuracy.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدقة'**
+  String get qAccuracy;
+
+  /// No description provided for @qHideWords.
+  ///
+  /// In ar, this message translates to:
+  /// **'إخفاء الكلمات'**
+  String get qHideWords;
+
+  /// No description provided for @qShowWords.
+  ///
+  /// In ar, this message translates to:
+  /// **'إظهار الكلمات'**
+  String get qShowWords;
+
+  /// No description provided for @qStartOver.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة من البداية'**
+  String get qStartOver;
+
+  /// No description provided for @qRecitationSettings.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعدادات التسميع'**
+  String get qRecitationSettings;
+
+  /// No description provided for @qDownloadTheRecitationModelTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'نزّل نموذج التسميع للبدء'**
+  String get qDownloadTheRecitationModelTo;
+
+  /// No description provided for @qPreparingTheMicrophone.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تجهيز الميكروفون…'**
+  String get qPreparingTheMicrophone;
+
+  /// No description provided for @qChecking.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التقييم…'**
+  String get qChecking;
+
+  /// No description provided for @qYouFinishedThePageMay.
+  ///
+  /// In ar, this message translates to:
+  /// **'أتممت الصفحة، بارك الله فيك'**
+  String get qYouFinishedThePageMay;
+
+  /// No description provided for @qTapSoTheReciterReads.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط ليتلو القارئ ثم أعد بعده'**
+  String get qTapSoTheReciterReads;
+
+  /// No description provided for @qTapToStartThenRecite.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط للبدء ثم اقرأ من حفظك'**
+  String get qTapToStartThenRecite;
+
+  /// No description provided for @qPreparingTheEngine.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تجهيز المحرّك…'**
+  String get qPreparingTheEngine;
+
+  /// No description provided for @qRecordingTapToStopWhen.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التسجيل، اضغط للإيقاف عند الانتهاء'**
+  String get qRecordingTapToStopWhen;
+
+  /// No description provided for @qStartRecitingFromAnyVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ التلاوة من أي آية في الصفحة'**
+  String get qStartRecitingFromAnyVerse;
+
+  /// No description provided for @qListening.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ الاستماع…'**
+  String get qListening;
+
+  /// No description provided for @qCorrectTheWordThenContinue.
+  ///
+  /// In ar, this message translates to:
+  /// **'صحّح الكلمة ثم تابع'**
+  String get qCorrectTheWordThenContinue;
+
+  /// No description provided for @qPaused.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقف مؤقتًا'**
+  String get qPaused;
+
+  /// No description provided for @qTheRecitationWasNotRecognised.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تُميَّز التلاوة · اضغط للتفاصيل'**
+  String get qTheRecitationWasNotRecognised;
+
+  /// No description provided for @qRecitationComplete.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتمل التسميع'**
+  String get qRecitationComplete;
+
+  /// No description provided for @qSomethingIsMissingInThe.
+  ///
+  /// In ar, this message translates to:
+  /// **'نقصٌ في الكلمة'**
+  String get qSomethingIsMissingInThe;
+
+  /// No description provided for @qSomethingExtraInTheWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'زيادة في الكلمة'**
+  String get qSomethingExtraInTheWord;
+
+  /// No description provided for @qListening2.
+  ///
+  /// In ar, this message translates to:
+  /// **'أستمع…'**
+  String get qListening2;
+
+  /// No description provided for @qRepeatTheWord.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة الكلمة'**
+  String get qRepeatTheWord;
+
+  /// No description provided for @qAccept.
+  ///
+  /// In ar, this message translates to:
+  /// **'قبول'**
+  String get qAccept;
+
+  /// No description provided for @qSkip.
+  ///
+  /// In ar, this message translates to:
+  /// **'تخطٍّ'**
+  String get qSkip;
+
+  /// No description provided for @qTapRepeatTheWordThen.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط «إعادة الكلمة» ثم انطقها صحيحة'**
+  String get qTapRepeatTheWordThen;
+
+  /// No description provided for @qSayTheWordNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'انطق الكلمة الآن…'**
+  String get qSayTheWordNow;
+
+  /// No description provided for @qWellDoneSaidCorrectly.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحسنت، نطقٌ صحيح'**
+  String get qWellDoneSaidCorrectly;
+
+  /// No description provided for @qStillNotRightTryAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما زال فيها خطأ، حاول مرة أخرى'**
+  String get qStillNotRightTryAgain;
+
+  /// No description provided for @qDownloadingTheModel.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تنزيل النموذج…'**
+  String get qDownloadingTheModel;
+
+  /// No description provided for @qYouCanCloseThisThe.
+  ///
+  /// In ar, this message translates to:
+  /// **'يمكنك إغلاق هذه النافذة، يستمر التنزيل'**
+  String get qYouCanCloseThisThe;
+
+  /// No description provided for @qTheModelIsReady.
+  ///
+  /// In ar, this message translates to:
+  /// **'النموذج جاهز'**
+  String get qTheModelIsReady;
+
+  /// No description provided for @qDeleteTheRecitationModel.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف نموذج التسميع؟'**
+  String get qDeleteTheRecitationModel;
+
+  /// No description provided for @qDownloadTheModel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنزيل النموذج'**
+  String get qDownloadTheModel;
+
+  /// No description provided for @qRecitationMode2.
+  ///
+  /// In ar, this message translates to:
+  /// **'نمط التسميع'**
+  String get qRecitationMode2;
+
+  /// No description provided for @qTheRecitationStartsOverWhen.
+  ///
+  /// In ar, this message translates to:
+  /// **'يبدأ التسميع من جديد عند التغيير'**
+  String get qTheRecitationStartsOverWhen;
+
+  /// No description provided for @qStartReciting.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ التسميع'**
+  String get qStartReciting;
+
+  /// No description provided for @qPleaseWait.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتظر قليلًا'**
+  String get qPleaseWait;
+
+  /// No description provided for @qDownloadTheRecitationModel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنزيل نموذج التسميع'**
+  String get qDownloadTheRecitationModel;
+
+  /// No description provided for @qDownloading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التنزيل'**
+  String get qDownloading;
+
+  /// No description provided for @qRecitationResult.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتيجة التسميع'**
+  String get qRecitationResult;
+
+  /// No description provided for @tasmeeAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة'**
+  String get tasmeeAgain;
+
+  /// No description provided for @qNextPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة التالية'**
+  String get qNextPage;
+
+  /// No description provided for @qMistakes2.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواضع الخطأ'**
+  String get qMistakes2;
+
+  /// No description provided for @qAutomaticCorrectionCanBeWrong.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصحيح الآلي قد يخطئ ولا يغني عن معلّم مُجاز.'**
+  String get qAutomaticCorrectionCanBeWrong;
+
+  /// No description provided for @qMashaAllahPerfectlyMemorised.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما شاء الله، حفظٌ متقن'**
+  String get qMashaAllahPerfectlyMemorised;
+
+  /// No description provided for @qWellDoneAFewMistakes.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحسنت، أخطاء قليلة'**
+  String get qWellDoneAFewMistakes;
+
+  /// No description provided for @qGoodReviewTheMarkedPlaces.
+  ///
+  /// In ar, this message translates to:
+  /// **'جيد، راجع المواضع المعلَّمة'**
+  String get qGoodReviewTheMarkedPlaces;
+
+  /// No description provided for @qThePageNeedsReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحتاج الصفحة إلى مراجعة'**
+  String get qThePageNeedsReview;
+
+  /// No description provided for @qCorrectWords.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمات صحيحة'**
+  String get qCorrectWords;
+
+  /// No description provided for @qWordsWithMistakes.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلمات فيها خطأ'**
+  String get qWordsWithMistakes;
+
+  /// No description provided for @qWellDoneNoMistakesIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحسنت! لا أخطاء في هذه التلاوة'**
+  String get qWellDoneNoMistakesIn;
+
+  /// No description provided for @qWeCouldNotCheckThe.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم نتمكّن من تقييم التلاوة'**
+  String get qWeCouldNotCheckThe;
+
+  /// No description provided for @qInThisModeWordsDo.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا تظهر الكلمات أثناء التلاوة في هذا الوضع، وتظهر النتيجة بعد الإيقاف.'**
+  String get qInThisModeWordsDo;
+
+  /// No description provided for @qServerAddress.
+  ///
+  /// In ar, this message translates to:
+  /// **'عنوان الخادم'**
+  String get qServerAddress;
+
+  /// No description provided for @qTestConnection.
+  ///
+  /// In ar, this message translates to:
+  /// **'فحص الاتصال'**
+  String get qTestConnection;
+
+  /// No description provided for @qConnectedToTheServer.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم الاتصال بالخادم'**
+  String get qConnectedToTheServer;
+
+  /// No description provided for @qCouldNotConnectCheckThe.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاتصال، تحقّق من العنوان'**
+  String get qCouldNotConnectCheckThe;
+
+  /// No description provided for @qMode.
+  ///
+  /// In ar, this message translates to:
+  /// **'النمط'**
+  String get qMode;
+
+  /// No description provided for @qShowAllThePageS.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض كلمات الصفحة كلها للمراجعة قبل التسميع'**
+  String get qShowAllThePageS;
+
+  /// No description provided for @qWordsAreAlwaysShownIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلمات ظاهرة دائمًا في هذا النمط'**
+  String get qWordsAreAlwaysShownIn;
+
+  /// No description provided for @qEngine.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحرّك'**
+  String get qEngine;
+
+  /// No description provided for @qOnThePhone.
+  ///
+  /// In ar, this message translates to:
+  /// **'على الجهاز'**
+  String get qOnThePhone;
+
+  /// No description provided for @qWorksOfflineAndMarksWords.
+  ///
+  /// In ar, this message translates to:
+  /// **'يعمل دون إنترنت ويعلّم الكلمات مع التلاوة'**
+  String get qWorksOfflineAndMarksWords;
+
+  /// No description provided for @qServer.
+  ///
+  /// In ar, this message translates to:
+  /// **'خادم'**
+  String get qServer;
+
+  /// No description provided for @qChecksTheRecitationAfterYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'يقيّم التلاوة بعد الإيقاف، ويحتاج عنوان خادم'**
+  String get qChecksTheRecitationAfterYou;
+
+  /// No description provided for @qAutomaticCorrectionCanBeWrong2.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصحيح الآلي قد يخطئ ولا يغني عن معلّم مُجاز، ودقّته أقل مع الأطفال دون 12 عامًا.'**
+  String get qAutomaticCorrectionCanBeWrong2;
+
+  /// No description provided for @pageFlowVertical.
+  ///
+  /// In ar, this message translates to:
+  /// **'عمودي'**
+  String get pageFlowVertical;
+
+  /// No description provided for @surahTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'سورة {name}'**
+  String surahTitle(Object name);
+
+  /// No description provided for @surahAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'سورة {surah} · آية {ayah}'**
+  String surahAyah(Object surah, Object ayah);
+
+  /// No description provided for @tafsirSpan.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفسير الآيات {from}–{to} معًا'**
+  String tafsirSpan(Object from, Object to);
+
+  /// No description provided for @wirdDoneFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'أتممت ورد اليوم من «{name}»'**
+  String wirdDoneFrom(Object name);
+
+  /// No description provided for @verseJuzPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية {ayah} · {juz} · صفحة {page}'**
+  String verseJuzPage(Object ayah, Object juz, Object page);
+
+  /// No description provided for @timesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{مرة} =2{مرتان} few{{count} مرات} other{{count} مرة}}'**
+  String timesCount(int count);
+
+  /// No description provided for @ayahCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا آيات} =1{آية واحدة} =2{آيتان} few{{count} آيات} other{{count} آية}}'**
+  String ayahCount(int count);
+
+  /// No description provided for @pagesCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{صفحة واحدة} =2{صفحتان} few{{count} صفحات} other{{count} صفحة}}'**
+  String pagesCount(int count);
+
+  /// No description provided for @daysCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{يوم واحد} =2{يومان} few{{count} أيام} other{{count} يومًا}}'**
+  String daysCount(int count);
+
+  /// No description provided for @surahsDownloaded.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} سورة محمّلة'**
+  String surahsDownloaded(int count);
+
+  /// No description provided for @downloadedTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحمّلة ({count})'**
+  String downloadedTab(Object count);
+
+  /// No description provided for @downloadVersesHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count} آية · تُحفظ على جهازك وتعمل دون إنترنت'**
+  String downloadVersesHint(Object count);
+
+  /// No description provided for @downloadingSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تحميل سورة {name}'**
+  String downloadingSurah(Object name);
+
+  /// No description provided for @downloadContinues.
+  ///
+  /// In ar, this message translates to:
+  /// **'{reciter} · يستمر التحميل وأنت تقرأ'**
+  String downloadContinues(Object reciter);
+
+  /// No description provided for @allCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل ({count})'**
+  String allCount(Object count);
+
+  /// No description provided for @deleteReciterDownloads.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف كل تلاوات {reciter} المحمّلة؟'**
+  String deleteReciterDownloads(Object reciter);
+
+  /// No description provided for @numberedSurah.
+  ///
+  /// In ar, this message translates to:
+  /// **'{number}. سورة {name}'**
+  String numberedSurah(Object number, Object name);
+
+  /// No description provided for @deleteSurahQ.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف سورة {name}؟'**
+  String deleteSurahQ(Object name);
+
+  /// No description provided for @byReciter.
+  ///
+  /// In ar, this message translates to:
+  /// **'بصوت {reciter}.'**
+  String byReciter(Object reciter);
+
+  /// No description provided for @downloadingPercent.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التحميل · {percent}%'**
+  String downloadingPercent(Object percent);
+
+  /// No description provided for @fromTo.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {from} إلى {to}'**
+  String fromTo(Object from, Object to);
+
+  /// No description provided for @rangeTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'{surah} · من آية {from} إلى {to}'**
+  String rangeTitle(Object surah, Object from, Object to);
+
+  /// No description provided for @surahVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'{surah} · آية {ayah}'**
+  String surahVerse(Object surah, Object ayah);
+
+  /// No description provided for @wordNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلمة {n}'**
+  String wordNumber(Object n);
+
+  /// No description provided for @wordOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلمة {n} من {total}'**
+  String wordOf(Object n, Object total);
+
+  /// No description provided for @wordInfoNeedsDownload.
+  ///
+  /// In ar, this message translates to:
+  /// **'{kind} يحتاج تحميلاً واحداً، ثم يعمل دون إنترنت.'**
+  String wordInfoNeedsDownload(Object kind);
+
+  /// No description provided for @wordInfoNone.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد معلومة لهذه الكلمة في {kind}'**
+  String wordInfoNone(Object kind);
+
+  /// No description provided for @surahPageJuz.
+  ///
+  /// In ar, this message translates to:
+  /// **'{surah} · صفحة {page} · الجزء {juz}'**
+  String surahPageJuz(Object surah, Object page, Object juz);
+
+  /// No description provided for @surahJuz.
+  ///
+  /// In ar, this message translates to:
+  /// **'سورة {surah} · الجزء {juz}'**
+  String surahJuz(Object surah, Object juz);
+
+  /// No description provided for @pageJuz.
+  ///
+  /// In ar, this message translates to:
+  /// **'صفحة {page} · الجزء {juz}'**
+  String pageJuz(Object page, Object juz);
+
+  /// No description provided for @pageNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحة {page}'**
+  String pageNumber(Object page);
+
+  /// No description provided for @pageShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'ص {page}'**
+  String pageShort(Object page);
+
+  /// No description provided for @collectionsEmptyHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اجمع آيات للتدبر أو الحفظ، أو ضع علامة «وصلت هنا» تنتقل معك. كل تصنيف يلوّن آياته في الصفحة.'**
+  String get collectionsEmptyHint;
+
+  /// No description provided for @removedVerses.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذفت {count}'**
+  String removedVerses(Object count);
+
+  /// No description provided for @fromCollection.
+  ///
+  /// In ar, this message translates to:
+  /// **'{what} من «{name}»'**
+  String fromCollection(Object what, Object name);
+
+  /// No description provided for @deleteNamedQ.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف «{name}»؟'**
+  String deleteNamedQ(Object name);
+
+  /// No description provided for @collectionDeleteMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'يضم التصنيف {count}، وستُحذف معه وتزول ألوانها من الصفحات.'**
+  String collectionDeleteMessage(Object count);
+
+  /// No description provided for @collectionDeleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُذف التصنيف «{name}»'**
+  String collectionDeleted(Object name);
+
+  /// No description provided for @multipleWithCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'متعدد · {count}'**
+  String multipleWithCount(Object count);
+
+  /// No description provided for @deleteCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'حذف ({count})'**
+  String deleteCount(Object count);
+
+  /// No description provided for @noVersesIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا آيات في «{name}» بعد'**
+  String noVersesIn(Object name);
+
+  /// No description provided for @longPressThenChoose.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط مطوّلاً على آية في الصفحة، ثم اختر «{name}».'**
+  String longPressThenChoose(Object name);
+
+  /// No description provided for @lastReadHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط مطوّلًا على الآية التي وصلت إليها، واختر «آخر قراءة» لتعود إليها من هنا.'**
+  String get lastReadHint;
+
+  /// No description provided for @kindLocked.
+  ///
+  /// In ar, this message translates to:
+  /// **'{description}\nلا يمكن تغيير النوع لأن التصنيف يضم أكثر من آية.'**
+  String kindLocked(Object description);
+
+  /// No description provided for @surahMeta.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآيات {count}  ·  الصفحة {page}'**
+  String surahMeta(Object count, Object page);
+
+  /// No description provided for @khatmaRound.
+  ///
+  /// In ar, this message translates to:
+  /// **'{name} · الختمة {round}'**
+  String khatmaRound(Object name, Object round);
+
+  /// No description provided for @khatmaProgress.
+  ///
+  /// In ar, this message translates to:
+  /// **'{read} من {total} · الختم {end}'**
+  String khatmaProgress(Object read, Object total, Object end);
+
+  /// No description provided for @todayPages.
+  ///
+  /// In ar, this message translates to:
+  /// **'{read}/{total} ص'**
+  String todayPages(Object read, Object total);
+
+  /// No description provided for @readUntilPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'قرأت حتى ص {page}'**
+  String readUntilPage(Object page);
+
+  /// No description provided for @khatmaFinishedOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمت بحمد الله يوم {date}'**
+  String khatmaFinishedOn(Object date);
+
+  /// No description provided for @khatmaStartedEnds.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدأت {start} · الختم {end}'**
+  String khatmaStartedEnds(Object start, Object end);
+
+  /// No description provided for @ofPages.
+  ///
+  /// In ar, this message translates to:
+  /// **'من {total} صفحة'**
+  String ofPages(Object total);
+
+  /// No description provided for @reminderAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'الساعة {time} · اضغط للتغيير'**
+  String reminderAt(Object time);
+
+  /// No description provided for @khatmaDoneTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمت «{name}»'**
+  String khatmaDoneTitle(Object name);
+
+  /// No description provided for @khatmaAcceptedIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقبّل الله منك، في {days}'**
+  String khatmaAcceptedIn(Object days);
+
+  /// No description provided for @khatmaNextStarted.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدأت «الختمة {round}» تلقائيًا بنفس الإعدادات، وورد اليوم جاهز في «الختمات».'**
+  String khatmaNextStarted(Object round);
+
+  /// No description provided for @pagesRange.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصفحات {from}–{to}'**
+  String pagesRange(Object from, Object to);
+
+  /// No description provided for @aboutJuzDaily.
+  ///
+  /// In ar, this message translates to:
+  /// **'حوالي {count} أجزاء يوميًا'**
+  String aboutJuzDaily(Object count);
+
+  /// No description provided for @khatmaPanelHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر المدة، ويُقسَّم لك المصحف وردًا يوميًا، ويُحسب ما تقرؤه تلقائيًا.'**
+  String get khatmaPanelHint;
+
+  /// No description provided for @finishedOn.
+  ///
+  /// In ar, this message translates to:
+  /// **'ختمت {date}'**
+  String finishedOn(Object date);
+
+  /// No description provided for @khatmaPlanSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'{pages} يوميًا ({juz})، وتختم بإذن الله يوم {date}'**
+  String khatmaPlanSummary(Object pages, Object juz, Object date);
+
+  /// No description provided for @fromPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'من الصفحة {page}'**
+  String fromPage(Object page);
+
+  /// No description provided for @surahAyahPage.
+  ///
+  /// In ar, this message translates to:
+  /// **'سورة {surah} · آية {ayah} · ص {page}'**
+  String surahAyahPage(Object surah, Object ayah, Object page);
+
+  /// No description provided for @wordSurahAyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلمة {word} · سورة {surah} · آية {ayah}'**
+  String wordSurahAyah(Object word, Object surah, Object ayah);
+
+  /// No description provided for @ayahNumber.
+  ///
+  /// In ar, this message translates to:
+  /// **'آية {n}'**
+  String ayahNumber(Object n);
+
+  /// No description provided for @goToVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتقل إلى {title} · الآية {ayah}'**
+  String goToVerse(Object title, Object ayah);
+
+  /// No description provided for @searchIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب كلمة من آية أو اسم سورة، ولا حاجة للتشكيل أو الهمزات.\nوللانتقال مباشرة اكتب «٢:٢٥٥» أو «البقرة ٢٥٥».'**
+  String get searchIntro;
+
+  /// No description provided for @noResultsFor.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا نتائج لـ «{query}»'**
+  String noResultsFor(Object query);
+
+  /// No description provided for @wholeWordHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'البحث المطابق يطلب الكلمة كاملة. جرّب إيقافه للعثور على الكلمة داخل كلمات أخرى.'**
+  String get wholeWordHint;
+
+  /// No description provided for @restoreReadingMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعود الألوان والتجويد وحجم الخط وتقليب الصفحات كما كانت أول مرة. علاماتك وملاحظاتك وختماتك لا تتغير.'**
+  String get restoreReadingMessage;
+
+  /// No description provided for @tafsirContinues.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابع التفسير · {ref}'**
+  String tafsirContinues(Object ref);
+
+  /// No description provided for @verseN.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية {n}'**
+  String verseN(Object n);
+
+  /// No description provided for @shareMaxVerses.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحد الأقصى {max} آية في المشاركة'**
+  String shareMaxVerses(Object max);
+
+  /// No description provided for @shareNImages.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة {n} صور'**
+  String shareNImages(Object n);
+
+  /// No description provided for @descentOrder.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترتيب نزولها {n}'**
+  String descentOrder(Object n);
+
+  /// No description provided for @surahWords.
+  ///
+  /// In ar, this message translates to:
+  /// **'كلماتها {n}'**
+  String surahWords(Object n);
+
+  /// No description provided for @sourceLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: {source}'**
+  String sourceLabel(Object source);
+
+  /// No description provided for @myBooks.
+  ///
+  /// In ar, this message translates to:
+  /// **'كتبي ({n})'**
+  String myBooks(Object n);
+
+  /// No description provided for @downloadTab.
+  ///
+  /// In ar, this message translates to:
+  /// **'تحميل ({n})'**
+  String downloadTab(Object n);
+
+  /// No description provided for @tafsirAdded.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم تحميل {name} وإضافته'**
+  String tafsirAdded(Object name);
+
+  /// No description provided for @tasmeeWords.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكلمات {done} / {total}'**
+  String tasmeeWords(Object done, Object total);
+
+  /// No description provided for @tasmeeDownloadingModel.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ تنزيل النموذج {percent}'**
+  String tasmeeDownloadingModel(Object percent);
+
+  /// No description provided for @tasmeeModelOnce.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرة واحدة · نحو {size} ميغابايت · يعمل دون إنترنت'**
+  String tasmeeModelOnce(Object size);
+
+  /// No description provided for @tasmeeVerseOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'الآية {verse} / {total}'**
+  String tasmeeVerseOf(Object verse, Object total);
+
+  /// No description provided for @teacherListenAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'استمع مجددًا، يتلو القارئ الآية {verse}'**
+  String teacherListenAgain(Object verse);
+
+  /// No description provided for @teacherReading.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتلو القارئ الآية {verse} من {total}'**
+  String teacherReading(Object verse, Object total);
+
+  /// No description provided for @yourTurnStop.
+  ///
+  /// In ar, this message translates to:
+  /// **'دورك الآن، اتلُ الآية {verse} ثم اضغط للإيقاف'**
+  String yourTurnStop(Object verse);
+
+  /// No description provided for @yourTurn.
+  ///
+  /// In ar, this message translates to:
+  /// **'دورك الآن، اتلُ الآية {verse}'**
+  String yourTurn(Object verse);
+
+  /// No description provided for @pageDoneAccuracy.
+  ///
+  /// In ar, this message translates to:
+  /// **'أتممت الصفحة · الدقة {acc}'**
+  String pageDoneAccuracy(Object acc);
+
+  /// No description provided for @continueFromVerse.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط للمتابعة من الآية {verse}'**
+  String continueFromVerse(Object verse);
+
+  /// No description provided for @recitationDoneAccuracy.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتمل التسميع · الدقة {acc}'**
+  String recitationDoneAccuracy(Object acc);
+
+  /// No description provided for @mistakeIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'خطأ في {kind}'**
+  String mistakeIn(Object kind);
+
+  /// No description provided for @expectedText.
+  ///
+  /// In ar, this message translates to:
+  /// **'المتوقَّع: {text}'**
+  String expectedText(Object text);
+
+  /// No description provided for @spokenText.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنطوق: {text}'**
+  String spokenText(Object text);
+
+  /// No description provided for @stillMistakeIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما زال فيها خطأ في {kind}'**
+  String stillMistakeIn(Object kind);
+
+  /// No description provided for @modelOffline.
+  ///
+  /// In ar, this message translates to:
+  /// **'التسميع يعمل دون إنترنت · نحو {size} ميغابايت'**
+  String modelOffline(Object size);
+
+  /// No description provided for @modelFrees.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُحرَّر نحو {size} ميغابايت، وتحتاج إلى تنزيله مجددًا قبل التسميع القادم.'**
+  String modelFrees(Object size);
+
+  /// No description provided for @modelDownloadOnce.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُنزَّل النموذج مرة واحدة (نحو {size} ميغابايت)، ثم يعمل التسميع دون إنترنت.'**
+  String modelDownloadOnce(Object size);
+
+  /// No description provided for @juzName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجزء {n}'**
+  String juzName(Object n);
+
+  /// No description provided for @hizbName.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحزب {n}'**
+  String hizbName(Object n);
+
+  /// No description provided for @hizbQuarter.
+  ///
+  /// In ar, this message translates to:
+  /// **'ربع الحزب {n}'**
+  String hizbQuarter(Object n);
+
+  /// No description provided for @hizbHalf.
+  ///
+  /// In ar, this message translates to:
+  /// **'نصف الحزب {n}'**
+  String hizbHalf(Object n);
+
+  /// No description provided for @hizbThreeQuarters.
+  ///
+  /// In ar, this message translates to:
+  /// **'ثلاثة أرباع الحزب {n}'**
+  String hizbThreeQuarters(Object n);
+
+  /// No description provided for @commaSeparator.
+  ///
+  /// In ar, this message translates to:
+  /// **'، '**
+  String get commaSeparator;
+
+  /// No description provided for @verseHeading.
+  ///
+  /// In ar, this message translates to:
+  /// **'— الآية {n}:'**
+  String verseHeading(Object n);
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

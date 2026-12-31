@@ -13,6 +13,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dar
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_stepper.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Marks a mistake on [word], as a teacher marks it in pencil: what went
 /// wrong, how many times, and a note if wanted. A word already marked opens
@@ -83,12 +84,12 @@ class _MistakeSheetState extends ConsumerState<_MistakeSheet> {
     final surah = MushafEngine.surah(w.surah)?.plainName ?? '';
 
     return MushafSheet(
-      title: _existing == null ? 'علامة خطأ' : 'تعديل العلامة',
+      title: _existing == null ? context.l10n.qMistakeMark : context.l10n.qEditTheMark,
       subtitle:
-          'الكلمة ${AppDigits.of(w.number)} · سورة $surah · آية ${AppDigits.of(w.ayah)}',
+          context.l10n.wordSurahAyah(AppDigits.of(w.number), surah, AppDigits.of(w.ayah)),
       footer: _existing == null
           ? MushafButton(
-              label: 'ضع العلامة',
+              label: context.l10n.qPlaceTheMark,
               icon: HugeIcons.strokeRoundedPencil,
               onPressed: _save,
             )
@@ -97,14 +98,14 @@ class _MistakeSheetState extends ConsumerState<_MistakeSheet> {
                 Expanded(
                   child: MushafButton(
                     kind: MushafButtonKind.secondary,
-                    label: 'امسحها',
+                    label: context.l10n.qClearIt,
                     icon: HugeIcons.strokeRoundedEraser,
                     onPressed: _erase,
                   ),
                 ),
                 SizedBox(width: context.insets.sm),
                 Expanded(
-                  child: MushafButton(label: 'حفظ', onPressed: _save),
+                  child: MushafButton(label: context.l10n.qSave, onPressed: _save),
                 ),
               ],
             ),
@@ -112,7 +113,7 @@ class _MistakeSheetState extends ConsumerState<_MistakeSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          _Label(palette: palette, text: 'نوع الخطأ'),
+          _Label(palette: palette, text: context.l10n.qMistakeType),
           Wrap(
             spacing: context.insets.sm,
             runSpacing: context.insets.sm,
@@ -129,11 +130,11 @@ class _MistakeSheetState extends ConsumerState<_MistakeSheet> {
           SizedBox(height: context.insets.md),
           MushafStepper(
             palette: palette,
-            title: 'عدد المرات',
+            title: context.l10n.qTimes,
             value: _count,
             min: 1,
             max: 9,
-            format: (v) => v == 1 ? 'مرة' : '${AppDigits.of(v)} مرات',
+            format: (v) => context.l10n.timesCount(v),
             onChanged: (v) => setState(() => _count = v),
           ),
           SizedBox(height: context.insets.md),
@@ -148,7 +149,7 @@ class _MistakeSheetState extends ConsumerState<_MistakeSheet> {
               height: 1.6,
             ),
             decoration: InputDecoration(
-              hintText: 'ملاحظة (اختياري)',
+              hintText: context.l10n.qNoteOptional,
               hintStyle: context.textStyles.bodyMedium?.copyWith(
                 color: palette.inkMuted,
               ),

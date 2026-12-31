@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// «اختر آية»: opens the verse picker of a surah; turns into a close button
 /// while the picker is open.
@@ -22,10 +23,10 @@ class MushafPickAyahButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final size = 38.w;
     return Tooltip(
-      message: open ? 'إغلاق' : 'اختر آية',
+      message: open ? context.l10n.commonClose : context.l10n.qChooseAVerse,
       child: Semantics(
         button: true,
-        label: open ? 'إغلاق قائمة الآيات' : 'اختر آية',
+        label: open ? context.l10n.qCloseTheVerseList : context.l10n.qChooseAVerse,
         child: InkResponse(
           onTap: onTap,
           radius: size * 0.7,

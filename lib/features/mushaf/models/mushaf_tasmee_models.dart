@@ -1,19 +1,28 @@
 import 'package:flutter/foundation.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// How a recitation test runs.
 enum MushafTasmeeMode {
   /// Words hidden; each appears as the reader recites it.
-  tasmee('تسميع', 'الكلمات مخفية وتظهر مع التلاوة'),
+  tasmee,
 
   /// Words shown; the first mistake pauses the test until it is corrected.
-  corrector('مصحّح', 'الكلمات ظاهرة ويُنبَّه على الخطأ'),
+  corrector,
 
   /// A reciter reads each verse, then the reader repeats it.
-  teacher('معلّم', 'يتلو القارئ الآية ثم تعيدها بعده');
+  teacher;
 
-  final String title;
-  final String description;
-  const MushafTasmeeMode(this.title, this.description);
+  String get title => switch (this) {
+    tasmee => AppLanguage.l10n.tasmeeModeTasmee,
+    corrector => AppLanguage.l10n.tasmeeModeCorrector,
+    teacher => AppLanguage.l10n.tasmeeModeTeacher,
+  };
+
+  String get description => switch (this) {
+    tasmee => AppLanguage.l10n.tasmeeModeTasmeeHint,
+    corrector => AppLanguage.l10n.tasmeeModeCorrectorHint,
+    teacher => AppLanguage.l10n.tasmeeModeTeacherHint,
+  };
 }
 
 /// Where the recitation is analysed.
@@ -42,12 +51,15 @@ enum MushafTasmeeSession {
 
 /// Kind of a recitation mistake.
 enum MushafTasmeeMistakeKind {
-  pronunciation('نطق'),
-  tashkeel('تشكيل'),
-  tajweed('تجويد');
+  pronunciation,
+  tashkeel,
+  tajweed;
 
-  final String title;
-  const MushafTasmeeMistakeKind(this.title);
+  String get title => switch (this) {
+    pronunciation => AppLanguage.l10n.tasmeeMistakePronunciation,
+    tashkeel => AppLanguage.l10n.tasmeeMistakeTashkeel,
+    tajweed => AppLanguage.l10n.tasmeeMistakeTajweed,
+  };
 }
 
 /// Steps of teacher mode, verse by verse.

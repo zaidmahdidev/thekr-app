@@ -26,6 +26,7 @@ import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_card.dart';
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_content.dart';
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_preview.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Opens the sharing studio on the verses [fromUq]..[toUq].
 Future<void> showMushafShareStudio(
@@ -106,7 +107,7 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
     if (_to - _from + 1 > MushafShareContent.maxVerses) {
       _to = _from + MushafShareContent.maxVerses - 1;
       showToast(
-        text: 'الحد الأقصى ${MushafShareContent.maxVerses} آية في المشاركة',
+        text: context.l10n.shareMaxVerses(MushafShareContent.maxVerses),
         state: ToastStates.WARNING,
       );
     }
@@ -129,7 +130,7 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
     await Clipboard.setData(
       ClipboardData(text: content.toText(signature: _signature)),
     );
-    showToast(text: 'تم النسخ');
+    showToast(text: context.l10n.commonCopied);
   }
 
   Future<void> _share(MushafPalette palette) async {
@@ -174,7 +175,7 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
       await SharePlus.instance.share(ShareParams(files: files));
     } catch (e) {
       debugPrint('MushafShareStudio: image failed: $e');
-      showToast(text: 'تعذّر إنشاء الصورة', state: ToastStates.ERROR);
+      showToast(text: context.l10n.qCouldNotCreateTheImage, state: ToastStates.ERROR);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -216,12 +217,12 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
   }
 
   String get _shareLabel {
-    if (!_asImage) return 'مشاركة كنص';
+    if (!_asImage) return context.l10n.shareAsText;
     final content = _content;
     final n = content == null
         ? 1
         : content.imageParts(fontSize: _fontSize).length;
-    return n > 1 ? 'مشاركة ${AppDigits.of(n)} صور' : 'مشاركة كصورة';
+    return n > 1 ? context.l10n.shareNImages(AppDigits.of(n)) : context.l10n.shareAsImage;
   }
 
   @override
@@ -237,7 +238,7 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
       fill: true,
       padded: false,
       reserveBottom: false,
-      title: 'مشاركة',
+      title: context.l10n.commonShare,
       child: Column(
         children: [
           // Everything scrolls together (mode, preview, options), so nothing
@@ -294,7 +295,7 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
                 SizedBox(height: context.insets.md),
                 _Group(
                   palette: palette,
-                  title: 'الآيات',
+                  title: context.l10n.qVerses,
                   child: MushafRangePicker(
                     palette: palette,
                     fromUq: _from,
@@ -306,11 +307,11 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
                 SizedBox(height: context.insets.sm),
                 _Group(
                   palette: palette,
-                  title: 'التفسير',
-                  trailing: _books.isEmpty ? 'بدون' : 'بالترتيب الذي تختاره',
+                  title: context.l10n.qTafsir,
+                  trailing: _books.isEmpty ? context.l10n.qNone : context.l10n.qInTheOrderYouChoose,
                   child: books.isEmpty
                       ? Text(
-                          'حمّل تفسيراً من مكتبة التفاسير ليظهر هنا',
+                          context.l10n.qDownloadATafsirFromThe,
                           style: context.textStyles.bodySmall?.copyWith(
                             color: palette.inkMuted,
                           ),
@@ -325,7 +326,7 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
                 SizedBox(height: context.insets.sm),
                 _Group(
                   palette: palette,
-                  title: 'الخيارات',
+                  title: context.l10n.qOptions,
                   child: Column(
                     children: [
                       if (_asImage)
@@ -363,7 +364,7 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
                                   visualDensity: VisualDensity.compact,
                                   foregroundColor: palette.brand,
                                 ),
-                                child: const Text('الافتراضي'),
+                                child: Text(context.l10n.commonDefault),
                               ),
                             ),
                           ],
@@ -372,7 +373,7 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
                         children: [
                           Expanded(
                             child: Text(
-                              'توقيع التطبيق',
+                              context.l10n.qAppSignature,
                               style: context.textStyles.titleSmall?.copyWith(
                                 color: palette.ink,
                               ),
@@ -404,7 +405,7 @@ class _MushafShareStudioState extends ConsumerState<MushafShareStudio> {
                     if (!_asImage) ...[
                       Expanded(
                         child: MushafButton(
-                          label: 'نسخ',
+                          label: context.l10n.commonCopy,
                           onPressed: _copy,
                           icon: HugeIcons.strokeRoundedCopy01,
                           kind: MushafButtonKind.secondary,
@@ -543,8 +544,8 @@ class _ModeSwitch extends StatelessWidget {
       ),
       child: Row(
         children: [
-          tab('صورة', HugeIcons.strokeRoundedImage02, true),
-          tab('نص', HugeIcons.strokeRoundedTextFont, false),
+          tab(context.l10n.qImage, HugeIcons.strokeRoundedImage02, true),
+          tab(context.l10n.qText, HugeIcons.strokeRoundedTextFont, false),
         ],
       ),
     );

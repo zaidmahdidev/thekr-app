@@ -8,6 +8,7 @@ import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_search_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_quarter_glyph.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page_frame.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// A hizb quarter inside a juz: its mark, name ("ربع الحزب ٣"), the opening
 /// words of its first verse and its page.
@@ -81,7 +82,7 @@ class MushafQuarterRow extends StatelessWidget {
                 ),
                 SizedBox(width: context.insets.sm),
                 Text(
-                  'ص ${QuranText.digits(start.page)}',
+                  context.l10n.pageShort(QuranText.digits(start.page)),
                   style: context.textStyles.labelSmall?.copyWith(
                     color: palette.inkMuted,
                   ),

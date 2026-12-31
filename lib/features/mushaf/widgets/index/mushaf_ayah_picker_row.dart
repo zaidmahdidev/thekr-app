@@ -7,6 +7,7 @@ import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_search_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_ayah_number_badge.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// One verse in the inline picker: number, opening words in the Quran font
 /// and its page.
@@ -71,8 +72,8 @@ class MushafAyahPickerRow extends StatelessWidget {
                 SizedBox(width: context.insets.sm),
                 Text(
                   showSurah
-                      ? MushafEngine.surah(ayah.surah)?.plainName ?? ''
-                      : 'ص ${QuranText.digits(ayah.page)}',
+                      ? MushafEngine.surah(ayah.surah)?.displayName ?? ''
+                      : context.l10n.pageShort(QuranText.digits(ayah.page)),
                   style: context.textStyles.labelSmall?.copyWith(
                     color: palette.inkMuted,
                   ),

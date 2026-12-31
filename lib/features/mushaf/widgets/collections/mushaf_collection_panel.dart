@@ -20,6 +20,7 @@ import 'package:thekr_app/features/mushaf/screens/mushaf_tafsir_screen.dart';
 import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_ayah_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_chips.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_note_editor.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The open collection in the drawer: its header and actions, the sort
 /// toggle, selection mode («تحديد»), and its verses: a tap goes to the
@@ -83,10 +84,10 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
     final removed = _notifier.removeEntries(c.id, uqs);
     if (removed.isEmpty) return;
     final what = removed.length == 1
-        ? 'حُذفت آية'
-        : 'حُذفت ${MushafCollectionFormat.ayahCount(removed.length)}';
+        ? context.l10n.qAVerseWasRemoved
+        : context.l10n.removedVerses(MushafCollectionFormat.ayahCount(removed.length));
     widget.onUndoable(
-      '$what من «${c.name}»',
+      context.l10n.fromCollection(what, c.name),
       () => _notifier.restore(c.id, removed),
     );
   }
@@ -112,17 +113,17 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
     final n = c.entries.length;
     final ok = await showMushafConfirm(
       context,
-      title: 'حذف «${c.name}»؟',
+      title: context.l10n.deleteNamedQ(c.name),
       message: n == 0
-          ? 'التصنيف فارغ، وسيُحذف.'
-          : 'يضم التصنيف ${MushafCollectionFormat.ayahCount(n)}، وستُحذف معه وتزول ألوانها من الصفحات.',
-      confirmLabel: 'حذف',
+          ? context.l10n.qTheCollectionIsEmptyAnd
+          : context.l10n.collectionDeleteMessage(MushafCollectionFormat.ayahCount(n)),
+      confirmLabel: context.l10n.commonDelete,
     );
     if (!ok || !mounted) return;
     final removed = _notifier.delete(c.id);
     if (removed == null) return;
     widget.onUndoable(
-      'حُذف التصنيف «${c.name}»',
+      context.l10n.collectionDeleted(c.name),
       () => _notifier.restoreCollection(removed),
     );
   }
@@ -198,7 +199,7 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
                       key: ValueKey('${c.id}:${e.ayahUq}'),
                       direction: DismissDirection.endToStart,
                       background: MushafSwipeBackground(
-                        label: 'حذف',
+                        label: context.l10n.commonDelete,
                         palette: palette,
                       ),
                       onDismissed: (_) => _remove(c, [e.ayahUq]),
@@ -238,8 +239,8 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
                 ),
                 Text(
                   c.kind == MushafCollectionKind.single
-                      ? 'فردي · موضع واحد'
-                      : 'متعدد · ${MushafCollectionFormat.ayahCount(c.entries.length)}',
+                      ? context.l10n.qSingleOnePlace
+                      : context.l10n.multipleWithCount(MushafCollectionFormat.ayahCount(c.entries.length)),
                   style: context.textStyles.labelSmall?.copyWith(
                     color: palette.inkMuted,
                   ),
@@ -248,7 +249,7 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
             ),
           ),
           IconButton(
-            tooltip: 'تعديل التصنيف',
+            tooltip: context.l10n.qEditCollection,
             onPressed: () {
               showNewCollectionDialog(context, editing: c);
             },
@@ -259,7 +260,7 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
             ),
           ),
           IconButton(
-            tooltip: 'حذف التصنيف',
+            tooltip: context.l10n.qDeleteCollection,
             onPressed: () => _deleteCollection(c),
             icon: AppIcon(
               HugeIcons.strokeRoundedDelete02,
@@ -297,7 +298,7 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
                   TextButton(
                     onPressed: () => setState(_exitSelection),
                     child: Text(
-                      'إلغاء',
+                      context.l10n.commonCancel,
                       style: label?.copyWith(color: palette.inkMuted),
                     ),
                   ),
@@ -313,8 +314,8 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
                     },
                     child: Text(
                       _selected.length == entries.length
-                          ? 'إلغاء الكل'
-                          : 'تحديد الكل',
+                          ? context.l10n.qClearAll
+                          : context.l10n.qSelectAll,
                       style: label?.copyWith(color: palette.brand),
                     ),
                   ),
@@ -322,7 +323,7 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
                   MushafButton(
                     // In a row: as wide as its label.
                     expand: false,
-                    label: 'حذف (${AppDigits.of(_selected.length)})',
+                    label: context.l10n.deleteCount(AppDigits.of(_selected.length)),
                     onPressed: _selected.isEmpty
                         ? null
                         : () {
@@ -337,9 +338,9 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
             : Row(
                 key: const ValueKey('normal'),
                 children: [
-                  _sortSegment(context, 'التاريخ', !_byMushaf, false),
+                  _sortSegment(context, context.l10n.qDate, !_byMushaf, false),
                   SizedBox(width: 4.w),
-                  _sortSegment(context, 'المصحف', _byMushaf, true),
+                  _sortSegment(context, context.l10n.qMushafOrder, _byMushaf, true),
                   const Spacer(),
                   TextButton.icon(
                     onPressed: () {
@@ -351,7 +352,7 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
                       color: palette.brand,
                     ),
                     label: Text(
-                      'تحديد',
+                      context.l10n.qSelect,
                       style: label?.copyWith(color: palette.brand),
                     ),
                   ),
@@ -404,7 +405,7 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
   Widget _singleHint(BuildContext context) => Padding(
     padding: EdgeInsets.symmetric(horizontal: context.insets.sm),
     child: Text(
-      'علامة فردية: تنتقل إلى أي آية تضيفها إليها، فتبقى دائماً حيث وصلت.',
+      context.l10n.qASingleMarkItMoves,
       textAlign: TextAlign.center,
       style: context.textStyles.labelSmall?.copyWith(
         color: widget.palette.inkMuted,
@@ -429,8 +430,8 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
             SizedBox(height: context.insets.md),
             Text(
               c.kind == MushafCollectionKind.single
-                  ? 'لم تضع العلامة بعد'
-                  : 'لا آيات في «${c.name}» بعد',
+                  ? context.l10n.qYouHaveNotPlacedThe
+                  : context.l10n.noVersesIn(c.name),
               textAlign: TextAlign.center,
               style: context.textStyles.titleSmall?.copyWith(
                 color: palette.ink,
@@ -439,7 +440,7 @@ class _MushafCollectionPanelState extends ConsumerState<MushafCollectionPanel> {
             ),
             SizedBox(height: 6.h),
             Text(
-              'اضغط مطوّلاً على آية في الصفحة، ثم اختر «${c.name}».',
+              context.l10n.longPressThenChoose(c.name),
               textAlign: TextAlign.center,
               style: context.textStyles.bodySmall?.copyWith(
                 color: palette.inkMuted,

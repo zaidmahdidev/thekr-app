@@ -12,6 +12,7 @@ import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_model_til
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_option_card.dart';
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_server_field.dart';
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_switch_tile.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Opens the tasmee settings.
 Future<void> showMushafTasmeeSettings(BuildContext context) {
@@ -37,21 +38,21 @@ class MushafTasmeeSettingsSheet extends ConsumerWidget {
     final offline = status.engine == MushafTasmeeEngineKind.offline;
 
     return MushafSheet(
-      title: 'إعدادات التسميع',
+      title: context.l10n.qRecitationSettings,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _label(context, palette, 'النمط'),
+          _label(context, palette, context.l10n.qMode),
           const MushafTasmeeModeList(),
           SizedBox(height: context.insets.md),
           MushafTasmeeSwitchTile(
             palette: palette,
             icon: HugeIcons.strokeRoundedView,
-            title: 'إظهار الكلمات',
+            title: context.l10n.qShowWords,
             subtitle: tasmeeMode
-                ? 'عرض كلمات الصفحة كلها للمراجعة قبل التسميع'
-                : 'الكلمات ظاهرة دائمًا في هذا النمط',
+                ? context.l10n.qShowAllThePageS
+                : context.l10n.qWordsAreAlwaysShownIn,
             value: status.showAllWords,
             onChanged:
                 tasmeeMode && status.session != MushafTasmeeSession.recording
@@ -59,12 +60,12 @@ class MushafTasmeeSettingsSheet extends ConsumerWidget {
                 : null,
           ),
           SizedBox(height: context.insets.lg),
-          _label(context, palette, 'المحرّك'),
+          _label(context, palette, context.l10n.qEngine),
           MushafTasmeeOptionCard(
             palette: palette,
             icon: HugeIcons.strokeRoundedSmartPhone01,
-            title: 'على الجهاز',
-            subtitle: 'يعمل دون إنترنت ويعلّم الكلمات مع التلاوة',
+            title: context.l10n.qOnThePhone,
+            subtitle: context.l10n.qWorksOfflineAndMarksWords,
             selected: offline,
             onTap: status.busy
                 ? null
@@ -74,8 +75,8 @@ class MushafTasmeeSettingsSheet extends ConsumerWidget {
           MushafTasmeeOptionCard(
             palette: palette,
             icon: HugeIcons.strokeRoundedCloudServer,
-            title: 'خادم',
-            subtitle: 'يقيّم التلاوة بعد الإيقاف، ويحتاج عنوان خادم',
+            title: context.l10n.qServer,
+            subtitle: context.l10n.qChecksTheRecitationAfterYou,
             selected: !offline,
             onTap: status.busy
                 ? null
@@ -92,7 +93,7 @@ class MushafTasmeeSettingsSheet extends ConsumerWidget {
           ),
           SizedBox(height: context.insets.md),
           Text(
-            'التصحيح الآلي قد يخطئ ولا يغني عن معلّم مُجاز، ودقّته أقل مع الأطفال دون 12 عامًا.',
+            context.l10n.qAutomaticCorrectionCanBeWrong2,
             textAlign: TextAlign.center,
             style: context.textStyles.labelSmall?.copyWith(
               color: palette.inkMuted,

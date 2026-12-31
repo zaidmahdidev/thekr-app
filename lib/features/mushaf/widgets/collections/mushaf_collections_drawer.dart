@@ -27,13 +27,14 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_khatma_provider.dart'
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_panel.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_mistakes_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/mistakes/mushaf_mistakes_panel.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Slides the bookmarks drawer in from the right edge over a dimmed page.
 Future<void> showMushafCollections(BuildContext context) {
   return showGeneralDialog<void>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'إغلاق',
+    barrierLabel: context.l10n.commonClose,
     barrierColor: Colors.black.withValues(alpha: 0.4),
     transitionDuration: const Duration(milliseconds: 240),
     pageBuilder: (_, _, _) => const MushafCollectionsDrawer(),
@@ -287,7 +288,7 @@ class _MushafCollectionsDrawerState
         child: Row(
           children: [
             IconButton(
-              tooltip: 'رجوع',
+              tooltip: context.l10n.qBack,
               onPressed: () => Navigator.of(context).maybePop(),
               icon: AppIcon(
                 HugeIcons.strokeRoundedArrowLeft01,
@@ -300,7 +301,7 @@ class _MushafCollectionsDrawerState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'العلامات',
+                    context.l10n.qBookmarks,
                     style: context.textStyles.titleMedium?.copyWith(
                       color: palette.ink,
                       fontWeight: FontWeight.w700,
@@ -308,7 +309,7 @@ class _MushafCollectionsDrawerState
                   ),
                   Text(
                     count == 0
-                        ? 'تصنيفاتك وملاحظاتك'
+                        ? context.l10n.qYourCollectionsAndNotes
                         : '${AppDigits.of(count)} ${count <= 10 && count > 2 ? 'تصنيفات' : 'تصنيف'}',
                     style: context.textStyles.labelSmall?.copyWith(
                       color: palette.inkMuted,
@@ -318,7 +319,7 @@ class _MushafCollectionsDrawerState
               ),
             ),
             IconButton(
-              tooltip: 'تصنيف جديد',
+              tooltip: context.l10n.qNewCollection,
               onPressed: _create,
               icon: AppIcon(
                 HugeIcons.strokeRoundedBookmarkAdd02,
@@ -376,7 +377,7 @@ class _MushafCollectionsDrawerState
                   size: 22.sp,
                   color: palette.brand,
                 ),
-                title: 'آخر قراءة',
+                title: context.l10n.qLastRead,
                 subtitle: lastUq == null
                     ? MushafCollectionFormat.page(page)
                     : _lastReadSubtitle(lastUq, page),
@@ -391,9 +392,9 @@ class _MushafCollectionsDrawerState
                   size: 22.sp,
                   color: palette.brand,
                 ),
-                title: 'الختمات',
+                title: context.l10n.qKhatmas,
                 subtitle: khatmaCount == 0
-                    ? 'ابدأ ختمة'
+                    ? context.l10n.qStartAKhatma
                     : '${AppDigits.of(khatmaCount)} ${khatmaCount == 1 ? 'ختمة' : 'ختمات'}',
                 color: palette.brand,
                 selected: tab == _khatmaTab,
@@ -406,9 +407,9 @@ class _MushafCollectionsDrawerState
                   size: 22.sp,
                   color: palette.accent,
                 ),
-                title: 'الملاحظات',
+                title: context.l10n.qNotes,
                 subtitle: notesCount == 0
-                    ? 'لا ملاحظات'
+                    ? context.l10n.qNoNotes
                     : '${AppDigits.of(notesCount)} ${notesCount <= 10 && notesCount > 2 ? 'ملاحظات' : 'ملاحظة'}',
                 color: palette.accent,
                 selected: tab == _notesTab,
@@ -421,9 +422,9 @@ class _MushafCollectionsDrawerState
                   size: 22.sp,
                   color: palette.inkMuted,
                 ),
-                title: 'الأخطاء',
+                title: context.l10n.qMistakes,
                 subtitle: mistakesCount == 0
-                    ? 'لا أخطاء'
+                    ? context.l10n.qNoMistakes
                     : '${AppDigits.of(mistakesCount)} ${mistakesCount <= 10 && mistakesCount > 2 ? 'مواضع' : 'موضع'}',
                 color: palette.inkMuted,
                 selected: tab == _mistakesTab,
@@ -456,7 +457,7 @@ class _MushafCollectionsDrawerState
             leading: MushafBookmarkGlyph(color: c.color, size: 22.sp),
             title: c.name,
             subtitle: c.kind == MushafCollectionKind.single
-                ? (c.entries.isEmpty ? 'فردي' : _singleSubtitle(c))
+                ? (c.entries.isEmpty ? context.l10n.collectionKindSingle : _singleSubtitle(c))
                 : MushafCollectionFormat.ayahCount(c.entries.length),
             color: c.color,
             selected: tab == c.id,
@@ -477,7 +478,7 @@ class _MushafCollectionsDrawerState
 
   String _singleSubtitle(MushafCollection c) {
     final ayah = MushafEngine.ayah(c.entries.first.ayahUq);
-    return ayah == null ? 'فردي' : MushafCollectionFormat.verseRef(ayah);
+    return ayah == null ? context.l10n.collectionKindSingle : MushafCollectionFormat.verseRef(ayah);
   }
 
   Widget _addCard(BuildContext context, MushafPalette palette) {
@@ -504,7 +505,7 @@ class _MushafCollectionsDrawerState
               ),
               SizedBox(height: 4.h),
               Text(
-                'جديد',
+                context.l10n.commonNew,
                 style: context.textStyles.labelMedium?.copyWith(
                   color: palette.brand,
                   fontWeight: FontWeight.w700,

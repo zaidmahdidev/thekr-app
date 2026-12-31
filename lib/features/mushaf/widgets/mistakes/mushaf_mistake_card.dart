@@ -6,6 +6,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_mistake.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/widgets/verse/mushaf_verse_text.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// A verse with mistakes in the list: the verse with its pencil marks,
 /// where it is, what went wrong in it and any notes.
@@ -62,7 +63,7 @@ class MushafMistakeCard extends StatelessWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
-                    'سورة $surah · آية ${AppDigits.of(ayah.number)} · ص ${AppDigits.of(ayah.page)}',
+                    context.l10n.surahAyahPage(surah, AppDigits.of(ayah.number), AppDigits.of(ayah.page)),
                     style: context.textStyles.labelSmall?.copyWith(
                       color: palette.ink,
                       fontWeight: FontWeight.w600,

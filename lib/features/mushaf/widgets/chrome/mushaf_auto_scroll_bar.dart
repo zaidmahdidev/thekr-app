@@ -7,6 +7,7 @@ import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_view_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Controls shown while auto-scroll is on: pause / resume, the speed slider
 /// with its value, and stop. A tap on the text also pauses and resumes.
@@ -37,7 +38,7 @@ class MushafAutoScrollBar extends ConsumerWidget {
           child: Row(
             children: [
               IconButton(
-                tooltip: auto.paused ? 'متابعة' : 'إيقاف مؤقت',
+                tooltip: auto.paused ? context.l10n.commonResume : context.l10n.qPause,
                 onPressed: () {
                   notifier.togglePause();
                 },
@@ -93,7 +94,7 @@ class MushafAutoScrollBar extends ConsumerWidget {
                 ),
               ),
               IconButton(
-                tooltip: 'إيقاف التمرير',
+                tooltip: context.l10n.qStopScrolling,
                 onPressed: () {
                   notifier.stop();
                 },

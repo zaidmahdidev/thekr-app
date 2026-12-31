@@ -16,6 +16,7 @@ import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_mistake.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_mistakes_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/mistakes/mushaf_mistake_sheet.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Information on the selected word, inside the verse sheet (no sheet over
 /// the sheet): tabs for meaning, tasreef, i'rab and the ten recitations, a
@@ -198,7 +199,7 @@ class _Hint extends StatelessWidget {
         SizedBox(width: context.insets.sm),
         Expanded(
           child: Text(
-            'اضغط على أي كلمة في الآية لترى معناها وتسمع نطقها',
+            context.l10n.qTapAnyWordInThe,
             style: context.textStyles.bodyMedium?.copyWith(
               color: palette.inkMuted,
               height: 1.6,
@@ -247,13 +248,13 @@ class _Body extends ConsumerWidget {
           _StepButton(
             palette: palette,
             icon: HugeIcons.strokeRoundedArrowLeft01,
-            tooltip: 'الكلمة السابقة',
+            tooltip: context.l10n.qPreviousWord,
             onTap: word.number > 1 ? () => onStep!(-1) : null,
           ),
         Text(
           wordCount == null
-              ? 'الكلمة ${AppDigits.of(word.number)}'
-              : 'الكلمة ${AppDigits.of(word.number)} من ${AppDigits.of(wordCount!)}',
+              ? context.l10n.wordNumber(AppDigits.of(word.number))
+              : context.l10n.wordOf(AppDigits.of(word.number), AppDigits.of(wordCount!)),
           style: context.textStyles.labelMedium?.copyWith(
             color: palette.inkMuted,
           ),
@@ -262,7 +263,7 @@ class _Body extends ConsumerWidget {
           _StepButton(
             palette: palette,
             icon: HugeIcons.strokeRoundedArrowRight01,
-            tooltip: 'الكلمة التالية',
+            tooltip: context.l10n.qNextWord,
             onTap: wordCount == null || word.number < wordCount!
                 ? () => onStep!(1)
                 : null,
@@ -270,7 +271,7 @@ class _Body extends ConsumerWidget {
         const Spacer(),
         // A teacher's pencil mark on this word (gold once marked).
         IconButton(
-          tooltip: marked ? 'تعديل علامة الخطأ' : 'علّم خطأً في هذه الكلمة',
+          tooltip: marked ? context.l10n.qEditTheMistakeMark : context.l10n.qMarkAMistakeInThis,
           visualDensity: VisualDensity.compact,
           onPressed: () => showMushafMistakeSheet(context, word),
           icon: AppIcon(
@@ -296,7 +297,7 @@ class _Body extends ConsumerWidget {
                 ),
                 SizedBox(width: 4.w),
                 Text(
-                  'استمع',
+                  context.l10n.qListen2,
                   style: context.textStyles.labelLarge?.copyWith(
                     color: palette.brand,
                     fontWeight: FontWeight.w600,
@@ -316,7 +317,7 @@ class _Body extends ConsumerWidget {
           header,
           SizedBox(height: context.insets.sm),
           Text(
-            '${kind.title} يحتاج تحميلاً واحداً، ثم يعمل دون إنترنت.',
+            context.l10n.wordInfoNeedsDownload(kind.title),
             style: context.textStyles.bodyMedium?.copyWith(
               color: palette.ink,
               height: 1.6,
@@ -338,7 +339,7 @@ class _Body extends ConsumerWidget {
               alignment: AlignmentDirectional.centerStart,
               child: MushafButton(
                 expand: false,
-                label: 'تحميل',
+                label: context.l10n.qDownload,
                 onPressed: () => downloadMushafWordKind(
                   ProviderScope.containerOf(context, listen: false),
                   kind,
@@ -380,10 +381,10 @@ class _Body extends ConsumerWidget {
                   backgroundColor: Colors.transparent,
                 ),
               ),
-              error: (_, _) => Text('تعذّر عرض المعلومة', style: base),
+              error: (_, _) => Text(context.l10n.qCouldNotShowThisInformation, style: base),
               data: (data) => data == null || data.content.trim().isEmpty
                   ? Text(
-                      'لا توجد معلومة لهذه الكلمة في ${kind.title}',
+                      context.l10n.wordInfoNone(kind.title),
                       style: base.copyWith(color: palette.inkMuted),
                     )
                   : SelectableText.rich(

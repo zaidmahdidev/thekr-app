@@ -16,6 +16,7 @@ import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_verse_pag
 import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_ayah_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_chips.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_note_editor.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Opens the tafsir reader on [ayahUq]. Completes with the verse the user
 /// was on when closing, so the Mushaf can follow.
@@ -87,7 +88,7 @@ class _MushafTafsirScreenState extends ConsumerState<MushafTafsirScreen> {
     final picked = await showMushafAyahPicker(
       context,
       initialUq: _uq,
-      title: 'انتقل إلى آية',
+      title: context.l10n.qGoToVerse,
     );
     if (picked != null) _go(picked, animate: false);
   }
@@ -134,10 +135,10 @@ class _MushafTafsirScreenState extends ConsumerState<MushafTafsirScreen> {
                   children: [
                     MushafTafsirTopBar(
                       palette: palette,
-                      title: surah == null ? '' : 'سورة ${surah.plainName}',
+                      title: surah == null ? '' : context.l10n.surahTitle(surah.displayName),
                       subtitle: ayah == null
                           ? ''
-                          : 'الآية ${AppDigits.of(ayah.number)} · ${mushafJuzName(ayah.juz)} · صفحة ${AppDigits.of(ayah.page)}',
+                          : context.l10n.verseJuzPage(AppDigits.of(ayah.number), mushafJuzName(ayah.juz), AppDigits.of(ayah.page)),
                       onBack: _close,
                       onFonts: () => showMushafTafsirFonts(context),
                       onOptions: () => _options(_uq),

@@ -5,6 +5,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_collection.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// One of the two big type options of the new-collection dialog.
 class MushafCollectionKindCard extends StatelessWidget {
@@ -80,8 +81,8 @@ class MushafCollectionKindCard extends StatelessWidget {
                 SizedBox(height: 2.h),
                 Text(
                   kind == MushafCollectionKind.multiple
-                      ? 'آيات كثيرة'
-                      : 'موضع واحد',
+                      ? context.l10n.qManyVerses
+                      : context.l10n.qOnePlace,
                   style: context.textStyles.labelSmall?.copyWith(
                     color: palette.inkMuted,
                   ),

@@ -11,6 +11,7 @@ import 'package:thekr_app/features/mushaf/models/mushaf_tasmee_models.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tasmee_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_action_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Corrector mode: the word just said wrong, above the bar. The test waits
 /// while the reader says the word again, then accepts it (marked right) or
@@ -34,8 +35,8 @@ class MushafTasmeeCorrectionCard extends ConsumerWidget {
     final surah = MushafEngine.surah(correction.surah);
 
     final hint = switch (correction.errorType) {
-      'delete' => 'نقصٌ في الكلمة',
-      'insert' => 'زيادة في الكلمة',
+      'delete' => context.l10n.qSomethingIsMissingInThe,
+      'insert' => context.l10n.qSomethingExtraInTheWord,
       _ => null,
     };
 
@@ -65,7 +66,7 @@ class MushafTasmeeCorrectionCard extends ConsumerWidget {
                 SizedBox(width: 6.w),
                 Expanded(
                   child: Text(
-                    'خطأ في ${correction.kind.title}${hint == null ? '' : ' · $hint'}',
+                    '${context.l10n.mistakeIn(correction.kind.title)}${hint == null ? '' : ' · $hint'}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: context.textStyles.titleSmall?.copyWith(
@@ -112,9 +113,9 @@ class MushafTasmeeCorrectionCard extends ConsumerWidget {
               Text(
                 [
                   if ((correction.expected ?? '').isNotEmpty)
-                    'المتوقَّع: ${correction.expected}',
+                    context.l10n.expectedText(correction.expected ?? ''),
                   if ((correction.spoken ?? '').isNotEmpty)
-                    'المنطوق: ${correction.spoken}',
+                    context.l10n.spokenText(correction.spoken ?? ''),
                 ].join('   ·   '),
                 textAlign: TextAlign.center,
                 style: context.textStyles.labelSmall?.copyWith(
@@ -140,7 +141,7 @@ class MushafTasmeeCorrectionCard extends ConsumerWidget {
                 Expanded(
                   child: MushafTasmeeActionButton(
                     palette: palette,
-                    label: listening ? 'أستمع…' : 'إعادة الكلمة',
+                    label: listening ? context.l10n.qListening2 : context.l10n.qRepeatTheWord,
                     icon: HugeIcons.strokeRoundedMic01,
                     busy: listening,
                     style: retry == MushafWordRetry.correct
@@ -153,7 +154,7 @@ class MushafTasmeeCorrectionCard extends ConsumerWidget {
                 Expanded(
                   child: MushafTasmeeActionButton(
                     palette: palette,
-                    label: 'قبول',
+                    label: context.l10n.qAccept,
                     icon: HugeIcons.strokeRoundedTick02,
                     style: retry == MushafWordRetry.correct
                         ? MushafTasmeeActionStyle.filled
@@ -166,7 +167,7 @@ class MushafTasmeeCorrectionCard extends ConsumerWidget {
                 SizedBox(width: context.insets.sm),
                 MushafTasmeeActionButton(
                   palette: palette,
-                  label: 'تخطٍّ',
+                  label: context.l10n.qSkip,
                   style: MushafTasmeeActionStyle.plain,
                   onTap: listening ? null : notifier.skipWord,
                 ),
@@ -205,24 +206,24 @@ class _Feedback extends StatelessWidget {
     final fb = feedback;
     final (String text, Color color, AppIconData? icon) = switch (retry) {
       MushafWordRetry.none => (
-        'اضغط «إعادة الكلمة» ثم انطقها صحيحة',
+        context.l10n.qTapRepeatTheWordThen,
         palette.inkMuted,
         null,
       ),
       MushafWordRetry.listening => (
-        'انطق الكلمة الآن…',
+        context.l10n.qSayTheWordNow,
         palette.brand,
         HugeIcons.strokeRoundedMic01,
       ),
       MushafWordRetry.correct => (
-        'أحسنت، نطقٌ صحيح',
+        context.l10n.qWellDoneSaidCorrectly,
         correct,
         HugeIcons.strokeRoundedCheckmarkCircle02,
       ),
       MushafWordRetry.incorrect => (
         fb == null
-            ? 'ما زال فيها خطأ، حاول مرة أخرى'
-            : 'ما زال فيها خطأ في ${fb.kind.title}${fb.rule == null ? '' : ' (${fb.rule})'}',
+            ? context.l10n.qStillNotRightTryAgain
+            : '${context.l10n.stillMistakeIn(fb.kind.title)}${fb.rule == null ? '' : ' (${fb.rule})'}',
         mistake,
         HugeIcons.strokeRoundedAlertCircle,
       ),

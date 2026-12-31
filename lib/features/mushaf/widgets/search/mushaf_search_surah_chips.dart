@@ -6,6 +6,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_search_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Surahs whose name fits the query, as a row of quick chips above the
 /// verse results: one tap opens the surah.
@@ -35,7 +36,7 @@ class MushafSearchSurahChips extends StatelessWidget {
           final s = surahs[i];
           return Semantics(
             button: true,
-            label: 'سورة ${MushafSearchText.surahTitle(s)}',
+            label: context.l10n.surahTitle(MushafSearchText.surahTitle(s)),
             excludeSemantics: true,
             child: Material(
               color: palette.brand,
@@ -60,7 +61,7 @@ class MushafSearchSurahChips extends StatelessWidget {
                       ),
                       SizedBox(width: context.insets.sm),
                       Text(
-                        'ص ${QuranText.digits(s.startPage)}',
+                        context.l10n.pageShort(QuranText.digits(s.startPage)),
                         style: context.textStyles.labelSmall?.copyWith(
                           color: palette.onBrand.withValues(alpha: 0.8),
                         ),

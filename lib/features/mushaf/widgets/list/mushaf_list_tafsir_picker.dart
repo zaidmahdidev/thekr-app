@@ -8,6 +8,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dar
 import 'package:thekr_app/features/mushaf/providers/mushaf_tafsir_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_library_sheet.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Which tafsir list mode shows under each verse: the books on the device,
 /// none, or the library to get more.
@@ -69,7 +70,7 @@ class _Picker extends ConsumerWidget {
     }
 
     return MushafSheet(
-      title: 'التفسير تحت الآيات',
+      title: context.l10n.qTafsirUnderTheVerses,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -84,7 +85,7 @@ class _Picker extends ConsumerWidget {
               },
             ),
           option(
-            title: 'بدون تفسير',
+            title: context.l10n.qNoTafsir,
             icon: HugeIcons.strokeRoundedViewOff,
             selected: current == null,
             onTap: () {
@@ -105,7 +106,7 @@ class _Picker extends ConsumerWidget {
               color: palette.brand,
             ),
             label: Text(
-              'تفاسير أخرى من المكتبة',
+              context.l10n.qOtherTafsirsFromTheLibrary,
               style: context.textStyles.labelLarge?.copyWith(
                 color: palette.brand,
               ),

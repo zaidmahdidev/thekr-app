@@ -4,6 +4,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// A small floating bar over the tafsir: listen to the verse, and move
 /// verse by verse (or tap the verse to go anywhere).
@@ -66,7 +67,7 @@ class MushafTafsirNavBar extends StatelessWidget {
           // The icons mirror in RTL, so "left" reads as pointing right.
           step(
             HugeIcons.strokeRoundedArrowLeft01,
-            'الآية السابقة',
+            context.l10n.qPreviousVerse,
             canPrevious ? onPrevious : null,
           ),
           Expanded(
@@ -102,12 +103,12 @@ class MushafTafsirNavBar extends StatelessWidget {
           ),
           step(
             HugeIcons.strokeRoundedArrowRight01,
-            'الآية التالية',
+            context.l10n.qNextVerse,
             canNext ? onNext : null,
           ),
           SizedBox(width: 4.w),
           Tooltip(
-            message: playing ? 'إيقاف مؤقت' : 'استمع إلى الآية',
+            message: playing ? context.l10n.qPause : context.l10n.qListenToTheVerse,
             child: Material(
               color: palette.brand,
               shape: const CircleBorder(),

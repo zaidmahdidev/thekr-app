@@ -10,6 +10,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_mistakes_provider.dar
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_switch.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_swipe_background.dart';
 import 'package:thekr_app/features/mushaf/widgets/mistakes/mushaf_mistake_card.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The mistakes marked in pencil, verse by verse in Mushaf order, to revise
 /// before reciting. Tap goes to the verse, a swipe erases its marks (with
@@ -52,7 +53,7 @@ class MushafMistakesPanel extends ConsumerWidget {
               ),
               SizedBox(height: context.insets.md),
               Text(
-                'لا أخطاء معلّمة',
+                context.l10n.qNoMarkedMistakes,
                 style: context.textStyles.titleSmall?.copyWith(
                   color: palette.ink,
                   fontWeight: FontWeight.w700,
@@ -60,7 +61,7 @@ class MushafMistakesPanel extends ConsumerWidget {
               ),
               SizedBox(height: 6.h),
               Text(
-                'اضغط مطوّلاً على آية، ثم القلم بجانب الكلمة لتعلّم خطأً فيها.',
+                context.l10n.qLongPressAVerseThen2,
                 textAlign: TextAlign.center,
                 style: context.textStyles.bodySmall?.copyWith(
                   color: palette.inkMuted,
@@ -89,7 +90,7 @@ class MushafMistakesPanel extends ConsumerWidget {
             children: [
               Expanded(
                 child: Text(
-                  'إظهارها في الصفحات',
+                  context.l10n.qShowThemOnThePages,
                   style: context.textStyles.labelLarge?.copyWith(
                     color: palette.ink,
                   ),
@@ -118,7 +119,7 @@ class MushafMistakesPanel extends ConsumerWidget {
                 key: ValueKey('mistakes:$uq'),
                 direction: DismissDirection.endToStart,
                 background: MushafSwipeBackground(
-                  label: 'مسح',
+                  label: context.l10n.qClear,
                   palette: palette,
                 ),
                 onDismissed: (_) {
@@ -126,7 +127,7 @@ class MushafMistakesPanel extends ConsumerWidget {
                   final removed = notifier.removeVerse(uq);
                   if (removed.isEmpty) return;
                   onUndoable(
-                    'مُسحت علامات الآية',
+                    context.l10n.qTheVerseSMarksWere,
                     () => notifier.restore(removed),
                   );
                 },

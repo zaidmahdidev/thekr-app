@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:quran_library/quran_library.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_tasmee_models.dart';
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_bar.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// How a word looks while the user recites from memory.
 enum MushafTasmeeWord {
@@ -295,39 +296,41 @@ class MushafTasmeeEngine {
     final e = raw.trim();
     if (e.isEmpty) return '';
     if (e.contains('permission') || e.contains('إذن')) {
-      return 'اسمح للتطبيق باستخدام الميكروفون من إعدادات الجهاز ثم أعد المحاولة';
+      return AppLanguage.l10n.tasmeeErrMic;
     }
     if (e.contains('لم يصل أي صوت')) {
-      return 'لم يصل صوت من الميكروفون، تأكّد من السماح للتطبيق باستخدامه';
+      return AppLanguage.l10n.tasmeeErrNoSound;
     }
     if (e.contains('لم يتمكّن النموذج') || e.contains('التعرّف')) {
-      return 'لم نتمكّن من تمييز التلاوة، اقرأ بصوت أوضح وقرّب الهاتف منك';
+      return AppLanguage.l10n.tasmeeErrUnclear;
     }
     if (e.startsWith('فشل تنزيل')) {
-      return 'تعذّر تنزيل نموذج التسميع، تحقّق من الاتصال وحاول مجددًا';
+      return AppLanguage.l10n.tasmeeErrDownload;
     }
     if (e.startsWith('خطأ في تهيئة')) {
-      return 'تعذّر تجهيز محرّك التسميع، حاول مجددًا';
+      return AppLanguage.l10n.tasmeeErrInit;
     }
     if (e.startsWith('خطأ في التقييم')) {
-      return 'تعذّر تقييم التلاوة، أعد المحاولة';
+      return AppLanguage.l10n.tasmeeErrEval;
     }
     if (e.startsWith('تعذّر بدء التسجيل')) {
-      return 'تعذّر بدء التسجيل، تأكّد من إذن الميكروفون وحاول مجددًا';
+      return AppLanguage.l10n.tasmeeErrRecord;
     }
     if (e.contains('مرجع') || e.startsWith('خطأ في تجهيز')) {
-      return 'تعذّر تجهيز هذه الصفحة للتسميع، حاول بعد لحظات';
+      return AppLanguage.l10n.tasmeeErrPage;
     }
     if (e.contains('عنوان خادم')) {
-      return 'أدخل عنوان خادم التسميع من الإعدادات قبل البدء';
+      return AppLanguage.l10n.tasmeeErrNoServer;
     }
     if (e.contains('خادم')) {
-      return 'تعذّر الوصول إلى خادم التسميع، تحقّق من العنوان والاتصال';
+      return AppLanguage.l10n.tasmeeErrServer;
     }
     // Messages written in Arabic by the library are kept; anything else
     // (an exception in English) gets a generic sentence.
     final arabic = RegExp(r'[؀-ۿ]').hasMatch(e);
-    return arabic && e.length < 120 ? e : 'تعذّر إكمال التسميع، حاول مجددًا';
+    return arabic && e.length < 120 && AppLanguage.isArabic
+        ? e
+        : AppLanguage.l10n.tasmeeErrGeneric;
   }
 
   static MushafTasmeeMode _modeOf(TasmeeMode mode) => switch (mode) {
@@ -624,7 +627,7 @@ class MushafTasmeeEngine {
         return MushafTasmeeResult(
           matched: false,
           message: message.isEmpty
-              ? 'لم نتمكّن من تمييز التلاوة، اقرأ بصوت أوضح وقرّب الهاتف منك'
+              ? AppLanguage.l10n.tasmeeErrUnclear
               : message,
         );
       }

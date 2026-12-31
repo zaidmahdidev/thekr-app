@@ -7,6 +7,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_collection.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_format.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// A note in the drawer: the verse reference and opening, the note excerpt
 /// and when it was last edited.
@@ -75,7 +76,7 @@ class MushafNoteCard extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    tooltip: 'تعديل الملاحظة',
+                    tooltip: context.l10n.qEditNote,
                     visualDensity: VisualDensity.compact,
                     onPressed: onEdit,
                     icon: AppIcon(

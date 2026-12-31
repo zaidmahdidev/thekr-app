@@ -4,6 +4,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Floating "deleted · تراجع" banner of the drawer. It lives inside the
 /// drawer (not a SnackBar of the screen below) so it is always visible
@@ -68,7 +69,7 @@ class MushafUndoBanner extends StatelessWidget {
                 color: palette.accent,
               ),
               label: Text(
-                'تراجع',
+                context.l10n.qUndo,
                 style: context.textStyles.labelLarge?.copyWith(
                   color: palette.accent,
                   fontWeight: FontWeight.w700,
@@ -76,7 +77,7 @@ class MushafUndoBanner extends StatelessWidget {
               ),
             ),
             IconButton(
-              tooltip: 'إخفاء',
+              tooltip: context.l10n.qHide,
               visualDensity: VisualDensity.compact,
               onPressed: onDismiss,
               icon: AppIcon(

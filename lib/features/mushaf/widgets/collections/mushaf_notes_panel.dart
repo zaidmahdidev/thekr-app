@@ -9,6 +9,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_collections_provider.
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_note_card.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_note_editor.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_swipe_background.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// All verse notes, newest edit first. Tap jumps to the verse, the pencil
 /// edits, a swipe deletes (with undo).
@@ -43,7 +44,7 @@ class MushafNotesPanel extends ConsumerWidget {
               ),
               SizedBox(height: context.insets.md),
               Text(
-                'لا ملاحظات بعد',
+                context.l10n.qNoNotesYet,
                 style: context.textStyles.titleSmall?.copyWith(
                   color: palette.ink,
                   fontWeight: FontWeight.w700,
@@ -51,7 +52,7 @@ class MushafNotesPanel extends ConsumerWidget {
               ),
               SizedBox(height: 6.h),
               Text(
-                'اضغط مطوّلاً على آية، ثم «ملاحظة» لتكتب تدبّرك أو فائدة تعود إليها.',
+                context.l10n.qLongPressAVerseThen,
                 textAlign: TextAlign.center,
                 style: context.textStyles.bodySmall?.copyWith(
                   color: palette.inkMuted,
@@ -78,12 +79,12 @@ class MushafNotesPanel extends ConsumerWidget {
         return Dismissible(
           key: ValueKey('note:${note.ayahUq}'),
           direction: DismissDirection.endToStart,
-          background: MushafSwipeBackground(label: 'حذف', palette: palette),
+          background: MushafSwipeBackground(label: context.l10n.commonDelete, palette: palette),
           onDismissed: (_) {
             final notifier = ref.read(mushafNotesProvider.notifier);
             final removed = notifier.deleteNote(note.ayahUq);
             if (removed == null) return;
-            onUndoable('حُذفت الملاحظة', () => notifier.restoreNote(removed));
+            onUndoable(context.l10n.qNoteDeleted, () => notifier.restoreNote(removed));
           },
           child: MushafNoteCard(
             note: note,

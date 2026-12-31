@@ -12,6 +12,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_collections_provider.
 import 'package:thekr_app/features/mushaf/providers/mushaf_reader_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collections_empty.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_saved_ayah_card.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// "آخر قراءة": the page on screen, the last verse the user worked with,
 /// and every single-position mark ("وصلت هنا") at a glance.
@@ -55,7 +56,7 @@ class MushafLastReadPanel extends ConsumerWidget {
         90.h,
       ),
       children: [
-        _section(context, 'أنت الآن في'),
+        _section(context, context.l10n.qYouAreNowAt),
         Material(
           color: palette.brand,
           borderRadius: BorderRadius.circular(context.corners.lg),
@@ -79,15 +80,15 @@ class MushafLastReadPanel extends ConsumerWidget {
                       children: [
                         Text(
                           surah == null
-                              ? 'الصفحة ${AppDigits.of(page)}'
-                              : 'سورة ${surah.plainName}',
+                              ? context.l10n.pageNumber(AppDigits.of(page))
+                              : context.l10n.surahTitle(surah.displayName),
                           style: context.textStyles.titleSmall?.copyWith(
                             color: palette.onBrand,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                         Text(
-                          'الصفحة ${AppDigits.of(page)} · الجزء ${AppDigits.of(MushafEngine.juzOfPage(page))}',
+                          context.l10n.pageJuz(AppDigits.of(page), AppDigits.of(MushafEngine.juzOfPage(page))),
                           style: context.textStyles.labelSmall?.copyWith(
                             color: palette.onBrand.withValues(alpha: 0.8),
                           ),
@@ -126,7 +127,7 @@ class MushafLastReadPanel extends ConsumerWidget {
           ),
         ),
         SizedBox(height: context.insets.md),
-        _section(context, 'آخر قراءة'),
+        _section(context, context.l10n.qLastRead),
         if (mark != null)
           MushafSavedAyahCard(
             ayahUq: mark,
@@ -138,8 +139,7 @@ class MushafLastReadPanel extends ConsumerWidget {
           )
         else
           Text(
-            'اضغط مطوّلًا على الآية التي وصلت إليها، واختر «آخر قراءة» '
-            'لتعود إليها من هنا.',
+            context.l10n.lastReadHint,
             style: context.textStyles.bodyMedium?.copyWith(
               color: palette.inkMuted,
               height: 1.6,
@@ -147,7 +147,7 @@ class MushafLastReadPanel extends ConsumerWidget {
           ),
         if (singles.isNotEmpty) ...[
           SizedBox(height: context.insets.md),
-          _section(context, 'مواضعك'),
+          _section(context, context.l10n.qYourPlaces),
           for (final c in singles) ...[
             _singleLabel(context, c),
             MushafSavedAyahCard(

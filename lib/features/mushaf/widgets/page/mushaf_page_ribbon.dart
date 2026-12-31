@@ -5,6 +5,7 @@ import 'package:thekr_app/core/widgets/toast_utils.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_collections_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The ribbon in the page's margin: one tap puts «آخر قراءة» on this page
 /// (its first verse, the same mark the verse sheet sets), a second tap on
@@ -36,19 +37,19 @@ class MushafPageRibbon extends ConsumerWidget {
       final notifier = ref.read(mushafCollectionsProvider.notifier);
       if (here) {
         notifier.toggle(_id, [mark]);
-        showToast(text: 'أُزيلت علامة آخر قراءة');
+        showToast(text: context.l10n.qTheLastReadMarkWas);
         return;
       }
       final first = MushafEngine.firstAyahOfPage(page);
       if (first == null) return;
       notifier.toggle(_id, [first.uq]);
-      showToast(text: 'وُضعت علامة آخر قراءة على هذه الصفحة');
+      showToast(text: context.l10n.qTheLastReadMarkWas2);
     }
 
     return Semantics(
       button: true,
       selected: here,
-      label: here ? 'إزالة علامة آخر قراءة' : 'وضع علامة آخر قراءة',
+      label: here ? context.l10n.qRemoveTheLastReadMark : context.l10n.qPlaceTheLastReadMark,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: toggle,

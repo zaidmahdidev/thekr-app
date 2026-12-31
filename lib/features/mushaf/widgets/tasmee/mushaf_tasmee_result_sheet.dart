@@ -16,6 +16,8 @@ import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_accuracy_
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_action_button.dart';
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_mistake_tile.dart';
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_stat_tile.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Opens the result of the test that just finished.
 Future<void> showMushafTasmeeResult(
@@ -57,14 +59,14 @@ class MushafTasmeeResultSheet extends ConsumerWidget {
     }
 
     return MushafSheet(
-      title: 'نتيجة التسميع',
-      subtitle: 'الصفحة ${AppDigits.of(page)}',
+      title: context.l10n.qRecitationResult,
+      subtitle: context.l10n.pageNumber(AppDigits.of(page)),
       footer: Row(
         children: [
           Expanded(
             child: MushafTasmeeActionButton(
               palette: palette,
-              label: 'إعادة',
+              label: context.l10n.tasmeeAgain,
               icon: HugeIcons.strokeRoundedRepeat,
               onTap: retry,
             ),
@@ -74,7 +76,7 @@ class MushafTasmeeResultSheet extends ConsumerWidget {
             Expanded(
               child: MushafTasmeeActionButton(
                 palette: palette,
-                label: 'الصفحة التالية',
+                label: context.l10n.qNextPage,
                 icon: HugeIcons.strokeRoundedArrowRight01,
                 style: MushafTasmeeActionStyle.filled,
                 onTap: next,
@@ -114,7 +116,7 @@ class MushafTasmeeResultSheet extends ConsumerWidget {
               _clean(context, palette)
             else ...[
               Text(
-                'مواضع الخطأ',
+                context.l10n.qMistakes2,
                 style: context.textStyles.labelLarge?.copyWith(
                   color: palette.inkMuted,
                   fontWeight: FontWeight.w600,
@@ -138,7 +140,7 @@ class MushafTasmeeResultSheet extends ConsumerWidget {
           ],
           SizedBox(height: context.insets.sm),
           Text(
-            'التصحيح الآلي قد يخطئ ولا يغني عن معلّم مُجاز.',
+            context.l10n.qAutomaticCorrectionCanBeWrong,
             textAlign: TextAlign.center,
             style: context.textStyles.labelSmall?.copyWith(
               color: palette.inkMuted,
@@ -155,11 +157,11 @@ class MushafTasmeeResultSheet extends ConsumerWidget {
   }
 
   static String _verdict(double? accuracy) {
-    if (accuracy == null) return 'اكتمل التسميع';
-    if (accuracy >= 0.95) return 'ما شاء الله، حفظٌ متقن';
-    if (accuracy >= 0.8) return 'أحسنت، أخطاء قليلة';
-    if (accuracy >= 0.5) return 'جيد، راجع المواضع المعلَّمة';
-    return 'تحتاج الصفحة إلى مراجعة';
+    if (accuracy == null) return AppLanguage.l10n.qRecitationComplete;
+    if (accuracy >= 0.95) return AppLanguage.l10n.qMashaAllahPerfectlyMemorised;
+    if (accuracy >= 0.8) return AppLanguage.l10n.qWellDoneAFewMistakes;
+    if (accuracy >= 0.5) return AppLanguage.l10n.qGoodReviewTheMarkedPlaces;
+    return AppLanguage.l10n.qThePageNeedsReview;
   }
 
   Widget _counts(BuildContext context, MushafPalette palette) {
@@ -179,7 +181,7 @@ class MushafTasmeeResultSheet extends ConsumerWidget {
                 palette: palette,
                 icon: HugeIcons.strokeRoundedCheckmarkCircle02,
                 value: result.correctWords,
-                label: 'كلمات صحيحة',
+                label: context.l10n.qCorrectWords,
                 color: correct,
               ),
             ),
@@ -189,7 +191,7 @@ class MushafTasmeeResultSheet extends ConsumerWidget {
                 palette: palette,
                 icon: HugeIcons.strokeRoundedAlertCircle,
                 value: result.wrongWords,
-                label: 'كلمات فيها خطأ',
+                label: context.l10n.qWordsWithMistakes,
                 color: mistake,
               ),
             ),
@@ -248,7 +250,7 @@ class MushafTasmeeResultSheet extends ConsumerWidget {
           SizedBox(width: context.insets.sm),
           Expanded(
             child: Text(
-              'أحسنت! لا أخطاء في هذه التلاوة',
+              context.l10n.qWellDoneNoMistakesIn,
               style: context.textStyles.titleSmall?.copyWith(
                 color: palette.ink,
                 fontWeight: FontWeight.w700,
@@ -282,7 +284,7 @@ class MushafTasmeeResultSheet extends ConsumerWidget {
           ),
           SizedBox(height: context.insets.md),
           Text(
-            'لم نتمكّن من تقييم التلاوة',
+            context.l10n.qWeCouldNotCheckThe,
             style: context.textStyles.titleMedium?.copyWith(
               color: palette.ink,
               fontWeight: FontWeight.w700,

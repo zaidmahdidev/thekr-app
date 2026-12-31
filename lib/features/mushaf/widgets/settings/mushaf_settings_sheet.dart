@@ -13,6 +13,7 @@ import 'package:thekr_app/features/mushaf/widgets/settings/mushaf_tajweed_guide_
 import 'package:thekr_app/features/mushaf/widgets/settings/mushaf_theme_card.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_zoom_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Reading settings. Every change applies at once to the page behind the
 /// sheet (the sheet itself recolours too), so the user sees the result
@@ -42,14 +43,14 @@ class _SettingsSheet extends ConsumerWidget {
     );
 
     return MushafSheet(
-      title: 'إعدادات القراءة',
+      title: context.l10n.qReadingSettings,
       child: DefaultTextStyle.merge(
         style: TextStyle(color: palette.ink),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            section('المظهر'),
+            section(context.l10n.qAppearance),
             Row(
               children: [
                 for (final t in MushafTheme.values) ...[
@@ -65,20 +66,20 @@ class _SettingsSheet extends ConsumerWidget {
                 ],
               ],
             ),
-            section('القراءة'),
+            section(context.l10n.qReading),
             _Toggle(
               palette: palette,
               icon: HugeIcons.strokeRoundedPaintBrush02,
-              title: 'تلوين التجويد',
-              subtitle: 'تلوين الحروف حسب أحكام التجويد',
+              title: context.l10n.qTajweedColours,
+              subtitle: context.l10n.qColourTheLettersByThe,
               value: settings.tajweed,
               onChanged: notifier.setTajweed,
             ),
             _Link(
               palette: palette,
               icon: HugeIcons.strokeRoundedColors,
-              title: 'ألوان التجويد',
-              subtitle: 'تعرّف على معنى كل لون',
+              title: context.l10n.qTajweedColoursGuide,
+              subtitle: context.l10n.qLearnWhatEachColourMeans,
               onTap: () => showMushafTajweedGuide(context),
             ),
             _Card(
@@ -92,7 +93,7 @@ class _SettingsSheet extends ConsumerWidget {
                   ),
                   SizedBox(width: context.insets.md),
                   Text(
-                    'تقليب الصفحات',
+                    context.l10n.qPageTurning,
                     style: context.textStyles.titleSmall?.copyWith(
                       color: palette.ink,
                       fontWeight: FontWeight.w600,
@@ -123,12 +124,12 @@ class _SettingsSheet extends ConsumerWidget {
             _Toggle(
               palette: palette,
               icon: HugeIcons.strokeRoundedSun03,
-              title: 'إبقاء الشاشة مضاءة',
-              subtitle: 'لا تنطفئ الشاشة أثناء القراءة',
+              title: context.l10n.qKeepTheScreenOn,
+              subtitle: context.l10n.qTheScreenStaysOnWhile,
               value: settings.keepAwake,
               onChanged: notifier.setKeepAwake,
             ),
-            section('التلاوات'),
+            section(context.l10n.qRecitations),
             MushafDownloadsTile(palette: palette),
             SizedBox(height: context.insets.md),
             Center(
@@ -136,11 +137,10 @@ class _SettingsSheet extends ConsumerWidget {
                 onPressed: () async {
                   final ok = await showMushafConfirm(
                     context,
-                    title: 'استعادة الإعدادات الافتراضية؟',
+                    title: context.l10n.qRestoreTheDefaultSettings,
                     message:
-                        'تعود الألوان والتجويد وحجم الخط وتقليب الصفحات '
-                        'كما كانت أول مرة. علاماتك وملاحظاتك وختماتك لا تتغير.',
-                    confirmLabel: 'استعادة',
+                        context.l10n.restoreReadingMessage,
+                    confirmLabel: context.l10n.qRestore,
                   );
                   if (!ok) return;
                   notifier.reset();
@@ -152,7 +152,7 @@ class _SettingsSheet extends ConsumerWidget {
                   color: palette.inkMuted,
                 ),
                 label: Text(
-                  'استعادة الإعدادات الافتراضية',
+                  context.l10n.qRestoreDefaultSettings,
                   style: context.textStyles.labelLarge?.copyWith(
                     color: palette.inkMuted,
                   ),

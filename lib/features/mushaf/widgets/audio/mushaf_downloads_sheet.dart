@@ -16,6 +16,7 @@ import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_surah_picker.dart
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Recitations for offline listening: download a range of surahs for a
 /// reciter, and manage what is saved.
@@ -45,8 +46,8 @@ class _DownloadsSheetState extends ConsumerState<_DownloadsSheet> {
     return MushafSheet(
       fill: true,
       padded: false,
-      title: 'تحميل التلاوات',
-      subtitle: 'للاستماع دون إنترنت',
+      title: context.l10n.qDownloadRecitations,
+      subtitle: context.l10n.qToListenOffline,
       child: Column(
         children: [
           Padding(
@@ -121,8 +122,8 @@ class _Tabs extends StatelessWidget {
       ),
       child: Row(
         children: [
-          tab('تحميل', false),
-          tab('المحمّلة (${AppDigits.of(savedCount)})', true),
+          tab(context.l10n.qDownload, false),
+          tab(context.l10n.downloadedTab(AppDigits.of(savedCount)), true),
         ],
       ),
     );
@@ -171,12 +172,12 @@ class _DownloadTabState extends ConsumerState<_DownloadTab> {
             Expanded(
               child: _Field(
                 palette: palette,
-                title: 'من سورة',
+                title: context.l10n.qFromSurah,
                 value: _surahName(_from),
                 onTap: () async {
                   final v = await showMushafSurahPicker(
                     context,
-                    title: 'من سورة',
+                    title: context.l10n.qFromSurah,
                     initial: _from,
                   );
                   if (v != null) {
@@ -192,12 +193,12 @@ class _DownloadTabState extends ConsumerState<_DownloadTab> {
             Expanded(
               child: _Field(
                 palette: palette,
-                title: 'إلى سورة',
+                title: context.l10n.qToSurah,
                 value: _surahName(_to),
                 onTap: () async {
                   final v = await showMushafSurahPicker(
                     context,
-                    title: 'إلى سورة',
+                    title: context.l10n.qToSurah,
                     initial: _to,
                   );
                   if (v != null) {
@@ -214,8 +215,8 @@ class _DownloadTabState extends ConsumerState<_DownloadTab> {
         SizedBox(height: context.insets.sm),
         _Field(
           palette: palette,
-          title: 'القارئ',
-          value: '${_reciter.name} · ${_reciter.style}',
+          title: context.l10n.qReciter,
+          value: '${_reciter.displayName} · ${_reciter.styleLabel}',
           onTap: () async {
             final r = await showMushafReciters(context);
             if (r != null) setState(() => _reciter = r);
@@ -223,7 +224,7 @@ class _DownloadTabState extends ConsumerState<_DownloadTab> {
         ),
         SizedBox(height: context.insets.sm),
         Text(
-          '${AppDigits.of(_verses)} آية · تُحفظ على جهازك وتعمل دون إنترنت',
+          context.l10n.downloadVersesHint(AppDigits.of(_verses)),
           textAlign: TextAlign.center,
           style: context.textStyles.labelMedium?.copyWith(
             color: palette.inkMuted,
@@ -237,7 +238,7 @@ class _DownloadTabState extends ConsumerState<_DownloadTab> {
             Padding(
               padding: EdgeInsets.only(bottom: context.insets.sm),
               child: Text(
-                'توقف التحميل، تحقّق من الاتصال ثم أعد المحاولة. ما حُمّل محفوظ.',
+                context.l10n.qTheDownloadStoppedCheckYour,
                 textAlign: TextAlign.center,
                 style: context.textStyles.labelMedium?.copyWith(
                   color: context.colors.error,
@@ -245,7 +246,7 @@ class _DownloadTabState extends ConsumerState<_DownloadTab> {
               ),
             ),
           MushafButton(
-            label: 'تحميل',
+            label: context.l10n.qDownload,
             onPressed: () => ref
                 .read(mushafDownloadsProvider.notifier)
                 .start(_reciter, _from, _to),
@@ -278,7 +279,7 @@ class _Progress extends ConsumerWidget {
             children: [
               Expanded(
                 child: Text(
-                  'جارٍ تحميل سورة ${MushafEngine.surah(job.surah)?.plainName ?? ''}',
+                  context.l10n.downloadingSurah(MushafEngine.surah(job.surah)?.displayName ?? ''),
                   style: context.textStyles.titleSmall?.copyWith(
                     color: palette.ink,
                     fontWeight: FontWeight.w600,
@@ -306,7 +307,7 @@ class _Progress extends ConsumerWidget {
           ),
           SizedBox(height: context.insets.sm),
           Text(
-            '${job.reciter.name} · يستمر التحميل وأنت تقرأ',
+            context.l10n.downloadContinues(job.reciter.displayName),
             style: context.textStyles.labelSmall?.copyWith(
               color: palette.inkMuted,
             ),
@@ -317,7 +318,7 @@ class _Progress extends ConsumerWidget {
               onPressed: () =>
                   ref.read(mushafDownloadsProvider.notifier).cancel(),
               child: Text(
-                'إيقاف',
+                context.l10n.commonStop,
                 style: TextStyle(color: context.colors.error),
               ),
             ),
@@ -353,7 +354,7 @@ class _SavedTabState extends ConsumerState<_SavedTab> {
         child: Padding(
           padding: EdgeInsets.all(context.insets.lg),
           child: Text(
-            'لا توجد تلاوات محمّلة بعد',
+            context.l10n.qNoDownloadedRecitationsYet,
             style: context.textStyles.bodyMedium?.copyWith(
               color: palette.inkMuted,
             ),
@@ -379,7 +380,7 @@ class _SavedTabState extends ConsumerState<_SavedTab> {
             children: [
               _Chip(
                 palette: palette,
-                title: 'الكل (${AppDigits.of(total)})',
+                title: context.l10n.allCount(AppDigits.of(total)),
                 on: _filter == null,
                 onTap: () => setState(() => _filter = null),
               ),
@@ -405,9 +406,9 @@ class _SavedTabState extends ConsumerState<_SavedTab> {
               final ok = await showMushafConfirm(
                 context,
                 title: reciter == null
-                    ? 'حذف كل التلاوات المحمّلة؟'
-                    : 'حذف كل تلاوات ${reciter.name} المحمّلة؟',
-                message: 'ستحتاج إلى الإنترنت للاستماع إليها مجددًا.',
+                    ? context.l10n.qDeleteAllDownloadedRecitations
+                    : context.l10n.deleteReciterDownloads(reciter.displayName),
+                message: context.l10n.qYouWillNeedTheInternet,
               );
               if (ok) {
                 notifier.deleteAll(reciter);
@@ -420,7 +421,7 @@ class _SavedTabState extends ConsumerState<_SavedTab> {
               color: context.colors.error,
             ),
             label: Text(
-              _filter == null ? 'حذف الكل' : 'حذف تلاوات هذا القارئ',
+              _filter == null ? context.l10n.qDeleteAll : context.l10n.qDeleteThisReciterSRecitations,
               style: TextStyle(color: context.colors.error),
             ),
           ),
@@ -454,14 +455,14 @@ class _SavedTabState extends ConsumerState<_SavedTab> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '${AppDigits.of(surah)}. سورة ${s?.plainName ?? ''}',
+                            context.l10n.numberedSurah(AppDigits.of(surah), s?.displayName ?? ''),
                             style: context.textStyles.titleSmall?.copyWith(
                               color: palette.ink,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           Text(
-                            '${reciter.name} · ${reciter.style}',
+                            '${reciter.displayName} · ${reciter.styleLabel}',
                             style: context.textStyles.labelSmall?.copyWith(
                               color: palette.inkMuted,
                             ),
@@ -470,7 +471,7 @@ class _SavedTabState extends ConsumerState<_SavedTab> {
                       ),
                     ),
                     IconButton(
-                      tooltip: 'تشغيل',
+                      tooltip: context.l10n.qPlay,
                       onPressed: () async {
                         final audio = ref.read(mushafAudioProvider.notifier);
                         await audio.setReciter(reciter);
@@ -484,12 +485,12 @@ class _SavedTabState extends ConsumerState<_SavedTab> {
                       ),
                     ),
                     IconButton(
-                      tooltip: 'حذف',
+                      tooltip: context.l10n.commonDelete,
                       onPressed: () async {
                         final ok = await showMushafConfirm(
                           context,
-                          title: 'حذف سورة ${s?.plainName ?? ''}؟',
-                          message: 'بصوت ${reciter.name}.',
+                          title: context.l10n.deleteSurahQ(s?.displayName ?? ''),
+                          message: context.l10n.byReciter(reciter.displayName),
                         );
                         if (ok) notifier.deleteSurah(reciter, surah);
                       },

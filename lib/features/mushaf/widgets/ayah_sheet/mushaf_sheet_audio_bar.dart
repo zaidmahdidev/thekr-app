@@ -6,6 +6,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_audio_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Listening, at the foot of the verse sheet: the reciter (tap to change),
 /// then the three ways to listen from here: this verse, on to the end of
@@ -55,7 +56,7 @@ class MushafSheetAudioBar extends ConsumerWidget {
                   ),
                   SizedBox(width: 6.w),
                   Text(
-                    reciter.name,
+                    reciter.displayName,
                     style: context.textStyles.labelMedium?.copyWith(
                       color: palette.inkMuted,
                       fontWeight: FontWeight.w600,
@@ -79,7 +80,7 @@ class MushafSheetAudioBar extends ConsumerWidget {
               child: _Choice(
                 palette: palette,
                 icon: HugeIcons.strokeRoundedPlay,
-                label: isRange ? 'الآيات' : 'الآية',
+                label: isRange ? context.l10n.qVerses : context.l10n.qVerse,
                 primary: true,
                 onTap: onPlay,
               ),
@@ -90,7 +91,7 @@ class MushafSheetAudioBar extends ConsumerWidget {
                 child: _Choice(
                   palette: palette,
                   icon: HugeIcons.strokeRoundedPlayCircle,
-                  label: 'استمرار',
+                  label: context.l10n.qContinue,
                   onTap: onContinue,
                 ),
               ),
@@ -100,7 +101,7 @@ class MushafSheetAudioBar extends ConsumerWidget {
               child: _Choice(
                 palette: palette,
                 icon: HugeIcons.strokeRoundedRepeat,
-                label: 'من… إلى',
+                label: context.l10n.qFromTo,
                 onTap: onPassage,
               ),
             ),

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The accuracy of a test as a ring that fills up when the result opens,
 /// with the percentage in its middle.
@@ -57,7 +58,7 @@ class MushafTasmeeAccuracyRing extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'الدقة',
+                    context.l10n.qAccuracy,
                     style: context.textStyles.labelMedium?.copyWith(
                       color: palette.inkMuted,
                     ),

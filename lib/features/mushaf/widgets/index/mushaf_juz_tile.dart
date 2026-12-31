@@ -11,6 +11,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_search_provider.dart'
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_quarter_row.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_star_number.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page_frame.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// A juz in the index. Tapping it goes to its start; the chevron unfolds
 /// its hizb quarters (same split as the surah rows: tap = go, button =
@@ -60,7 +61,7 @@ class MushafJuzTile extends StatelessWidget {
     final subtitle = [
       if (surah != null)
         '${MushafSearchText.surahTitle(surah)} ${QuranText.digits(first!.number)}',
-      'الصفحة ${QuranText.digits(page)}',
+      context.l10n.pageNumber(QuranText.digits(page)),
     ].join('  ·  ');
 
     return Padding(
@@ -128,7 +129,7 @@ class MushafJuzTile extends StatelessWidget {
                       ),
                       if (quarters.isNotEmpty)
                         IconButton(
-                          tooltip: expanded ? 'إخفاء الأرباع' : 'عرض الأرباع',
+                          tooltip: expanded ? context.l10n.qHideQuarters : context.l10n.qShowQuarters,
                           onPressed: onToggle,
                           icon: AnimatedRotation(
                             turns: expanded ? 0.5 : 0,

@@ -5,6 +5,7 @@ import 'package:thekr_app/core/utils/constants/app_constants.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_tafsir_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// One book's explanation of a verse, for sharing.
 class MushafShareTafsir {
@@ -101,7 +102,7 @@ class MushafShareContent {
     for (final v in withTafsir) {
       out.writeln();
       if (verses.length > 1) {
-        out.writeln('— الآية ${AppDigits.of(v.ayah.number)}:');
+        out.writeln(AppLanguage.l10n.verseHeading(AppDigits.of(v.ayah.number)));
       }
       for (final t in v.tafsirs) {
         out.writeln('${t.book}:');
@@ -111,7 +112,7 @@ class MushafShareContent {
     }
     if (signature) {
       out.writeln();
-      out.write('تمت المشاركة بواسطة تطبيق "${AppConstants.appName}"');
+      out.write(AppLanguage.l10n.shareSignature(AppConstants.appName));
     }
     return out.toString().trim();
   }

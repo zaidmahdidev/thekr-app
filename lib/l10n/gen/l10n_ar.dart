@@ -1057,4 +1057,1858 @@ class L10nAr extends L10n {
 
   @override
   String get ishaPrayer => 'صلاة العشاء';
+
+  @override
+  String get collectionKindMultiple => 'متعدد';
+
+  @override
+  String get collectionKindMultipleHint =>
+      'مجموعة آيات تجمعها للتدبر أو الحفظ أو التصنيف، وتبقى كلها محفوظة.';
+
+  @override
+  String get collectionKindSingle => 'فردي';
+
+  @override
+  String get collectionKindSingleHint =>
+      'موضع واحد ينتقل معك، مثل «وصلت هنا»: إضافة آية تنقل العلامة إليها.';
+
+  @override
+  String get colorBlue => 'أزرق';
+
+  @override
+  String get colorOrange => 'برتقالي';
+
+  @override
+  String get colorGrey => 'رمادي';
+
+  @override
+  String get colorRed => 'أحمر';
+
+  @override
+  String get colorGreen => 'أخضر';
+
+  @override
+  String get khatmaSplitPages => 'بالصفحات';
+
+  @override
+  String get khatmaSplitPagesHint => 'عدد متساوٍ من الصفحات كل يوم';
+
+  @override
+  String get khatmaSplitQuarters => 'على الأرباع';
+
+  @override
+  String get khatmaSplitQuartersHint => 'ينتهي الورد عند نهاية ربع الحزب';
+
+  @override
+  String get khatmaCatchUpRedistribute => 'إعادة توزيع';
+
+  @override
+  String get khatmaCatchUpRedistributeHint =>
+      'يُقسَّم الباقي على الأيام المتبقية ويبقى موعد الختم';
+
+  @override
+  String get khatmaCatchUpExtend => 'تمديد';
+
+  @override
+  String get khatmaCatchUpExtendHint =>
+      'يبقى الورد اليومي كما هو ويتأخر موعد الختم';
+
+  @override
+  String get mistakeHaraka => 'حركة';
+
+  @override
+  String get mistakeLetter => 'حرف';
+
+  @override
+  String get mistakeWord => 'كلمة';
+
+  @override
+  String get mistakeTajweed => 'تجويد';
+
+  @override
+  String get mistakeForgot => 'نسيان';
+
+  @override
+  String get mistakeStop => 'وقف وابتداء';
+
+  @override
+  String get readingThemeCream => 'كريمي';
+
+  @override
+  String get readingThemeGreen => 'أخضر';
+
+  @override
+  String get readingThemeSepia => 'ورقي';
+
+  @override
+  String get readingThemeDark => 'ليلي';
+
+  @override
+  String get readingThemeMidnight => 'كحلي';
+
+  @override
+  String get tasmeeModeTasmee => 'تسميع';
+
+  @override
+  String get tasmeeModeTasmeeHint => 'الكلمات مخفية وتظهر مع التلاوة';
+
+  @override
+  String get tasmeeModeCorrector => 'مصحّح';
+
+  @override
+  String get tasmeeModeCorrectorHint => 'الكلمات ظاهرة ويُنبَّه على الخطأ';
+
+  @override
+  String get tasmeeModeTeacher => 'معلّم';
+
+  @override
+  String get tasmeeModeTeacherHint => 'يتلو القارئ الآية ثم تعيدها بعده';
+
+  @override
+  String get tasmeeMistakePronunciation => 'نطق';
+
+  @override
+  String get tasmeeMistakeTashkeel => 'تشكيل';
+
+  @override
+  String get tasmeeMistakeTajweed => 'تجويد';
+
+  @override
+  String get wordInfoMeaning => 'المعنى';
+
+  @override
+  String get wordInfoTasreef => 'التصريف';
+
+  @override
+  String get wordInfoEerab => 'الإعراب';
+
+  @override
+  String get wordInfoRecitations => 'القراءات';
+
+  @override
+  String get surahSectionIntro => 'نبذة عنها';
+
+  @override
+  String get surahSectionNames => 'أسماؤها';
+
+  @override
+  String get surahSectionPurposes => 'مقاصدها';
+
+  @override
+  String get surahSectionTopics => 'موضوعاتها';
+
+  @override
+  String get surahSectionRevelation => 'أسباب نزولها';
+
+  @override
+  String get surahSectionGrace => 'فضلها';
+
+  @override
+  String get surahSectionProphet => 'من هدي النبي ﷺ فيها';
+
+  @override
+  String get reciterMurattal => 'مرتل';
+
+  @override
+  String get reciterMujawwad => 'مجود';
+
+  @override
+  String get reciterMuallim => 'المصحف المعلم';
+
+  @override
+  String get tajweedLazimShort => 'مدّ ٦';
+
+  @override
+  String get tajweedLazimTitle => 'مدّ لازم: ست حركات';
+
+  @override
+  String get tajweedLazimHint => 'حرف مدّ بعده سكون لازم.';
+
+  @override
+  String get tajweedMuttasilShort => 'مدّ ٤–٥';
+
+  @override
+  String get tajweedMuttasilTitle => 'مدّ متصل أو منفصل: أربع أو خمس حركات';
+
+  @override
+  String get tajweedMuttasilHint =>
+      'حرف مدّ بعده همزة، في الكلمة نفسها (متصل) أو في أول التي تليها (منفصل).';
+
+  @override
+  String get tajweedJaizShort => 'مدّ ٢–٤–٦';
+
+  @override
+  String get tajweedJaizTitle => 'مدّ جائز: حركتان أو أربع أو ست';
+
+  @override
+  String get tajweedJaizHint =>
+      'كالمدّ العارض للسكون عند الوقف على آخر الكلمة.';
+
+  @override
+  String get tajweedTwoShort => 'مدّ ٢';
+
+  @override
+  String get tajweedTwoTitle => 'مدّ حركتان';
+
+  @override
+  String get tajweedTwoHint => 'يُمدّ الحرف بمقدار حركتين.';
+
+  @override
+  String get tajweedGhunnaShort => 'غُنّة';
+
+  @override
+  String get tajweedGhunnaTitle => 'إخفاء ومواضع الغُنّة';
+
+  @override
+  String get tajweedGhunnaHint =>
+      'صوت من الأنف بمقدار حركتين، كالنون والميم المشدّدتين والإخفاء.';
+
+  @override
+  String get tajweedQalqalaShort => 'قلقلة';
+
+  @override
+  String get tajweedQalqalaTitle => 'قلقلة';
+
+  @override
+  String get tajweedQalqalaHint =>
+      'نبرة في الصوت عند النطق بأحد حروف «قطب جد» ساكنًا.';
+
+  @override
+  String get tajweedTafkhimShort => 'تفخيم';
+
+  @override
+  String get tajweedTafkhimTitle => 'تفخيم';
+
+  @override
+  String get tajweedTafkhimHint => 'حرف يُنطق بصوت ممتلئ مفخَّم.';
+
+  @override
+  String get tajweedSilentShort => 'لا يُلفظ';
+
+  @override
+  String get tajweedSilentTitle => 'إدغام، وما لا يُلفظ';
+
+  @override
+  String get tajweedSilentHint =>
+      'حرف يُكتب ولا يُنطق، كهمزة الوصل واللام الشمسية، أو يُدغم فيما بعده.';
+
+  @override
+  String get tasmeeErrMic =>
+      'اسمح للتطبيق باستخدام الميكروفون من إعدادات الجهاز ثم أعد المحاولة';
+
+  @override
+  String get tasmeeErrNoSound =>
+      'لم يصل صوت من الميكروفون، تأكّد من السماح للتطبيق باستخدامه';
+
+  @override
+  String get tasmeeErrDownload =>
+      'تعذّر تنزيل نموذج التسميع، تحقّق من الاتصال وحاول مجددًا';
+
+  @override
+  String get tasmeeErrInit => 'تعذّر تجهيز محرّك التسميع، حاول مجددًا';
+
+  @override
+  String get tasmeeErrEval => 'تعذّر تقييم التلاوة، أعد المحاولة';
+
+  @override
+  String get tasmeeErrRecord =>
+      'تعذّر بدء التسجيل، تأكّد من إذن الميكروفون وحاول مجددًا';
+
+  @override
+  String get tasmeeErrPage => 'تعذّر تجهيز هذه الصفحة للتسميع، حاول بعد لحظات';
+
+  @override
+  String get tasmeeErrNoServer =>
+      'أدخل عنوان خادم التسميع من الإعدادات قبل البدء';
+
+  @override
+  String get tasmeeErrServer =>
+      'تعذّر الوصول إلى خادم التسميع، تحقّق من العنوان والاتصال';
+
+  @override
+  String get tasmeeErrGeneric => 'تعذّر إكمال التسميع، حاول مجددًا';
+
+  @override
+  String get tasmeeErrUnclear =>
+      'لم نتمكّن من تمييز التلاوة، اقرأ بصوت أوضح وقرّب الهاتف منك';
+
+  @override
+  String get notifKhatmaBody => 'حان وقت وردك اليوم من القرآن الكريم';
+
+  @override
+  String get qCouldNotPlayTheRecitation =>
+      'تعذّر تشغيل التلاوة، تحقّق من الاتصال بالإنترنت';
+
+  @override
+  String get qLastRead => 'آخر قراءة';
+
+  @override
+  String get qKhatma => 'ختمة';
+
+  @override
+  String get qHorizontal => 'أفقي';
+
+  @override
+  String get qGoToVerse => 'انتقل إلى آية';
+
+  @override
+  String get qListen => 'الاستماع';
+
+  @override
+  String get qPlay => 'تشغيل';
+
+  @override
+  String get qRepeatEachVerse => 'تكرار كل آية';
+
+  @override
+  String get qOnce => 'مرة';
+
+  @override
+  String get qRepeatThePassage => 'تكرار المقطع';
+
+  @override
+  String get qNonStop => 'بلا توقف';
+
+  @override
+  String get qRepeatThePassageNonStop => 'تكرار المقطع بلا توقف';
+
+  @override
+  String get qSpeed => 'السرعة';
+
+  @override
+  String get qChange => 'تغيير';
+
+  @override
+  String get qSearchASurahByName => 'ابحث عن سورة بالاسم أو الرقم';
+
+  @override
+  String get qDownloadRecitations => 'تحميل التلاوات';
+
+  @override
+  String get qToListenOffline => 'للاستماع دون إنترنت';
+
+  @override
+  String get qDownload => 'تحميل';
+
+  @override
+  String get qFromSurah => 'من سورة';
+
+  @override
+  String get qToSurah => 'إلى سورة';
+
+  @override
+  String get qReciter => 'القارئ';
+
+  @override
+  String get qTheDownloadStoppedCheckYour =>
+      'توقف التحميل، تحقّق من الاتصال ثم أعد المحاولة. ما حُمّل محفوظ.';
+
+  @override
+  String get qNoDownloadedRecitationsYet => 'لا توجد تلاوات محمّلة بعد';
+
+  @override
+  String get qDeleteAllDownloadedRecitations => 'حذف كل التلاوات المحمّلة؟';
+
+  @override
+  String get qYouWillNeedTheInternet =>
+      'ستحتاج إلى الإنترنت للاستماع إليها مجددًا.';
+
+  @override
+  String get qDeleteAll => 'حذف الكل';
+
+  @override
+  String get qDeleteThisReciterSRecitations => 'حذف تلاوات هذا القارئ';
+
+  @override
+  String get qChooseVerse => 'اختيار الآية';
+
+  @override
+  String get qPreviousVerse => 'الآية السابقة';
+
+  @override
+  String get qPause => 'إيقاف مؤقت';
+
+  @override
+  String get qNextVerse => 'الآية التالية';
+
+  @override
+  String get qEnd => 'إنهاء';
+
+  @override
+  String get qRecitationFinished => 'انتهت التلاوة';
+
+  @override
+  String get qOneVerse => 'آية واحدة';
+
+  @override
+  String get qGoToVerse2 => 'الانتقال إلى آية';
+
+  @override
+  String get qFavourites => 'المفضّلون';
+
+  @override
+  String get qAllReciters => 'كل القرّاء';
+
+  @override
+  String get qStopSample => 'إيقاف العينة';
+
+  @override
+  String get qListenToASample => 'استمع لعينة';
+
+  @override
+  String get qRemoveFromFavourites => 'إزالة من المفضّلين';
+
+  @override
+  String get qAddToFavourites => 'إضافة إلى المفضّلين';
+
+  @override
+  String get qChooseTheSurah => 'اختر السورة';
+
+  @override
+  String get qPassage => 'المقطع';
+
+  @override
+  String get qBack5Seconds => 'رجوع ٥ ثوانٍ';
+
+  @override
+  String get qForward5Seconds => 'تقديم ٥ ثوانٍ';
+
+  @override
+  String get qVersesCopied => 'تم نسخ الآيات';
+
+  @override
+  String get qVerseCopied => 'تم نسخ الآية';
+
+  @override
+  String get qNote => 'ملاحظة';
+
+  @override
+  String get qTafsir => 'التفسير';
+
+  @override
+  String get qVerses => 'الآيات';
+
+  @override
+  String get qVerse => 'الآية';
+
+  @override
+  String get qContinue => 'استمرار';
+
+  @override
+  String get qFromTo => 'من… إلى';
+
+  @override
+  String get qTapAnyWordInThe =>
+      'اضغط على أي كلمة في الآية لترى معناها وتسمع نطقها';
+
+  @override
+  String get qPreviousWord => 'الكلمة السابقة';
+
+  @override
+  String get qNextWord => 'الكلمة التالية';
+
+  @override
+  String get qEditTheMistakeMark => 'تعديل علامة الخطأ';
+
+  @override
+  String get qMarkAMistakeInThis => 'علّم خطأً في هذه الكلمة';
+
+  @override
+  String get qListen2 => 'استمع';
+
+  @override
+  String get qCouldNotShowThisInformation => 'تعذّر عرض المعلومة';
+
+  @override
+  String get commonResume => 'متابعة';
+
+  @override
+  String get qStopScrolling => 'إيقاف التمرير';
+
+  @override
+  String get qRecite => 'التسميع';
+
+  @override
+  String get qMushafView => 'عرض المصحف';
+
+  @override
+  String get qVersesWithTafsir => 'الآيات مع التفسير';
+
+  @override
+  String get qAutoScroll => 'تمرير تلقائي';
+
+  @override
+  String get qReadingSettings => 'إعدادات القراءة';
+
+  @override
+  String get qRecitationMode => 'وضع التسميع';
+
+  @override
+  String get qBack => 'رجوع';
+
+  @override
+  String get qIndex => 'الفهرس';
+
+  @override
+  String get qSearch => 'بحث';
+
+  @override
+  String get qBookmarks => 'العلامات';
+
+  @override
+  String get qYourCollectionsAndNotes => 'تصنيفاتك وملاحظاتك';
+
+  @override
+  String get qNewCollection => 'تصنيف جديد';
+
+  @override
+  String get qKhatmas => 'الختمات';
+
+  @override
+  String get qStartAKhatma => 'ابدأ ختمة';
+
+  @override
+  String get qNotes => 'الملاحظات';
+
+  @override
+  String get qNoNotes => 'لا ملاحظات';
+
+  @override
+  String get qMistakes => 'الأخطاء';
+
+  @override
+  String get qNoMistakes => 'لا أخطاء';
+
+  @override
+  String get qCollectYourVerses => 'صنّف آياتك';
+
+  @override
+  String get qCreateACollection => 'إنشاء تصنيف';
+
+  @override
+  String get qToday => 'اليوم';
+
+  @override
+  String get qYesterday => 'أمس';
+
+  @override
+  String get qNoVerses => 'لا آيات';
+
+  @override
+  String get qTwoVerses => 'آيتان';
+
+  @override
+  String get qManyVerses => 'آيات كثيرة';
+
+  @override
+  String get qOnePlace => 'موضع واحد';
+
+  @override
+  String get qAVerseWasRemoved => 'حُذفت آية';
+
+  @override
+  String get qTheCollectionIsEmptyAnd => 'التصنيف فارغ، وسيُحذف.';
+
+  @override
+  String get qSingleOnePlace => 'فردي · موضع واحد';
+
+  @override
+  String get qEditCollection => 'تعديل التصنيف';
+
+  @override
+  String get qDeleteCollection => 'حذف التصنيف';
+
+  @override
+  String get qClearAll => 'إلغاء الكل';
+
+  @override
+  String get qSelectAll => 'تحديد الكل';
+
+  @override
+  String get qDate => 'التاريخ';
+
+  @override
+  String get qMushafOrder => 'المصحف';
+
+  @override
+  String get qSelect => 'تحديد';
+
+  @override
+  String get qASingleMarkItMoves =>
+      'علامة فردية: تنتقل إلى أي آية تضيفها إليها، فتبقى دائماً حيث وصلت.';
+
+  @override
+  String get qYouHaveNotPlacedThe => 'لم تضع العلامة بعد';
+
+  @override
+  String get qYouAreNowAt => 'أنت الآن في';
+
+  @override
+  String get qYourPlaces => 'مواضعك';
+
+  @override
+  String get qReflection => 'تدبر';
+
+  @override
+  String get collectionPresetMemorise => 'حفظ';
+
+  @override
+  String get qReview => 'مراجعة';
+
+  @override
+  String get qDuas => 'أدعية';
+
+  @override
+  String get qIReachedHere => 'وصلت هنا';
+
+  @override
+  String get qTodaySPortion => 'ورد اليوم';
+
+  @override
+  String get qKhatma2 => 'الختمة';
+
+  @override
+  String get qWriteANameForThe => 'اكتب اسماً للتصنيف';
+
+  @override
+  String get qYouAlreadyHaveACollection => 'لديك تصنيف بهذا الاسم';
+
+  @override
+  String get qCollectionName => 'اسم التصنيف';
+
+  @override
+  String get qType => 'النوع';
+
+  @override
+  String get qColour => 'اللون';
+
+  @override
+  String get qEGReflectionMemorising => 'مثل: تدبر، حفظ...';
+
+  @override
+  String get qOk => 'موافق';
+
+  @override
+  String get qNoNotesYet => 'لا ملاحظات بعد';
+
+  @override
+  String get qLongPressAVerseThen =>
+      'اضغط مطوّلاً على آية، ثم «ملاحظة» لتكتب تدبّرك أو فائدة تعود إليها.';
+
+  @override
+  String get qNoteDeleted => 'حُذفت الملاحظة';
+
+  @override
+  String get qEditNote => 'تعديل الملاحظة';
+
+  @override
+  String get qDiscardChanges => 'تجاهل التعديلات؟';
+
+  @override
+  String get qTheNoteIsNotSaved => 'لم تُحفظ الملاحظة بعد.';
+
+  @override
+  String get qDiscard => 'تجاهل';
+
+  @override
+  String get qDeleteTheNote => 'حذف الملاحظة؟';
+
+  @override
+  String get qDeleteNote => 'حذف الملاحظة';
+
+  @override
+  String get qSave => 'حفظ';
+
+  @override
+  String get qWriteYourReflectionOrA => 'اكتب تدبّرك أو فائدة عن هذه الآية...';
+
+  @override
+  String get qUndo => 'تراجع';
+
+  @override
+  String get qHide => 'إخفاء';
+
+  @override
+  String get qVerseNumberOrAWord => 'رقم الآية أو كلمة منها';
+
+  @override
+  String get qCouldNotLoadTheVerses => 'تعذّر تحميل الآيات';
+
+  @override
+  String get qNoVerseWithThisNumber => 'لا توجد آية بهذا الرقم أو النص';
+
+  @override
+  String get qSurahs => 'السور';
+
+  @override
+  String get qJuz => 'الأجزاء';
+
+  @override
+  String get qHideQuarters => 'إخفاء الأرباع';
+
+  @override
+  String get qShowQuarters => 'عرض الأرباع';
+
+  @override
+  String get qChooseAVerse => 'اختر آية';
+
+  @override
+  String get qCloseTheVerseList => 'إغلاق قائمة الآيات';
+
+  @override
+  String get qClear => 'مسح';
+
+  @override
+  String get qLoadingTheIndex => 'جارٍ تحميل الفهرس…';
+
+  @override
+  String get qNoSurahWithThisName => 'لا توجد سورة بهذا الاسم';
+
+  @override
+  String get qTryPartOfTheName =>
+      'جرّب جزءاً من الاسم مثل «بقرة» أو رقم السورة مثل ١٨';
+
+  @override
+  String get qMeccan => 'مكية';
+
+  @override
+  String get qMedinan => 'مدنية';
+
+  @override
+  String get qTodaySPortionDone => 'أتممت ورد اليوم';
+
+  @override
+  String get qContinueReading => 'تابع القراءة';
+
+  @override
+  String get qStartReading => 'ابدأ القراءة';
+
+  @override
+  String get qKhatmaName => 'اسم الختمة';
+
+  @override
+  String get qRename => 'تعديل الاسم';
+
+  @override
+  String get qProgress => 'التقدّم';
+
+  @override
+  String get qDaysInARow => 'أيام متتالية';
+
+  @override
+  String get qDays => 'الأيام';
+
+  @override
+  String get qIfYouMissADay => 'إذا فاتك يوم';
+
+  @override
+  String get qContinuousKhatma => 'ختمة مستمرة';
+
+  @override
+  String get qWhenItIsDoneA =>
+      'عند إتمامها تبدأ ختمة جديدة بنفس الإعدادات تلقائيًا';
+
+  @override
+  String get qNoReminder => 'بدون تذكير';
+
+  @override
+  String get qYourProgressInThisKhatma => 'يُحذف تقدّمك في هذه الختمة.';
+
+  @override
+  String get qDeleteKhatma => 'حذف الختمة';
+
+  @override
+  String get qComplete => 'مكتمل';
+
+  @override
+  String get qPartial => 'جزئي';
+
+  @override
+  String get qMissed => 'فائت';
+
+  @override
+  String get khatmaDayToday => 'اليوم';
+
+  @override
+  String get qDuaForCompletingTheQuran => 'دعاء ختم القران';
+
+  @override
+  String get qDuaForCompletingTheQuran2 => 'دعاء ختم القرآن';
+
+  @override
+  String get qStartANewKhatma => 'ابدأ ختمة جديدة';
+
+  @override
+  String get qLessThanHalfAJuz => 'أقل من نصف جزء يوميًا';
+
+  @override
+  String get qAboutHalfAJuzA => 'حوالي نصف جزء يوميًا';
+
+  @override
+  String get qAboutOneJuzADay => 'حوالي جزء يوميًا';
+
+  @override
+  String get qAboutOneAndAHalf => 'حوالي جزء ونصف يوميًا';
+
+  @override
+  String get qCompleteTheQuranWithA => 'اختم القرآن بخطة تناسبك';
+
+  @override
+  String get qNewKhatma => 'ختمة جديدة';
+
+  @override
+  String get qKhatmasYouCompleted => 'ختمات أتممتها';
+
+  @override
+  String get qStartTheKhatma => 'ابدأ الختمة';
+
+  @override
+  String get qKhatmaNameEGRamadan => 'اسم الختمة (مثل: ختمة رمضان)';
+
+  @override
+  String get qDuration => 'المدة';
+
+  @override
+  String get qOtherDuration => 'مدة أخرى';
+
+  @override
+  String get qNumberOfDays => 'عدد الأيام';
+
+  @override
+  String get qStart => 'البداية';
+
+  @override
+  String get qFromAlFatiha => 'من الفاتحة';
+
+  @override
+  String get qPortionSplit => 'تقسيم الورد';
+
+  @override
+  String get qTafsirUnderTheVerses => 'التفسير تحت الآيات';
+
+  @override
+  String get qNoTafsir => 'بدون تفسير';
+
+  @override
+  String get qOtherTafsirsFromTheLibrary => 'تفاسير أخرى من المكتبة';
+
+  @override
+  String get qNote2 => 'الملاحظة';
+
+  @override
+  String get qListenFromThisVerse => 'استماع من هذه الآية';
+
+  @override
+  String get qVerseOptions => 'خيارات الآية';
+
+  @override
+  String get qShowLess => 'عرض أقل';
+
+  @override
+  String get qMore => 'المزيد';
+
+  @override
+  String get qNoMarkedMistakes => 'لا أخطاء معلّمة';
+
+  @override
+  String get qLongPressAVerseThen2 =>
+      'اضغط مطوّلاً على آية، ثم القلم بجانب الكلمة لتعلّم خطأً فيها.';
+
+  @override
+  String get qShowThemOnThePages => 'إظهارها في الصفحات';
+
+  @override
+  String get qTheVerseSMarksWere => 'مُسحت علامات الآية';
+
+  @override
+  String get qMistakeMark => 'علامة خطأ';
+
+  @override
+  String get qEditTheMark => 'تعديل العلامة';
+
+  @override
+  String get qPlaceTheMark => 'ضع العلامة';
+
+  @override
+  String get qClearIt => 'امسحها';
+
+  @override
+  String get qMistakeType => 'نوع الخطأ';
+
+  @override
+  String get qTimes => 'عدد المرات';
+
+  @override
+  String get qNoteOptional => 'ملاحظة (اختياري)';
+
+  @override
+  String get qTheLastReadMarkWas => 'أُزيلت علامة آخر قراءة';
+
+  @override
+  String get qTheLastReadMarkWas2 => 'وُضعت علامة آخر قراءة على هذه الصفحة';
+
+  @override
+  String get qRemoveTheLastReadMark => 'إزالة علامة آخر قراءة';
+
+  @override
+  String get qPlaceTheLastReadMark => 'وضع علامة آخر قراءة';
+
+  @override
+  String get qSurahInformation => 'معلومات السورة';
+
+  @override
+  String get qFromVerse => 'من آية';
+
+  @override
+  String get qToVerse => 'إلى آية';
+
+  @override
+  String get qPage => 'الصفحة';
+
+  @override
+  String get qSurah => 'السورة';
+
+  @override
+  String get qFrom => 'من';
+
+  @override
+  String get qTo => 'إلى';
+
+  @override
+  String get qRecentSearches => 'عمليات البحث الأخيرة';
+
+  @override
+  String get qSearchForAVerseOr => 'ابحث عن آية أو سورة';
+
+  @override
+  String get qSearchTheHolyQuran => 'ابحث في القرآن الكريم';
+
+  @override
+  String get qKeepTyping => 'أكمل الكتابة';
+
+  @override
+  String get qTypeAtLeastTwoLetters => 'اكتب حرفين على الأقل للبحث في الآيات.';
+
+  @override
+  String get qCheckTheWordOrTry => 'تأكد من الكلمة، أو جرّب جزءاً منها.';
+
+  @override
+  String get qTurnOffExactMatch => 'إيقاف البحث المطابق';
+
+  @override
+  String get qOccurrences => 'تكرار الكلمة';
+
+  @override
+  String get qExactMatch => 'بحث مطابق';
+
+  @override
+  String get qAppearance => 'المظهر';
+
+  @override
+  String get qReading => 'القراءة';
+
+  @override
+  String get qTajweedColours => 'تلوين التجويد';
+
+  @override
+  String get qColourTheLettersByThe => 'تلوين الحروف حسب أحكام التجويد';
+
+  @override
+  String get qTajweedColoursGuide => 'ألوان التجويد';
+
+  @override
+  String get qLearnWhatEachColourMeans => 'تعرّف على معنى كل لون';
+
+  @override
+  String get qPageTurning => 'تقليب الصفحات';
+
+  @override
+  String get qKeepTheScreenOn => 'إبقاء الشاشة مضاءة';
+
+  @override
+  String get qTheScreenStaysOnWhile => 'لا تنطفئ الشاشة أثناء القراءة';
+
+  @override
+  String get qRecitations => 'التلاوات';
+
+  @override
+  String get qRestoreTheDefaultSettings => 'استعادة الإعدادات الافتراضية؟';
+
+  @override
+  String get qRestore => 'استعادة';
+
+  @override
+  String get qRestoreDefaultSettings => 'استعادة الإعدادات الافتراضية';
+
+  @override
+  String get qChooseAColourToSee => 'اختر لونًا لترى مثاله من المصحف';
+
+  @override
+  String get qTheColoursHelpWithReading =>
+      'الألوان تُعين على القراءة، وإتقان الأحكام بالتلقّي على معلّم.';
+
+  @override
+  String get shareContinued => 'تابع';
+
+  @override
+  String get qCouldNotCreateTheImage => 'تعذّر إنشاء الصورة';
+
+  @override
+  String get qNone => 'بدون';
+
+  @override
+  String get qInTheOrderYouChoose => 'بالترتيب الذي تختاره';
+
+  @override
+  String get qDownloadATafsirFromThe =>
+      'حمّل تفسيراً من مكتبة التفاسير ليظهر هنا';
+
+  @override
+  String get qOptions => 'الخيارات';
+
+  @override
+  String get qAppSignature => 'توقيع التطبيق';
+
+  @override
+  String get qImage => 'صورة';
+
+  @override
+  String get qText => 'نص';
+
+  @override
+  String get qRevelation => 'نزولها';
+
+  @override
+  String get qVerses2 => 'آياتها';
+
+  @override
+  String get qOrder => 'ترتيبها';
+
+  @override
+  String get qJuz2 => 'الجزء';
+
+  @override
+  String get qRead => 'اقرأ';
+
+  @override
+  String get qAboutTheSurah => 'عن السورة';
+
+  @override
+  String get qTafsirLibrary => 'مكتبة التفاسير';
+
+  @override
+  String get qTafsirCopied => 'تم نسخ التفسير';
+
+  @override
+  String get qCouldNotReadThisTafsir => 'تعذّر قراءة هذا التفسير';
+
+  @override
+  String get qNoUnusualWordsThatNeed =>
+      'لا كلمات غريبة تحتاج بياناً في هذه الآية';
+
+  @override
+  String get qAlWahidiMentionsNoReason => 'لا يذكر الواحدي سبب نزول لهذه الآية';
+
+  @override
+  String get qThisBookHasNoTafsir => 'لا يوجد تفسير لهذه الآية في هذا الكتاب';
+
+  @override
+  String get qHideTheChains => 'إخفاء الأسانيد';
+
+  @override
+  String get qShowTheChains => 'إظهار الأسانيد';
+
+  @override
+  String get qAlWahidiSNarrationsWith =>
+      'روايات الواحدي بأسانيدها، وفيها الصحيح وغيره.';
+
+  @override
+  String get qQuranText => 'نص القرآن';
+
+  @override
+  String get qTafsirText => 'نص التفسير';
+
+  @override
+  String get qShownBooksAppearUnderEach =>
+      'المعروضة تظهر تحت كل آية بهذا الترتيب، اسحب من المقبض لتغييره';
+
+  @override
+  String get qHidden => 'مخفية';
+
+  @override
+  String get qAllTafsirsAreDownloadedOn => 'كل التفاسير محمّلة على جهازك';
+
+  @override
+  String get qDownloadFailedCheckYourConnection =>
+      'تعذّر التحميل، تحقّق من الاتصال';
+
+  @override
+  String get qShow => 'إظهار';
+
+  @override
+  String get qListenToTheVerse => 'استمع إلى الآية';
+
+  @override
+  String get qBackToTheMushaf => 'رجوع إلى المصحف';
+
+  @override
+  String get qAccuracy => 'الدقة';
+
+  @override
+  String get qHideWords => 'إخفاء الكلمات';
+
+  @override
+  String get qShowWords => 'إظهار الكلمات';
+
+  @override
+  String get qStartOver => 'إعادة من البداية';
+
+  @override
+  String get qRecitationSettings => 'إعدادات التسميع';
+
+  @override
+  String get qDownloadTheRecitationModelTo => 'نزّل نموذج التسميع للبدء';
+
+  @override
+  String get qPreparingTheMicrophone => 'جارٍ تجهيز الميكروفون…';
+
+  @override
+  String get qChecking => 'جارٍ التقييم…';
+
+  @override
+  String get qYouFinishedThePageMay => 'أتممت الصفحة، بارك الله فيك';
+
+  @override
+  String get qTapSoTheReciterReads => 'اضغط ليتلو القارئ ثم أعد بعده';
+
+  @override
+  String get qTapToStartThenRecite => 'اضغط للبدء ثم اقرأ من حفظك';
+
+  @override
+  String get qPreparingTheEngine => 'جارٍ تجهيز المحرّك…';
+
+  @override
+  String get qRecordingTapToStopWhen =>
+      'جارٍ التسجيل، اضغط للإيقاف عند الانتهاء';
+
+  @override
+  String get qStartRecitingFromAnyVerse => 'ابدأ التلاوة من أي آية في الصفحة';
+
+  @override
+  String get qListening => 'جارٍ الاستماع…';
+
+  @override
+  String get qCorrectTheWordThenContinue => 'صحّح الكلمة ثم تابع';
+
+  @override
+  String get qPaused => 'متوقف مؤقتًا';
+
+  @override
+  String get qTheRecitationWasNotRecognised =>
+      'لم تُميَّز التلاوة · اضغط للتفاصيل';
+
+  @override
+  String get qRecitationComplete => 'اكتمل التسميع';
+
+  @override
+  String get qSomethingIsMissingInThe => 'نقصٌ في الكلمة';
+
+  @override
+  String get qSomethingExtraInTheWord => 'زيادة في الكلمة';
+
+  @override
+  String get qListening2 => 'أستمع…';
+
+  @override
+  String get qRepeatTheWord => 'إعادة الكلمة';
+
+  @override
+  String get qAccept => 'قبول';
+
+  @override
+  String get qSkip => 'تخطٍّ';
+
+  @override
+  String get qTapRepeatTheWordThen => 'اضغط «إعادة الكلمة» ثم انطقها صحيحة';
+
+  @override
+  String get qSayTheWordNow => 'انطق الكلمة الآن…';
+
+  @override
+  String get qWellDoneSaidCorrectly => 'أحسنت، نطقٌ صحيح';
+
+  @override
+  String get qStillNotRightTryAgain => 'ما زال فيها خطأ، حاول مرة أخرى';
+
+  @override
+  String get qDownloadingTheModel => 'جارٍ تنزيل النموذج…';
+
+  @override
+  String get qYouCanCloseThisThe => 'يمكنك إغلاق هذه النافذة، يستمر التنزيل';
+
+  @override
+  String get qTheModelIsReady => 'النموذج جاهز';
+
+  @override
+  String get qDeleteTheRecitationModel => 'حذف نموذج التسميع؟';
+
+  @override
+  String get qDownloadTheModel => 'تنزيل النموذج';
+
+  @override
+  String get qRecitationMode2 => 'نمط التسميع';
+
+  @override
+  String get qTheRecitationStartsOverWhen => 'يبدأ التسميع من جديد عند التغيير';
+
+  @override
+  String get qStartReciting => 'ابدأ التسميع';
+
+  @override
+  String get qPleaseWait => 'انتظر قليلًا';
+
+  @override
+  String get qDownloadTheRecitationModel => 'تنزيل نموذج التسميع';
+
+  @override
+  String get qDownloading => 'جارٍ التنزيل';
+
+  @override
+  String get qRecitationResult => 'نتيجة التسميع';
+
+  @override
+  String get tasmeeAgain => 'إعادة';
+
+  @override
+  String get qNextPage => 'الصفحة التالية';
+
+  @override
+  String get qMistakes2 => 'مواضع الخطأ';
+
+  @override
+  String get qAutomaticCorrectionCanBeWrong =>
+      'التصحيح الآلي قد يخطئ ولا يغني عن معلّم مُجاز.';
+
+  @override
+  String get qMashaAllahPerfectlyMemorised => 'ما شاء الله، حفظٌ متقن';
+
+  @override
+  String get qWellDoneAFewMistakes => 'أحسنت، أخطاء قليلة';
+
+  @override
+  String get qGoodReviewTheMarkedPlaces => 'جيد، راجع المواضع المعلَّمة';
+
+  @override
+  String get qThePageNeedsReview => 'تحتاج الصفحة إلى مراجعة';
+
+  @override
+  String get qCorrectWords => 'كلمات صحيحة';
+
+  @override
+  String get qWordsWithMistakes => 'كلمات فيها خطأ';
+
+  @override
+  String get qWellDoneNoMistakesIn => 'أحسنت! لا أخطاء في هذه التلاوة';
+
+  @override
+  String get qWeCouldNotCheckThe => 'لم نتمكّن من تقييم التلاوة';
+
+  @override
+  String get qInThisModeWordsDo =>
+      'لا تظهر الكلمات أثناء التلاوة في هذا الوضع، وتظهر النتيجة بعد الإيقاف.';
+
+  @override
+  String get qServerAddress => 'عنوان الخادم';
+
+  @override
+  String get qTestConnection => 'فحص الاتصال';
+
+  @override
+  String get qConnectedToTheServer => 'تم الاتصال بالخادم';
+
+  @override
+  String get qCouldNotConnectCheckThe => 'تعذّر الاتصال، تحقّق من العنوان';
+
+  @override
+  String get qMode => 'النمط';
+
+  @override
+  String get qShowAllThePageS => 'عرض كلمات الصفحة كلها للمراجعة قبل التسميع';
+
+  @override
+  String get qWordsAreAlwaysShownIn => 'الكلمات ظاهرة دائمًا في هذا النمط';
+
+  @override
+  String get qEngine => 'المحرّك';
+
+  @override
+  String get qOnThePhone => 'على الجهاز';
+
+  @override
+  String get qWorksOfflineAndMarksWords =>
+      'يعمل دون إنترنت ويعلّم الكلمات مع التلاوة';
+
+  @override
+  String get qServer => 'خادم';
+
+  @override
+  String get qChecksTheRecitationAfterYou =>
+      'يقيّم التلاوة بعد الإيقاف، ويحتاج عنوان خادم';
+
+  @override
+  String get qAutomaticCorrectionCanBeWrong2 =>
+      'التصحيح الآلي قد يخطئ ولا يغني عن معلّم مُجاز، ودقّته أقل مع الأطفال دون 12 عامًا.';
+
+  @override
+  String get pageFlowVertical => 'عمودي';
+
+  @override
+  String surahTitle(Object name) {
+    return 'سورة $name';
+  }
+
+  @override
+  String surahAyah(Object surah, Object ayah) {
+    return 'سورة $surah · آية $ayah';
+  }
+
+  @override
+  String tafsirSpan(Object from, Object to) {
+    return 'تفسير الآيات $from–$to معًا';
+  }
+
+  @override
+  String wirdDoneFrom(Object name) {
+    return 'أتممت ورد اليوم من «$name»';
+  }
+
+  @override
+  String verseJuzPage(Object ayah, Object juz, Object page) {
+    return 'الآية $ayah · $juz · صفحة $page';
+  }
+
+  @override
+  String timesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مرة',
+      few: '$count مرات',
+      two: 'مرتان',
+      one: 'مرة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ayahCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count آية',
+      few: '$count آيات',
+      two: 'آيتان',
+      one: 'آية واحدة',
+      zero: 'لا آيات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pagesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صفحة',
+      few: '$count صفحات',
+      two: 'صفحتان',
+      one: 'صفحة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String surahsDownloaded(int count) {
+    return '$count سورة محمّلة';
+  }
+
+  @override
+  String downloadedTab(Object count) {
+    return 'المحمّلة ($count)';
+  }
+
+  @override
+  String downloadVersesHint(Object count) {
+    return '$count آية · تُحفظ على جهازك وتعمل دون إنترنت';
+  }
+
+  @override
+  String downloadingSurah(Object name) {
+    return 'جارٍ تحميل سورة $name';
+  }
+
+  @override
+  String downloadContinues(Object reciter) {
+    return '$reciter · يستمر التحميل وأنت تقرأ';
+  }
+
+  @override
+  String allCount(Object count) {
+    return 'الكل ($count)';
+  }
+
+  @override
+  String deleteReciterDownloads(Object reciter) {
+    return 'حذف كل تلاوات $reciter المحمّلة؟';
+  }
+
+  @override
+  String numberedSurah(Object number, Object name) {
+    return '$number. سورة $name';
+  }
+
+  @override
+  String deleteSurahQ(Object name) {
+    return 'حذف سورة $name؟';
+  }
+
+  @override
+  String byReciter(Object reciter) {
+    return 'بصوت $reciter.';
+  }
+
+  @override
+  String downloadingPercent(Object percent) {
+    return 'جارٍ التحميل · $percent%';
+  }
+
+  @override
+  String fromTo(Object from, Object to) {
+    return 'من $from إلى $to';
+  }
+
+  @override
+  String rangeTitle(Object surah, Object from, Object to) {
+    return '$surah · من آية $from إلى $to';
+  }
+
+  @override
+  String surahVerse(Object surah, Object ayah) {
+    return '$surah · آية $ayah';
+  }
+
+  @override
+  String wordNumber(Object n) {
+    return 'الكلمة $n';
+  }
+
+  @override
+  String wordOf(Object n, Object total) {
+    return 'الكلمة $n من $total';
+  }
+
+  @override
+  String wordInfoNeedsDownload(Object kind) {
+    return '$kind يحتاج تحميلاً واحداً، ثم يعمل دون إنترنت.';
+  }
+
+  @override
+  String wordInfoNone(Object kind) {
+    return 'لا توجد معلومة لهذه الكلمة في $kind';
+  }
+
+  @override
+  String surahPageJuz(Object surah, Object page, Object juz) {
+    return '$surah · صفحة $page · الجزء $juz';
+  }
+
+  @override
+  String surahJuz(Object surah, Object juz) {
+    return 'سورة $surah · الجزء $juz';
+  }
+
+  @override
+  String pageJuz(Object page, Object juz) {
+    return 'صفحة $page · الجزء $juz';
+  }
+
+  @override
+  String pageNumber(Object page) {
+    return 'الصفحة $page';
+  }
+
+  @override
+  String pageShort(Object page) {
+    return 'ص $page';
+  }
+
+  @override
+  String get collectionsEmptyHint =>
+      'اجمع آيات للتدبر أو الحفظ، أو ضع علامة «وصلت هنا» تنتقل معك. كل تصنيف يلوّن آياته في الصفحة.';
+
+  @override
+  String removedVerses(Object count) {
+    return 'حُذفت $count';
+  }
+
+  @override
+  String fromCollection(Object what, Object name) {
+    return '$what من «$name»';
+  }
+
+  @override
+  String deleteNamedQ(Object name) {
+    return 'حذف «$name»؟';
+  }
+
+  @override
+  String collectionDeleteMessage(Object count) {
+    return 'يضم التصنيف $count، وستُحذف معه وتزول ألوانها من الصفحات.';
+  }
+
+  @override
+  String collectionDeleted(Object name) {
+    return 'حُذف التصنيف «$name»';
+  }
+
+  @override
+  String multipleWithCount(Object count) {
+    return 'متعدد · $count';
+  }
+
+  @override
+  String deleteCount(Object count) {
+    return 'حذف ($count)';
+  }
+
+  @override
+  String noVersesIn(Object name) {
+    return 'لا آيات في «$name» بعد';
+  }
+
+  @override
+  String longPressThenChoose(Object name) {
+    return 'اضغط مطوّلاً على آية في الصفحة، ثم اختر «$name».';
+  }
+
+  @override
+  String get lastReadHint =>
+      'اضغط مطوّلًا على الآية التي وصلت إليها، واختر «آخر قراءة» لتعود إليها من هنا.';
+
+  @override
+  String kindLocked(Object description) {
+    return '$description\nلا يمكن تغيير النوع لأن التصنيف يضم أكثر من آية.';
+  }
+
+  @override
+  String surahMeta(Object count, Object page) {
+    return 'الآيات $count  ·  الصفحة $page';
+  }
+
+  @override
+  String khatmaRound(Object name, Object round) {
+    return '$name · الختمة $round';
+  }
+
+  @override
+  String khatmaProgress(Object read, Object total, Object end) {
+    return '$read من $total · الختم $end';
+  }
+
+  @override
+  String todayPages(Object read, Object total) {
+    return '$read/$total ص';
+  }
+
+  @override
+  String readUntilPage(Object page) {
+    return 'قرأت حتى ص $page';
+  }
+
+  @override
+  String khatmaFinishedOn(Object date) {
+    return 'ختمت بحمد الله يوم $date';
+  }
+
+  @override
+  String khatmaStartedEnds(Object start, Object end) {
+    return 'بدأت $start · الختم $end';
+  }
+
+  @override
+  String ofPages(Object total) {
+    return 'من $total صفحة';
+  }
+
+  @override
+  String reminderAt(Object time) {
+    return 'الساعة $time · اضغط للتغيير';
+  }
+
+  @override
+  String khatmaDoneTitle(Object name) {
+    return 'ختمت «$name»';
+  }
+
+  @override
+  String khatmaAcceptedIn(Object days) {
+    return 'تقبّل الله منك، في $days';
+  }
+
+  @override
+  String khatmaNextStarted(Object round) {
+    return 'بدأت «الختمة $round» تلقائيًا بنفس الإعدادات، وورد اليوم جاهز في «الختمات».';
+  }
+
+  @override
+  String pagesRange(Object from, Object to) {
+    return 'الصفحات $from–$to';
+  }
+
+  @override
+  String aboutJuzDaily(Object count) {
+    return 'حوالي $count أجزاء يوميًا';
+  }
+
+  @override
+  String get khatmaPanelHint =>
+      'اختر المدة، ويُقسَّم لك المصحف وردًا يوميًا، ويُحسب ما تقرؤه تلقائيًا.';
+
+  @override
+  String finishedOn(Object date) {
+    return 'ختمت $date';
+  }
+
+  @override
+  String khatmaPlanSummary(Object pages, Object juz, Object date) {
+    return '$pages يوميًا ($juz)، وتختم بإذن الله يوم $date';
+  }
+
+  @override
+  String fromPage(Object page) {
+    return 'من الصفحة $page';
+  }
+
+  @override
+  String surahAyahPage(Object surah, Object ayah, Object page) {
+    return 'سورة $surah · آية $ayah · ص $page';
+  }
+
+  @override
+  String wordSurahAyah(Object word, Object surah, Object ayah) {
+    return 'الكلمة $word · سورة $surah · آية $ayah';
+  }
+
+  @override
+  String ayahNumber(Object n) {
+    return 'آية $n';
+  }
+
+  @override
+  String goToVerse(Object title, Object ayah) {
+    return 'انتقل إلى $title · الآية $ayah';
+  }
+
+  @override
+  String get searchIntro =>
+      'اكتب كلمة من آية أو اسم سورة، ولا حاجة للتشكيل أو الهمزات.\nوللانتقال مباشرة اكتب «٢:٢٥٥» أو «البقرة ٢٥٥».';
+
+  @override
+  String noResultsFor(Object query) {
+    return 'لا نتائج لـ «$query»';
+  }
+
+  @override
+  String get wholeWordHint =>
+      'البحث المطابق يطلب الكلمة كاملة. جرّب إيقافه للعثور على الكلمة داخل كلمات أخرى.';
+
+  @override
+  String get restoreReadingMessage =>
+      'تعود الألوان والتجويد وحجم الخط وتقليب الصفحات كما كانت أول مرة. علاماتك وملاحظاتك وختماتك لا تتغير.';
+
+  @override
+  String tafsirContinues(Object ref) {
+    return 'تابع التفسير · $ref';
+  }
+
+  @override
+  String verseN(Object n) {
+    return 'الآية $n';
+  }
+
+  @override
+  String shareMaxVerses(Object max) {
+    return 'الحد الأقصى $max آية في المشاركة';
+  }
+
+  @override
+  String shareNImages(Object n) {
+    return 'مشاركة $n صور';
+  }
+
+  @override
+  String descentOrder(Object n) {
+    return 'ترتيب نزولها $n';
+  }
+
+  @override
+  String surahWords(Object n) {
+    return 'كلماتها $n';
+  }
+
+  @override
+  String sourceLabel(Object source) {
+    return 'المصدر: $source';
+  }
+
+  @override
+  String myBooks(Object n) {
+    return 'كتبي ($n)';
+  }
+
+  @override
+  String downloadTab(Object n) {
+    return 'تحميل ($n)';
+  }
+
+  @override
+  String tafsirAdded(Object name) {
+    return 'تم تحميل $name وإضافته';
+  }
+
+  @override
+  String tasmeeWords(Object done, Object total) {
+    return 'الكلمات $done / $total';
+  }
+
+  @override
+  String tasmeeDownloadingModel(Object percent) {
+    return 'جارٍ تنزيل النموذج $percent';
+  }
+
+  @override
+  String tasmeeModelOnce(Object size) {
+    return 'مرة واحدة · نحو $size ميغابايت · يعمل دون إنترنت';
+  }
+
+  @override
+  String tasmeeVerseOf(Object verse, Object total) {
+    return 'الآية $verse / $total';
+  }
+
+  @override
+  String teacherListenAgain(Object verse) {
+    return 'استمع مجددًا، يتلو القارئ الآية $verse';
+  }
+
+  @override
+  String teacherReading(Object verse, Object total) {
+    return 'يتلو القارئ الآية $verse من $total';
+  }
+
+  @override
+  String yourTurnStop(Object verse) {
+    return 'دورك الآن، اتلُ الآية $verse ثم اضغط للإيقاف';
+  }
+
+  @override
+  String yourTurn(Object verse) {
+    return 'دورك الآن، اتلُ الآية $verse';
+  }
+
+  @override
+  String pageDoneAccuracy(Object acc) {
+    return 'أتممت الصفحة · الدقة $acc';
+  }
+
+  @override
+  String continueFromVerse(Object verse) {
+    return 'اضغط للمتابعة من الآية $verse';
+  }
+
+  @override
+  String recitationDoneAccuracy(Object acc) {
+    return 'اكتمل التسميع · الدقة $acc';
+  }
+
+  @override
+  String mistakeIn(Object kind) {
+    return 'خطأ في $kind';
+  }
+
+  @override
+  String expectedText(Object text) {
+    return 'المتوقَّع: $text';
+  }
+
+  @override
+  String spokenText(Object text) {
+    return 'المنطوق: $text';
+  }
+
+  @override
+  String stillMistakeIn(Object kind) {
+    return 'ما زال فيها خطأ في $kind';
+  }
+
+  @override
+  String modelOffline(Object size) {
+    return 'التسميع يعمل دون إنترنت · نحو $size ميغابايت';
+  }
+
+  @override
+  String modelFrees(Object size) {
+    return 'يُحرَّر نحو $size ميغابايت، وتحتاج إلى تنزيله مجددًا قبل التسميع القادم.';
+  }
+
+  @override
+  String modelDownloadOnce(Object size) {
+    return 'يُنزَّل النموذج مرة واحدة (نحو $size ميغابايت)، ثم يعمل التسميع دون إنترنت.';
+  }
+
+  @override
+  String juzName(Object n) {
+    return 'الجزء $n';
+  }
+
+  @override
+  String hizbName(Object n) {
+    return 'الحزب $n';
+  }
+
+  @override
+  String hizbQuarter(Object n) {
+    return 'ربع الحزب $n';
+  }
+
+  @override
+  String hizbHalf(Object n) {
+    return 'نصف الحزب $n';
+  }
+
+  @override
+  String hizbThreeQuarters(Object n) {
+    return 'ثلاثة أرباع الحزب $n';
+  }
+
+  @override
+  String get commaSeparator => '، ';
+
+  @override
+  String verseHeading(Object n) {
+    return '— الآية $n:';
+  }
 }

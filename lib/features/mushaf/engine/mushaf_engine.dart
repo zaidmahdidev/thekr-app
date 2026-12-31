@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:quran_library/quran_library.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_tajweed_rule.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// The only door between the new reader and `quran_library`.
 ///
@@ -244,64 +245,61 @@ class MushafEngine {
   ///
   /// Each rule's example is a word on page 2 or 3 where that colour was
   /// seen on the rendered page.
-  static List<MushafTajweedRule> tajweedGuide() => const [
+  static List<MushafTajweedRule> tajweedGuide() => [
     MushafTajweedRule(
-      color: Color(0xFFB50000),
-      short: 'مدّ ٦',
-      title: 'مدّ لازم: ست حركات',
-      hint: 'حرف مدّ بعده سكون لازم.',
+      color: const Color(0xFFB50000),
+      short: AppLanguage.l10n.tajweedLazimShort,
+      title: AppLanguage.l10n.tajweedLazimTitle,
+      hint: AppLanguage.l10n.tajweedLazimHint,
       example: (surah: 2, ayah: 1, from: 1, to: 1),
     ),
     MushafTajweedRule(
-      color: Color(0xFFF40000),
-      short: 'مدّ ٤–٥',
-      title: 'مدّ متصل أو منفصل: أربع أو خمس حركات',
-      hint:
-          'حرف مدّ بعده همزة، في الكلمة نفسها (متصل) أو في أول التي تليها '
-          '(منفصل).',
+      color: const Color(0xFFF40000),
+      short: AppLanguage.l10n.tajweedMuttasilShort,
+      title: AppLanguage.l10n.tajweedMuttasilTitle,
+      hint: AppLanguage.l10n.tajweedMuttasilHint,
       example: (surah: 2, ayah: 4, from: 3, to: 4),
     ),
     MushafTajweedRule(
-      color: Color(0xFFFF7B00),
-      short: 'مدّ ٢–٤–٦',
-      title: 'مدّ جائز: حركتان أو أربع أو ست',
-      hint: 'كالمدّ العارض للسكون عند الوقف على آخر الكلمة.',
+      color: const Color(0xFFFF7B00),
+      short: AppLanguage.l10n.tajweedJaizShort,
+      title: AppLanguage.l10n.tajweedJaizTitle,
+      hint: AppLanguage.l10n.tajweedJaizHint,
       example: (surah: 2, ayah: 3, from: 8, to: 8),
     ),
     MushafTajweedRule(
-      color: Color(0xFFCE9E00),
-      short: 'مدّ ٢',
-      title: 'مدّ حركتان',
-      hint: 'يُمدّ الحرف بمقدار حركتين.',
+      color: const Color(0xFFCE9E00),
+      short: AppLanguage.l10n.tajweedTwoShort,
+      title: AppLanguage.l10n.tajweedTwoTitle,
+      hint: AppLanguage.l10n.tajweedTwoHint,
       example: (surah: 2, ayah: 2, from: 1, to: 1),
     ),
     MushafTajweedRule(
-      color: Color(0xFF09B000),
-      short: 'غُنّة',
-      title: 'إخفاء ومواضع الغُنّة',
-      hint: 'صوت من الأنف بمقدار حركتين، كالنون والميم المشدّدتين والإخفاء.',
+      color: const Color(0xFF09B000),
+      short: AppLanguage.l10n.tajweedGhunnaShort,
+      title: AppLanguage.l10n.tajweedGhunnaTitle,
+      hint: AppLanguage.l10n.tajweedGhunnaHint,
       example: (surah: 2, ayah: 3, from: 6, to: 6),
     ),
     MushafTajweedRule(
-      color: Color(0xFF2FADFF),
-      short: 'قلقلة',
-      title: 'قلقلة',
-      hint: 'نبرة في الصوت عند النطق بأحد حروف «قطب جد» ساكنًا.',
+      color: const Color(0xFF2FADFF),
+      short: AppLanguage.l10n.tajweedQalqalaShort,
+      title: AppLanguage.l10n.tajweedQalqalaTitle,
+      hint: AppLanguage.l10n.tajweedQalqalaHint,
       example: (surah: 2, ayah: 3, from: 7, to: 7),
     ),
     MushafTajweedRule(
-      color: Color(0xFF3F48E6),
-      short: 'تفخيم',
-      title: 'تفخيم',
-      hint: 'حرف يُنطق بصوت ممتلئ مفخَّم.',
+      color: const Color(0xFF3F48E6),
+      short: AppLanguage.l10n.tajweedTafkhimShort,
+      title: AppLanguage.l10n.tajweedTafkhimTitle,
+      hint: AppLanguage.l10n.tajweedTafkhimHint,
       example: (surah: 2, ayah: 2, from: 4, to: 4),
     ),
     MushafTajweedRule(
-      color: Color(0xFFA5A5A5),
-      short: 'لا يُلفظ',
-      title: 'إدغام، وما لا يُلفظ',
-      hint:
-          'حرف يُكتب ولا يُنطق، كهمزة الوصل واللام الشمسية، أو يُدغم فيما بعده.',
+      color: const Color(0xFFA5A5A5),
+      short: AppLanguage.l10n.tajweedSilentShort,
+      title: AppLanguage.l10n.tajweedSilentTitle,
+      hint: AppLanguage.l10n.tajweedSilentHint,
       example: (surah: 2, ayah: 3, from: 3, to: 3),
     ),
   ];

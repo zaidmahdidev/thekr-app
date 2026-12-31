@@ -16,6 +16,7 @@ import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_switch.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_format.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Starts a khatma: how many days, from where, how the days are cut, what
 /// to do after a missed day, and a daily reminder. The daily share and the
@@ -62,7 +63,7 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
     final k = ref
         .read(mushafKhatmaProvider.notifier)
         .create(
-          name: _name.text.trim().isEmpty ? 'ختمة' : _name.text,
+          name: _name.text.trim().isEmpty ? context.l10n.qKhatma : _name.text,
           fromPage: fromPage,
           toPage: MushafEngine.pageCount,
           days: _days,
@@ -95,9 +96,9 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
     );
 
     return MushafSheet(
-      title: 'ختمة جديدة',
+      title: context.l10n.qNewKhatma,
       footer: MushafButton(
-        label: 'ابدأ الختمة',
+        label: context.l10n.qStartTheKhatma,
         onPressed: () => _create(from),
       ),
       child: Column(
@@ -109,7 +110,7 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
             textInputAction: TextInputAction.done,
             style: context.textStyles.bodyLarge?.copyWith(color: palette.ink),
             decoration: InputDecoration(
-              hintText: 'اسم الختمة (مثل: ختمة رمضان)',
+              hintText: context.l10n.qKhatmaNameEGRamadan,
               hintStyle: context.textStyles.bodyMedium?.copyWith(
                 color: palette.inkMuted,
               ),
@@ -121,7 +122,7 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
               ),
             ),
           ),
-          section('المدة'),
+          section(context.l10n.qDuration),
           Wrap(
             spacing: context.insets.sm,
             runSpacing: context.insets.sm,
@@ -138,7 +139,7 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
                 ),
               _Choice(
                 palette: palette,
-                label: 'مدة أخرى',
+                label: context.l10n.qOtherDuration,
                 selected: _custom,
                 onTap: () => setState(() => _custom = true),
               ),
@@ -148,7 +149,7 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
             SizedBox(height: context.insets.sm),
             MushafStepper(
               palette: palette,
-              title: 'عدد الأيام',
+              title: context.l10n.qNumberOfDays,
               value: _days,
               min: 1,
               max: 365,
@@ -165,22 +166,24 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
               borderRadius: BorderRadius.circular(context.corners.lg),
             ),
             child: Text(
-              '${MushafKhatmaFormat.pages(perDay)} يوميًا '
-              '(${MushafKhatmaFormat.dailyJuz(perDay)})، '
-              'وتختم بإذن الله يوم ${MushafKhatmaFormat.date(end)}',
+              context.l10n.khatmaPlanSummary(
+                MushafKhatmaFormat.pages(perDay),
+                MushafKhatmaFormat.dailyJuz(perDay),
+                MushafKhatmaFormat.date(end),
+              ),
               style: context.textStyles.bodyMedium?.copyWith(
                 color: palette.ink,
                 height: 1.6,
               ),
             ),
           ),
-          section('البداية'),
+          section(context.l10n.qStart),
           Row(
             children: [
               Expanded(
                 child: _Choice(
                   palette: palette,
-                  label: 'من الفاتحة',
+                  label: context.l10n.qFromAlFatiha,
                   selected: !_fromHere,
                   onTap: () => setState(() => _fromHere = false),
                 ),
@@ -189,14 +192,14 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
               Expanded(
                 child: _Choice(
                   palette: palette,
-                  label: 'من الصفحة ${AppDigits.of(page)}',
+                  label: context.l10n.fromPage(AppDigits.of(page)),
                   selected: _fromHere,
                   onTap: () => setState(() => _fromHere = true),
                 ),
               ),
             ],
           ),
-          section('تقسيم الورد'),
+          section(context.l10n.qPortionSplit),
           _Options<MushafKhatmaSplit>(
             palette: palette,
             values: MushafKhatmaSplit.values,
@@ -205,7 +208,7 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
             description: (s) => s.description,
             onChanged: (s) => setState(() => _split = s),
           ),
-          section('إذا فاتك يوم'),
+          section(context.l10n.qIfYouMissADay),
           _Options<MushafKhatmaCatchUp>(
             palette: palette,
             values: MushafKhatmaCatchUp.values,
@@ -217,8 +220,8 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
           SizedBox(height: context.insets.md),
           _SwitchRow(
             palette: palette,
-            title: 'ختمة مستمرة',
-            subtitle: 'عند إتمامها تبدأ ختمة جديدة بنفس الإعدادات تلقائيًا',
+            title: context.l10n.qContinuousKhatma,
+            subtitle: context.l10n.qWhenItIsDoneA,
             value: _continuous,
             onChanged: (v) => setState(() => _continuous = v),
           ),
@@ -241,7 +244,7 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'تذكير يومي',
+                            context.l10n.reminderDaily,
                             style: context.textStyles.titleSmall?.copyWith(
                               color: palette.ink,
                               fontWeight: FontWeight.w600,
@@ -249,8 +252,8 @@ class _NewKhatmaState extends ConsumerState<_NewKhatma> {
                           ),
                           Text(
                             _remind
-                                ? 'الساعة ${_time.format(context)} · اضغط للتغيير'
-                                : 'بدون تذكير',
+                                ? context.l10n.reminderAt(_time.format(context))
+                                : context.l10n.qNoReminder,
                             style: context.textStyles.labelSmall?.copyWith(
                               color: palette.inkMuted,
                             ),

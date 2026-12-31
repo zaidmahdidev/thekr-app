@@ -1,33 +1,43 @@
 import 'package:flutter/foundation.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// How a khatma's daily portions are cut.
 enum MushafKhatmaSplit {
   /// The same number of pages each day.
-  pages('بالصفحات', 'عدد متساوٍ من الصفحات كل يوم'),
+  pages,
 
   /// Each day ends where a hizb quarter ends, so a portion never stops in
   /// the middle of a passage.
-  quarters('على الأرباع', 'ينتهي الورد عند نهاية ربع الحزب');
+  quarters;
 
-  final String title;
-  final String description;
-  const MushafKhatmaSplit(this.title, this.description);
+  String get title => switch (this) {
+    pages => AppLanguage.l10n.khatmaSplitPages,
+    quarters => AppLanguage.l10n.khatmaSplitQuarters,
+  };
+
+  String get description => switch (this) {
+    pages => AppLanguage.l10n.khatmaSplitPagesHint,
+    quarters => AppLanguage.l10n.khatmaSplitQuartersHint,
+  };
 }
 
 /// What happens to the plan after a day without reading.
 enum MushafKhatmaCatchUp {
   /// The rest is spread over the days left: the end date holds.
-  redistribute(
-    'إعادة توزيع',
-    'يُقسَّم الباقي على الأيام المتبقية ويبقى موعد الختم',
-  ),
+  redistribute,
 
   /// The daily portion stays the same: the end date moves.
-  extend('تمديد', 'يبقى الورد اليومي كما هو ويتأخر موعد الختم');
+  extend;
 
-  final String title;
-  final String description;
-  const MushafKhatmaCatchUp(this.title, this.description);
+  String get title => switch (this) {
+    redistribute => AppLanguage.l10n.khatmaCatchUpRedistribute,
+    extend => AppLanguage.l10n.khatmaCatchUpExtend,
+  };
+
+  String get description => switch (this) {
+    redistribute => AppLanguage.l10n.khatmaCatchUpRedistributeHint,
+    extend => AppLanguage.l10n.khatmaCatchUpExtendHint,
+  };
 }
 
 /// Today's portion of a khatma, fixed when the day starts so it does not

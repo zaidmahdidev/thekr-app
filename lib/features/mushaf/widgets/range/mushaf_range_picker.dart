@@ -8,6 +8,8 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_surah_picker.dart';
 import 'package:thekr_app/features/mushaf/widgets/range/mushaf_ayah_number_sheet.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// A passage, from one verse to another, in one small card: each end is a
 /// surah and a verse number, each changed with a tap (the surah from the
@@ -58,7 +60,7 @@ class MushafRangePicker extends StatelessWidget {
     final current = MushafEngine.ayah(start ? fromUq : toUq);
     final picked = await showMushafSurahPicker(
       context,
-      title: start ? 'من سورة' : 'إلى سورة',
+      title: start ? context.l10n.qFromSurah : context.l10n.qToSurah,
       initial: current?.surah ?? 1,
     );
     if (picked == null) return;
@@ -77,7 +79,7 @@ class MushafRangePicker extends StatelessWidget {
     final first = MushafEngine.ayah(fromUq);
     final picked = await showMushafAyahNumberSheet(
       context,
-      title: start ? 'من آية' : 'إلى آية',
+      title: start ? context.l10n.qFromVerse : context.l10n.qToVerse,
       surah: current.surah,
       selected: current.number,
       // The end, in the start's surah, comes after the start.
@@ -101,9 +103,9 @@ class MushafRangePicker extends StatelessWidget {
     final surah = MushafEngine.ayahsOfSurah(anchor.surah);
 
     final presets = <(String, int, int)>[
-      ('الآية', anchor.uq, anchor.uq),
-      if (page.isNotEmpty) ('الصفحة', page.first.uq, page.last.uq),
-      if (surah.isNotEmpty) ('السورة', surah.first.uq, surah.last.uq),
+      (context.l10n.qVerse, anchor.uq, anchor.uq),
+      if (page.isNotEmpty) (context.l10n.qPage, page.first.uq, page.last.uq),
+      if (surah.isNotEmpty) (context.l10n.qSurah, surah.first.uq, surah.last.uq),
     ];
 
     return Column(
@@ -119,7 +121,7 @@ class MushafRangePicker extends StatelessWidget {
             children: [
               _End(
                 palette: palette,
-                label: 'من',
+                label: context.l10n.qFrom,
                 uq: fromUq,
                 onSurah: () => _pickSurah(context, start: true),
                 onNumber: () => _pickNumber(context, start: true),
@@ -132,7 +134,7 @@ class MushafRangePicker extends StatelessWidget {
               ),
               _End(
                 palette: palette,
-                label: 'إلى',
+                label: context.l10n.qTo,
                 uq: toUq,
                 onSurah: () => _pickSurah(context, start: false),
                 onNumber: () => _pickNumber(context, start: false),
@@ -167,9 +169,9 @@ class MushafRangePicker extends StatelessWidget {
   }
 
   static String _count(int n) => n == 1
-      ? 'آية واحدة'
+      ? AppLanguage.l10n.qOneVerse
       : n == 2
-      ? 'آيتان'
+      ? AppLanguage.l10n.qTwoVerses
       : '${AppDigits.of(n)} ${n <= 10 ? 'آيات' : 'آية'}';
 }
 
@@ -215,14 +217,14 @@ class _End extends StatelessWidget {
           Expanded(
             child: _Chip(
               palette: palette,
-              text: surah == null ? '' : 'سورة ${surah.plainName}',
+              text: surah == null ? '' : context.l10n.surahTitle(surah.displayName),
               onTap: onSurah,
             ),
           ),
           SizedBox(width: 6.w),
           _Chip(
             palette: palette,
-            text: ayah == null ? '' : 'آية ${AppDigits.of(ayah.number)}',
+            text: ayah == null ? '' : context.l10n.ayahNumber(AppDigits.of(ayah.number)),
             onTap: onNumber,
           ),
         ],

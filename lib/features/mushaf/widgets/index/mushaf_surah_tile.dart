@@ -11,6 +11,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_search_provider.dart'
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_ayah_picker_panel.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_pick_ayah_button.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_star_number.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// A surah in the index: number in the star, calligraphic name, verse count
 /// and page, place of revelation, and the «اختر آية» button that unfolds
@@ -89,7 +90,7 @@ class MushafSurahTile extends StatelessWidget {
                       SizedBox(width: context.insets.sm + 4.w),
                       Expanded(child: _titleBlock(context)),
                       Tooltip(
-                        message: surah.isMeccan ? 'مكية' : 'مدنية',
+                        message: surah.isMeccan ? context.l10n.qMeccan : context.l10n.qMedinan,
                         child: AppIcon(
                           surah.isMeccan
                               ? HugeIcons.strokeRoundedKaaba01
@@ -144,7 +145,7 @@ class MushafSurahTile extends StatelessWidget {
         // The surah-name font draws surah N's calligraphy for the text "N";
         // the semantics give screen readers the real name.
         Semantics(
-          label: 'سورة $title',
+          label: context.l10n.surahTitle(title),
           excludeSemantics: true,
           child: Text(
             '${surah.number}',
@@ -161,8 +162,10 @@ class MushafSurahTile extends StatelessWidget {
         ),
         SizedBox(height: 2.h),
         Text(
-          'الآيات ${QuranText.digits(surah.ayahCount)}'
-          '  ·  الصفحة ${QuranText.digits(surah.startPage)}',
+          context.l10n.surahMeta(
+            QuranText.digits(surah.ayahCount),
+            QuranText.digits(surah.startPage),
+          ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: context.textStyles.labelSmall?.copyWith(

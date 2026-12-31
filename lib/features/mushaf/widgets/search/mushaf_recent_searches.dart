@@ -4,6 +4,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The last searches as chips: tap to search again, × to forget one, and
 /// «مسح» to forget them all.
@@ -33,7 +34,7 @@ class MushafRecentSearches extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'عمليات البحث الأخيرة',
+                context.l10n.qRecentSearches,
                 style: context.textStyles.titleSmall?.copyWith(
                   color: palette.ink,
                   fontWeight: FontWeight.w700,
@@ -46,7 +47,7 @@ class MushafRecentSearches extends StatelessWidget {
                 foregroundColor: palette.brand,
                 visualDensity: VisualDensity.compact,
               ),
-              child: const Text('مسح'),
+              child: Text(context.l10n.qClear),
             ),
           ],
         ),

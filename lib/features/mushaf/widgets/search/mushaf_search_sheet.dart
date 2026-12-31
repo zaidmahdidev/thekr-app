@@ -19,6 +19,7 @@ import 'package:thekr_app/features/mushaf/widgets/search/mushaf_search_stats.dar
 import 'package:thekr_app/features/mushaf/widgets/search/mushaf_search_surah_chips.dart';
 import 'package:thekr_app/features/mushaf/widgets/search/mushaf_search_whole_word_toggle.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Opens the Quran search of the reader, focused and ready to type.
 Future<void> showMushafSearch(BuildContext context) {
@@ -104,7 +105,7 @@ class _MushafSearchSheetState extends ConsumerState<MushafSearchSheet> {
             focusNode: _focus,
             autofocus: true,
             palette: palette,
-            hint: 'ابحث عن آية أو سورة',
+            hint: context.l10n.qSearchForAVerseOr,
             onChanged: _onChanged,
             onSubmitted: (_) => _remember(),
           ),
@@ -180,10 +181,9 @@ class _MushafSearchSheetState extends ConsumerState<MushafSearchSheet> {
         key: const ValueKey('guide'),
         icon: HugeIcons.strokeRoundedSearch01,
         palette: palette,
-        title: 'ابحث في القرآن الكريم',
+        title: context.l10n.qSearchTheHolyQuran,
         message:
-            'اكتب كلمة من آية أو اسم سورة، ولا حاجة للتشكيل أو الهمزات.\n'
-            'وللانتقال مباشرة اكتب «٢:٢٥٥» أو «البقرة ٢٥٥».',
+            context.l10n.searchIntro,
       );
     }
     final notifier = ref.read(mushafRecentSearchesProvider.notifier);
@@ -255,8 +255,8 @@ class _MushafSearchSheetState extends ConsumerState<MushafSearchSheet> {
             child: MushafSheetEmptyState(
               icon: HugeIcons.strokeRoundedTextFont,
               palette: palette,
-              title: 'أكمل الكتابة',
-              message: 'اكتب حرفين على الأقل للبحث في الآيات.',
+              title: context.l10n.qKeepTyping,
+              message: context.l10n.qTypeAtLeastTwoLetters,
             ),
           ),
         if (nothing)
@@ -265,15 +265,14 @@ class _MushafSearchSheetState extends ConsumerState<MushafSearchSheet> {
             child: MushafSheetEmptyState(
               icon: HugeIcons.strokeRoundedSearchRemove,
               palette: palette,
-              title: 'لا نتائج لـ «${state.query.trim()}»',
+              title: context.l10n.noResultsFor(state.query.trim()),
               message: state.wholeWord
-                  ? 'البحث المطابق يطلب الكلمة كاملة. جرّب إيقافه للعثور على '
-                        'الكلمة داخل كلمات أخرى.'
-                  : 'تأكد من الكلمة، أو جرّب جزءاً منها.',
+                  ? context.l10n.wholeWordHint
+                  : context.l10n.qCheckTheWordOrTry,
               action: state.wholeWord
                   ? MushafButton(
                       expand: false,
-                      label: 'إيقاف البحث المطابق',
+                      label: context.l10n.qTurnOffExactMatch,
                       kind: MushafButtonKind.secondary,
                       onPressed: () => _setWholeWord(false),
                     )

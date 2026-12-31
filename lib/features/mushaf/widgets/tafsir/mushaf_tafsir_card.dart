@@ -17,6 +17,7 @@ import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tafsir_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_span_chip.dart';
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_text.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// One book's tafsir of a verse: a header (book, copy, share) over the
 /// text.
@@ -95,19 +96,19 @@ class MushafTafsirCard extends ConsumerWidget {
                 ),
                 action(
                   HugeIcons.strokeRoundedCopy01,
-                  'نسخ',
+                  context.l10n.commonCopy,
                   value == null
                       ? null
                       : () {
                           Clipboard.setData(
                             ClipboardData(text: '$value\n${_reference()}'),
                           );
-                          showToast(text: 'تم نسخ التفسير');
+                          showToast(text: context.l10n.qTafsirCopied);
                         },
                 ),
                 action(
                   AppIcons.share,
-                  'مشاركة',
+                  context.l10n.commonShare,
                   value == null
                       ? null
                       : () => ShareService.shareAsText(
@@ -128,15 +129,15 @@ class MushafTafsirCard extends ConsumerWidget {
                 backgroundColor: Colors.transparent,
               ),
               error: (_, _) =>
-                  _Muted(palette: palette, text: 'تعذّر قراءة هذا التفسير'),
+                  _Muted(palette: palette, text: context.l10n.qCouldNotReadThisTafsir),
               data: (v) => v == null
                   ? _Muted(
                       palette: palette,
                       text: source.wordMeanings
-                          ? 'لا كلمات غريبة تحتاج بياناً في هذه الآية'
+                          ? context.l10n.qNoUnusualWordsThatNeed
                           : source.reasons
-                          ? 'لا يذكر الواحدي سبب نزول لهذه الآية'
-                          : 'لا يوجد تفسير لهذه الآية في هذا الكتاب',
+                          ? context.l10n.qAlWahidiMentionsNoReason
+                          : context.l10n.qThisBookHasNoTafsir,
                     )
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -176,13 +177,13 @@ class MushafTafsirCard extends ConsumerWidget {
                               ),
                               child: Text(
                                 showChains
-                                    ? 'إخفاء الأسانيد'
-                                    : 'إظهار الأسانيد',
+                                    ? context.l10n.qHideTheChains
+                                    : context.l10n.qShowTheChains,
                               ),
                             ),
                           ),
                           Text(
-                            'روايات الواحدي بأسانيدها، وفيها الصحيح وغيره.',
+                            context.l10n.qAlWahidiSNarrationsWith,
                             style: context.textStyles.labelSmall?.copyWith(
                               color: palette.inkMuted,
                             ),

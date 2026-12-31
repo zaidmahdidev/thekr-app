@@ -1,9 +1,12 @@
+import 'package:thekr_app/core/localization/app_language.dart';
+
 /// A reciter whose verse-by-verse recordings are on everyayah.com.
 class MushafReciter {
   final String id;
   final String name;
 
-  /// Recording style shown under the name ("مرتل", "مجود", "معلم").
+  /// Recording style shown under the name ("مرتل", "مجود", "معلم"), in
+  /// Arabic; [styleLabel] is in the app's language.
   final String style;
 
   /// Folder name on everyayah.com (each verse is `SSSAAA.mp3`).
@@ -15,6 +18,40 @@ class MushafReciter {
     required this.style,
     required this.folder,
   });
+
+  /// The name in the app's language (Latin letters outside Arabic).
+  String get displayName =>
+      AppLanguage.isArabic ? name : (_latinNames[id] ?? name);
+
+  /// The recording style in the app's language.
+  String get styleLabel => switch (style) {
+    'مرتل' => AppLanguage.l10n.reciterMurattal,
+    'مجود' => AppLanguage.l10n.reciterMujawwad,
+    'المصحف المعلم' => AppLanguage.l10n.reciterMuallim,
+    _ => style,
+  };
+
+  static const Map<String, String> _latinNames = {
+    'husary': 'Mahmoud Khalil Al-Husary',
+    'husary_muallim': 'Mahmoud Khalil Al-Husary',
+    'minshawy': 'Muhammad Siddiq Al-Minshawi',
+    'minshawy_mujawwad': 'Muhammad Siddiq Al-Minshawi',
+    'abdulbasit': 'Abdul Basit Abdul Samad',
+    'abdulbasit_mujawwad': 'Abdul Basit Abdul Samad',
+    'alafasy': 'Mishary Rashid Alafasy',
+    'sudais': 'Abdul Rahman Al-Sudais',
+    'shuraym': 'Saud Al-Shuraim',
+    'muaiqly': 'Maher Al-Muaiqly',
+    'dussary': 'Yasser Al-Dosari',
+    'hudhaify': 'Ali Al-Hudhaifi',
+    'qatami': 'Nasser Al-Qatami',
+    'juhaynee': 'Abdullah Al-Juhany',
+    'ayyoub': 'Muhammad Ayyub',
+    'tablaway': 'Muhammad Al-Tablawi',
+    'ghamadi': 'Saad Al-Ghamdi',
+    'fares': 'Fares Abbad',
+    'ali_jaber': 'Ali Jaber',
+  };
 
   /// Recording of one verse.
   String urlOf(int surah, int ayah) {

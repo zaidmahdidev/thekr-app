@@ -3,6 +3,7 @@ import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_switch.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// «بحث مطابق»: match whole words only. The whole row is the touch target.
 class MushafSearchWholeWordToggle extends StatelessWidget {
@@ -21,7 +22,7 @@ class MushafSearchWholeWordToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       toggled: value,
-      label: 'بحث مطابق',
+      label: context.l10n.qExactMatch,
       child: InkWell(
         onTap: () => onChanged(!value),
         borderRadius: BorderRadius.circular(context.corners.md),
@@ -31,7 +32,7 @@ class MushafSearchWholeWordToggle extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'بحث مطابق',
+                context.l10n.qExactMatch,
                 style: context.textStyles.labelLarge?.copyWith(
                   color: value ? palette.brand : palette.ink,
                   fontWeight: FontWeight.w600,

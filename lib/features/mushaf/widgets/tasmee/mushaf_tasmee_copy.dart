@@ -2,6 +2,8 @@ import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_tasmee_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_tasmee_models.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tasmee_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// The two lines of the tasmee bar for a given state.
 class MushafTasmeeCopy {
@@ -34,17 +36,17 @@ class MushafTasmeeCopy {
   ) {
     final s = state.status;
     final words =
-        'الكلمات ${AppDigits.of(s.completedWords)} / ${AppDigits.of(s.totalWords)}';
+        AppLanguage.l10n.tasmeeWords(AppDigits.of(s.completedWords), AppDigits.of(s.totalWords));
 
     if (s.needsModel) {
       return MushafTasmeeCopy(
         title: s.downloadingModel
-            ? 'جارٍ تنزيل النموذج ${percent(s.downloadProgress)}'
+            ? AppLanguage.l10n.tasmeeDownloadingModel(percent(s.downloadProgress))
             : s.error.isNotEmpty
             ? s.error
-            : 'نزّل نموذج التسميع للبدء',
+            : AppLanguage.l10n.qDownloadTheRecitationModelTo,
         detail:
-            'مرة واحدة · نحو ${AppDigits.of(MushafTasmeeEngine.modelSizeMb)} ميغابايت · يعمل دون إنترنت',
+            AppLanguage.l10n.tasmeeModelOnce(AppDigits.of(MushafTasmeeEngine.modelSizeMb)),
         alert: !s.downloadingModel && s.error.isNotEmpty,
         showMode: false,
       );
@@ -55,33 +57,33 @@ class MushafTasmeeCopy {
       final total = state.teacherTotal;
       final detail =
           total > 0 && state.teacherPhase != MushafTeacherPhase.pageDone
-          ? 'الآية $verse / ${AppDigits.of(total)}'
+          ? AppLanguage.l10n.tasmeeVerseOf(verse, AppDigits.of(total))
           : words;
       switch (state.teacherPhase) {
         case MushafTeacherPhase.qariPlaying:
           return MushafTasmeeCopy(
             title: state.teacherRetrying
-                ? 'استمع مجددًا، يتلو القارئ الآية $verse'
-                : 'يتلو القارئ الآية $verse من ${AppDigits.of(total)}',
+                ? AppLanguage.l10n.teacherListenAgain(verse)
+                : AppLanguage.l10n.teacherReading(verse, AppDigits.of(total)),
             detail: detail,
           );
         case MushafTeacherPhase.userRecording:
           return MushafTasmeeCopy(
             title: s.session == MushafTasmeeSession.preparing
-                ? 'جارٍ تجهيز الميكروفون…'
+                ? AppLanguage.l10n.qPreparingTheMicrophone
                 : s.engine == MushafTasmeeEngineKind.online
-                ? 'دورك الآن، اتلُ الآية $verse ثم اضغط للإيقاف'
-                : 'دورك الآن، اتلُ الآية $verse',
+                ? AppLanguage.l10n.yourTurnStop(verse)
+                : AppLanguage.l10n.yourTurn(verse),
             detail: detail,
           );
         case MushafTeacherPhase.evaluating:
-          return MushafTasmeeCopy(title: 'جارٍ التقييم…', detail: detail);
+          return MushafTasmeeCopy(title: AppLanguage.l10n.qChecking, detail: detail);
         case MushafTeacherPhase.pageDone:
           final accuracy = result().accuracy;
           return MushafTasmeeCopy(
             title: accuracy == null
-                ? 'أتممت الصفحة، بارك الله فيك'
-                : 'أتممت الصفحة · الدقة ${percent(accuracy)}',
+                ? AppLanguage.l10n.qYouFinishedThePageMay
+                : AppLanguage.l10n.pageDoneAccuracy(percent(accuracy)),
             detail: words,
           );
         case MushafTeacherPhase.idle:
@@ -94,8 +96,8 @@ class MushafTasmeeCopy {
           }
           return MushafTasmeeCopy(
             title: state.teacherIndex > 0
-                ? 'اضغط للمتابعة من الآية $verse'
-                : 'اضغط ليتلو القارئ ثم أعد بعده',
+                ? AppLanguage.l10n.continueFromVerse(verse)
+                : AppLanguage.l10n.qTapSoTheReciterReads,
             detail: detail,
           );
       }
@@ -104,42 +106,42 @@ class MushafTasmeeCopy {
     switch (s.session) {
       case MushafTasmeeSession.idle:
         return MushafTasmeeCopy(
-          title: 'اضغط للبدء ثم اقرأ من حفظك',
+          title: AppLanguage.l10n.qTapToStartThenRecite,
           detail: words,
         );
       case MushafTasmeeSession.preparing:
-        return MushafTasmeeCopy(title: 'جارٍ تجهيز المحرّك…', detail: words);
+        return MushafTasmeeCopy(title: AppLanguage.l10n.qPreparingTheEngine, detail: words);
       case MushafTasmeeSession.recording:
         return MushafTasmeeCopy(
           title: s.engine == MushafTasmeeEngineKind.online
-              ? 'جارٍ التسجيل، اضغط للإيقاف عند الانتهاء'
+              ? AppLanguage.l10n.qRecordingTapToStopWhen
               : s.awaitingStart
-              ? 'ابدأ التلاوة من أي آية في الصفحة'
-              : 'جارٍ الاستماع…',
+              ? AppLanguage.l10n.qStartRecitingFromAnyVerse
+              : AppLanguage.l10n.qListening,
           detail: words,
         );
       case MushafTasmeeSession.paused:
         return MushafTasmeeCopy(
-          title: s.correction != null ? 'صحّح الكلمة ثم تابع' : 'متوقف مؤقتًا',
+          title: s.correction != null ? AppLanguage.l10n.qCorrectTheWordThenContinue : AppLanguage.l10n.qPaused,
           detail: words,
         );
       case MushafTasmeeSession.processing:
-        return MushafTasmeeCopy(title: 'جارٍ التقييم…', detail: words);
+        return MushafTasmeeCopy(title: AppLanguage.l10n.qChecking, detail: words);
       case MushafTasmeeSession.finished:
         final r = result();
         final accuracy = r.accuracy;
         return MushafTasmeeCopy(
           title: !r.matched
-              ? 'لم تُميَّز التلاوة · اضغط للتفاصيل'
+              ? AppLanguage.l10n.qTheRecitationWasNotRecognised
               : accuracy == null
-              ? 'اكتمل التسميع'
-              : 'اكتمل التسميع · الدقة ${percent(accuracy)}',
+              ? AppLanguage.l10n.qRecitationComplete
+              : AppLanguage.l10n.recitationDoneAccuracy(percent(accuracy)),
           detail: words,
           alert: !r.matched,
         );
       case MushafTasmeeSession.error:
         return MushafTasmeeCopy(
-          title: s.error.isEmpty ? 'تعذّر إكمال التسميع، حاول مجددًا' : s.error,
+          title: s.error.isEmpty ? AppLanguage.l10n.tasmeeErrGeneric : s.error,
           detail: words,
           alert: true,
         );

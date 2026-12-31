@@ -576,5 +576,1314 @@
   "dhuhrPrayer": "صلاة الظهر",
   "asrPrayer": "صلاة العصر",
   "maghribPrayer": "صلاة المغرب",
-  "ishaPrayer": "صلاة العشاء"
+  "ishaPrayer": "صلاة العشاء",
+  "collectionKindMultiple": "متعدد",
+  "collectionKindMultipleHint": "مجموعة آيات تجمعها للتدبر أو الحفظ أو التصنيف، وتبقى كلها محفوظة.",
+  "collectionKindSingle": "فردي",
+  "collectionKindSingleHint": "موضع واحد ينتقل معك، مثل «وصلت هنا»: إضافة آية تنقل العلامة إليها.",
+  "colorBlue": "أزرق",
+  "colorOrange": "برتقالي",
+  "colorGrey": "رمادي",
+  "colorRed": "أحمر",
+  "colorGreen": "أخضر",
+  "khatmaSplitPages": "بالصفحات",
+  "khatmaSplitPagesHint": "عدد متساوٍ من الصفحات كل يوم",
+  "khatmaSplitQuarters": "على الأرباع",
+  "khatmaSplitQuartersHint": "ينتهي الورد عند نهاية ربع الحزب",
+  "khatmaCatchUpRedistribute": "إعادة توزيع",
+  "khatmaCatchUpRedistributeHint": "يُقسَّم الباقي على الأيام المتبقية ويبقى موعد الختم",
+  "khatmaCatchUpExtend": "تمديد",
+  "khatmaCatchUpExtendHint": "يبقى الورد اليومي كما هو ويتأخر موعد الختم",
+  "mistakeHaraka": "حركة",
+  "mistakeLetter": "حرف",
+  "mistakeWord": "كلمة",
+  "mistakeTajweed": "تجويد",
+  "mistakeForgot": "نسيان",
+  "mistakeStop": "وقف وابتداء",
+  "readingThemeCream": "كريمي",
+  "readingThemeGreen": "أخضر",
+  "readingThemeSepia": "ورقي",
+  "readingThemeDark": "ليلي",
+  "readingThemeMidnight": "كحلي",
+  "tasmeeModeTasmee": "تسميع",
+  "tasmeeModeTasmeeHint": "الكلمات مخفية وتظهر مع التلاوة",
+  "tasmeeModeCorrector": "مصحّح",
+  "tasmeeModeCorrectorHint": "الكلمات ظاهرة ويُنبَّه على الخطأ",
+  "tasmeeModeTeacher": "معلّم",
+  "tasmeeModeTeacherHint": "يتلو القارئ الآية ثم تعيدها بعده",
+  "tasmeeMistakePronunciation": "نطق",
+  "tasmeeMistakeTashkeel": "تشكيل",
+  "tasmeeMistakeTajweed": "تجويد",
+  "wordInfoMeaning": "المعنى",
+  "wordInfoTasreef": "التصريف",
+  "wordInfoEerab": "الإعراب",
+  "wordInfoRecitations": "القراءات",
+  "surahSectionIntro": "نبذة عنها",
+  "surahSectionNames": "أسماؤها",
+  "surahSectionPurposes": "مقاصدها",
+  "surahSectionTopics": "موضوعاتها",
+  "surahSectionRevelation": "أسباب نزولها",
+  "surahSectionGrace": "فضلها",
+  "surahSectionProphet": "من هدي النبي ﷺ فيها",
+  "reciterMurattal": "مرتل",
+  "reciterMujawwad": "مجود",
+  "reciterMuallim": "المصحف المعلم",
+  "tajweedLazimShort": "مدّ ٦",
+  "tajweedLazimTitle": "مدّ لازم: ست حركات",
+  "tajweedLazimHint": "حرف مدّ بعده سكون لازم.",
+  "tajweedMuttasilShort": "مدّ ٤–٥",
+  "tajweedMuttasilTitle": "مدّ متصل أو منفصل: أربع أو خمس حركات",
+  "tajweedMuttasilHint": "حرف مدّ بعده همزة، في الكلمة نفسها (متصل) أو في أول التي تليها (منفصل).",
+  "tajweedJaizShort": "مدّ ٢–٤–٦",
+  "tajweedJaizTitle": "مدّ جائز: حركتان أو أربع أو ست",
+  "tajweedJaizHint": "كالمدّ العارض للسكون عند الوقف على آخر الكلمة.",
+  "tajweedTwoShort": "مدّ ٢",
+  "tajweedTwoTitle": "مدّ حركتان",
+  "tajweedTwoHint": "يُمدّ الحرف بمقدار حركتين.",
+  "tajweedGhunnaShort": "غُنّة",
+  "tajweedGhunnaTitle": "إخفاء ومواضع الغُنّة",
+  "tajweedGhunnaHint": "صوت من الأنف بمقدار حركتين، كالنون والميم المشدّدتين والإخفاء.",
+  "tajweedQalqalaShort": "قلقلة",
+  "tajweedQalqalaTitle": "قلقلة",
+  "tajweedQalqalaHint": "نبرة في الصوت عند النطق بأحد حروف «قطب جد» ساكنًا.",
+  "tajweedTafkhimShort": "تفخيم",
+  "tajweedTafkhimTitle": "تفخيم",
+  "tajweedTafkhimHint": "حرف يُنطق بصوت ممتلئ مفخَّم.",
+  "tajweedSilentShort": "لا يُلفظ",
+  "tajweedSilentTitle": "إدغام، وما لا يُلفظ",
+  "tajweedSilentHint": "حرف يُكتب ولا يُنطق، كهمزة الوصل واللام الشمسية، أو يُدغم فيما بعده.",
+  "tasmeeErrMic": "اسمح للتطبيق باستخدام الميكروفون من إعدادات الجهاز ثم أعد المحاولة",
+  "tasmeeErrNoSound": "لم يصل صوت من الميكروفون، تأكّد من السماح للتطبيق باستخدامه",
+  "tasmeeErrDownload": "تعذّر تنزيل نموذج التسميع، تحقّق من الاتصال وحاول مجددًا",
+  "tasmeeErrInit": "تعذّر تجهيز محرّك التسميع، حاول مجددًا",
+  "tasmeeErrEval": "تعذّر تقييم التلاوة، أعد المحاولة",
+  "tasmeeErrRecord": "تعذّر بدء التسجيل، تأكّد من إذن الميكروفون وحاول مجددًا",
+  "tasmeeErrPage": "تعذّر تجهيز هذه الصفحة للتسميع، حاول بعد لحظات",
+  "tasmeeErrNoServer": "أدخل عنوان خادم التسميع من الإعدادات قبل البدء",
+  "tasmeeErrServer": "تعذّر الوصول إلى خادم التسميع، تحقّق من العنوان والاتصال",
+  "tasmeeErrGeneric": "تعذّر إكمال التسميع، حاول مجددًا",
+  "tasmeeErrUnclear": "لم نتمكّن من تمييز التلاوة، اقرأ بصوت أوضح وقرّب الهاتف منك",
+  "notifKhatmaBody": "حان وقت وردك اليوم من القرآن الكريم",
+  "qCouldNotPlayTheRecitation": "تعذّر تشغيل التلاوة، تحقّق من الاتصال بالإنترنت",
+  "qLastRead": "آخر قراءة",
+  "qKhatma": "ختمة",
+  "qHorizontal": "أفقي",
+  "qGoToVerse": "انتقل إلى آية",
+  "qListen": "الاستماع",
+  "qPlay": "تشغيل",
+  "qRepeatEachVerse": "تكرار كل آية",
+  "qOnce": "مرة",
+  "qRepeatThePassage": "تكرار المقطع",
+  "qNonStop": "بلا توقف",
+  "qRepeatThePassageNonStop": "تكرار المقطع بلا توقف",
+  "qSpeed": "السرعة",
+  "qChange": "تغيير",
+  "qSearchASurahByName": "ابحث عن سورة بالاسم أو الرقم",
+  "qDownloadRecitations": "تحميل التلاوات",
+  "qToListenOffline": "للاستماع دون إنترنت",
+  "qDownload": "تحميل",
+  "qFromSurah": "من سورة",
+  "qToSurah": "إلى سورة",
+  "qReciter": "القارئ",
+  "qTheDownloadStoppedCheckYour": "توقف التحميل، تحقّق من الاتصال ثم أعد المحاولة. ما حُمّل محفوظ.",
+  "qNoDownloadedRecitationsYet": "لا توجد تلاوات محمّلة بعد",
+  "qDeleteAllDownloadedRecitations": "حذف كل التلاوات المحمّلة؟",
+  "qYouWillNeedTheInternet": "ستحتاج إلى الإنترنت للاستماع إليها مجددًا.",
+  "qDeleteAll": "حذف الكل",
+  "qDeleteThisReciterSRecitations": "حذف تلاوات هذا القارئ",
+  "qChooseVerse": "اختيار الآية",
+  "qPreviousVerse": "الآية السابقة",
+  "qPause": "إيقاف مؤقت",
+  "qNextVerse": "الآية التالية",
+  "qEnd": "إنهاء",
+  "qRecitationFinished": "انتهت التلاوة",
+  "qOneVerse": "آية واحدة",
+  "qGoToVerse2": "الانتقال إلى آية",
+  "qFavourites": "المفضّلون",
+  "qAllReciters": "كل القرّاء",
+  "qStopSample": "إيقاف العينة",
+  "qListenToASample": "استمع لعينة",
+  "qRemoveFromFavourites": "إزالة من المفضّلين",
+  "qAddToFavourites": "إضافة إلى المفضّلين",
+  "qChooseTheSurah": "اختر السورة",
+  "qPassage": "المقطع",
+  "qBack5Seconds": "رجوع ٥ ثوانٍ",
+  "qForward5Seconds": "تقديم ٥ ثوانٍ",
+  "qVersesCopied": "تم نسخ الآيات",
+  "qVerseCopied": "تم نسخ الآية",
+  "qNote": "ملاحظة",
+  "qTafsir": "التفسير",
+  "qVerses": "الآيات",
+  "qVerse": "الآية",
+  "qContinue": "استمرار",
+  "qFromTo": "من… إلى",
+  "qTapAnyWordInThe": "اضغط على أي كلمة في الآية لترى معناها وتسمع نطقها",
+  "qPreviousWord": "الكلمة السابقة",
+  "qNextWord": "الكلمة التالية",
+  "qEditTheMistakeMark": "تعديل علامة الخطأ",
+  "qMarkAMistakeInThis": "علّم خطأً في هذه الكلمة",
+  "qListen2": "استمع",
+  "qCouldNotShowThisInformation": "تعذّر عرض المعلومة",
+  "commonResume": "متابعة",
+  "qStopScrolling": "إيقاف التمرير",
+  "qRecite": "التسميع",
+  "qMushafView": "عرض المصحف",
+  "qVersesWithTafsir": "الآيات مع التفسير",
+  "qAutoScroll": "تمرير تلقائي",
+  "qReadingSettings": "إعدادات القراءة",
+  "qRecitationMode": "وضع التسميع",
+  "qBack": "رجوع",
+  "qIndex": "الفهرس",
+  "qSearch": "بحث",
+  "qBookmarks": "العلامات",
+  "qYourCollectionsAndNotes": "تصنيفاتك وملاحظاتك",
+  "qNewCollection": "تصنيف جديد",
+  "qKhatmas": "الختمات",
+  "qStartAKhatma": "ابدأ ختمة",
+  "qNotes": "الملاحظات",
+  "qNoNotes": "لا ملاحظات",
+  "qMistakes": "الأخطاء",
+  "qNoMistakes": "لا أخطاء",
+  "qCollectYourVerses": "صنّف آياتك",
+  "qCreateACollection": "إنشاء تصنيف",
+  "qToday": "اليوم",
+  "qYesterday": "أمس",
+  "qNoVerses": "لا آيات",
+  "qTwoVerses": "آيتان",
+  "qManyVerses": "آيات كثيرة",
+  "qOnePlace": "موضع واحد",
+  "qAVerseWasRemoved": "حُذفت آية",
+  "qTheCollectionIsEmptyAnd": "التصنيف فارغ، وسيُحذف.",
+  "qSingleOnePlace": "فردي · موضع واحد",
+  "qEditCollection": "تعديل التصنيف",
+  "qDeleteCollection": "حذف التصنيف",
+  "qClearAll": "إلغاء الكل",
+  "qSelectAll": "تحديد الكل",
+  "qDate": "التاريخ",
+  "qMushafOrder": "المصحف",
+  "qSelect": "تحديد",
+  "qASingleMarkItMoves": "علامة فردية: تنتقل إلى أي آية تضيفها إليها، فتبقى دائماً حيث وصلت.",
+  "qYouHaveNotPlacedThe": "لم تضع العلامة بعد",
+  "qYouAreNowAt": "أنت الآن في",
+  "qYourPlaces": "مواضعك",
+  "qReflection": "تدبر",
+  "collectionPresetMemorise": "حفظ",
+  "qReview": "مراجعة",
+  "qDuas": "أدعية",
+  "qIReachedHere": "وصلت هنا",
+  "qTodaySPortion": "ورد اليوم",
+  "qKhatma2": "الختمة",
+  "qWriteANameForThe": "اكتب اسماً للتصنيف",
+  "qYouAlreadyHaveACollection": "لديك تصنيف بهذا الاسم",
+  "qCollectionName": "اسم التصنيف",
+  "qType": "النوع",
+  "qColour": "اللون",
+  "qEGReflectionMemorising": "مثل: تدبر، حفظ...",
+  "qOk": "موافق",
+  "qNoNotesYet": "لا ملاحظات بعد",
+  "qLongPressAVerseThen": "اضغط مطوّلاً على آية، ثم «ملاحظة» لتكتب تدبّرك أو فائدة تعود إليها.",
+  "qNoteDeleted": "حُذفت الملاحظة",
+  "qEditNote": "تعديل الملاحظة",
+  "qDiscardChanges": "تجاهل التعديلات؟",
+  "qTheNoteIsNotSaved": "لم تُحفظ الملاحظة بعد.",
+  "qDiscard": "تجاهل",
+  "qDeleteTheNote": "حذف الملاحظة؟",
+  "qDeleteNote": "حذف الملاحظة",
+  "qSave": "حفظ",
+  "qWriteYourReflectionOrA": "اكتب تدبّرك أو فائدة عن هذه الآية...",
+  "qUndo": "تراجع",
+  "qHide": "إخفاء",
+  "qVerseNumberOrAWord": "رقم الآية أو كلمة منها",
+  "qCouldNotLoadTheVerses": "تعذّر تحميل الآيات",
+  "qNoVerseWithThisNumber": "لا توجد آية بهذا الرقم أو النص",
+  "qSurahs": "السور",
+  "qJuz": "الأجزاء",
+  "qHideQuarters": "إخفاء الأرباع",
+  "qShowQuarters": "عرض الأرباع",
+  "qChooseAVerse": "اختر آية",
+  "qCloseTheVerseList": "إغلاق قائمة الآيات",
+  "qClear": "مسح",
+  "qLoadingTheIndex": "جارٍ تحميل الفهرس…",
+  "qNoSurahWithThisName": "لا توجد سورة بهذا الاسم",
+  "qTryPartOfTheName": "جرّب جزءاً من الاسم مثل «بقرة» أو رقم السورة مثل ١٨",
+  "qMeccan": "مكية",
+  "qMedinan": "مدنية",
+  "qTodaySPortionDone": "أتممت ورد اليوم",
+  "qContinueReading": "تابع القراءة",
+  "qStartReading": "ابدأ القراءة",
+  "qKhatmaName": "اسم الختمة",
+  "qRename": "تعديل الاسم",
+  "qProgress": "التقدّم",
+  "qDaysInARow": "أيام متتالية",
+  "qDays": "الأيام",
+  "qIfYouMissADay": "إذا فاتك يوم",
+  "qContinuousKhatma": "ختمة مستمرة",
+  "qWhenItIsDoneA": "عند إتمامها تبدأ ختمة جديدة بنفس الإعدادات تلقائيًا",
+  "qNoReminder": "بدون تذكير",
+  "qYourProgressInThisKhatma": "يُحذف تقدّمك في هذه الختمة.",
+  "qDeleteKhatma": "حذف الختمة",
+  "qComplete": "مكتمل",
+  "qPartial": "جزئي",
+  "qMissed": "فائت",
+  "khatmaDayToday": "اليوم",
+  "qDuaForCompletingTheQuran": "دعاء ختم القران",
+  "qDuaForCompletingTheQuran2": "دعاء ختم القرآن",
+  "qStartANewKhatma": "ابدأ ختمة جديدة",
+  "qLessThanHalfAJuz": "أقل من نصف جزء يوميًا",
+  "qAboutHalfAJuzA": "حوالي نصف جزء يوميًا",
+  "qAboutOneJuzADay": "حوالي جزء يوميًا",
+  "qAboutOneAndAHalf": "حوالي جزء ونصف يوميًا",
+  "qCompleteTheQuranWithA": "اختم القرآن بخطة تناسبك",
+  "qNewKhatma": "ختمة جديدة",
+  "qKhatmasYouCompleted": "ختمات أتممتها",
+  "qStartTheKhatma": "ابدأ الختمة",
+  "qKhatmaNameEGRamadan": "اسم الختمة (مثل: ختمة رمضان)",
+  "qDuration": "المدة",
+  "qOtherDuration": "مدة أخرى",
+  "qNumberOfDays": "عدد الأيام",
+  "qStart": "البداية",
+  "qFromAlFatiha": "من الفاتحة",
+  "qPortionSplit": "تقسيم الورد",
+  "qTafsirUnderTheVerses": "التفسير تحت الآيات",
+  "qNoTafsir": "بدون تفسير",
+  "qOtherTafsirsFromTheLibrary": "تفاسير أخرى من المكتبة",
+  "qNote2": "الملاحظة",
+  "qListenFromThisVerse": "استماع من هذه الآية",
+  "qVerseOptions": "خيارات الآية",
+  "qShowLess": "عرض أقل",
+  "qMore": "المزيد",
+  "qNoMarkedMistakes": "لا أخطاء معلّمة",
+  "qLongPressAVerseThen2": "اضغط مطوّلاً على آية، ثم القلم بجانب الكلمة لتعلّم خطأً فيها.",
+  "qShowThemOnThePages": "إظهارها في الصفحات",
+  "qTheVerseSMarksWere": "مُسحت علامات الآية",
+  "qMistakeMark": "علامة خطأ",
+  "qEditTheMark": "تعديل العلامة",
+  "qPlaceTheMark": "ضع العلامة",
+  "qClearIt": "امسحها",
+  "qMistakeType": "نوع الخطأ",
+  "qTimes": "عدد المرات",
+  "qNoteOptional": "ملاحظة (اختياري)",
+  "qTheLastReadMarkWas": "أُزيلت علامة آخر قراءة",
+  "qTheLastReadMarkWas2": "وُضعت علامة آخر قراءة على هذه الصفحة",
+  "qRemoveTheLastReadMark": "إزالة علامة آخر قراءة",
+  "qPlaceTheLastReadMark": "وضع علامة آخر قراءة",
+  "qSurahInformation": "معلومات السورة",
+  "qFromVerse": "من آية",
+  "qToVerse": "إلى آية",
+  "qPage": "الصفحة",
+  "qSurah": "السورة",
+  "qFrom": "من",
+  "qTo": "إلى",
+  "qRecentSearches": "عمليات البحث الأخيرة",
+  "qSearchForAVerseOr": "ابحث عن آية أو سورة",
+  "qSearchTheHolyQuran": "ابحث في القرآن الكريم",
+  "qKeepTyping": "أكمل الكتابة",
+  "qTypeAtLeastTwoLetters": "اكتب حرفين على الأقل للبحث في الآيات.",
+  "qCheckTheWordOrTry": "تأكد من الكلمة، أو جرّب جزءاً منها.",
+  "qTurnOffExactMatch": "إيقاف البحث المطابق",
+  "qOccurrences": "تكرار الكلمة",
+  "qExactMatch": "بحث مطابق",
+  "qAppearance": "المظهر",
+  "qReading": "القراءة",
+  "qTajweedColours": "تلوين التجويد",
+  "qColourTheLettersByThe": "تلوين الحروف حسب أحكام التجويد",
+  "qTajweedColoursGuide": "ألوان التجويد",
+  "qLearnWhatEachColourMeans": "تعرّف على معنى كل لون",
+  "qPageTurning": "تقليب الصفحات",
+  "qKeepTheScreenOn": "إبقاء الشاشة مضاءة",
+  "qTheScreenStaysOnWhile": "لا تنطفئ الشاشة أثناء القراءة",
+  "qRecitations": "التلاوات",
+  "qRestoreTheDefaultSettings": "استعادة الإعدادات الافتراضية؟",
+  "qRestore": "استعادة",
+  "qRestoreDefaultSettings": "استعادة الإعدادات الافتراضية",
+  "qChooseAColourToSee": "اختر لونًا لترى مثاله من المصحف",
+  "qTheColoursHelpWithReading": "الألوان تُعين على القراءة، وإتقان الأحكام بالتلقّي على معلّم.",
+  "shareContinued": "تابع",
+  "qCouldNotCreateTheImage": "تعذّر إنشاء الصورة",
+  "qNone": "بدون",
+  "qInTheOrderYouChoose": "بالترتيب الذي تختاره",
+  "qDownloadATafsirFromThe": "حمّل تفسيراً من مكتبة التفاسير ليظهر هنا",
+  "qOptions": "الخيارات",
+  "qAppSignature": "توقيع التطبيق",
+  "qImage": "صورة",
+  "qText": "نص",
+  "qRevelation": "نزولها",
+  "qVerses2": "آياتها",
+  "qOrder": "ترتيبها",
+  "qJuz2": "الجزء",
+  "qRead": "اقرأ",
+  "qAboutTheSurah": "عن السورة",
+  "qTafsirLibrary": "مكتبة التفاسير",
+  "qTafsirCopied": "تم نسخ التفسير",
+  "qCouldNotReadThisTafsir": "تعذّر قراءة هذا التفسير",
+  "qNoUnusualWordsThatNeed": "لا كلمات غريبة تحتاج بياناً في هذه الآية",
+  "qAlWahidiMentionsNoReason": "لا يذكر الواحدي سبب نزول لهذه الآية",
+  "qThisBookHasNoTafsir": "لا يوجد تفسير لهذه الآية في هذا الكتاب",
+  "qHideTheChains": "إخفاء الأسانيد",
+  "qShowTheChains": "إظهار الأسانيد",
+  "qAlWahidiSNarrationsWith": "روايات الواحدي بأسانيدها، وفيها الصحيح وغيره.",
+  "qQuranText": "نص القرآن",
+  "qTafsirText": "نص التفسير",
+  "qShownBooksAppearUnderEach": "المعروضة تظهر تحت كل آية بهذا الترتيب، اسحب من المقبض لتغييره",
+  "qHidden": "مخفية",
+  "qAllTafsirsAreDownloadedOn": "كل التفاسير محمّلة على جهازك",
+  "qDownloadFailedCheckYourConnection": "تعذّر التحميل، تحقّق من الاتصال",
+  "qShow": "إظهار",
+  "qListenToTheVerse": "استمع إلى الآية",
+  "qBackToTheMushaf": "رجوع إلى المصحف",
+  "qAccuracy": "الدقة",
+  "qHideWords": "إخفاء الكلمات",
+  "qShowWords": "إظهار الكلمات",
+  "qStartOver": "إعادة من البداية",
+  "qRecitationSettings": "إعدادات التسميع",
+  "qDownloadTheRecitationModelTo": "نزّل نموذج التسميع للبدء",
+  "qPreparingTheMicrophone": "جارٍ تجهيز الميكروفون…",
+  "qChecking": "جارٍ التقييم…",
+  "qYouFinishedThePageMay": "أتممت الصفحة، بارك الله فيك",
+  "qTapSoTheReciterReads": "اضغط ليتلو القارئ ثم أعد بعده",
+  "qTapToStartThenRecite": "اضغط للبدء ثم اقرأ من حفظك",
+  "qPreparingTheEngine": "جارٍ تجهيز المحرّك…",
+  "qRecordingTapToStopWhen": "جارٍ التسجيل، اضغط للإيقاف عند الانتهاء",
+  "qStartRecitingFromAnyVerse": "ابدأ التلاوة من أي آية في الصفحة",
+  "qListening": "جارٍ الاستماع…",
+  "qCorrectTheWordThenContinue": "صحّح الكلمة ثم تابع",
+  "qPaused": "متوقف مؤقتًا",
+  "qTheRecitationWasNotRecognised": "لم تُميَّز التلاوة · اضغط للتفاصيل",
+  "qRecitationComplete": "اكتمل التسميع",
+  "qSomethingIsMissingInThe": "نقصٌ في الكلمة",
+  "qSomethingExtraInTheWord": "زيادة في الكلمة",
+  "qListening2": "أستمع…",
+  "qRepeatTheWord": "إعادة الكلمة",
+  "qAccept": "قبول",
+  "qSkip": "تخطٍّ",
+  "qTapRepeatTheWordThen": "اضغط «إعادة الكلمة» ثم انطقها صحيحة",
+  "qSayTheWordNow": "انطق الكلمة الآن…",
+  "qWellDoneSaidCorrectly": "أحسنت، نطقٌ صحيح",
+  "qStillNotRightTryAgain": "ما زال فيها خطأ، حاول مرة أخرى",
+  "qDownloadingTheModel": "جارٍ تنزيل النموذج…",
+  "qYouCanCloseThisThe": "يمكنك إغلاق هذه النافذة، يستمر التنزيل",
+  "qTheModelIsReady": "النموذج جاهز",
+  "qDeleteTheRecitationModel": "حذف نموذج التسميع؟",
+  "qDownloadTheModel": "تنزيل النموذج",
+  "qRecitationMode2": "نمط التسميع",
+  "qTheRecitationStartsOverWhen": "يبدأ التسميع من جديد عند التغيير",
+  "qStartReciting": "ابدأ التسميع",
+  "qPleaseWait": "انتظر قليلًا",
+  "qDownloadTheRecitationModel": "تنزيل نموذج التسميع",
+  "qDownloading": "جارٍ التنزيل",
+  "qRecitationResult": "نتيجة التسميع",
+  "tasmeeAgain": "إعادة",
+  "qNextPage": "الصفحة التالية",
+  "qMistakes2": "مواضع الخطأ",
+  "qAutomaticCorrectionCanBeWrong": "التصحيح الآلي قد يخطئ ولا يغني عن معلّم مُجاز.",
+  "qMashaAllahPerfectlyMemorised": "ما شاء الله، حفظٌ متقن",
+  "qWellDoneAFewMistakes": "أحسنت، أخطاء قليلة",
+  "qGoodReviewTheMarkedPlaces": "جيد، راجع المواضع المعلَّمة",
+  "qThePageNeedsReview": "تحتاج الصفحة إلى مراجعة",
+  "qCorrectWords": "كلمات صحيحة",
+  "qWordsWithMistakes": "كلمات فيها خطأ",
+  "qWellDoneNoMistakesIn": "أحسنت! لا أخطاء في هذه التلاوة",
+  "qWeCouldNotCheckThe": "لم نتمكّن من تقييم التلاوة",
+  "qInThisModeWordsDo": "لا تظهر الكلمات أثناء التلاوة في هذا الوضع، وتظهر النتيجة بعد الإيقاف.",
+  "qServerAddress": "عنوان الخادم",
+  "qTestConnection": "فحص الاتصال",
+  "qConnectedToTheServer": "تم الاتصال بالخادم",
+  "qCouldNotConnectCheckThe": "تعذّر الاتصال، تحقّق من العنوان",
+  "qMode": "النمط",
+  "qShowAllThePageS": "عرض كلمات الصفحة كلها للمراجعة قبل التسميع",
+  "qWordsAreAlwaysShownIn": "الكلمات ظاهرة دائمًا في هذا النمط",
+  "qEngine": "المحرّك",
+  "qOnThePhone": "على الجهاز",
+  "qWorksOfflineAndMarksWords": "يعمل دون إنترنت ويعلّم الكلمات مع التلاوة",
+  "qServer": "خادم",
+  "qChecksTheRecitationAfterYou": "يقيّم التلاوة بعد الإيقاف، ويحتاج عنوان خادم",
+  "qAutomaticCorrectionCanBeWrong2": "التصحيح الآلي قد يخطئ ولا يغني عن معلّم مُجاز، ودقّته أقل مع الأطفال دون 12 عامًا.",
+  "pageFlowVertical": "عمودي",
+  "surahTitle": "سورة {name}",
+  "@surahTitle": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "surahAyah": "سورة {surah} · آية {ayah}",
+  "@surahAyah": {
+    "placeholders": {
+      "surah": {
+        "type": "Object"
+      },
+      "ayah": {
+        "type": "Object"
+      }
+    }
+  },
+  "tafsirSpan": "تفسير الآيات {from}–{to} معًا",
+  "@tafsirSpan": {
+    "placeholders": {
+      "from": {
+        "type": "Object"
+      },
+      "to": {
+        "type": "Object"
+      }
+    }
+  },
+  "wirdDoneFrom": "أتممت ورد اليوم من «{name}»",
+  "@wirdDoneFrom": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "verseJuzPage": "الآية {ayah} · {juz} · صفحة {page}",
+  "@verseJuzPage": {
+    "placeholders": {
+      "ayah": {
+        "type": "Object"
+      },
+      "juz": {
+        "type": "Object"
+      },
+      "page": {
+        "type": "Object"
+      }
+    }
+  },
+  "timesCount": "{count, plural, =1{مرة} =2{مرتان} few{{count} مرات} other{{count} مرة}}",
+  "@timesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ayahCount": "{count, plural, =0{لا آيات} =1{آية واحدة} =2{آيتان} few{{count} آيات} other{{count} آية}}",
+  "@ayahCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pagesCount": "{count, plural, =1{صفحة واحدة} =2{صفحتان} few{{count} صفحات} other{{count} صفحة}}",
+  "@pagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "daysCount": "{count, plural, =1{يوم واحد} =2{يومان} few{{count} أيام} other{{count} يومًا}}",
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "surahsDownloaded": "{count} سورة محمّلة",
+  "@surahsDownloaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "downloadedTab": "المحمّلة ({count})",
+  "@downloadedTab": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "downloadVersesHint": "{count} آية · تُحفظ على جهازك وتعمل دون إنترنت",
+  "@downloadVersesHint": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "downloadingSurah": "جارٍ تحميل سورة {name}",
+  "@downloadingSurah": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "downloadContinues": "{reciter} · يستمر التحميل وأنت تقرأ",
+  "@downloadContinues": {
+    "placeholders": {
+      "reciter": {
+        "type": "Object"
+      }
+    }
+  },
+  "allCount": "الكل ({count})",
+  "@allCount": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "deleteReciterDownloads": "حذف كل تلاوات {reciter} المحمّلة؟",
+  "@deleteReciterDownloads": {
+    "placeholders": {
+      "reciter": {
+        "type": "Object"
+      }
+    }
+  },
+  "numberedSurah": "{number}. سورة {name}",
+  "@numberedSurah": {
+    "placeholders": {
+      "number": {
+        "type": "Object"
+      },
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "deleteSurahQ": "حذف سورة {name}؟",
+  "@deleteSurahQ": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "byReciter": "بصوت {reciter}.",
+  "@byReciter": {
+    "placeholders": {
+      "reciter": {
+        "type": "Object"
+      }
+    }
+  },
+  "downloadingPercent": "جارٍ التحميل · {percent}%",
+  "@downloadingPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "Object"
+      }
+    }
+  },
+  "fromTo": "من {from} إلى {to}",
+  "@fromTo": {
+    "placeholders": {
+      "from": {
+        "type": "Object"
+      },
+      "to": {
+        "type": "Object"
+      }
+    }
+  },
+  "rangeTitle": "{surah} · من آية {from} إلى {to}",
+  "@rangeTitle": {
+    "placeholders": {
+      "surah": {
+        "type": "Object"
+      },
+      "from": {
+        "type": "Object"
+      },
+      "to": {
+        "type": "Object"
+      }
+    }
+  },
+  "surahVerse": "{surah} · آية {ayah}",
+  "@surahVerse": {
+    "placeholders": {
+      "surah": {
+        "type": "Object"
+      },
+      "ayah": {
+        "type": "Object"
+      }
+    }
+  },
+  "wordNumber": "الكلمة {n}",
+  "@wordNumber": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "wordOf": "الكلمة {n} من {total}",
+  "@wordOf": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "wordInfoNeedsDownload": "{kind} يحتاج تحميلاً واحداً، ثم يعمل دون إنترنت.",
+  "@wordInfoNeedsDownload": {
+    "placeholders": {
+      "kind": {
+        "type": "Object"
+      }
+    }
+  },
+  "wordInfoNone": "لا توجد معلومة لهذه الكلمة في {kind}",
+  "@wordInfoNone": {
+    "placeholders": {
+      "kind": {
+        "type": "Object"
+      }
+    }
+  },
+  "surahPageJuz": "{surah} · صفحة {page} · الجزء {juz}",
+  "@surahPageJuz": {
+    "placeholders": {
+      "surah": {
+        "type": "Object"
+      },
+      "page": {
+        "type": "Object"
+      },
+      "juz": {
+        "type": "Object"
+      }
+    }
+  },
+  "surahJuz": "سورة {surah} · الجزء {juz}",
+  "@surahJuz": {
+    "placeholders": {
+      "surah": {
+        "type": "Object"
+      },
+      "juz": {
+        "type": "Object"
+      }
+    }
+  },
+  "pageJuz": "صفحة {page} · الجزء {juz}",
+  "@pageJuz": {
+    "placeholders": {
+      "page": {
+        "type": "Object"
+      },
+      "juz": {
+        "type": "Object"
+      }
+    }
+  },
+  "pageNumber": "الصفحة {page}",
+  "@pageNumber": {
+    "placeholders": {
+      "page": {
+        "type": "Object"
+      }
+    }
+  },
+  "pageShort": "ص {page}",
+  "@pageShort": {
+    "placeholders": {
+      "page": {
+        "type": "Object"
+      }
+    }
+  },
+  "collectionsEmptyHint": "اجمع آيات للتدبر أو الحفظ، أو ضع علامة «وصلت هنا» تنتقل معك. كل تصنيف يلوّن آياته في الصفحة.",
+  "removedVerses": "حُذفت {count}",
+  "@removedVerses": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "fromCollection": "{what} من «{name}»",
+  "@fromCollection": {
+    "placeholders": {
+      "what": {
+        "type": "Object"
+      },
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "deleteNamedQ": "حذف «{name}»؟",
+  "@deleteNamedQ": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "collectionDeleteMessage": "يضم التصنيف {count}، وستُحذف معه وتزول ألوانها من الصفحات.",
+  "@collectionDeleteMessage": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "collectionDeleted": "حُذف التصنيف «{name}»",
+  "@collectionDeleted": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "multipleWithCount": "متعدد · {count}",
+  "@multipleWithCount": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "deleteCount": "حذف ({count})",
+  "@deleteCount": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "noVersesIn": "لا آيات في «{name}» بعد",
+  "@noVersesIn": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "longPressThenChoose": "اضغط مطوّلاً على آية في الصفحة، ثم اختر «{name}».",
+  "@longPressThenChoose": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "lastReadHint": "اضغط مطوّلًا على الآية التي وصلت إليها، واختر «آخر قراءة» لتعود إليها من هنا.",
+  "kindLocked": "{description}\nلا يمكن تغيير النوع لأن التصنيف يضم أكثر من آية.",
+  "@kindLocked": {
+    "placeholders": {
+      "description": {
+        "type": "Object"
+      }
+    }
+  },
+  "surahMeta": "الآيات {count}  ·  الصفحة {page}",
+  "@surahMeta": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      },
+      "page": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaRound": "{name} · الختمة {round}",
+  "@khatmaRound": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      },
+      "round": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaProgress": "{read} من {total} · الختم {end}",
+  "@khatmaProgress": {
+    "placeholders": {
+      "read": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      },
+      "end": {
+        "type": "Object"
+      }
+    }
+  },
+  "todayPages": "{read}/{total} ص",
+  "@todayPages": {
+    "placeholders": {
+      "read": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "readUntilPage": "قرأت حتى ص {page}",
+  "@readUntilPage": {
+    "placeholders": {
+      "page": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaFinishedOn": "ختمت بحمد الله يوم {date}",
+  "@khatmaFinishedOn": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaStartedEnds": "بدأت {start} · الختم {end}",
+  "@khatmaStartedEnds": {
+    "placeholders": {
+      "start": {
+        "type": "Object"
+      },
+      "end": {
+        "type": "Object"
+      }
+    }
+  },
+  "ofPages": "من {total} صفحة",
+  "@ofPages": {
+    "placeholders": {
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "reminderAt": "الساعة {time} · اضغط للتغيير",
+  "@reminderAt": {
+    "placeholders": {
+      "time": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaDoneTitle": "ختمت «{name}»",
+  "@khatmaDoneTitle": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaAcceptedIn": "تقبّل الله منك، في {days}",
+  "@khatmaAcceptedIn": {
+    "placeholders": {
+      "days": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaNextStarted": "بدأت «الختمة {round}» تلقائيًا بنفس الإعدادات، وورد اليوم جاهز في «الختمات».",
+  "@khatmaNextStarted": {
+    "placeholders": {
+      "round": {
+        "type": "Object"
+      }
+    }
+  },
+  "pagesRange": "الصفحات {from}–{to}",
+  "@pagesRange": {
+    "placeholders": {
+      "from": {
+        "type": "Object"
+      },
+      "to": {
+        "type": "Object"
+      }
+    }
+  },
+  "aboutJuzDaily": "حوالي {count} أجزاء يوميًا",
+  "@aboutJuzDaily": {
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaPanelHint": "اختر المدة، ويُقسَّم لك المصحف وردًا يوميًا، ويُحسب ما تقرؤه تلقائيًا.",
+  "finishedOn": "ختمت {date}",
+  "@finishedOn": {
+    "placeholders": {
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "khatmaPlanSummary": "{pages} يوميًا ({juz})، وتختم بإذن الله يوم {date}",
+  "@khatmaPlanSummary": {
+    "placeholders": {
+      "pages": {
+        "type": "Object"
+      },
+      "juz": {
+        "type": "Object"
+      },
+      "date": {
+        "type": "Object"
+      }
+    }
+  },
+  "fromPage": "من الصفحة {page}",
+  "@fromPage": {
+    "placeholders": {
+      "page": {
+        "type": "Object"
+      }
+    }
+  },
+  "surahAyahPage": "سورة {surah} · آية {ayah} · ص {page}",
+  "@surahAyahPage": {
+    "placeholders": {
+      "surah": {
+        "type": "Object"
+      },
+      "ayah": {
+        "type": "Object"
+      },
+      "page": {
+        "type": "Object"
+      }
+    }
+  },
+  "wordSurahAyah": "الكلمة {word} · سورة {surah} · آية {ayah}",
+  "@wordSurahAyah": {
+    "placeholders": {
+      "word": {
+        "type": "Object"
+      },
+      "surah": {
+        "type": "Object"
+      },
+      "ayah": {
+        "type": "Object"
+      }
+    }
+  },
+  "ayahNumber": "آية {n}",
+  "@ayahNumber": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "goToVerse": "انتقل إلى {title} · الآية {ayah}",
+  "@goToVerse": {
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      },
+      "ayah": {
+        "type": "Object"
+      }
+    }
+  },
+  "searchIntro": "اكتب كلمة من آية أو اسم سورة، ولا حاجة للتشكيل أو الهمزات.\nوللانتقال مباشرة اكتب «٢:٢٥٥» أو «البقرة ٢٥٥».",
+  "noResultsFor": "لا نتائج لـ «{query}»",
+  "@noResultsFor": {
+    "placeholders": {
+      "query": {
+        "type": "Object"
+      }
+    }
+  },
+  "wholeWordHint": "البحث المطابق يطلب الكلمة كاملة. جرّب إيقافه للعثور على الكلمة داخل كلمات أخرى.",
+  "restoreReadingMessage": "تعود الألوان والتجويد وحجم الخط وتقليب الصفحات كما كانت أول مرة. علاماتك وملاحظاتك وختماتك لا تتغير.",
+  "tafsirContinues": "تابع التفسير · {ref}",
+  "@tafsirContinues": {
+    "placeholders": {
+      "ref": {
+        "type": "Object"
+      }
+    }
+  },
+  "verseN": "الآية {n}",
+  "@verseN": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "shareMaxVerses": "الحد الأقصى {max} آية في المشاركة",
+  "@shareMaxVerses": {
+    "placeholders": {
+      "max": {
+        "type": "Object"
+      }
+    }
+  },
+  "shareNImages": "مشاركة {n} صور",
+  "@shareNImages": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "descentOrder": "ترتيب نزولها {n}",
+  "@descentOrder": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "surahWords": "كلماتها {n}",
+  "@surahWords": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "sourceLabel": "المصدر: {source}",
+  "@sourceLabel": {
+    "placeholders": {
+      "source": {
+        "type": "Object"
+      }
+    }
+  },
+  "myBooks": "كتبي ({n})",
+  "@myBooks": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "downloadTab": "تحميل ({n})",
+  "@downloadTab": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "tafsirAdded": "تم تحميل {name} وإضافته",
+  "@tafsirAdded": {
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "tasmeeWords": "الكلمات {done} / {total}",
+  "@tasmeeWords": {
+    "placeholders": {
+      "done": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "tasmeeDownloadingModel": "جارٍ تنزيل النموذج {percent}",
+  "@tasmeeDownloadingModel": {
+    "placeholders": {
+      "percent": {
+        "type": "Object"
+      }
+    }
+  },
+  "tasmeeModelOnce": "مرة واحدة · نحو {size} ميغابايت · يعمل دون إنترنت",
+  "@tasmeeModelOnce": {
+    "placeholders": {
+      "size": {
+        "type": "Object"
+      }
+    }
+  },
+  "tasmeeVerseOf": "الآية {verse} / {total}",
+  "@tasmeeVerseOf": {
+    "placeholders": {
+      "verse": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "teacherListenAgain": "استمع مجددًا، يتلو القارئ الآية {verse}",
+  "@teacherListenAgain": {
+    "placeholders": {
+      "verse": {
+        "type": "Object"
+      }
+    }
+  },
+  "teacherReading": "يتلو القارئ الآية {verse} من {total}",
+  "@teacherReading": {
+    "placeholders": {
+      "verse": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "yourTurnStop": "دورك الآن، اتلُ الآية {verse} ثم اضغط للإيقاف",
+  "@yourTurnStop": {
+    "placeholders": {
+      "verse": {
+        "type": "Object"
+      }
+    }
+  },
+  "yourTurn": "دورك الآن، اتلُ الآية {verse}",
+  "@yourTurn": {
+    "placeholders": {
+      "verse": {
+        "type": "Object"
+      }
+    }
+  },
+  "pageDoneAccuracy": "أتممت الصفحة · الدقة {acc}",
+  "@pageDoneAccuracy": {
+    "placeholders": {
+      "acc": {
+        "type": "Object"
+      }
+    }
+  },
+  "continueFromVerse": "اضغط للمتابعة من الآية {verse}",
+  "@continueFromVerse": {
+    "placeholders": {
+      "verse": {
+        "type": "Object"
+      }
+    }
+  },
+  "recitationDoneAccuracy": "اكتمل التسميع · الدقة {acc}",
+  "@recitationDoneAccuracy": {
+    "placeholders": {
+      "acc": {
+        "type": "Object"
+      }
+    }
+  },
+  "mistakeIn": "خطأ في {kind}",
+  "@mistakeIn": {
+    "placeholders": {
+      "kind": {
+        "type": "Object"
+      }
+    }
+  },
+  "expectedText": "المتوقَّع: {text}",
+  "@expectedText": {
+    "placeholders": {
+      "text": {
+        "type": "Object"
+      }
+    }
+  },
+  "spokenText": "المنطوق: {text}",
+  "@spokenText": {
+    "placeholders": {
+      "text": {
+        "type": "Object"
+      }
+    }
+  },
+  "stillMistakeIn": "ما زال فيها خطأ في {kind}",
+  "@stillMistakeIn": {
+    "placeholders": {
+      "kind": {
+        "type": "Object"
+      }
+    }
+  },
+  "modelOffline": "التسميع يعمل دون إنترنت · نحو {size} ميغابايت",
+  "@modelOffline": {
+    "placeholders": {
+      "size": {
+        "type": "Object"
+      }
+    }
+  },
+  "modelFrees": "يُحرَّر نحو {size} ميغابايت، وتحتاج إلى تنزيله مجددًا قبل التسميع القادم.",
+  "@modelFrees": {
+    "placeholders": {
+      "size": {
+        "type": "Object"
+      }
+    }
+  },
+  "modelDownloadOnce": "يُنزَّل النموذج مرة واحدة (نحو {size} ميغابايت)، ثم يعمل التسميع دون إنترنت.",
+  "@modelDownloadOnce": {
+    "placeholders": {
+      "size": {
+        "type": "Object"
+      }
+    }
+  },
+  "juzName": "الجزء {n}",
+  "@juzName": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "hizbName": "الحزب {n}",
+  "@hizbName": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "hizbQuarter": "ربع الحزب {n}",
+  "@hizbQuarter": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "hizbHalf": "نصف الحزب {n}",
+  "@hizbHalf": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "hizbThreeQuarters": "ثلاثة أرباع الحزب {n}",
+  "@hizbThreeQuarters": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  },
+  "commaSeparator": "، ",
+  "verseHeading": "— الآية {n}:",
+  "@verseHeading": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      }
+    }
+  }
 }

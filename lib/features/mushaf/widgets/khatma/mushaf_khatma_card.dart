@@ -12,6 +12,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_khatma_provider.dart'
 import 'package:thekr_app/features/mushaf/providers/mushaf_reader_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_format.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// An active khatma at a glance: its name and progress ring, today's
 /// portion with how much of it is read, and the two things one does with
@@ -76,7 +77,7 @@ class MushafKhatmaCard extends ConsumerWidget {
                       children: [
                         Text(
                           k.round > 1
-                              ? '${k.name} · الختمة ${AppDigits.of(k.round)}'
+                              ? context.l10n.khatmaRound(k.name, AppDigits.of(k.round))
                               : k.name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -86,8 +87,13 @@ class MushafKhatmaCard extends ConsumerWidget {
                           ),
                         ),
                         Text(
-                          '${MushafKhatmaFormat.pages(k.readCount)} من ${AppDigits.of(k.totalPages)}'
-                          ' · الختم ${MushafKhatmaFormat.date(MushafKhatmaPlanner.expectedEnd(k, DateTime.now()))}',
+                          context.l10n.khatmaProgress(
+                            MushafKhatmaFormat.pages(k.readCount),
+                            AppDigits.of(k.totalPages),
+                            MushafKhatmaFormat.date(
+                              MushafKhatmaPlanner.expectedEnd(k, DateTime.now()),
+                            ),
+                          ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: context.textStyles.labelSmall?.copyWith(
@@ -109,7 +115,7 @@ class MushafKhatmaCard extends ConsumerWidget {
                 Row(
                   children: [
                     Text(
-                      done ? 'أتممت ورد اليوم' : 'ورد اليوم',
+                      done ? context.l10n.qTodaySPortionDone : context.l10n.qTodaySPortion,
                       style: context.textStyles.labelLarge?.copyWith(
                         color: done ? palette.brand : palette.ink,
                         fontWeight: FontWeight.w700,
@@ -125,7 +131,7 @@ class MushafKhatmaCard extends ConsumerWidget {
                     ],
                     const Spacer(),
                     Text(
-                      '${AppDigits.of(todayRead)}/${AppDigits.of(today.pageCount)} ص',
+                      context.l10n.todayPages(AppDigits.of(todayRead), AppDigits.of(today.pageCount)),
                       style: context.textStyles.labelSmall?.copyWith(
                         color: palette.inkMuted,
                       ),
@@ -156,7 +162,7 @@ class MushafKhatmaCard extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: MushafButton(
-                        label: done ? 'تابع القراءة' : 'ابدأ القراءة',
+                        label: done ? context.l10n.qContinueReading : context.l10n.qStartReading,
                         icon: HugeIcons.strokeRoundedBookOpen01,
                         onPressed: () => onRead(resume),
                       ),
@@ -165,7 +171,7 @@ class MushafKhatmaCard extends ConsumerWidget {
                       SizedBox(width: context.insets.sm),
                       Expanded(
                         child: MushafButton(
-                          label: 'قرأت حتى ص ${AppDigits.of(page)}',
+                          label: context.l10n.readUntilPage(AppDigits.of(page)),
                           onPressed: () => ref
                               .read(mushafKhatmaProvider.notifier)
                               .markUpTo(k.id, page),

@@ -9,6 +9,7 @@ import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_surah_picker.dart
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_ayah_picker_panel.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Small card that rises just above the player with the verses of the
 /// recited surah (the current one marked, filterable by number or words);
@@ -24,7 +25,7 @@ Future<int?> showMushafVersePopup(
   return showGeneralDialog<int>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'إغلاق',
+    barrierLabel: context.l10n.commonClose,
     barrierColor: palette.ink.withValues(alpha: 0.25),
     transitionDuration: const Duration(milliseconds: 220),
     pageBuilder: (_, _, _) => _VersePopup(
@@ -99,7 +100,7 @@ class _VersePopupState extends State<_VersePopup> {
   Future<void> _changeSurah() async {
     final picked = await showMushafSurahPicker(
       context,
-      title: 'اختر السورة',
+      title: context.l10n.qChooseTheSurah,
       initial: _surah ?? MushafEngine.ayah(widget.currentUq)?.surah ?? 1,
     );
     if (picked != null && mounted) setState(() => _surah = picked);
@@ -159,7 +160,7 @@ class _VersePopupState extends State<_VersePopup> {
                                     child: Text(
                                       surah == null
                                           ? _passageTitle()
-                                          : 'سورة ${surah.plainName}',
+                                          : context.l10n.surahTitle(surah.displayName),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: context.textStyles.titleSmall
@@ -185,14 +186,14 @@ class _VersePopupState extends State<_VersePopup> {
                           TextButton(
                             onPressed: () => setState(() => _surah = null),
                             child: Text(
-                              'المقطع',
+                              context.l10n.qPassage,
                               style: context.textStyles.labelLarge?.copyWith(
                                 color: palette.brand,
                               ),
                             ),
                           ),
                         IconButton(
-                          tooltip: 'إغلاق',
+                          tooltip: context.l10n.commonClose,
                           onPressed: () => Navigator.of(context).pop(),
                           icon: AppIcon(
                             HugeIcons.strokeRoundedCancel01,

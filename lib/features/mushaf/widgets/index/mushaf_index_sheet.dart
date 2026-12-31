@@ -12,6 +12,7 @@ import 'package:thekr_app/features/mushaf/widgets/index/mushaf_juz_list.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_sheet_search_field.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_sheet_shell.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_surah_list.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Opens the index («الفهرس») of the reader: surahs and juz, opening on
 /// where the reader is.
@@ -93,7 +94,7 @@ class _MushafIndexSheetState extends ConsumerState<MushafIndexSheet> {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: context.insets.md),
           child: MushafIndexTabs(
-            labels: const ['السور', 'الأجزاء'],
+            labels: [context.l10n.qSurahs, context.l10n.qJuz],
             selected: _tab,
             palette: palette,
             onChanged: _setTab,
@@ -114,7 +115,7 @@ class _MushafIndexSheetState extends ConsumerState<MushafIndexSheet> {
                   child: MushafSheetSearchField(
                     controller: _query,
                     palette: palette,
-                    hint: 'ابحث عن سورة بالاسم أو الرقم',
+                    hint: context.l10n.qSearchASurahByName,
                     onChanged: (value) => setState(() => _filter = value),
                     onSubmitted: (_) => FocusScope.of(context).unfocus(),
                   ),

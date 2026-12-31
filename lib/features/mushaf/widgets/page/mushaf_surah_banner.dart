@@ -3,6 +3,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_banner_art.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_line_view.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The decorated banner with the surah name at the start of a surah, in page
 /// units. It takes one line slot of the page but draws a little inside it,
@@ -63,7 +64,7 @@ class MushafSurahBanner extends StatelessWidget {
     if (onTap == null) return banner;
     return Semantics(
       button: true,
-      label: 'معلومات السورة',
+      label: context.l10n.qSurahInformation,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () {

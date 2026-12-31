@@ -4,6 +4,7 @@ import 'package:thekr_app/core/utils/quran_text.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_page_ribbon.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Arabic ordinal of a juz, as printed in the Mushaf margin.
 const _juzOrdinals = [
@@ -39,14 +40,22 @@ const _juzOrdinals = [
   'الثلاثون',
 ];
 
-String mushafJuzName(int juz) =>
-    'الجزء ${_juzOrdinals[(juz - 1).clamp(0, 29)]}';
+/// The juz's name: its ordinal in words in Arabic, its number otherwise.
+String mushafJuzName(int juz) => AppLanguage.isArabic
+    ? 'الجزء ${_juzOrdinals[(juz - 1).clamp(0, 29)]}'
+    : AppLanguage.l10n.juzName(juz);
 
 /// "الحزب ٣٣", "ربع الحزب ٣٣", "نصف الحزب ٣٣", "ثلاثة أرباع الحزب ٣٣".
 String mushafQuarterName(int quarter) {
   final hizb = (quarter - 1) ~/ 4 + 1;
-  const prefixes = ['', 'ربع ', 'نصف ', 'ثلاثة أرباع '];
-  return '${prefixes[(quarter - 1) % 4]}الحزب ${QuranText.digits(hizb)}';
+  final n = QuranText.digits(hizb);
+  final l10n = AppLanguage.l10n;
+  return switch ((quarter - 1) % 4) {
+    1 => l10n.hizbQuarter(n),
+    2 => l10n.hizbHalf(n),
+    3 => l10n.hizbThreeQuarters(n),
+    _ => l10n.hizbName(n),
+  };
 }
 
 /// Margin text above the page: the surah on one side, juz and hizb on the
@@ -75,7 +84,8 @@ class MushafPageHeader extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              '${mushafJuzName(MushafEngine.juzOfPage(page))}، '
+              '${mushafJuzName(MushafEngine.juzOfPage(page))}'
+              '${AppLanguage.l10n.commaSeparator}'
               '${mushafQuarterName(MushafEngine.quarterOfPage(page))}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

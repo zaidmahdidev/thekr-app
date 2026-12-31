@@ -7,6 +7,7 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_star_number.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Picks a surah from the list (opens on [initial]). Returns its number.
 Future<int?> showMushafSurahPicker(
@@ -64,7 +65,7 @@ class _SurahPicker extends ConsumerWidget {
                   SizedBox(width: context.insets.sm),
                   Expanded(
                     child: Text(
-                      'سورة ${s.plainName}',
+                      context.l10n.surahTitle(s.displayName),
                       style: context.textStyles.titleSmall?.copyWith(
                         color: palette.ink,
                         fontWeight: selected
@@ -74,7 +75,7 @@ class _SurahPicker extends ConsumerWidget {
                     ),
                   ),
                   Text(
-                    '${AppDigits.of(s.ayahCount)} آية',
+                    context.l10n.ayahCount(s.ayahCount),
                     style: context.textStyles.labelSmall?.copyWith(
                       color: palette.inkMuted,
                     ),

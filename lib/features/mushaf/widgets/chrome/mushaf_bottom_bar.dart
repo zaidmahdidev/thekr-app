@@ -5,6 +5,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_bar_button.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_page_scrubber.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Bottom bar of the reader: the page scrubber over the reading tools, in
 /// thumb reach. From the start side, most used first: listen, tafsir,
@@ -56,19 +57,19 @@ class MushafBottomBar extends StatelessWidget {
                 children: [
                   MushafBarButton(
                     icon: HugeIcons.strokeRoundedHeadphones,
-                    tooltip: 'الاستماع',
+                    tooltip: context.l10n.qListen,
                     color: palette.onBrand,
                     onTap: onPlay,
                   ),
                   MushafBarButton(
                     icon: HugeIcons.strokeRoundedBookOpen01,
-                    tooltip: 'التفسير',
+                    tooltip: context.l10n.qTafsir,
                     color: palette.onBrand,
                     onTap: onTafsir,
                   ),
                   MushafBarButton(
                     icon: HugeIcons.strokeRoundedMic01,
-                    tooltip: 'التسميع',
+                    tooltip: context.l10n.qRecite,
                     color: palette.onBrand,
                     onTap: onTasmee,
                   ),
@@ -76,19 +77,19 @@ class MushafBottomBar extends StatelessWidget {
                     icon: listMode
                         ? HugeIcons.strokeRoundedBookOpen02
                         : HugeIcons.strokeRoundedLeftToRightListBullet,
-                    tooltip: listMode ? 'عرض المصحف' : 'الآيات مع التفسير',
+                    tooltip: listMode ? context.l10n.qMushafView : context.l10n.qVersesWithTafsir,
                     color: palette.onBrand,
                     onTap: onDisplayMode,
                   ),
                   MushafBarButton(
                     icon: HugeIcons.strokeRoundedArrowDownDouble,
-                    tooltip: 'تمرير تلقائي',
+                    tooltip: context.l10n.qAutoScroll,
                     color: palette.onBrand,
                     onTap: onAutoScroll,
                   ),
                   MushafBarButton(
                     icon: HugeIcons.strokeRoundedSettings01,
-                    tooltip: 'إعدادات القراءة',
+                    tooltip: context.l10n.qReadingSettings,
                     color: palette.onBrand,
                     onTap: onSettings,
                   ),

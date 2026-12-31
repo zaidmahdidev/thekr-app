@@ -15,6 +15,7 @@ import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_record_bu
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_result_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_settings_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_status_text.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Floating bar at the foot of the reader while testing, shaped like the
 /// recitation player: the big record / stop button, what is going on with
@@ -164,8 +165,8 @@ class _MushafTasmeeBarState extends ConsumerState<MushafTasmeeBar> {
                                     ? HugeIcons.strokeRoundedViewOff
                                     : HugeIcons.strokeRoundedView,
                                 tooltip: status.showAllWords
-                                    ? 'إخفاء الكلمات'
-                                    : 'إظهار الكلمات',
+                                    ? context.l10n.qHideWords
+                                    : context.l10n.qShowWords,
                                 color: palette.onBrand,
                                 active: status.showAllWords,
                                 onTap:
@@ -178,7 +179,7 @@ class _MushafTasmeeBarState extends ConsumerState<MushafTasmeeBar> {
                       ),
                       MushafTasmeeIconButton(
                         icon: HugeIcons.strokeRoundedRepeat,
-                        tooltip: 'إعادة من البداية',
+                        tooltip: context.l10n.qStartOver,
                         color: palette.onBrand,
                         onTap: working || (status.busy && !teacher)
                             ? null
@@ -186,7 +187,7 @@ class _MushafTasmeeBarState extends ConsumerState<MushafTasmeeBar> {
                       ),
                       MushafTasmeeIconButton(
                         icon: HugeIcons.strokeRoundedSettings02,
-                        tooltip: 'إعدادات التسميع',
+                        tooltip: context.l10n.qRecitationSettings,
                         color: palette.onBrand,
                         onTap: working || running
                             ? null

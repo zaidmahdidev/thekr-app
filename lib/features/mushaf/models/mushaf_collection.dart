@@ -1,30 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// How a collection holds its verses.
 enum MushafCollectionKind {
   /// A set of many verses (tadabbur, memorising, a theme...).
-  multiple(
-    'متعدد',
-    'مجموعة آيات تجمعها للتدبر أو الحفظ أو التصنيف، وتبقى كلها محفوظة.',
-  ),
+  multiple,
 
   /// One moving position: adding a verse moves the mark to it.
-  single(
-    'فردي',
-    'موضع واحد ينتقل معك، مثل «وصلت هنا»: إضافة آية تنقل العلامة إليها.',
-  );
+  single;
 
-  final String title;
-  final String description;
-  const MushafCollectionKind(this.title, this.description);
+  String get title => switch (this) {
+    multiple => AppLanguage.l10n.collectionKindMultiple,
+    single => AppLanguage.l10n.collectionKindSingle,
+  };
+
+  String get description => switch (this) {
+    multiple => AppLanguage.l10n.collectionKindMultipleHint,
+    single => AppLanguage.l10n.collectionKindSingleHint,
+  };
 }
 
-/// One of the colours a collection can take, with its Arabic name.
+/// One of the colours a collection can take, with its name.
 @immutable
 class MushafCollectionColor {
   final Color color;
-  final String name;
-  const MushafCollectionColor(this.color, this.name);
+  final String Function() _name;
+  const MushafCollectionColor(this.color, this._name);
+
+  /// The colour's name in the app's language.
+  String get name => _name();
 }
 
 /// The fixed colour tokens of collections.
@@ -34,11 +38,17 @@ class MushafCollectionColor {
 class MushafCollectionColors {
   MushafCollectionColors._();
 
-  static const blue = MushafCollectionColor(Color(0xFF3D7BD9), 'أزرق');
-  static const orange = MushafCollectionColor(Color(0xFFE8892B), 'برتقالي');
-  static const grey = MushafCollectionColor(Color(0xFF8A9099), 'رمادي');
-  static const red = MushafCollectionColor(Color(0xFFD9534F), 'أحمر');
-  static const green = MushafCollectionColor(Color(0xFF3E9B5C), 'أخضر');
+  static const blue = MushafCollectionColor(Color(0xFF3D7BD9), _blueName);
+  static const orange = MushafCollectionColor(Color(0xFFE8892B), _orangeName);
+  static const grey = MushafCollectionColor(Color(0xFF8A9099), _greyName);
+  static const red = MushafCollectionColor(Color(0xFFD9534F), _redName);
+  static const green = MushafCollectionColor(Color(0xFF3E9B5C), _greenName);
+
+  static String _blueName() => AppLanguage.l10n.colorBlue;
+  static String _orangeName() => AppLanguage.l10n.colorOrange;
+  static String _greyName() => AppLanguage.l10n.colorGrey;
+  static String _redName() => AppLanguage.l10n.colorRed;
+  static String _greenName() => AppLanguage.l10n.colorGreen;
 
   static const List<MushafCollectionColor> all = [
     blue,

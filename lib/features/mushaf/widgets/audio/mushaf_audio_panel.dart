@@ -17,6 +17,7 @@ import 'package:thekr_app/features/mushaf/widgets/range/mushaf_range_picker.dart
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_stepper.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_switch.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Opens the recitation panel, starting from [startUq] (and up to [endUq],
 /// by default the end of the surah).
@@ -89,9 +90,9 @@ class _MushafAudioPanelState extends ConsumerState<MushafAudioPanel> {
     final audio = ref.watch(mushafAudioProvider);
 
     return MushafSheet(
-      title: 'الاستماع',
+      title: context.l10n.qListen,
       footer: MushafButton(
-        label: 'تشغيل',
+        label: context.l10n.qPlay,
         onPressed: _play,
         icon: HugeIcons.strokeRoundedPlay,
       ),
@@ -112,25 +113,23 @@ class _MushafAudioPanelState extends ConsumerState<MushafAudioPanel> {
           SizedBox(height: context.insets.md),
           MushafStepper(
             palette: palette,
-            title: 'تكرار كل آية',
+            title: context.l10n.qRepeatEachVerse,
             value: _ayahRepeat,
             min: 1,
             max: 20,
-            format: (v) => v == 1 ? 'مرة' : '${AppDigits.of(v)} مرات',
+            format: (v) => context.l10n.timesCount(v),
             onChanged: (v) => setState(() => _ayahRepeat = v),
           ),
           SizedBox(height: context.insets.sm),
           MushafStepper(
             palette: palette,
-            title: 'تكرار المقطع',
+            title: context.l10n.qRepeatThePassage,
             value: _rangeRepeat == 0 ? 1 : _rangeRepeat,
             min: 1,
             max: 20,
             format: (v) => _rangeRepeat == 0
-                ? 'بلا توقف'
-                : v == 1
-                ? 'مرة'
-                : '${AppDigits.of(v)} مرات',
+                ? context.l10n.qNonStop
+                : context.l10n.timesCount(v),
             onChanged: (v) => setState(() => _rangeRepeat = v),
           ),
           // The passage again and again, until stopped.
@@ -144,7 +143,7 @@ class _MushafAudioPanelState extends ConsumerState<MushafAudioPanel> {
                 children: [
                   Expanded(
                     child: Text(
-                      'تكرار المقطع بلا توقف',
+                      context.l10n.qRepeatThePassageNonStop,
                       style: context.textStyles.labelLarge?.copyWith(
                         color: palette.ink,
                       ),
@@ -161,7 +160,7 @@ class _MushafAudioPanelState extends ConsumerState<MushafAudioPanel> {
           ),
           SizedBox(height: context.insets.md),
           Text(
-            'السرعة',
+            context.l10n.qSpeed,
             style: context.textStyles.labelLarge?.copyWith(
               color: palette.ink,
               fontWeight: FontWeight.w600,
@@ -222,20 +221,20 @@ class _ReciterTile extends ConsumerWidget {
         ),
         leading: AppIcon(HugeIcons.strokeRoundedMic01, color: palette.brand),
         title: Text(
-          reciter.name,
+          reciter.displayName,
           style: context.textStyles.titleSmall?.copyWith(
             color: palette.ink,
             fontWeight: FontWeight.bold,
           ),
         ),
         subtitle: Text(
-          reciter.style,
+          reciter.styleLabel,
           style: context.textStyles.labelSmall?.copyWith(
             color: palette.inkMuted,
           ),
         ),
         trailing: Text(
-          'تغيير',
+          context.l10n.qChange,
           style: context.textStyles.labelLarge?.copyWith(color: palette.brand),
         ),
       ),

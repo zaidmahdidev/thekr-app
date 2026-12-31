@@ -15,6 +15,7 @@ import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_stepper.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_verse_seek_bar.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_switch.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Opens the full player of the running recitation.
 Future<void> showMushafPlayer(BuildContext context) {
@@ -37,11 +38,11 @@ class _PlayerSheet extends ConsumerWidget {
     // The recitation ended while the sheet was open.
     if (plan == null) {
       return MushafSheet(
-        title: 'الاستماع',
+        title: context.l10n.qListen,
         child: Padding(
           padding: EdgeInsets.symmetric(vertical: context.insets.lg),
           child: Text(
-            'انتهت التلاوة',
+            context.l10n.qRecitationFinished,
             textAlign: TextAlign.center,
             style: context.textStyles.titleSmall?.copyWith(
               color: palette.inkMuted,
@@ -60,9 +61,9 @@ class _PlayerSheet extends ConsumerWidget {
 
     return MushafSheet(
       title: current == null
-          ? 'الاستماع'
-          : 'سورة ${MushafEngine.surah(current.surah)?.plainName ?? ''} · آية ${AppDigits.of(current.number)}',
-      subtitle: audio.reciter.name,
+          ? context.l10n.qListen
+          : context.l10n.surahAyah(MushafEngine.surah(current.surah)?.displayName ?? '', AppDigits.of(current.number)),
+      subtitle: audio.reciter.displayName,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -75,13 +76,13 @@ class _PlayerSheet extends ConsumerWidget {
             icon: HugeIcons.strokeRoundedBookOpen01,
             title: label(current),
             subtitle: plan.length > 1
-                ? 'من ${label(first)} إلى ${label(last)}'
-                : 'آية واحدة',
+                ? context.l10n.fromTo(label(first), label(last))
+                : context.l10n.qOneVerse,
             onTap: () async {
               final picked = await showMushafAyahPicker(
                 context,
                 initialUq: audio.currentUq ?? plan.fromUq,
-                title: 'الانتقال إلى آية',
+                title: context.l10n.qGoToVerse2,
               );
               if (picked != null) await notifier.goTo(picked);
             },
@@ -97,7 +98,7 @@ class _PlayerSheet extends ConsumerWidget {
           _Transport(palette: palette),
           SizedBox(height: context.insets.md),
           Text(
-            'السرعة',
+            context.l10n.qSpeed,
             style: context.textStyles.labelLarge?.copyWith(
               color: palette.ink,
               fontWeight: FontWeight.w600,
@@ -125,25 +126,23 @@ class _PlayerSheet extends ConsumerWidget {
           SizedBox(height: context.insets.md),
           MushafStepper(
             palette: palette,
-            title: 'تكرار كل آية',
+            title: context.l10n.qRepeatEachVerse,
             value: plan.ayahRepeat,
             min: 1,
             max: 20,
-            format: (v) => v == 1 ? 'مرة' : '${AppDigits.of(v)} مرات',
+            format: (v) => context.l10n.timesCount(v),
             onChanged: (v) => notifier.setRepeats(ayahRepeat: v),
           ),
           SizedBox(height: context.insets.sm),
           MushafStepper(
             palette: palette,
-            title: 'تكرار المقطع',
+            title: context.l10n.qRepeatThePassage,
             value: plan.rangeRepeat == 0 ? 1 : plan.rangeRepeat,
             min: 1,
             max: 20,
             format: (v) => plan.rangeRepeat == 0
-                ? 'بلا توقف'
-                : v == 1
-                ? 'مرة'
-                : '${AppDigits.of(v)} مرات',
+                ? context.l10n.qNonStop
+                : context.l10n.timesCount(v),
             onChanged: (v) => notifier.setRepeats(rangeRepeat: v),
           ),
           _EndlessRow(
@@ -155,8 +154,8 @@ class _PlayerSheet extends ConsumerWidget {
           _Card(
             palette: palette,
             icon: HugeIcons.strokeRoundedMic01,
-            title: audio.reciter.name,
-            subtitle: audio.reciter.style,
+            title: audio.reciter.displayName,
+            subtitle: audio.reciter.styleLabel,
             onTap: () async {
               final picked = await showMushafReciters(context);
               if (picked != null) await notifier.setReciter(picked);
@@ -187,14 +186,14 @@ class _Transport extends ConsumerWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        side(HugeIcons.strokeRoundedStop, 'إنهاء', () {
+        side(HugeIcons.strokeRoundedStop, context.l10n.qEnd, () {
           notifier.stop();
           Navigator.of(context).maybePop();
         }),
         SizedBox(width: context.insets.sm),
         // Reading runs right to left: the previous verse is on the right
         // (arrow pointing right), the next one on the left.
-        side(HugeIcons.strokeRoundedNext, 'الآية السابقة', notifier.previous),
+        side(HugeIcons.strokeRoundedNext, context.l10n.qPreviousVerse, notifier.previous),
         SizedBox(width: context.insets.sm),
         Material(
           color: palette.brand,
@@ -223,7 +222,7 @@ class _Transport extends ConsumerWidget {
           ),
         ),
         SizedBox(width: context.insets.sm),
-        side(HugeIcons.strokeRoundedPrevious, 'الآية التالية', notifier.next),
+        side(HugeIcons.strokeRoundedPrevious, context.l10n.qNextVerse, notifier.next),
         // Mirror of the stop button, so play sits in the middle.
         SizedBox(width: context.insets.sm),
         ExcludeSemantics(
@@ -283,7 +282,7 @@ class _Card extends StatelessWidget {
           ),
         ),
         trailing: Text(
-          'تغيير',
+          context.l10n.qChange,
           style: context.textStyles.labelLarge?.copyWith(color: palette.brand),
         ),
       ),
@@ -314,7 +313,7 @@ class _EndlessRow extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                'تكرار المقطع بلا توقف',
+                context.l10n.qRepeatThePassageNonStop,
                 style: context.textStyles.labelLarge?.copyWith(
                   color: palette.ink,
                 ),

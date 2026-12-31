@@ -5,6 +5,7 @@ import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_tafsir_engine.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_provider_cache.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Every tafsir book, with whether it is on the device. Refreshed after a
 /// download.
@@ -119,7 +120,7 @@ final mushafTafsirSpanProvider = FutureProvider.autoDispose
 /// The label for a commentary shared by [span]: «تفسير الآيات ٢–٣ معًا».
 String? mushafTafsirSpanLabel(({int from, int to})? span) {
   if (span == null || span.from == span.to) return null;
-  return 'تفسير الآيات ${AppDigits.of(span.from)}–${AppDigits.of(span.to)} معًا';
+  return AppLanguage.l10n.tafsirSpan(AppDigits.of(span.from), AppDigits.of(span.to));
 }
 
 /// Download progress (0..1) of the books being downloaded, by id.

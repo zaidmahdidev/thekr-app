@@ -7,6 +7,7 @@ import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tasmee_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/tasmee/mushaf_tasmee_action_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The server engine: its address (saved as typed) and a connection check.
 class MushafTasmeeServerField extends ConsumerStatefulWidget {
@@ -67,7 +68,7 @@ class _MushafTasmeeServerFieldState
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'لا تظهر الكلمات أثناء التلاوة في هذا الوضع، وتظهر النتيجة بعد الإيقاف.',
+            context.l10n.qInThisModeWordsDo,
             style: context.textStyles.labelMedium?.copyWith(
               color: palette.inkMuted,
             ),
@@ -91,7 +92,7 @@ class _MushafTasmeeServerFieldState
               isDense: true,
               filled: true,
               fillColor: palette.surface,
-              labelText: 'عنوان الخادم',
+              labelText: context.l10n.qServerAddress,
               labelStyle: TextStyle(color: palette.inkMuted),
               floatingLabelStyle: TextStyle(color: palette.brand),
               hintText: 'https://example.com',
@@ -115,7 +116,7 @@ class _MushafTasmeeServerFieldState
             children: [
               MushafTasmeeActionButton(
                 palette: palette,
-                label: 'فحص الاتصال',
+                label: context.l10n.qTestConnection,
                 icon: HugeIcons.strokeRoundedWifi01,
                 busy: _checking,
                 onTap: _checking ? null : _check,
@@ -125,8 +126,8 @@ class _MushafTasmeeServerFieldState
                 Expanded(
                   child: Text(
                     reachable
-                        ? 'تم الاتصال بالخادم'
-                        : 'تعذّر الاتصال، تحقّق من العنوان',
+                        ? context.l10n.qConnectedToTheServer
+                        : context.l10n.qCouldNotConnectCheckThe,
                     style: context.textStyles.labelMedium?.copyWith(
                       color: (reachable ? palette.correct : palette.mistake)
                           .withValues(alpha: 1),

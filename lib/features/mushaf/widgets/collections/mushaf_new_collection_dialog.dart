@@ -11,6 +11,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dar
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_chip.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_color_picker.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_kind_card.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Opens the "new collection" dialog (or "edit" for [editing]) and returns
 /// the saved collection, or null when the user closed it.
@@ -21,7 +22,7 @@ Future<MushafCollection?> showNewCollectionDialog(
   return showGeneralDialog<MushafCollection>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'إغلاق',
+    barrierLabel: context.l10n.commonClose,
     barrierColor: Colors.black.withValues(alpha: 0.45),
     transitionDuration: const Duration(milliseconds: 220),
     pageBuilder: (_, _, _) => MushafNewCollectionDialog(editing: editing),
@@ -93,8 +94,8 @@ class _MushafNewCollectionDialogState
   }
 
   List<String> get _suggestions => _kind == MushafCollectionKind.multiple
-      ? const ['تدبر', 'حفظ', 'مراجعة', 'أدعية']
-      : const ['وصلت هنا', 'ورد اليوم', 'الختمة'];
+      ? [context.l10n.qReflection, context.l10n.collectionPresetMemorise, context.l10n.qReview, context.l10n.qDuas]
+      : [context.l10n.qIReachedHere, context.l10n.qTodaySPortion, context.l10n.qKhatma2];
 
   /// A set holding many verses cannot become a single mark without losing
   /// verses, so its type is locked.
@@ -102,11 +103,11 @@ class _MushafNewCollectionDialogState
 
   String? _validate(String name) {
     final clean = name.trim();
-    if (clean.isEmpty) return 'اكتب اسماً للتصنيف';
+    if (clean.isEmpty) return context.l10n.qWriteANameForThe;
     final taken = ref
         .read(mushafCollectionsProvider)
         .any((c) => c.id != widget.editing?.id && c.name.trim() == clean);
-    if (taken) return 'لديك تصنيف بهذا الاسم';
+    if (taken) return context.l10n.qYouAlreadyHaveACollection;
     return null;
   }
 
@@ -171,7 +172,7 @@ class _MushafNewCollectionDialogState
                   children: [
                     Expanded(
                       child: Text(
-                        _editing ? 'تعديل التصنيف' : 'تصنيف جديد',
+                        _editing ? context.l10n.qEditCollection : context.l10n.qNewCollection,
                         style: context.textStyles.titleMedium?.copyWith(
                           color: palette.onBrand,
                           fontWeight: FontWeight.w700,
@@ -179,7 +180,7 @@ class _MushafNewCollectionDialogState
                       ),
                     ),
                     IconButton(
-                      tooltip: 'إغلاق',
+                      tooltip: context.l10n.commonClose,
                       onPressed: () => Navigator.of(context).pop(),
                       icon: AppIcon(
                         HugeIcons.strokeRoundedCancel01,
@@ -201,7 +202,7 @@ class _MushafNewCollectionDialogState
                           duration: const Duration(milliseconds: 160),
                           child: MushafCollectionChip(
                             key: ValueKey('$name$_color'),
-                            name: valid ? name : 'اسم التصنيف',
+                            name: valid ? name : context.l10n.qCollectionName,
                             color: color,
                             active: true,
                             palette: palette,
@@ -209,7 +210,7 @@ class _MushafNewCollectionDialogState
                         ),
                       ),
                       SizedBox(height: context.insets.md),
-                      _label(context, palette.inkMuted, 'النوع'),
+                      _label(context, palette.inkMuted, context.l10n.qType),
                       Row(
                         children: [
                           for (final k in MushafCollectionKind.values) ...[
@@ -237,7 +238,7 @@ class _MushafNewCollectionDialogState
                         duration: const Duration(milliseconds: 200),
                         child: Text(
                           _kindLocked
-                              ? '${_kind.description}\nلا يمكن تغيير النوع لأن التصنيف يضم أكثر من آية.'
+                              ? context.l10n.kindLocked(_kind.description)
                               : _kind.description,
                           key: ValueKey(_kind),
                           textAlign: TextAlign.center,
@@ -248,14 +249,14 @@ class _MushafNewCollectionDialogState
                         ),
                       ),
                       SizedBox(height: context.insets.md),
-                      _label(context, palette.inkMuted, 'اللون'),
+                      _label(context, palette.inkMuted, context.l10n.qColour),
                       MushafCollectionColorPicker(
                         value: _color,
                         palette: palette,
                         onChanged: (v) => setState(() => _color = v),
                       ),
                       SizedBox(height: context.insets.md),
-                      _label(context, palette.inkMuted, 'اسم التصنيف'),
+                      _label(context, palette.inkMuted, context.l10n.qCollectionName),
                       TextField(
                         controller: _name,
                         maxLength: maxName,
@@ -279,7 +280,7 @@ class _MushafNewCollectionDialogState
                               ),
                             ),
                         decoration: InputDecoration(
-                          hintText: 'مثل: تدبر، حفظ...',
+                          hintText: context.l10n.qEGReflectionMemorising,
                           hintStyle: context.textStyles.bodyMedium?.copyWith(
                             color: palette.inkMuted,
                           ),
@@ -362,7 +363,7 @@ class _MushafNewCollectionDialogState
                             ),
                             child: Center(
                               child: Text(
-                                'موافق',
+                                context.l10n.qOk,
                                 style: context.textStyles.titleSmall?.copyWith(
                                   color: palette.onBrand,
                                   fontWeight: FontWeight.w700,

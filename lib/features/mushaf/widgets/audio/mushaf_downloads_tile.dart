@@ -8,6 +8,7 @@ import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_downloads_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_downloads_sheet.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Row that opens the recitation downloads, with what is saved (or the
 /// download running) at a glance.
@@ -36,7 +37,7 @@ class MushafDownloadsTile extends ConsumerWidget {
           color: palette.brand,
         ),
         title: Text(
-          'تحميل التلاوات',
+          context.l10n.qDownloadRecitations,
           style: context.textStyles.titleSmall?.copyWith(
             color: palette.ink,
             fontWeight: FontWeight.w600,
@@ -44,10 +45,10 @@ class MushafDownloadsTile extends ConsumerWidget {
         ),
         subtitle: Text(
           job != null
-              ? 'جارٍ التحميل · ${AppDigits.of((job.progress * 100).round())}%'
+              ? context.l10n.downloadingPercent(AppDigits.of((job.progress * 100).round()))
               : count == 0
-              ? 'للاستماع دون إنترنت'
-              : '${AppDigits.of(count)} سورة محمّلة',
+              ? context.l10n.qToListenOffline
+              : context.l10n.surahsDownloaded(count),
           style: context.textStyles.labelSmall?.copyWith(
             color: palette.inkMuted,
           ),

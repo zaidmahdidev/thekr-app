@@ -4,6 +4,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Floating label at the top while testing: says what is going on and ends
 /// the test with one tap.
@@ -46,7 +47,7 @@ class MushafTasmeeExit extends StatelessWidget {
                     ),
                     SizedBox(width: 6.w),
                     Text(
-                      'وضع التسميع',
+                      context.l10n.qRecitationMode,
                       style: context.textStyles.labelLarge?.copyWith(
                         color: palette.onBrand,
                         fontWeight: FontWeight.bold,

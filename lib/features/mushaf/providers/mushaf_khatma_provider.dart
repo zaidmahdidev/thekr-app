@@ -8,6 +8,8 @@ import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_khatma_planner.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_khatma_reminders.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_khatma.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Something worth telling the user about a khatma.
 sealed class MushafKhatmaEvent {
@@ -109,7 +111,7 @@ class MushafKhatmaNotifier extends StateNotifier<List<MushafKhatma>> {
       id:
           '${now.microsecondsSinceEpoch.toRadixString(36)}'
           '${_random.nextInt(1 << 20).toRadixString(36)}',
-      name: name.trim().isEmpty ? 'ختمة' : name.trim(),
+      name: name.trim().isEmpty ? AppLanguage.l10n.qKhatma : name.trim(),
       fromPage: fromPage,
       toPage: toPage,
       startDate: MushafKhatmaPlanner.dateOnly(now),

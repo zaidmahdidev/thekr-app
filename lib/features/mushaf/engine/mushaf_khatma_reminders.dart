@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:thekr_app/core/services/notification_service.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_khatma.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// The daily reminders of the khatmas: one per khatma that asks for it, at
 /// its own id (200-299), opening the reader on that day's portion.
@@ -24,7 +25,7 @@ class MushafKhatmaReminders {
         await NotificationService.scheduleDailyReminder(
           id: k.notificationId,
           title: '📖 ${k.name}',
-          body: 'حان وقت وردك اليوم من القرآن الكريم',
+          body: AppLanguage.l10n.notifKhatmaBody,
           time: TimeOfDay(hour: minutes ~/ 60, minute: minutes % 60),
           payload: payloadOf(k.id),
         );

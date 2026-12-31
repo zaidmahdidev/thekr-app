@@ -1,15 +1,18 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// How the pages move: turned sideways like a book, or scrolled down one
 /// under the other.
 enum MushafPageFlow {
-  horizontal('أفقي'),
-  vertical('عمودي');
+  horizontal,
+  vertical;
 
-  final String title;
-  const MushafPageFlow(this.title);
+  String get title => switch (this) {
+    horizontal => AppLanguage.l10n.qHorizontal,
+    vertical => AppLanguage.l10n.pageFlowVertical,
+  };
 }
 
 /// Reading preferences of the new reader, kept on the device.

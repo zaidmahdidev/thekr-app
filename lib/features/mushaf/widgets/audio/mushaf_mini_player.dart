@@ -12,6 +12,7 @@ import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_player_sheet.dart
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_reciter_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_verse_popup.dart';
 import 'package:thekr_app/features/mushaf/widgets/audio/mushaf_verse_seek_bar.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Floating player at the bottom of the reader while a recitation runs.
 /// Everything is changed right here, while it plays: the verse (chip on
@@ -113,7 +114,7 @@ class MushafMiniPlayer extends ConsumerWidget {
           label: surah == null || ayah == null
               ? '…'
               : '${surah.plainName}: ${AppDigits.of(ayah.number)}',
-          tip: 'اختيار الآية',
+          tip: context.l10n.qChooseVerse,
           onTap: pickVerse,
         ),
         Expanded(
@@ -127,7 +128,7 @@ class MushafMiniPlayer extends ConsumerWidget {
                 children: [
                   Flexible(
                     child: Text(
-                      audio.reciter.name,
+                      audio.reciter.displayName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.textStyles.labelLarge?.copyWith(
@@ -148,7 +149,7 @@ class MushafMiniPlayer extends ConsumerWidget {
           ),
         ),
         PopupMenuButton<double>(
-          tooltip: 'السرعة',
+          tooltip: context.l10n.qSpeed,
           initialValue: audio.speed,
           color: palette.surface,
           position: PopupMenuPosition.over,
@@ -184,7 +185,7 @@ class MushafMiniPlayer extends ConsumerWidget {
         // Verse repeat: how many times each verse is recited, always
         // shown (×١ = once). Each tap steps 1 → 2 → 3 → 5 → 10 → 1.
         Tooltip(
-          message: 'تكرار كل آية',
+          message: context.l10n.qRepeatEachVerse,
           child: InkWell(
             onTap: cycleRepeat,
             borderRadius: BorderRadius.circular(context.corners.xl),
@@ -229,7 +230,7 @@ class MushafMiniPlayer extends ConsumerWidget {
         // at its end of the passage.
         icon(
           HugeIcons.strokeRoundedNext,
-          'الآية السابقة',
+          context.l10n.qPreviousVerse,
           notifier.previous,
           enabled: uq > plan.fromUq,
         ),
@@ -237,7 +238,7 @@ class MushafMiniPlayer extends ConsumerWidget {
         // Play / pause: a light disc, the one strong element of the card.
         Semantics(
           button: true,
-          label: audio.playing ? 'إيقاف مؤقت' : 'تشغيل',
+          label: audio.playing ? context.l10n.qPause : context.l10n.qPlay,
           child: InkResponse(
             onTap: notifier.togglePause,
             radius: 28.w,
@@ -268,14 +269,14 @@ class MushafMiniPlayer extends ConsumerWidget {
         SizedBox(width: 6.w),
         icon(
           HugeIcons.strokeRoundedPrevious,
-          'الآية التالية',
+          context.l10n.qNextVerse,
           notifier.next,
           enabled: uq < plan.toUq,
         ),
         const Spacer(),
         icon(
           HugeIcons.strokeRoundedStop,
-          'إنهاء',
+          context.l10n.qEnd,
           notifier.stop,
           color: on.withValues(alpha: 0.75),
         ),

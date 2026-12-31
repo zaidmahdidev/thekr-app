@@ -17,6 +17,7 @@ import 'package:thekr_app/features/mushaf/widgets/page/mushaf_surah_banner.dart'
 import 'package:thekr_app/features/mushaf/engine/mushaf_surah_details_engine.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_surah_details_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_text.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// About a surah (opened from its banner): swipe sideways, or tap a
 /// neighbour's name, for the surahs before and after it.
@@ -60,7 +61,7 @@ class _SurahInfoSheetState extends ConsumerState<_SurahInfoSheet> {
     return MushafSheet(
       fill: true,
       padded: false,
-      title: 'معلومات السورة',
+      title: context.l10n.qSurahInformation,
       child: PageView.builder(
         controller: _controller,
         itemCount: MushafEngine.surahCount,
@@ -158,11 +159,11 @@ class _SurahPage extends ConsumerWidget {
         _Facts(
           palette: palette,
           facts: [
-            ('نزولها', s.isMeccan ? 'مكية' : 'مدنية'),
-            ('آياتها', AppDigits.of(s.ayahCount)),
-            ('ترتيبها', AppDigits.of(s.number)),
-            ('الجزء', AppDigits.of(juz)),
-            ('الصفحة', AppDigits.of(s.startPage)),
+            (context.l10n.qRevelation, s.isMeccan ? context.l10n.qMeccan : context.l10n.qMedinan),
+            (context.l10n.qVerses2, AppDigits.of(s.ayahCount)),
+            (context.l10n.qOrder, AppDigits.of(s.number)),
+            (context.l10n.qJuz2, AppDigits.of(juz)),
+            (context.l10n.qPage, AppDigits.of(s.startPage)),
           ],
         ),
         SizedBox(height: context.insets.md),
@@ -170,7 +171,7 @@ class _SurahPage extends ConsumerWidget {
           children: [
             Expanded(
               child: MushafButton(
-                label: 'اقرأ',
+                label: context.l10n.qRead,
                 icon: HugeIcons.strokeRoundedBookOpen01,
                 onPressed: first == null
                     ? null
@@ -185,8 +186,8 @@ class _SurahPage extends ConsumerWidget {
               child: MushafButton(
                 kind: MushafButtonKind.secondary,
                 label: hearing
-                    ? (audio.playing ? 'إيقاف مؤقت' : 'متابعة')
-                    : 'استمع',
+                    ? (audio.playing ? context.l10n.qPause : context.l10n.commonResume)
+                    : context.l10n.qListen2,
                 icon: hearing && audio.playing
                     ? HugeIcons.strokeRoundedPause
                     : HugeIcons.strokeRoundedHeadphones,
@@ -215,9 +216,9 @@ class _SurahPage extends ConsumerWidget {
           Text(
             [
               if (details.descent != null)
-                'ترتيب نزولها ${AppDigits.of(details.descent!)}',
+                context.l10n.descentOrder(AppDigits.of(details.descent!)),
               if (details.words != null)
-                'كلماتها ${AppDigits.of(details.words!)}',
+                context.l10n.surahWords(AppDigits.of(details.words!)),
             ].join(' · '),
             textAlign: TextAlign.center,
             style: context.textStyles.labelMedium?.copyWith(
@@ -235,7 +236,7 @@ class _SurahPage extends ConsumerWidget {
             ),
           SizedBox(height: context.insets.lg),
           Text(
-            'المصدر: ${MushafSurahDetailsEngine.source}',
+            context.l10n.sourceLabel(MushafSurahDetailsEngine.source),
             textAlign: TextAlign.center,
             style: context.textStyles.labelSmall?.copyWith(
               color: palette.inkMuted,
@@ -245,14 +246,14 @@ class _SurahPage extends ConsumerWidget {
           if (info != null && info.names.isNotEmpty)
             _Section(
               palette: palette,
-              title: 'أسماؤها',
+              title: context.l10n.surahSectionNames,
               text: info.names,
               source: info.namesSource,
             ),
           if (info != null && info.info.isNotEmpty)
             _Section(
               palette: palette,
-              title: 'عن السورة',
+              title: context.l10n.qAboutTheSurah,
               text: info.info,
               source: info.infoSource,
             ),
@@ -413,7 +414,7 @@ class _Section extends StatelessWidget {
           if (source.isNotEmpty) ...[
             SizedBox(height: context.insets.sm),
             Text(
-              'المصدر: $source',
+              context.l10n.sourceLabel(source),
               style: context.textStyles.labelSmall?.copyWith(
                 color: palette.inkMuted,
               ),

@@ -19,6 +19,7 @@ import 'package:thekr_app/features/mushaf/widgets/list/mushaf_list_tafsir_picker
 import 'package:thekr_app/features/mushaf/widgets/verse/mushaf_verse_text.dart';
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_span_chip.dart';
 import 'package:thekr_app/features/mushaf/widgets/tafsir/mushaf_tafsir_text.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// One verse in list mode: the surah banner above the first verse of a
 /// surah, the verse in the Uthmani script, its actions, and the tafsir of
@@ -185,27 +186,27 @@ class _MushafListVerseState extends ConsumerState<MushafListVerse> {
                     if (hasNote)
                       _IconAction(
                         icon: HugeIcons.strokeRoundedNote01,
-                        tooltip: 'الملاحظة',
+                        tooltip: context.l10n.qNote2,
                         color: palette.accent,
                         onTap: () => showMushafNoteEditor(context, uq),
                       ),
                     // Always here, so a tafsir turned off can be turned on.
                     _IconAction(
                       icon: HugeIcons.strokeRoundedBookOpen01,
-                      tooltip: 'التفسير تحت الآيات',
+                      tooltip: context.l10n.qTafsirUnderTheVerses,
                       color: book == null ? palette.brand : palette.inkMuted,
                       onTap: () => showMushafListTafsirPicker(context),
                     ),
                     _IconAction(
                       icon: HugeIcons.strokeRoundedPlay,
-                      tooltip: 'استماع من هذه الآية',
+                      tooltip: context.l10n.qListenFromThisVerse,
                       color: palette.inkMuted,
                       onTap: () =>
                           ref.read(mushafAudioProvider.notifier).playFrom(uq),
                     ),
                     _IconAction(
                       icon: HugeIcons.strokeRoundedMoreHorizontal,
-                      tooltip: 'خيارات الآية',
+                      tooltip: context.l10n.qVerseOptions,
                       color: palette.inkMuted,
                       onTap: widget.onOpen,
                     ),
@@ -367,7 +368,7 @@ class _Tafsir extends StatelessWidget {
                           visualDensity: VisualDensity.compact,
                           foregroundColor: palette.brand,
                         ),
-                        child: Text(expanded ? 'عرض أقل' : 'المزيد'),
+                        child: Text(expanded ? context.l10n.qShowLess : context.l10n.qMore),
                       ),
                     ),
                 ],

@@ -1,4 +1,5 @@
 import 'package:thekr_app/core/services/app_media_session.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// The recitation's part of the app's media session (the notification, the
 /// lock screen and the headset buttons): it holds the session while
@@ -49,7 +50,7 @@ class MushafMediaSession {
       id: id,
       title: title,
       subtitle: subtitle,
-      album: 'القرآن الكريم',
+      album: AppLanguage.l10n.featureQuran,
       artwork: _artwork,
       playing: playing,
       loading: loading,

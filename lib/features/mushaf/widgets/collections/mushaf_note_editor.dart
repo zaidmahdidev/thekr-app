@@ -11,6 +11,7 @@ import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_confirm_dialog.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Opens the note of a verse in the reader's sheet. It is saved with «حفظ»
 /// only; leaving with an unsaved edit asks first.
@@ -73,15 +74,15 @@ class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
   Future<void> _leave() async {
     final ok = await showMushafConfirm(
       context,
-      title: 'تجاهل التعديلات؟',
-      message: 'لم تُحفظ الملاحظة بعد.',
-      confirmLabel: 'تجاهل',
+      title: context.l10n.qDiscardChanges,
+      message: context.l10n.qTheNoteIsNotSaved,
+      confirmLabel: context.l10n.qDiscard,
     );
     if (ok && mounted) _close();
   }
 
   Future<void> _delete() async {
-    final ok = await showMushafConfirm(context, title: 'حذف الملاحظة؟');
+    final ok = await showMushafConfirm(context, title: context.l10n.qDeleteTheNote);
     if (!ok || !mounted) return;
     ref.read(mushafNotesProvider.notifier).deleteNote(widget.ayahUq);
     _close();
@@ -100,7 +101,7 @@ class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
         if (!didPop) _leave();
       },
       child: MushafSheet(
-        title: 'ملاحظة',
+        title: context.l10n.qNote,
         subtitle: ayah == null
             ? null
             : note == null
@@ -109,7 +110,7 @@ class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
         actions: [
           if (hasNote)
             IconButton(
-              tooltip: 'حذف الملاحظة',
+              tooltip: context.l10n.qDeleteNote,
               onPressed: _delete,
               icon: AppIcon(
                 HugeIcons.strokeRoundedDelete02,
@@ -118,7 +119,7 @@ class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
               ),
             ),
         ],
-        footer: MushafButton(label: 'حفظ', onPressed: _dirty ? _save : null),
+        footer: MushafButton(label: context.l10n.qSave, onPressed: _dirty ? _save : null),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -162,7 +163,7 @@ class _MushafNoteEditorState extends ConsumerState<MushafNoteEditor> {
                 height: 1.7,
               ),
               decoration: InputDecoration(
-                hintText: 'اكتب تدبّرك أو فائدة عن هذه الآية...',
+                hintText: context.l10n.qWriteYourReflectionOrA,
                 hintStyle: context.textStyles.bodyMedium?.copyWith(
                   color: palette.inkMuted,
                 ),

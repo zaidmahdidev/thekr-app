@@ -4,6 +4,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Search box of the reader sheets: a soft filled pill with a clear button
 /// that appears only while there is text.
@@ -84,7 +85,7 @@ class MushafSheetSearchField extends StatelessWidget {
                 ? const SizedBox.shrink()
                 : IconButton(
                     key: const ValueKey('clear'),
-                    tooltip: 'مسح',
+                    tooltip: context.l10n.qClear,
                     visualDensity: VisualDensity.compact,
                     onPressed: () {
                       controller.clear();

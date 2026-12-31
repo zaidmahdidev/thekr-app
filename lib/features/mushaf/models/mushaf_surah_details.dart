@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// What is known about a surah, section by section (from the Quranic
 /// Encyclopedia of Quranpedia). A section the source has nothing for is
@@ -46,12 +47,12 @@ class MushafSurahDetails {
 
   /// The sections to show, in reading order, with their titles.
   List<(String, String)> get sections => [
-    ('نبذة عنها', intro),
-    ('أسماؤها', names),
-    ('مقاصدها', purposes),
-    ('موضوعاتها', topics),
-    ('أسباب نزولها', revelation),
-    ('فضلها', grace),
-    ('من هدي النبي ﷺ فيها', prophet),
+    (AppLanguage.l10n.surahSectionIntro, intro),
+    (AppLanguage.l10n.surahSectionNames, names),
+    (AppLanguage.l10n.surahSectionPurposes, purposes),
+    (AppLanguage.l10n.surahSectionTopics, topics),
+    (AppLanguage.l10n.surahSectionRevelation, revelation),
+    (AppLanguage.l10n.surahSectionGrace, grace),
+    (AppLanguage.l10n.surahSectionProphet, prophet),
   ].where((s) => s.$2.isNotEmpty).toList();
 }

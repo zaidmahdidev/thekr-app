@@ -15,6 +15,7 @@ import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_format.da
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_new_khatma_sheet.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Shown when a khatma is read through: congratulations, how long it took,
 /// the khatm supplication (from the app's adhkar), and a new khatma.
@@ -72,7 +73,7 @@ class _Done extends ConsumerWidget {
           ),
           SizedBox(height: context.insets.md),
           Text(
-            'ختمت «${khatma.name}»',
+            context.l10n.khatmaDoneTitle(khatma.name),
             textAlign: TextAlign.center,
             style: context.textStyles.titleLarge?.copyWith(
               color: palette.ink,
@@ -81,7 +82,7 @@ class _Done extends ConsumerWidget {
           ),
           SizedBox(height: 4.h),
           Text(
-            'تقبّل الله منك، في ${MushafKhatmaFormat.days(took)}',
+            context.l10n.khatmaAcceptedIn(MushafKhatmaFormat.days(took)),
             textAlign: TextAlign.center,
             style: context.textStyles.bodyMedium?.copyWith(
               color: palette.inkMuted,
@@ -90,7 +91,7 @@ class _Done extends ConsumerWidget {
           SizedBox(height: context.insets.lg),
           if (dua != null)
             MushafButton(
-              label: 'دعاء ختم القرآن',
+              label: context.l10n.qDuaForCompletingTheQuran2,
               onPressed: () {
                 final router = context.router;
                 Navigator.of(context).pop();
@@ -113,8 +114,7 @@ class _Done extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(context.corners.lg),
               ),
               child: Text(
-                'بدأت «الختمة ${AppDigits.of(next!.round)}» تلقائيًا بنفس الإعدادات، '
-                'وورد اليوم جاهز في «الختمات».',
+                context.l10n.khatmaNextStarted(AppDigits.of(next!.round)),
                 textAlign: TextAlign.center,
                 style: context.textStyles.bodyMedium?.copyWith(
                   color: palette.ink,
@@ -124,7 +124,7 @@ class _Done extends ConsumerWidget {
             )
           else
             MushafButton(
-              label: 'ابدأ ختمة جديدة',
+              label: context.l10n.qStartANewKhatma,
               onPressed: () {
                 final navigator = Navigator.of(context);
                 navigator.pop();

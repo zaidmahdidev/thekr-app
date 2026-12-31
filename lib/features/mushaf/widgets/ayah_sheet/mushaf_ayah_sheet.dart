@@ -26,6 +26,7 @@ import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_sheet_audio_
 import 'package:thekr_app/features/mushaf/widgets/ayah_sheet/mushaf_sheet_verse_strip.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_word_engine.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_highlight_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Hooks the sheet calls into features that live elsewhere (collections,
 /// notes, tafsir), so the sheet does not depend on how they are built.
@@ -113,7 +114,7 @@ class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
   void _copy() {
     final (text, reference) = _textAndReference();
     Clipboard.setData(ClipboardData(text: '$text\n$reference'));
-    showToast(text: _isRange ? 'تم نسخ الآيات' : 'تم نسخ الآية');
+    showToast(text: _isRange ? context.l10n.qVersesCopied : context.l10n.qVerseCopied);
   }
 
   /// Opens the sharing studio on the selected verses, in place of this
@@ -168,9 +169,15 @@ class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
     }
 
     final title = _isRange
-        ? '${surah?.plainName ?? ''} · من آية ${AppDigits.of(first.number)} '
-              'إلى ${AppDigits.of(last.number)}'
-        : '${surah?.plainName ?? ''} · آية ${AppDigits.of(first.number)}';
+        ? context.l10n.rangeTitle(
+            surah?.displayName ?? '',
+            AppDigits.of(first.number),
+            AppDigits.of(last.number),
+          )
+        : context.l10n.surahVerse(
+            surah?.displayName ?? '',
+            AppDigits.of(first.number),
+          );
 
     final media = MediaQuery.of(context);
     // A fixed height: the sheet does not grow or shrink with the verse or
@@ -194,7 +201,7 @@ class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
             subtitle: mushafJuzName(first.juz),
             actions: [
               IconButton(
-                tooltip: 'مشاركة',
+                tooltip: context.l10n.commonShare,
                 onPressed: _share,
                 icon: AppIcon(
                   AppIcons.share,
@@ -253,7 +260,7 @@ class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
                         child: MushafSheetAction(
                           palette: palette,
                           icon: HugeIcons.strokeRoundedNote01,
-                          label: 'ملاحظة',
+                          label: context.l10n.qNote,
                           onTap: () => widget.hooks.onNote!(context, first.uq),
                         ),
                       ),
@@ -262,7 +269,7 @@ class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
                         child: MushafSheetAction(
                           palette: palette,
                           icon: HugeIcons.strokeRoundedBookOpen01,
-                          label: 'التفسير',
+                          label: context.l10n.qTafsir,
                           onTap: () =>
                               widget.hooks.onTafsir!(context, first.uq),
                         ),
@@ -271,7 +278,7 @@ class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
                       child: MushafSheetAction(
                         palette: palette,
                         icon: HugeIcons.strokeRoundedCopy01,
-                        label: 'نسخ',
+                        label: context.l10n.commonCopy,
                         onTap: _copy,
                       ),
                     ),
@@ -279,7 +286,7 @@ class _MushafAyahSheetState extends ConsumerState<MushafAyahSheet> {
                       child: MushafSheetAction(
                         palette: palette,
                         icon: AppIcons.share,
-                        label: 'مشاركة',
+                        label: context.l10n.commonShare,
                         onTap: _share,
                       ),
                     ),

@@ -5,17 +5,24 @@ import 'package:flutter/painting.dart';
 import 'package:quran_library/quran_library.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// What the verse sheet can show about a word.
 enum MushafWordInfoKind {
-  meaning('المعنى', WordInfoKind.meaning),
-  tasreef('التصريف', WordInfoKind.tasreef),
-  eerab('الإعراب', WordInfoKind.eerab),
-  recitations('القراءات', WordInfoKind.recitations);
+  meaning(WordInfoKind.meaning),
+  tasreef(WordInfoKind.tasreef),
+  eerab(WordInfoKind.eerab),
+  recitations(WordInfoKind.recitations);
 
-  final String title;
   final WordInfoKind _library;
-  const MushafWordInfoKind(this.title, this._library);
+  const MushafWordInfoKind(this._library);
+
+  String get title => switch (this) {
+    meaning => AppLanguage.l10n.wordInfoMeaning,
+    tasreef => AppLanguage.l10n.wordInfoTasreef,
+    eerab => AppLanguage.l10n.wordInfoEerab,
+    recitations => AppLanguage.l10n.wordInfoRecitations,
+  };
 }
 
 /// Information about one word, ready to show.

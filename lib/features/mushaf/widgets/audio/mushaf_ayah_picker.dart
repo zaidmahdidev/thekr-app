@@ -6,6 +6,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dar
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_sheet_search_field.dart';
 import 'package:thekr_app/features/mushaf/widgets/index/mushaf_surah_list.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Picks a verse the way the index does: the surah list, opened on the
 /// verse's surah with its verses unfolded and filterable by number or words.
@@ -68,7 +69,7 @@ class _AyahPickerState extends ConsumerState<_AyahPicker> {
             child: MushafSheetSearchField(
               controller: _query,
               palette: palette,
-              hint: 'ابحث عن سورة بالاسم أو الرقم',
+              hint: context.l10n.qSearchASurahByName,
               onChanged: (value) => setState(() => _filter = value),
               onSubmitted: (_) => FocusScope.of(context).unfocus(),
             ),

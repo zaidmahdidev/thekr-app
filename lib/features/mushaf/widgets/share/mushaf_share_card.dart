@@ -10,6 +10,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_word_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_line_view.dart';
 import 'package:thekr_app/features/mushaf/widgets/page/mushaf_surah_banner.dart';
 import 'package:thekr_app/features/mushaf/widgets/share/mushaf_share_content.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Logical width of a shared image (rendered at 3x: 1200 px).
 const double kMushafShareWidth = 400;
@@ -101,7 +102,7 @@ class MushafShareCard extends ConsumerWidget {
                 ],
                 if (shown.isEmpty)
                   Text(
-                    'تابع التفسير · ${content.reference}',
+                    context.l10n.tafsirContinues(content.reference),
                     textAlign: TextAlign.center,
                     style: reference,
                   ),
@@ -267,8 +268,8 @@ class _TafsirBlock extends StatelessWidget {
             Text(
               [
                 verse.tafsirs[i].book,
-                if (showNumber) 'الآية ${verse.ayah.number}',
-                if (verse.tafsirs[i].continued) 'تابع',
+                if (showNumber) context.l10n.verseN(verse.ayah.number),
+                if (verse.tafsirs[i].continued) context.l10n.shareContinued,
               ].join(' · '),
               style: TextStyle(
                 fontSize: 13,

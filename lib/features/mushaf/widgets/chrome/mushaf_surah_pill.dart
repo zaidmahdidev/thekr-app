@@ -6,6 +6,7 @@ import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_reader_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Small floating label at the top in list mode: the surah and juz the
 /// reader is in, updated while scrolling.
@@ -35,8 +36,10 @@ class MushafSurahPill extends ConsumerWidget {
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 200),
               child: Text(
-                'سورة ${surah.plainName} · الجزء '
-                '${AppDigits.of(MushafEngine.juzOfPage(page))}',
+                context.l10n.surahJuz(
+                  surah.displayName,
+                  AppDigits.of(MushafEngine.juzOfPage(page)),
+                ),
                 key: ValueKey(surah.number),
                 style: context.textStyles.labelMedium?.copyWith(
                   color: palette.ink,

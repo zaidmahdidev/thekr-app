@@ -9,6 +9,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_collections_provider.
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_collection_chip.dart';
 import 'package:thekr_app/features/mushaf/widgets/collections/mushaf_new_collection_dialog.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Horizontal row of the user's collections for the verse sheet: a chip is
 /// filled when the verse(s) are in it, a tap adds/removes them, and the last
@@ -91,7 +92,7 @@ class MushafCollectionChips extends ConsumerWidget {
                       ),
                       SizedBox(width: 4.w),
                       Text(
-                        'تصنيف جديد',
+                        context.l10n.qNewCollection,
                         style: context.textStyles.labelLarge?.copyWith(
                           color: palette.brand,
                           fontWeight: FontWeight.w700,

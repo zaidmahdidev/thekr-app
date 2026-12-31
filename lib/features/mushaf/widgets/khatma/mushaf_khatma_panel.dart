@@ -11,6 +11,7 @@ import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_details_s
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_khatma_format.dart';
 import 'package:thekr_app/features/mushaf/widgets/khatma/mushaf_new_khatma_sheet.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_button.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// «الختمات» in the bookmarks drawer: each active khatma with today's
 /// portion, a button for a new one, and the khatmas already read through.
@@ -73,7 +74,7 @@ class _MushafKhatmaPanelState extends ConsumerState<MushafKhatmaPanel> {
                 ),
                 SizedBox(height: context.insets.sm),
                 Text(
-                  'اختم القرآن بخطة تناسبك',
+                  context.l10n.qCompleteTheQuranWithA,
                   style: context.textStyles.titleSmall?.copyWith(
                     color: palette.ink,
                     fontWeight: FontWeight.bold,
@@ -81,8 +82,7 @@ class _MushafKhatmaPanelState extends ConsumerState<MushafKhatmaPanel> {
                 ),
                 SizedBox(height: 4.h),
                 Text(
-                  'اختر المدة، ويُقسَّم لك المصحف وردًا يوميًا، '
-                  'ويُحسب ما تقرؤه تلقائيًا.',
+                  context.l10n.khatmaPanelHint,
                   textAlign: TextAlign.center,
                   style: context.textStyles.bodySmall?.copyWith(
                     color: palette.inkMuted,
@@ -103,7 +103,7 @@ class _MushafKhatmaPanelState extends ConsumerState<MushafKhatmaPanel> {
           SizedBox(height: context.insets.sm),
         ],
         MushafButton(
-          label: 'ختمة جديدة',
+          label: context.l10n.qNewKhatma,
           onPressed: () => showNewKhatmaSheet(context),
           icon: HugeIcons.strokeRoundedAdd01,
           kind: MushafButtonKind.secondary,
@@ -111,7 +111,7 @@ class _MushafKhatmaPanelState extends ConsumerState<MushafKhatmaPanel> {
         if (finished.isNotEmpty) ...[
           SizedBox(height: context.insets.lg),
           Text(
-            'ختمات أتممتها',
+            context.l10n.qKhatmasYouCompleted,
             style: context.textStyles.labelLarge?.copyWith(
               color: palette.inkMuted,
               fontWeight: FontWeight.w600,
@@ -141,7 +141,7 @@ class _MushafKhatmaPanelState extends ConsumerState<MushafKhatmaPanel> {
                     ),
                   ),
                   subtitle: Text(
-                    'ختمت ${MushafKhatmaFormat.date(k.finishedAt!)}',
+                    context.l10n.finishedOn(MushafKhatmaFormat.date(k.finishedAt!)),
                     style: context.textStyles.labelSmall?.copyWith(
                       color: palette.inkMuted,
                     ),

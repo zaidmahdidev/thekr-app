@@ -12,6 +12,7 @@ import 'package:thekr_app/features/mushaf/providers/mushaf_audio_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_reciter_favorites_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
 import 'package:thekr_app/features/mushaf/widgets/chrome/mushaf_sheet.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Picks the reciter. Returns the chosen one, or null.
 Future<MushafReciter?> showMushafReciters(BuildContext context) {
@@ -122,7 +123,7 @@ class _ReciterSheetState extends ConsumerState<_ReciterSheet> {
     return MushafSheet(
       fill: true,
       padded: false,
-      title: 'القارئ',
+      title: context.l10n.qReciter,
       child: ListView(
         padding: EdgeInsets.fromLTRB(
           context.insets.md,
@@ -132,9 +133,9 @@ class _ReciterSheetState extends ConsumerState<_ReciterSheet> {
         ),
         children: [
           if (favorites.isNotEmpty) ...[
-            _Section(palette: palette, title: 'المفضّلون'),
+            _Section(palette: palette, title: context.l10n.qFavourites),
             for (final r in favorites) row(r),
-            _Section(palette: palette, title: 'كل القرّاء'),
+            _Section(palette: palette, title: context.l10n.qAllReciters),
           ],
           for (final r in others) row(r),
         ],
@@ -232,7 +233,7 @@ class _ReciterRow extends StatelessWidget {
                         color: palette.onBrand,
                       )
                     : Text(
-                        _initial(reciter.name),
+                        _initial(reciter.displayName),
                         style: context.textStyles.titleSmall?.copyWith(
                           color: palette.brand,
                           fontWeight: FontWeight.bold,
@@ -245,7 +246,7 @@ class _ReciterRow extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      reciter.name,
+                      reciter.displayName,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: context.textStyles.titleSmall?.copyWith(
@@ -256,7 +257,7 @@ class _ReciterRow extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      reciter.style,
+                      reciter.styleLabel,
                       style: context.textStyles.labelSmall?.copyWith(
                         color: palette.inkMuted,
                       ),
@@ -265,7 +266,7 @@ class _ReciterRow extends StatelessWidget {
                 ),
               ),
               IconButton(
-                tooltip: sampling ? 'إيقاف العينة' : 'استمع لعينة',
+                tooltip: sampling ? context.l10n.qStopSample : context.l10n.qListenToASample,
                 onPressed: onSample,
                 icon: loading
                     ? SizedBox.square(
@@ -285,8 +286,8 @@ class _ReciterRow extends StatelessWidget {
               ),
               IconButton(
                 tooltip: favorite
-                    ? 'إزالة من المفضّلين'
-                    : 'إضافة إلى المفضّلين',
+                    ? context.l10n.qRemoveFromFavourites
+                    : context.l10n.qAddToFavourites,
                 onPressed: onFavorite,
                 icon: Icon(
                   favorite ? Icons.star_rounded : Icons.star_outline_rounded,

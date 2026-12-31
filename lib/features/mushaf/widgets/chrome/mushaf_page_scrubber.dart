@@ -6,6 +6,7 @@ import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_reader_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Slider over all 604 pages, above the bottom bar.
 ///
@@ -103,8 +104,11 @@ class _Bubble extends StatelessWidget {
         boxShadow: context.shadows.medium,
       ),
       child: Text(
-        '${surah?.plainName ?? ''} · صفحة ${AppDigits.of(page)} · '
-        'الجزء ${AppDigits.of(MushafEngine.juzOfPage(page))}',
+        context.l10n.surahPageJuz(
+          surah?.displayName ?? '',
+          AppDigits.of(page),
+          AppDigits.of(MushafEngine.juzOfPage(page)),
+        ),
         style: context.textStyles.labelLarge?.copyWith(
           color: palette.onBrand,
           fontWeight: FontWeight.w700,

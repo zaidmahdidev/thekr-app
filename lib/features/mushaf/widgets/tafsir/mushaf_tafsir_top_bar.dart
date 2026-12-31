@@ -4,6 +4,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_palette.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The tafsir reader's top bar, quiet like the page under it: back, the
 /// surah and where the verse is, the verse's options (the same sheet as a
@@ -52,7 +53,7 @@ class MushafTafsirTopBar extends StatelessWidget {
               // right, back toward where reading came from.
               round(
                 HugeIcons.strokeRoundedArrowLeft01,
-                'رجوع إلى المصحف',
+                context.l10n.qBackToTheMushaf,
                 onBack,
               ),
               Expanded(
@@ -81,11 +82,11 @@ class MushafTafsirTopBar extends StatelessWidget {
               ),
               round(
                 HugeIcons.strokeRoundedMoreHorizontal,
-                'خيارات الآية',
+                context.l10n.qVerseOptions,
                 onOptions,
               ),
               SizedBox(width: 4.w),
-              round(HugeIcons.strokeRoundedTextFont, 'حجم الخط', onFonts),
+              round(HugeIcons.strokeRoundedTextFont, context.l10n.fontSize, onFonts),
             ],
           ),
         ),
