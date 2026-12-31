@@ -9,6 +9,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import '../data/umrah_miqat_data.dart';
 import '../models/umrah_models.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Schematic of the five miqats around Makkah, placed by their direction.
 /// Tapping one selects it. It is for orientation only and not to scale.
@@ -66,7 +67,7 @@ class MiqatDiagram extends StatelessWidget {
                   right: 0,
                   child: Center(
                     child: Text(
-                      'الشمال ↑',
+                      context.l10n.qNorth,
                       style: context.textStyles.bodySmall?.copyWith(
                         color: colors.textSecondary,
                         fontSize: 10.sp,
@@ -132,7 +133,7 @@ class _Kaaba extends StatelessWidget {
           ),
           SizedBox(height: 4.h),
           Text(
-            'مكة',
+            context.l10n.qMakkah,
             style: context.textStyles.bodySmall?.copyWith(
               fontWeight: FontWeight.bold,
               fontSize: 11.sp,

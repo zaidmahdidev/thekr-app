@@ -5,6 +5,7 @@ import 'package:thekr_app/features/calendar/models/islamic_occasion.dart';
 import 'package:thekr_app/features/calendar/services/calendar_service.dart';
 import 'package:thekr_app/features/calendar/widgets/calendar_hero_card.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The next special days with a countdown.
 class UpcomingOccasionsCard extends StatelessWidget {
@@ -47,7 +48,7 @@ class UpcomingOccasionsCard extends StatelessWidget {
               ),
               SizedBox(width: context.insets.sm),
               Text(
-                'المناسبات القادمة',
+                context.l10n.qUpcomingOccasions,
                 style: context.textStyles.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   height: 1.3,
@@ -107,7 +108,7 @@ class _Row extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${hijri.hDay} ${hijri.getLongMonthName()} ${hijri.hYear} هـ',
+                    context.l10n.hijriDate(hijri.hDay, hijri.getLongMonthName(), hijri.hYear),
                     style: context.textStyles.bodySmall?.copyWith(
                       color: context.colors.textSecondary,
                       height: 1.3,

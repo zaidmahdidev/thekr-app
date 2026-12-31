@@ -5,6 +5,7 @@ import 'package:thekr_app/features/calendar/models/islamic_occasion.dart';
 import 'package:thekr_app/features/calendar/services/calendar_service.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Everything about the selected day: both dates, occasions, fasting and Friday.
 class CalendarDayDetails extends StatelessWidget {
@@ -33,14 +34,14 @@ class CalendarDayDetails extends StatelessWidget {
           icon: OccasionKind.fasting.icon,
           color: OccasionKind.fasting.color(context),
           title: day.fastingHints.join(' • '),
-          subtitle: 'يُستحب الصيام في هذا اليوم.',
+          subtitle: context.l10n.qFastingIsRecommendedOnThis,
         ),
       if (day.isFriday)
         _DetailTile(
           icon: HugeIcons.strokeRoundedMosque01,
           color: context.colors.secondary,
-          title: 'يوم الجمعة',
-          subtitle: 'يُستحب قراءة سورة الكهف والإكثار من الصلاة على النبي ﷺ.',
+          title: context.l10n.qFriday,
+          subtitle: context.l10n.qItIsRecommendedToRead,
         ),
     ];
 
@@ -59,7 +60,7 @@ class CalendarDayDetails extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${hijri.hDay} ${hijri.getLongMonthName()} ${hijri.hYear} هـ',
+            context.l10n.hijriDate(hijri.hDay, hijri.getLongMonthName(), hijri.hYear),
             style: context.textStyles.titleLarge?.copyWith(
               color: context.colors.primary,
               fontWeight: FontWeight.bold,
@@ -67,7 +68,7 @@ class CalendarDayDetails extends StatelessWidget {
             ),
           ),
           Text(
-            '$weekday ${date.day} $month ${date.year} م',
+            context.l10n.weekdayGregorianDate(weekday, date.day, month, date.year),
             style: context.textStyles.bodyMedium?.copyWith(
               color: context.colors.textSecondary,
               height: 1.3,
@@ -76,7 +77,7 @@ class CalendarDayDetails extends StatelessWidget {
           SizedBox(height: context.insets.md),
           if (tiles.isEmpty)
             Text(
-              'لا توجد مناسبات خاصة في هذا اليوم.',
+              context.l10n.qNoSpecialOccasionsOnThis,
               style: context.textStyles.bodySmall?.copyWith(
                 color: context.colors.textSecondary,
               ),
@@ -162,9 +163,9 @@ class CalendarLegend extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      (OccasionKind.eid, 'عيد'),
-      (OccasionKind.special, 'مناسبة'),
-      (OccasionKind.fasting, 'صيام مستحب'),
+      (OccasionKind.eid, context.l10n.qEid),
+      (OccasionKind.special, context.l10n.qOccasion),
+      (OccasionKind.fasting, context.l10n.qRecommendedFast),
     ];
     return Wrap(
       alignment: WrapAlignment.center,

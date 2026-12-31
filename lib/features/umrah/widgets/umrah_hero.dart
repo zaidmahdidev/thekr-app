@@ -4,21 +4,24 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/core/widgets/hero_pattern.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Banner at the top of the guide. It says what the guide is for: learning at
 /// home, so the pilgrim can give the rites their full attention.
 class UmrahHero extends StatelessWidget {
   const UmrahHero({
     super.key,
-    this.title = 'تعلّم العمرة قبل أن تسافر',
-    this.subtitle = 'مرجع مبسّط تفاعلي، يشرح المناسك بالترتيب بأدلتها.',
-    this.tip =
-        'اقرأه في بيتك وأنت مرتاح، وأثناء العمرة اترك هاتفك في جيبك وتفرّغ للعبادة.',
-  });
+    String? title,
+    String? subtitle,
+    String? tip,
+  }) : _title = title, _subtitle = subtitle, _tip = tip;
 
-  final String title;
-  final String subtitle;
-  final String tip;
+  final String? _title;
+  String get title => _title ?? AppLanguage.l10n.qLearnUmrahBeforeYouTravel;
+  final String? _subtitle;
+  String get subtitle => _subtitle ?? AppLanguage.l10n.qASimpleInteractiveReferenceExplaining;
+  final String? _tip;
+  String get tip => _tip ?? AppLanguage.l10n.qReadItAtHomeAt2;
 
   @override
   Widget build(BuildContext context) {

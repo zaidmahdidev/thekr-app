@@ -2,7 +2,6 @@ import 'package:intl/intl.dart' as intl;
 import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_models.dart';
-import 'package:thekr_app/core/extensions/l10n_extension.dart';
 import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Texts of the collections UI: verse references and Arabic dates written

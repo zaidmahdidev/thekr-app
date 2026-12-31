@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 @RoutePage()
 class AzkarListScreen extends ConsumerStatefulWidget {
@@ -178,7 +179,7 @@ class _AzkarListScreenState extends ConsumerState<AzkarListScreen> {
         title: widget.type,
         actions: [
           IconButton(
-            tooltip: isHorizontal ? 'عرض كقائمة' : 'عرض بالتمرير الأفقي',
+            tooltip: isHorizontal ? context.l10n.qShowAsAList : context.l10n.qShowAsPages,
             icon: AnimatedSwitcher(
               duration: const Duration(milliseconds: 200),
               child: AppIcon(
@@ -250,13 +251,13 @@ class _AzkarListScreenState extends ConsumerState<AzkarListScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'تم إكمال جميع الأذكار',
+                    context.l10n.qAllAdhkarCompleted,
                     style: context.textStyles.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   Text(
-                    'تقبل الله منك',
+                    context.l10n.qMayAllahAcceptFromYou,
                     style: context.textStyles.bodyMedium?.copyWith(
                       color: Colors.grey,
                     ),

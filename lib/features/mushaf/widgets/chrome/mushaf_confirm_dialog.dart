@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/core/widgets/custom_dialog.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_settings_provider.dart';
-import 'package:thekr_app/core/extensions/l10n_extension.dart';
 import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Confirms a destructive action in the reader (deleting a collection, a

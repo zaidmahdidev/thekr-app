@@ -5,6 +5,7 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import '../providers/radio_providers.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Search box for stations; matches names without regard to diacritics.
 class RadioSearchField extends ConsumerStatefulWidget {
@@ -42,7 +43,7 @@ class _RadioSearchFieldState extends ConsumerState<RadioSearchField> {
           ref.read(radioSearchProvider.notifier).state = value,
       style: context.textStyles.bodyMedium,
       decoration: InputDecoration(
-        hintText: 'ابحث عن قارئ أو إذاعة',
+        hintText: context.l10n.qSearchForAReciterOr,
         hintStyle: context.textStyles.bodyMedium?.copyWith(
           color: context.colors.textSecondary,
         ),

@@ -2,7 +2,6 @@ import 'package:intl/intl.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_khatma.dart';
-import 'package:thekr_app/core/extensions/l10n_extension.dart';
 import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Wording of the khatma screens: counts with the right noun form,

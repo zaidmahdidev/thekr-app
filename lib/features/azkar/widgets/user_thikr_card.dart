@@ -7,6 +7,7 @@ import 'package:thekr_app/features/azkar/providers/user_azkar_provider.dart';
 import 'package:thekr_app/features/azkar/widgets/add_thikr_sheet.dart';
 
 import 'package:hugeicons/hugeicons.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 class UserThikrCard extends ConsumerWidget {
   final UserThikr thikr;
@@ -21,12 +22,12 @@ class UserThikrCard extends ConsumerWidget {
       actions: [
         ThikrAction(
           icon: HugeIcons.strokeRoundedEdit02,
-          tooltip: 'تعديل',
+          tooltip: context.l10n.qEdit,
           onTap: () => _showEditSheet(context),
         ),
         ThikrAction(
           icon: HugeIcons.strokeRoundedDelete02,
-          tooltip: 'حذف',
+          tooltip: context.l10n.commonDelete,
           color: context.colors.error,
           onTap: () => _confirmDelete(context, ref),
         ),
@@ -36,7 +37,7 @@ class UserThikrCard extends ConsumerWidget {
           text: thikr.text,
           footnote: thikr.description,
           isCustomText: true,
-          copiedMessage: 'تم نسخ الذكر',
+          copiedMessage: context.l10n.qDhikrCopied,
         ),
       ],
     );
@@ -44,9 +45,9 @@ class UserThikrCard extends ConsumerWidget {
 
   void _confirmDelete(BuildContext context, WidgetRef ref) {
     context.showConfirmDialog(
-      title: 'حذف الذكر',
-      message: 'هل أنت متأكد من حذف هذا الذكر؟',
-      confirmLabel: 'حذف',
+      title: context.l10n.misbahaDeleteTitle,
+      message: context.l10n.qAreYouSureYouWant,
+      confirmLabel: context.l10n.commonDelete,
       onYes: () {
         ref.read(userAzkarProvider.notifier).deleteThikr(thikr.id);
         context.pop();
@@ -56,7 +57,7 @@ class UserThikrCard extends ConsumerWidget {
 
   void _showEditSheet(BuildContext context) {
     context.showSheet(
-      title: 'تعديل الذكر',
+      title: context.l10n.qEditDhikr,
       child: AddThikrSheet(existingThikr: thikr),
     );
   }

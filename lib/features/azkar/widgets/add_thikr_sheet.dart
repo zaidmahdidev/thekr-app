@@ -5,6 +5,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/widgets.dart';
 import 'package:thekr_app/features/azkar/models/user_thikr.dart';
 import 'package:thekr_app/features/azkar/providers/user_azkar_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 class AddThikrSheet extends ConsumerStatefulWidget {
   final UserThikr? existingThikr;
@@ -55,7 +56,7 @@ class _AddThikrSheetState extends ConsumerState<AddThikrSheet> {
                 maxLines: 3,
                 autofocus: true,
                 decoration: InputDecoration(
-                  hintText: 'اكتب نص الذكر هنا...',
+                  hintText: context.l10n.qWriteTheDhikrHere,
                   filled: true,
                   fillColor: context.colors.background,
                   border: OutlineInputBorder(
@@ -64,14 +65,14 @@ class _AddThikrSheetState extends ConsumerState<AddThikrSheet> {
                   ),
                 ),
                 validator: (val) => (val == null || val.isEmpty)
-                    ? 'يرجى إدخال نص الذكر'
+                    ? context.l10n.qPleaseEnterTheDhikrText
                     : null,
               ),
               SizedBox(height: 16.h),
               TextFormField(
                 controller: _descriptionController,
                 decoration: InputDecoration(
-                  hintText: 'فضل الذكر (اختياري)',
+                  hintText: context.l10n.qItsVirtueOptional,
                   filled: true,
                   fillColor: context.colors.background,
                   border: OutlineInputBorder(
@@ -82,7 +83,7 @@ class _AddThikrSheetState extends ConsumerState<AddThikrSheet> {
               ),
               SizedBox(height: 30.h),
               AppButton(
-                text: widget.existingThikr == null ? 'إضافة' : 'حفظ التعديلات',
+                text: widget.existingThikr == null ? context.l10n.commonAdd : context.l10n.qSaveChanges,
                 onTap: _save,
               ),
             ],

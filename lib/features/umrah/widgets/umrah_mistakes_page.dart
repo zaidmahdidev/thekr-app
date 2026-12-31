@@ -9,6 +9,8 @@ import '../models/umrah_models.dart';
 import '../providers/umrah_text.dart';
 import 'umrah_disclaimer.dart';
 import 'umrah_font_actions.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Mistakes many pilgrims make, each with the correct way next to it. Shared by
 /// the Umrah and the Hajj guides.
@@ -16,13 +18,15 @@ class UmrahMistakesPage extends ConsumerWidget {
   const UmrahMistakesPage({
     super.key,
     required this.mistakes,
-    this.title = 'الأخطاء الشائعة',
-    this.intro = 'معرفة هذه الأخطاء قبل السفر تُجنّبك الوقوع فيها.',
-  });
+    String? title,
+    String? intro,
+  }) : _title = title, _intro = intro;
 
   final List<UmrahMistake> mistakes;
-  final String title;
-  final String intro;
+  final String? _title;
+  String get title => _title ?? AppLanguage.l10n.qCommonMistakes;
+  final String? _intro;
+  String get intro => _intro ?? AppLanguage.l10n.qKnowingTheseMistakesBeforeYou;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -76,14 +80,14 @@ class _MistakeCard extends ConsumerWidget {
         children: [
           _Row(
             icon: HugeIcons.strokeRoundedCancel01,
-            label: 'الخطأ',
+            label: context.l10n.qMistake,
             body: mistake.wrong,
             color: colors.error,
             text: text,
           ),
           _Row(
             icon: HugeIcons.strokeRoundedTick02,
-            label: 'الصواب',
+            label: context.l10n.qCorrect,
             body: mistake.right,
             color: colors.success,
             text: text,

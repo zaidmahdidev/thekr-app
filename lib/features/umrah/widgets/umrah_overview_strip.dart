@@ -5,6 +5,7 @@ import 'package:thekr_app/core/widgets/app_icon.dart';
 import '../data/umrah_steps_data.dart';
 import '../models/umrah_models.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// The whole Umrah on one glance: the six rites in order, each opening its
 /// lesson. A map of what is coming before reading the details.
@@ -14,13 +15,13 @@ class UmrahOverviewStrip extends StatelessWidget {
   final ValueChanged<UmrahStep> onOpen;
 
   /// Short names that fit under an icon.
-  static const Map<int, String> _short = {
-    1: 'الإحرام',
-    2: 'دخول الحرم',
-    3: 'الطواف',
-    4: 'ركعتا الطواف',
-    5: 'السعي',
-    6: 'التقصير',
+  static Map<int, String> get _short => {
+    1: AppLanguage.l10n.qIhram,
+    2: AppLanguage.l10n.qEnteringTheHaram,
+    3: AppLanguage.l10n.qTawaf,
+    4: AppLanguage.l10n.qTwoRakAhsOfTawaf,
+    5: AppLanguage.l10n.qSaI,
+    6: AppLanguage.l10n.qShorteningTheHair,
   };
 
   @override

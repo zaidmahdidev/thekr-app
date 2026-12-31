@@ -10,6 +10,7 @@ import '../providers/radio_controller.dart';
 import '../providers/radio_providers.dart';
 import 'radio_equalizer.dart';
 import 'radio_sleep_timer_sheet.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Full "now playing" content: station, connection status and the transport
 /// controls. It reflects every playback state, including offline and errors.
@@ -73,12 +74,12 @@ class RadioMiniPlayer extends ConsumerWidget {
     final station = radio.station;
 
     final status = switch (radio.status) {
-      RadioStatus.connecting => 'جارٍ الاتصال…',
-      RadioStatus.buffering => 'جارٍ التحميل…',
-      RadioStatus.playing => 'بث مباشر',
-      RadioStatus.offline => 'لا يوجد اتصال بالإنترنت',
-      RadioStatus.error => 'تعذّر التشغيل',
-      _ => station?.subtitle ?? 'اضغط تشغيل أو اختر من القائمة',
+      RadioStatus.connecting => context.l10n.qConnecting,
+      RadioStatus.buffering => context.l10n.qLoading,
+      RadioStatus.playing => context.l10n.featureLive,
+      RadioStatus.offline => context.l10n.qNoInternetConnection,
+      RadioStatus.error => context.l10n.qCouldNotPlay,
+      _ => station?.subtitle ?? context.l10n.qTapPlayOrChooseFrom,
     };
 
     return Row(
@@ -107,7 +108,7 @@ class RadioMiniPlayer extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                station?.name ?? 'الإذاعة',
+                station?.name ?? context.l10n.featureRadio,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: context.textStyles.titleSmall?.copyWith(
@@ -135,7 +136,7 @@ class RadioMiniPlayer extends ConsumerWidget {
             children: [
               _RoundButton(
                 icon: HugeIcons.strokeRoundedPrevious,
-                tooltip: 'الإذاعة السابقة',
+                tooltip: context.l10n.qPreviousStation,
                 size: 38.w,
                 onPressed: () => controller.previous(queue),
               ),
@@ -147,7 +148,7 @@ class RadioMiniPlayer extends ConsumerWidget {
               SizedBox(width: 6.w),
               _RoundButton(
                 icon: HugeIcons.strokeRoundedNext,
-                tooltip: 'الإذاعة التالية',
+                tooltip: context.l10n.qNextStation,
                 size: 38.w,
                 onPressed: () => controller.next(queue),
               ),
@@ -217,11 +218,11 @@ Future<void> openRadioSleepTimer(
   if (choice == null) return;
   if (choice == Duration.zero) {
     controller.setSleepTimer(null);
-    showToast(text: 'تم إلغاء مؤقت النوم');
+    showToast(text: context.l10n.qSleepTimerCancelled);
   } else {
     controller.setSleepTimer(choice);
     showToast(
-      text: 'سيتوقف البث بعد ${choice.inMinutes} دقيقة',
+      text: context.l10n.radioStopsIn(choice.inMinutes),
       state: ToastStates.SUCCESS,
     );
   }
@@ -254,13 +255,13 @@ class _StatusPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (label, dot) = switch (status) {
-      RadioStatus.idle => ('جاهز للتشغيل', Colors.white54),
-      RadioStatus.connecting => ('جارٍ الاتصال…', context.colors.secondary),
-      RadioStatus.buffering => ('جارٍ التحميل…', context.colors.secondary),
-      RadioStatus.playing => ('بث مباشر', context.colors.error),
-      RadioStatus.paused => ('متوقف', Colors.white54),
-      RadioStatus.offline => ('لا يوجد اتصال', context.colors.error),
-      RadioStatus.error => ('تعذّر التشغيل', context.colors.error),
+      RadioStatus.idle => (context.l10n.qReadyToPlay, Colors.white54),
+      RadioStatus.connecting => (context.l10n.qConnecting, context.colors.secondary),
+      RadioStatus.buffering => (context.l10n.qLoading, context.colors.secondary),
+      RadioStatus.playing => (context.l10n.featureLive, context.colors.error),
+      RadioStatus.paused => (context.l10n.commonOff, Colors.white54),
+      RadioStatus.offline => (context.l10n.qNoConnection, context.colors.error),
+      RadioStatus.error => (context.l10n.qCouldNotPlay, context.colors.error),
     };
 
     return Container(
@@ -418,7 +419,7 @@ class _Titles extends StatelessWidget {
     return Column(
       children: [
         Text(
-          station?.name ?? 'اختر إذاعة للاستماع',
+          station?.name ?? context.l10n.qChooseAStationToListen,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
@@ -431,7 +432,7 @@ class _Titles extends StatelessWidget {
         SizedBox(height: 2.h),
         Text(
           station == null
-              ? 'اضغط تشغيل أو اختر من القائمة'
+              ? context.l10n.qTapPlayOrChooseFrom
               : station.subtitle,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
@@ -456,9 +457,9 @@ class _StatusMessage extends StatelessWidget {
   Widget build(BuildContext context) {
     final message = switch (radio.status) {
       RadioStatus.offline =>
-        'لا يوجد اتصال بالإنترنت. سيعود البث تلقائياً عند توفر الاتصال.',
+        context.l10n.qNoInternetConnectionTheStream,
       RadioStatus.error =>
-        'تعذّر الاتصال بهذه الإذاعة. حاول مرة أخرى أو اختر إذاعة أخرى.',
+        context.l10n.qCouldNotConnectToThis,
       _ => null,
     };
 
@@ -487,7 +488,7 @@ class _StatusMessage extends StatelessWidget {
                         size: 18.w,
                         color: Colors.white,
                       ),
-                      label: const Text('إعادة المحاولة'),
+                      label: Text(context.l10n.qTryAgain),
                       style: TextButton.styleFrom(
                         foregroundColor: Colors.white,
                       ),
@@ -529,26 +530,26 @@ class _Controls extends StatelessWidget {
         children: [
           _RoundButton(
             icon: HugeIcons.strokeRoundedMoon02,
-            tooltip: 'مؤقت النوم',
+            tooltip: context.l10n.qSleepTimer,
             highlighted: radio.sleepEndsAt != null,
             onPressed: onSleep,
           ),
           _RoundButton(
             icon: HugeIcons.strokeRoundedPrevious,
-            tooltip: 'الإذاعة السابقة',
+            tooltip: context.l10n.qPreviousStation,
             size: 48.w,
             onPressed: onPrevious,
           ),
           _PlayButton(radio: radio, onPressed: onToggle),
           _RoundButton(
             icon: HugeIcons.strokeRoundedNext,
-            tooltip: 'الإذاعة التالية',
+            tooltip: context.l10n.qNextStation,
             size: 48.w,
             onPressed: onNext,
           ),
           _RoundButton(
             icon: HugeIcons.strokeRoundedFavourite,
-            tooltip: isFavorite ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة',
+            tooltip: isFavorite ? context.l10n.qRemoveFromFavourites2 : context.l10n.qAddToFavourites2,
             highlighted: isFavorite,
             filled: isFavorite,
             onPressed: onFavorite,
@@ -617,7 +618,7 @@ class _PlayButton extends StatelessWidget {
     final primary = context.colors.primary;
     return Semantics(
       button: true,
-      label: radio.isActive ? 'إيقاف' : 'تشغيل',
+      label: radio.isActive ? context.l10n.commonStop : context.l10n.qPlay,
       child: Material(
         color: Colors.white,
         shape: const CircleBorder(),

@@ -11,6 +11,7 @@ import '../providers/radio_providers.dart';
 import '../widgets/radio_filter_bar.dart';
 import '../widgets/radio_player_header.dart';
 import '../widgets/radio_station_tile.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Live Quran and Islamic radio stations. Audio stops when the screen closes.
 ///
@@ -44,7 +45,7 @@ class RadioScreen extends ConsumerWidget {
     };
 
     return AppScaffold(
-      title: 'الإذاعة',
+      title: context.l10n.featureRadio,
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -133,7 +134,7 @@ class _EmptyState extends StatelessWidget {
             ),
             SizedBox(height: context.insets.md),
             Text(
-              favoritesOnly ? 'لا توجد إذاعات في المفضلة' : 'لا توجد نتائج',
+              favoritesOnly ? context.l10n.qNoFavouriteStations : context.l10n.qNoResults,
               style: context.textStyles.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -141,8 +142,8 @@ class _EmptyState extends StatelessWidget {
             SizedBox(height: context.insets.sm),
             Text(
               favoritesOnly
-                  ? 'اضغط على القلب بجانب أي إذاعة لتجدها هنا.'
-                  : 'جرّب كلمة بحث أخرى أو غيّر التصنيف.',
+                  ? context.l10n.qTapTheHeartBesideAny
+                  : context.l10n.qTryAnotherSearchWordOr,
               textAlign: TextAlign.center,
               style: context.textStyles.bodyMedium?.copyWith(
                 color: context.colors.textSecondary,

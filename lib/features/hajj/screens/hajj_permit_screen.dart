@@ -12,6 +12,7 @@ import 'package:thekr_app/features/umrah/widgets/umrah_font_actions.dart';
 import 'package:thekr_app/features/umrah/widgets/umrah_section_title.dart';
 import 'package:thekr_app/features/umrah/widgets/umrah_text_card.dart';
 import '../data/hajj_intro_data.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// What a pilgrim needs to arrange before Hajj. The rules change every season,
 /// so this page states what is stable and sends the reader to the official
@@ -46,7 +47,7 @@ class HajjPermitScreen extends ConsumerWidget {
 
     return AppScaffold(
       appBar: BaseAppBar(
-        title: 'التصريح والتسجيل',
+        title: context.l10n.qPermitAndRegistration,
         actions: umrahFontActions(ref),
       ),
       body: ListView(
@@ -58,27 +59,26 @@ class HajjPermitScreen extends ConsumerWidget {
           context.insets.lg + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
-          const UmrahSectionTitle('لا حج بلا تصريح'),
+          UmrahSectionTitle(context.l10n.qNoHajjWithoutAPermit),
           SizedBox(height: context.insets.md),
           const UmrahTextCard(HajjIntroData.permitNote),
           SizedBox(height: context.insets.lg),
-          const UmrahSectionTitle('المصادر الرسمية'),
+          UmrahSectionTitle(context.l10n.qOfficialSources),
           SizedBox(height: context.insets.md),
           link(
-            'منصة نسك',
+            context.l10n.qNusukPlatform,
             HajjIntroData.nusukUrl,
             HugeIcons.strokeRoundedLinkSquare01,
           ),
           link(
-            'وزارة الحج والعمرة',
+            context.l10n.qMinistryOfHajjAndUmrah,
             HajjIntroData.ministryUrl,
             HugeIcons.strokeRoundedLinkSquare01,
           ),
           SizedBox(height: context.insets.md),
-          const UmrahDisclaimer(
+          UmrahDisclaimer(
             text:
-                'يفتح الزر موقعاً خارجياً. تأكد من أنك على الموقع الرسمي قبل '
-                'إدخال أي بيانات أو دفع أي مبلغ.',
+                context.l10n.externalSiteWarning,
           ),
         ],
       ),

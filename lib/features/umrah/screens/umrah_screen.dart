@@ -16,6 +16,7 @@ import '../widgets/umrah_hero.dart';
 import '../widgets/umrah_menu_tile.dart';
 import '../widgets/umrah_overview_strip.dart';
 import '../widgets/umrah_section_title.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Home of the Umrah guide. A reference to read before the trip: the six rites
 /// at a glance, then the sections that explain the rest.
@@ -29,7 +30,7 @@ class UmrahScreen extends ConsumerWidget {
     final text = ref.watch(umrahTextProvider);
 
     return AppScaffold(
-      appBar: BaseAppBar(title: 'دليل المعتمر', actions: umrahFontActions(ref)),
+      appBar: BaseAppBar(title: context.l10n.featureUmrah, actions: umrahFontActions(ref)),
       body: ListView(
         physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.fromLTRB(
@@ -41,10 +42,10 @@ class UmrahScreen extends ConsumerWidget {
         children: [
           const UmrahHero(),
           SizedBox(height: context.insets.lg),
-          const UmrahSectionTitle('العمرة في نظرة'),
+          UmrahSectionTitle(context.l10n.qUmrahAtAGlance),
           SizedBox(height: context.insets.sm),
           Text(
-            'هذه مناسك العمرة بالترتيب. اضغط على أي منسك لتقرأ شرحه.',
+            context.l10n.qTheseAreTheRitesOf,
             style: text.small(context, color: colors.textSecondary),
           ),
           SizedBox(height: context.insets.md),
@@ -53,40 +54,40 @@ class UmrahScreen extends ConsumerWidget {
                 context.router.push(UmrahStepRoute(stepNumber: step.number)),
           ),
           SizedBox(height: context.insets.lg),
-          const UmrahSectionTitle('تعرّف أكثر'),
+          UmrahSectionTitle(context.l10n.qLearnMore),
           SizedBox(height: context.insets.md),
           UmrahMenuTile(
             icon: HugeIcons.strokeRoundedBook02,
-            title: 'تعرّف على العمرة',
-            subtitle: 'معناها وفضلها وأركانها',
+            title: context.l10n.qAboutUmrah,
+            subtitle: context.l10n.qItsMeaningVirtueAndPillars,
             color: colors.primary,
             onTap: () => context.router.push(const UmrahIntroRoute()),
           ),
           UmrahMenuTile(
             icon: HugeIcons.strokeRoundedLocation01,
-            title: 'من أين أحرم؟',
-            subtitle: 'الميقات المناسب لجهة قدومك',
+            title: context.l10n.qWhereDoIEnterIhram,
+            subtitle: context.l10n.qTheMiqatForWhereYou,
             color: colors.primary,
             onTap: () => context.router.push(const UmrahMiqatRoute()),
           ),
           UmrahMenuTile(
             icon: HugeIcons.strokeRoundedAlert02,
-            title: 'محظورات الإحرام',
-            subtitle: 'ما يُمنع على المحرم وما يجوز له',
+            title: context.l10n.qIhramProhibitions,
+            subtitle: context.l10n.qWhatIsForbiddenInIhram,
             color: colors.error,
             onTap: () => context.router.push(const UmrahProhibitionsRoute()),
           ),
           UmrahMenuTile(
             icon: HugeIcons.strokeRoundedCheckmarkCircle02,
-            title: 'الأخطاء الشائعة',
-            subtitle: 'أخطاء يقع فيها كثيرون وصوابها',
+            title: context.l10n.qCommonMistakes,
+            subtitle: context.l10n.qMistakesManyPeopleMakeAnd,
             color: colors.success,
             onTap: () => context.router.push(const UmrahMistakesRoute()),
           ),
           UmrahMenuTile(
             icon: HugeIcons.strokeRoundedBackpack01,
-            title: 'قائمة التجهيز',
-            subtitle: 'ما تحتاج حمله قبل السفر',
+            title: context.l10n.qPackingList,
+            subtitle: context.l10n.qWhatToTakeBeforeYou,
             color: colors.secondary,
             onTap: () => context.router.push(const UmrahChecklistRoute()),
           ),
@@ -97,7 +98,7 @@ class UmrahScreen extends ConsumerWidget {
               onPressed: () =>
                   ShareService.shareAsText(context, UmrahSummary.build(), null),
               icon: const AppIcon(HugeIcons.strokeRoundedShare08),
-              label: const Text('مشاركة ملخص للطباعة'),
+              label: Text(context.l10n.qShareAPrintableSummary),
               style: OutlinedButton.styleFrom(
                 foregroundColor: colors.primary,
                 side: BorderSide(color: colors.primary.withValues(alpha: 0.5)),

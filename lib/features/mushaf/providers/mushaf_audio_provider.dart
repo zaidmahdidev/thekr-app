@@ -12,7 +12,6 @@ import 'package:thekr_app/features/mushaf/engine/mushaf_media_session.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_reciter.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_highlight_provider.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_reader_provider.dart';
-import 'package:thekr_app/core/extensions/l10n_extension.dart';
 import 'package:thekr_app/core/localization/app_language.dart';
 
 /// How to play: which verses, how many times, how fast, by whom.

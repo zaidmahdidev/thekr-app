@@ -12,6 +12,7 @@ import 'package:thekr_app/features/umrah/widgets/umrah_pillar_tile.dart';
 import 'package:thekr_app/features/umrah/widgets/umrah_section_title.dart';
 import 'package:thekr_app/features/umrah/widgets/umrah_text_card.dart';
 import '../data/hajj_intro_data.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// What Hajj is, its ruling and conditions, its virtue, and what it is made of.
 @RoutePage()
@@ -36,7 +37,7 @@ class HajjIntroScreen extends ConsumerWidget {
 
     return AppScaffold(
       appBar: BaseAppBar(
-        title: 'تعرّف على الحج',
+        title: context.l10n.qAboutHajj,
         actions: umrahFontActions(ref),
       ),
       body: ListView(
@@ -48,22 +49,22 @@ class HajjIntroScreen extends ConsumerWidget {
           context.insets.lg + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
-          const UmrahSectionTitle('ما هو الحج؟'),
+          UmrahSectionTitle(context.l10n.qWhatIsHajj),
           SizedBox(height: context.insets.md),
           const UmrahTextCard(HajjIntroData.meaning),
           SizedBox(height: context.insets.lg),
-          const UmrahSectionTitle('حكمه وشروطه'),
+          UmrahSectionTitle(context.l10n.qItsRulingAndConditions),
           SizedBox(height: context.insets.md),
           const UmrahTextCard(HajjIntroData.ruling),
           verse(HajjIntroData.ruleVerse.text, HajjIntroData.ruleVerse.source),
           SizedBox(height: context.insets.sm),
           const UmrahNotesCard(notes: HajjIntroData.conditions),
           SizedBox(height: context.insets.lg),
-          const UmrahSectionTitle('زمن الحج'),
+          UmrahSectionTitle(context.l10n.qTimeOfHajj),
           SizedBox(height: context.insets.md),
           const UmrahTextCard(HajjIntroData.timing),
           SizedBox(height: context.insets.lg),
-          const UmrahSectionTitle('فضل الحج'),
+          UmrahSectionTitle(context.l10n.qVirtueOfHajj),
           SizedBox(height: context.insets.sm),
           for (final virtue in HajjIntroData.virtues)
             verse(virtue.text, virtue.source),
@@ -72,7 +73,7 @@ class HajjIntroScreen extends ConsumerWidget {
             HajjIntroData.noObscenityVerse.source,
           ),
           SizedBox(height: context.insets.lg),
-          const UmrahSectionTitle('أركان الحج وواجباته'),
+          UmrahSectionTitle(context.l10n.qPillarsAndObligationsOfHajj),
           SizedBox(height: context.insets.md),
           for (final pillar in HajjIntroData.pillars)
             UmrahPillarTile(pillar: pillar),

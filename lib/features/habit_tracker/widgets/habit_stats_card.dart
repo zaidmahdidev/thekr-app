@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/core/widgets/hero_pattern.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Three numbers at the top: the current streak, the longest one, and the days
 /// of the month on which all five prayers were prayed.
@@ -54,19 +55,19 @@ class HabitStatsCard extends StatelessWidget {
                   children: [
                     _Stat(
                       value: currentStreak,
-                      label: 'السلسلة الحالية',
+                      label: context.l10n.qCurrentStreak,
                       color: onPrimary,
                     ),
                     VerticalDivider(width: 1, thickness: 1, color: line),
                     _Stat(
                       value: bestStreak,
-                      label: 'أطول سلسلة',
+                      label: context.l10n.qLongestStreak,
                       color: onPrimary,
                     ),
                     VerticalDivider(width: 1, thickness: 1, color: line),
                     _Stat(
                       value: fullDays,
-                      label: 'أيام كاملة هذا الشهر',
+                      label: context.l10n.qFullDaysThisMonth,
                       color: onPrimary,
                     ),
                   ],

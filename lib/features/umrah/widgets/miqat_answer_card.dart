@@ -6,6 +6,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import '../models/umrah_models.dart';
 import '../providers/umrah_text.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Where to ihram for the chosen situation: the miqat, its place today, the
 /// details and the text the ruling rests on.
@@ -37,7 +38,7 @@ class MiqatAnswerCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'ميقاتك',
+            context.l10n.qYourMiqat,
             style: text.small(context, color: colors.textSecondary),
           ),
           Text(
@@ -108,7 +109,7 @@ class MiqatAnswerCard extends ConsumerWidget {
               borderRadius: BorderRadius.circular(context.corners.md),
             ),
             child: Text(
-              'الدليل: ${answer.evidence}',
+              context.l10n.evidenceLabel(answer.evidence),
               style: text.small(
                 context,
                 color: colors.textPrimary.withValues(alpha: 0.85),

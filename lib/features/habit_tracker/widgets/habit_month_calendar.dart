@@ -6,6 +6,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/habit_tracker/models/daily_habit_model.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// The month as a grid of days. Each day fills from the bottom by how many of
 /// the five prayers were prayed; a full day is solid. Tap a day to edit it.
@@ -30,14 +31,14 @@ class HabitMonthCalendar extends StatelessWidget {
   final VoidCallback? onNext;
   final ValueChanged<DateTime> onDayTap;
 
-  static const List<String> _weekdays = [
-    'الأحد',
-    'الاثنين',
-    'الثلاثاء',
-    'الأربعاء',
-    'الخميس',
-    'الجمعة',
-    'السبت',
+  static List<String> get _weekdays => [
+    AppLanguage.l10n.weekdaySunShort,
+    AppLanguage.l10n.weekdayMonShort,
+    AppLanguage.l10n.weekdayTueShort,
+    AppLanguage.l10n.weekdayWedShort,
+    AppLanguage.l10n.weekdayThuShort,
+    AppLanguage.l10n.weekdayFriShort,
+    AppLanguage.l10n.weekdaySatShort,
   ];
 
   @override

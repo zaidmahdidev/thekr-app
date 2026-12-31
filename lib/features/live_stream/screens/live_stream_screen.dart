@@ -13,6 +13,7 @@ import '../widgets/stream_player_widget.dart';
 import 'package:thekr_app/core/utils/connectivity_utils.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Live broadcasts of the two holy mosques. The screen stays awake while the
 /// stream plays.
@@ -59,7 +60,7 @@ class _LiveStreamScreenState extends ConsumerState<LiveStreamScreen> {
     setState(() => _isConnected = hasNet);
     if (!hasNet) {
       showToast(
-        text: 'لا يوجد اتصال بالإنترنت، يرجى التحقق من الشبكة',
+        text: context.l10n.qNoInternetConnectionPleaseCheck,
         state: ToastStates.ERROR,
       );
     }
@@ -71,7 +72,7 @@ class _LiveStreamScreenState extends ConsumerState<LiveStreamScreen> {
       if (mounted) setState(() => _isConnected = true);
     } else {
       if (mounted) setState(() => _isConnected = false);
-      showToast(text: 'لا يوجد اتصال بالإنترنت', state: ToastStates.ERROR);
+      showToast(text: context.l10n.qNoInternetConnection, state: ToastStates.ERROR);
     }
   }
 
@@ -82,7 +83,7 @@ class _LiveStreamScreenState extends ConsumerState<LiveStreamScreen> {
       if (mounted) setState(() => _isConnected = true);
     } else {
       if (mounted) setState(() => _isConnected = false);
-      showToast(text: 'لا يوجد اتصال بالإنترنت', state: ToastStates.ERROR);
+      showToast(text: context.l10n.qNoInternetConnection, state: ToastStates.ERROR);
     }
   }
 
@@ -113,7 +114,7 @@ class _LiveStreamScreenState extends ConsumerState<LiveStreamScreen> {
       ),
       builder: (context, player) {
         return AppScaffold(
-          title: 'البث المباشر',
+          title: context.l10n.qLiveStream,
           body: SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
             padding: EdgeInsets.all(context.insets.md),
@@ -139,7 +140,7 @@ class _LiveStreamScreenState extends ConsumerState<LiveStreamScreen> {
                     ),
                     SizedBox(width: context.insets.sm),
                     Text(
-                      'اختر القناة',
+                      context.l10n.qChooseAChannel,
                       style: context.textStyles.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         height: 1.3,
@@ -203,7 +204,7 @@ class _NowPlaying extends StatelessWidget {
         SizedBox(width: context.insets.sm),
         IconButton(
           onPressed: onReload,
-          tooltip: 'إعادة تحميل البث',
+          tooltip: context.l10n.qReloadTheStream,
           style: IconButton.styleFrom(
             backgroundColor: context.colors.primary.withValues(alpha: 0.1),
           ),
@@ -240,7 +241,7 @@ class _NoInternetPlaceholder extends StatelessWidget {
           ),
           SizedBox(height: context.insets.md),
           Text(
-            'لا يوجد اتصال بالإنترنت',
+            context.l10n.qNoInternetConnection,
             style: context.textStyles.titleMedium?.copyWith(
               color: context.colors.textPrimary,
               fontWeight: FontWeight.bold,
@@ -250,7 +251,7 @@ class _NoInternetPlaceholder extends StatelessWidget {
           TextButton.icon(
             onPressed: onRetry,
             icon: const AppIcon(HugeIcons.strokeRoundedRefresh),
-            label: const Text('إعادة المحاولة'),
+            label: Text(context.l10n.qTryAgain),
             style: TextButton.styleFrom(
               foregroundColor: context.colors.primary,
             ),

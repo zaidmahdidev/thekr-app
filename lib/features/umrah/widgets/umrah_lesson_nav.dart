@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Previous and next lesson buttons for the bottom of a lesson page. The next
 /// button carries the name of the lesson it leads to, so the reader knows where
@@ -62,7 +63,7 @@ class UmrahLessonNav extends StatelessWidget {
                     ),
                     shape: shape,
                   ),
-                  child: const Text('السابق'),
+                  child: Text(context.l10n.qPrevious),
                 ),
               ),
             ),
@@ -81,7 +82,7 @@ class UmrahLessonNav extends StatelessWidget {
                 ),
                 iconAlignment: IconAlignment.end,
                 label: Text(
-                  isLast ? 'انتهيت من الدليل' : 'التالي: $nextTitle',
+                  isLast ? context.l10n.qYouFinishedTheGuide : context.l10n.nextTitle(nextTitle ?? ''),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),

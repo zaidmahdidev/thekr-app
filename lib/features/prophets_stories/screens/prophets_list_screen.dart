@@ -10,6 +10,7 @@ import '../models/prophet_story.dart';
 import '../widgets/prophet_grid_item.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 @RoutePage()
 class ProphetsListScreen extends StatefulWidget {
@@ -41,7 +42,7 @@ class _ProphetsListScreenState extends State<ProphetsListScreen> {
     final items = _filtered;
 
     return AppScaffold(
-      title: 'قصص الأنبياء',
+      title: context.l10n.featureProphets,
       body: Column(
         children: [
           Padding(
@@ -56,12 +57,12 @@ class _ProphetsListScreenState extends State<ProphetsListScreen> {
               onChanged: (_) => setState(() {}),
               style: context.textStyles.bodyMedium,
               decoration: InputDecoration(
-                hintText: 'ابحث عن نبي...',
+                hintText: context.l10n.qSearchForAProphet,
                 prefixIcon: const AppIcon(HugeIcons.strokeRoundedSearch01),
                 suffixIcon: _controller.text.isEmpty
                     ? null
                     : IconButton(
-                        tooltip: 'مسح',
+                        tooltip: context.l10n.qClear,
                         icon: const AppIcon(HugeIcons.strokeRoundedCancel01),
                         onPressed: () => setState(_controller.clear),
                       ),
@@ -79,7 +80,7 @@ class _ProphetsListScreenState extends State<ProphetsListScreen> {
             child: items.isEmpty
                 ? Center(
                     child: Text(
-                      'لا توجد نتائج',
+                      context.l10n.qNoResults,
                       style: context.textStyles.bodyMedium?.copyWith(
                         color: context.colors.textSecondary,
                       ),

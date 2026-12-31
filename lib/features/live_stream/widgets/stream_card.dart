@@ -4,6 +4,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import '../models/live_stream_model.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// A channel in the list: YouTube thumbnail, live badge, title and description.
 class StreamCard extends StatelessWidget {
@@ -171,7 +172,7 @@ class LiveBadge extends StatelessWidget {
           ),
           SizedBox(width: 4.w),
           Text(
-            'مباشر',
+            context.l10n.qLive,
             style: context.textStyles.labelMedium?.copyWith(
               color: Colors.white,
               fontWeight: FontWeight.bold,

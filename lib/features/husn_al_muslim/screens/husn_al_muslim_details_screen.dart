@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 @RoutePage()
 class HusinAlMuslimDetailsScreen extends ConsumerStatefulWidget {
@@ -123,13 +124,13 @@ class _HusinAlMuslimDetailsScreenState
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'تم إكمال جميع الأذكار',
+                    context.l10n.qAllAdhkarCompleted,
                     style: context.textStyles.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   Text(
-                    'تقبل الله منك',
+                    context.l10n.qMayAllahAcceptFromYou,
                     style: context.textStyles.bodyMedium?.copyWith(
                       color: Colors.grey,
                     ),

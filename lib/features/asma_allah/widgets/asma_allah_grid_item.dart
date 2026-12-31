@@ -9,6 +9,7 @@ import 'package:thekr_app/features/settings/providers/settings_provider.dart';
 import 'package:thekr_app/core/utils/constants/app_icons.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 class AsmaAllahGridItem extends ConsumerWidget {
   final AsmaAllah item;
@@ -115,7 +116,7 @@ class AsmaAllahGridItem extends ConsumerWidget {
                           );
                         },
                         icon: AppIcon(AppIcons.share, size: 20.w),
-                        label: const Text('مشاركة'),
+                        label: Text(context.l10n.commonShare),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: context.colors.primary,
                           side: BorderSide(
@@ -137,7 +138,7 @@ class AsmaAllahGridItem extends ConsumerWidget {
                       child: ElevatedButton.icon(
                         onPressed: () => Navigator.pop(context),
                         icon: AppIcon(HugeIcons.strokeRoundedCheckmarkCircle02, size: 20.w),
-                        label: const Text('فهمت'),
+                        label: Text(context.l10n.qGotIt),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: context.colors.primary,
                           foregroundColor: Colors.white,

@@ -1,22 +1,35 @@
 import 'dart:convert';
 import 'package:intl/intl.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Every tick box of a day.
 enum HabitField {
-  fajr('الفجر', isFard: true),
-  dhuhr('الظهر', isFard: true),
-  asr('العصر', isFard: true),
-  maghrib('المغرب', isFard: true),
-  isha('العشاء', isFard: true),
-  rawatib('السنن الرواتب'),
-  qiyam('قيام الليل'),
-  quranWird('الورد القرآني'),
-  morningAzkar('أذكار الصباح'),
-  eveningAzkar('أذكار المساء');
+  fajr(isFard: true),
+  dhuhr(isFard: true),
+  asr(isFard: true),
+  maghrib(isFard: true),
+  isha(isFard: true),
+  rawatib,
+  qiyam,
+  quranWird,
+  morningAzkar,
+  eveningAzkar;
 
-  const HabitField(this.label, {this.isFard = false});
+  String get label => switch (this) {
+    fajr => AppLanguage.l10n.prayerFajr,
+    dhuhr => AppLanguage.l10n.prayerDhuhr,
+    asr => AppLanguage.l10n.prayerAsr,
+    maghrib => AppLanguage.l10n.prayerMaghrib,
+    isha => AppLanguage.l10n.prayerIsha,
+    rawatib => AppLanguage.l10n.qRegularSunnahPrayers,
+    qiyam => AppLanguage.l10n.qNightPrayer,
+    quranWird => AppLanguage.l10n.qQuranPortion,
+    morningAzkar => AppLanguage.l10n.morningAdhkar,
+    eveningAzkar => AppLanguage.l10n.eveningAdhkar,
+  };
 
-  final String label;
+  const HabitField({this.isFard = false});
+
 
   /// One of the five prayers.
   final bool isFard;

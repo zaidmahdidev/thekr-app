@@ -2911,4 +2911,685 @@ class L10nAr extends L10n {
   String verseHeading(Object n) {
     return '— الآية $n:';
   }
+
+  @override
+  String get qTheBeautifulNamesOfAllah => 'أسماء الله الحسنى';
+
+  @override
+  String get qGotIt => 'فهمت';
+
+  @override
+  String get qShowAsAList => 'عرض كقائمة';
+
+  @override
+  String get qShowAsPages => 'عرض بالتمرير الأفقي';
+
+  @override
+  String get qAllAdhkarCompleted => 'تم إكمال جميع الأذكار';
+
+  @override
+  String get qMayAllahAcceptFromYou => 'تقبل الله منك';
+
+  @override
+  String get qMyAdhkar => 'أذكاري المخصصة';
+
+  @override
+  String get qNoAdhkarAddedYet => 'لا توجد أذكار مضافة بعد';
+
+  @override
+  String get qAddYourOwnAdhkarAnd => 'أضف أذكارك الخاصة وشاركها مع من تحب';
+
+  @override
+  String get qAddANewDhikr => 'إضافة ذكر جديد';
+
+  @override
+  String get qWriteTheDhikrHere => 'اكتب نص الذكر هنا...';
+
+  @override
+  String get qPleaseEnterTheDhikrText => 'يرجى إدخال نص الذكر';
+
+  @override
+  String get qItsVirtueOptional => 'فضل الذكر (اختياري)';
+
+  @override
+  String get qSaveChanges => 'حفظ التعديلات';
+
+  @override
+  String get qEdit => 'تعديل';
+
+  @override
+  String get qDhikrCopied => 'تم نسخ الذكر';
+
+  @override
+  String get qAreYouSureYouWant => 'هل أنت متأكد من حذف هذا الذكر؟';
+
+  @override
+  String get qEditDhikr => 'تعديل الذكر';
+
+  @override
+  String get qEid => 'عيد';
+
+  @override
+  String get qOccasion => 'مناسبة';
+
+  @override
+  String get qRecommendedFast => 'صيام مستحب';
+
+  @override
+  String get qSunnah => 'سنة';
+
+  @override
+  String get qTheHijriDateMayDiffer =>
+      'قد يختلف التاريخ الهجري يوماً واحداً عن رؤية الهلال في بلدك.';
+
+  @override
+  String get qFastingIsRecommendedOnThis => 'يُستحب الصيام في هذا اليوم.';
+
+  @override
+  String get qFriday => 'يوم الجمعة';
+
+  @override
+  String get qItIsRecommendedToRead =>
+      'يُستحب قراءة سورة الكهف والإكثار من الصلاة على النبي ﷺ.';
+
+  @override
+  String get qNoSpecialOccasionsOnThis => 'لا توجد مناسبات خاصة في هذا اليوم.';
+
+  @override
+  String get qTomorrow => 'غداً';
+
+  @override
+  String get qInTwoDays => 'بعد يومين';
+
+  @override
+  String get weekdaySatShort => 'السبت';
+
+  @override
+  String get weekdaySunShort => 'الأحد';
+
+  @override
+  String get weekdayMonShort => 'الاثنين';
+
+  @override
+  String get weekdayTueShort => 'الثلاثاء';
+
+  @override
+  String get weekdayWedShort => 'الأربعاء';
+
+  @override
+  String get weekdayThuShort => 'الخميس';
+
+  @override
+  String get weekdayFriShort => 'الجمعة';
+
+  @override
+  String get qUpcomingOccasions => 'المناسبات القادمة';
+
+  @override
+  String get qRegularSunnahPrayers => 'السنن الرواتب';
+
+  @override
+  String get qNightPrayer => 'قيام الليل';
+
+  @override
+  String get qQuranPortion => 'الورد القرآني';
+
+  @override
+  String get qBackToThisMonth => 'العودة إلى هذا الشهر';
+
+  @override
+  String get qVoluntaryActsAndAdhkar => 'النوافل والأذكار';
+
+  @override
+  String get qMonthDetails => 'تفصيل الشهر';
+
+  @override
+  String get qCurrentStreak => 'السلسلة الحالية';
+
+  @override
+  String get qLongestStreak => 'أطول سلسلة';
+
+  @override
+  String get qFullDaysThisMonth => 'أيام كاملة هذا الشهر';
+
+  @override
+  String get qYourDayYouPrayedThem => 'يومك: أتممتَ صلواتك، تقبّل الله منك';
+
+  @override
+  String get qYourDayTickWhatYou => 'يومك: علّم ما أدّيته';
+
+  @override
+  String get qDuasAndAdhkar => 'الأدعية والأذكار';
+
+  @override
+  String get qNotes2 => 'تنبيهات';
+
+  @override
+  String get qAboutHajj => 'تعرّف على الحج';
+
+  @override
+  String get qWhatIsHajj => 'ما هو الحج؟';
+
+  @override
+  String get qItsRulingAndConditions => 'حكمه وشروطه';
+
+  @override
+  String get qTimeOfHajj => 'زمن الحج';
+
+  @override
+  String get qVirtueOfHajj => 'فضل الحج';
+
+  @override
+  String get qPillarsAndObligationsOfHajj => 'أركان الحج وواجباته';
+
+  @override
+  String get qPermitAndRegistration => 'التصريح والتسجيل';
+
+  @override
+  String get qNoHajjWithoutAPermit => 'لا حج بلا تصريح';
+
+  @override
+  String get qOfficialSources => 'المصادر الرسمية';
+
+  @override
+  String get qNusukPlatform => 'منصة نسك';
+
+  @override
+  String get qMinistryOfHajjAndUmrah => 'وزارة الحج والعمرة';
+
+  @override
+  String get qHajjGuide => 'دليل الحاج';
+
+  @override
+  String get qLearnHajjBeforeYouTravel => 'تعلّم الحج قبل أن تسافر';
+
+  @override
+  String get qASimpleReferenceForAll =>
+      'مرجع مبسّط لكل الأعمار، يشرح المناسك يوماً بيوم بأدلتها.';
+
+  @override
+  String get qReadItAtHomeAt =>
+      'اقرأه في بيتك وأنت مرتاح، وأثناء الحج اترك هاتفك في جيبك وتفرّغ للعبادة.';
+
+  @override
+  String get qFirstStep => 'الخطوة الأولى';
+
+  @override
+  String get qChooseYourTypeOfHajj => 'اختر نسكك أولاً';
+
+  @override
+  String get qTamattuQiranOrIfradIt =>
+      'التمتع أو القِران أو الإفراد، وهو يحدد ما تفعله بعده';
+
+  @override
+  String get qHajjAtAGlance => 'الحج في نظرة';
+
+  @override
+  String get qTheseAreTheStagesOf =>
+      'هذه مراحل الحج بالترتيب. اضغط على أي مرحلة لتقرأ شرحها.';
+
+  @override
+  String get qLearnMore => 'تعرّف أكثر';
+
+  @override
+  String get qItsRulingVirtuePillarsAnd => 'حكمه وفضله وأركانه وواجباته';
+
+  @override
+  String get qWhatYouNeedBeforeBooking => 'ما تحتاجه قبل أن تحجز';
+
+  @override
+  String get qWhereDoIEnterIhram => 'من أين أحرم؟';
+
+  @override
+  String get qTheMiqatForWhereYou => 'الميقات المناسب لجهة قدومك';
+
+  @override
+  String get qIhramProhibitions => 'محظورات الإحرام';
+
+  @override
+  String get qWhatIsForbiddenInIhram => 'ما يُمنع على المحرم وما يجوز له';
+
+  @override
+  String get qSpecialRulingsAndFidya => 'أحكام خاصة والفدية';
+
+  @override
+  String get qWomenTheSickTheSacrifice => 'المرأة والمريض والهدي والفدية';
+
+  @override
+  String get qCommonMistakes => 'الأخطاء الشائعة';
+
+  @override
+  String get qMistakesManyPeopleMakeAnd => 'أخطاء يقع فيها كثيرون وصوابها';
+
+  @override
+  String get qPackingList => 'قائمة التجهيز';
+
+  @override
+  String get qWhatToTakeBeforeYou => 'ما تحتاج حمله قبل السفر';
+
+  @override
+  String get qShareAPrintableSummary => 'مشاركة ملخص للطباعة';
+
+  @override
+  String get qTypesOfHajj => 'أنواع الحج';
+
+  @override
+  String get qHowToPerformIt => 'كيف تؤديه';
+
+  @override
+  String get qSacrificeHady => 'الهدي';
+
+  @override
+  String get qLeavingIhram => 'التحلل';
+
+  @override
+  String get qBest => 'الأفضل';
+
+  @override
+  String get qTarwiyah => 'التروية';
+
+  @override
+  String get qArafah => 'عرفة';
+
+  @override
+  String get qMuzdalifah => 'مزدلفة';
+
+  @override
+  String get qDayOfSacrifice => 'يوم النحر';
+
+  @override
+  String get qTashreeq => 'التشريق';
+
+  @override
+  String get qFarewell => 'الوداع';
+
+  @override
+  String get qHisnAlMuslim => 'حُصن المسلم';
+
+  @override
+  String get qMakkahLiveHolyQuran => 'بث مكة المكرمة - قرآن كريم';
+
+  @override
+  String get qLiveFromMasjidAlHaram => 'بث مباشر من المسجد الحرام بمكة المكرمة';
+
+  @override
+  String get qMadinahLiveSunnahChannel => 'بث المدينة المنورة - السنة النبوية';
+
+  @override
+  String get qLiveSunnahChannelFromThe =>
+      'بث مباشر لقناة السنة النبوية من المسجد النبوي بالمدينة المنورة';
+
+  @override
+  String get qNoInternetConnectionPleaseCheck =>
+      'لا يوجد اتصال بالإنترنت، يرجى التحقق من الشبكة';
+
+  @override
+  String get qNoInternetConnection => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get qLiveStream => 'البث المباشر';
+
+  @override
+  String get qChooseAChannel => 'اختر القناة';
+
+  @override
+  String get qReloadTheStream => 'إعادة تحميل البث';
+
+  @override
+  String get qTryAgain => 'إعادة المحاولة';
+
+  @override
+  String get qLive => 'مباشر';
+
+  @override
+  String get qSearchForAProphet => 'ابحث عن نبي...';
+
+  @override
+  String get qNoResults => 'لا توجد نتائج';
+
+  @override
+  String get qTheWholeStoryWasCopied => 'تم نسخ القصة بالكامل';
+
+  @override
+  String get qTheStory => 'القصة';
+
+  @override
+  String get qLessons => 'الدروس والعبَر';
+
+  @override
+  String get qLessonsDrawnFromTheStory => 'دروس مستخلصة من نص القصة أعلاه';
+
+  @override
+  String get qCopyTheStory => 'نسخ القصة';
+
+  @override
+  String get qPrevious => 'السابق';
+
+  @override
+  String get qNext => 'التالي';
+
+  @override
+  String get qSource => 'المصدر';
+
+  @override
+  String get qBeingSourced => 'قيد التوثيق';
+
+  @override
+  String get qAll => 'الكل';
+
+  @override
+  String get qFavourites2 => 'المفضلة';
+
+  @override
+  String get qReciters => 'القراء';
+
+  @override
+  String get qVariousRecitations => 'تلاوات متنوعة';
+
+  @override
+  String get qAdhkarAndCalm => 'أذكار وسكينة';
+
+  @override
+  String get qTafsirAndSciences => 'تفسير وعلوم';
+
+  @override
+  String get qTranslationsOfMeanings => 'ترجمات المعاني';
+
+  @override
+  String get qNoFavouriteStations => 'لا توجد إذاعات في المفضلة';
+
+  @override
+  String get qTapTheHeartBesideAny =>
+      'اضغط على القلب بجانب أي إذاعة لتجدها هنا.';
+
+  @override
+  String get qTryAnotherSearchWordOr => 'جرّب كلمة بحث أخرى أو غيّر التصنيف.';
+
+  @override
+  String get qSearchForAReciterOr => 'ابحث عن قارئ أو إذاعة';
+
+  @override
+  String get qConnecting => 'جارٍ الاتصال…';
+
+  @override
+  String get qLoading => 'جارٍ التحميل…';
+
+  @override
+  String get qCouldNotPlay => 'تعذّر التشغيل';
+
+  @override
+  String get qTapPlayOrChooseFrom => 'اضغط تشغيل أو اختر من القائمة';
+
+  @override
+  String get qPreviousStation => 'الإذاعة السابقة';
+
+  @override
+  String get qNextStation => 'الإذاعة التالية';
+
+  @override
+  String get qSleepTimerCancelled => 'تم إلغاء مؤقت النوم';
+
+  @override
+  String get qReadyToPlay => 'جاهز للتشغيل';
+
+  @override
+  String get qNoConnection => 'لا يوجد اتصال';
+
+  @override
+  String get qChooseAStationToListen => 'اختر إذاعة للاستماع';
+
+  @override
+  String get qNoInternetConnectionTheStream =>
+      'لا يوجد اتصال بالإنترنت. سيعود البث تلقائياً عند توفر الاتصال.';
+
+  @override
+  String get qCouldNotConnectToThis =>
+      'تعذّر الاتصال بهذه الإذاعة. حاول مرة أخرى أو اختر إذاعة أخرى.';
+
+  @override
+  String get qSleepTimer => 'مؤقت النوم';
+
+  @override
+  String get qRemoveFromFavourites2 => 'إزالة من المفضلة';
+
+  @override
+  String get qAddToFavourites2 => 'إضافة إلى المفضلة';
+
+  @override
+  String get q1Hour => 'ساعة';
+
+  @override
+  String get q2Hours => 'ساعتان';
+
+  @override
+  String get q15Hours => 'ساعة ونصف';
+
+  @override
+  String get qTheStreamFadesOutAfter =>
+      'يتوقف البث تدريجياً بعد المدة التي تختارها.';
+
+  @override
+  String get qCancelTheTimer => 'إلغاء المؤقت';
+
+  @override
+  String get qByLandOrSea => 'براً وبحراً';
+
+  @override
+  String get qByAir => 'جواً';
+
+  @override
+  String get qLivingNearby => 'مقيم قريب';
+
+  @override
+  String get qForEveryone => 'على الجميع';
+
+  @override
+  String get qForMenOnly => 'على الرجال فقط';
+
+  @override
+  String get qForWomenOnly => 'على النساء فقط';
+
+  @override
+  String get qAboutUmrah => 'تعرّف على العمرة';
+
+  @override
+  String get qWhatIsUmrah => 'ما هي العمرة؟';
+
+  @override
+  String get qVirtueOfUmrah => 'فضل العمرة';
+
+  @override
+  String get qWhatUmrahIsMadeOf => 'مما تتكوّن العمرة';
+
+  @override
+  String get qWhenIsItDoneAnd => 'متى تؤدّى وكم تستغرق؟';
+
+  @override
+  String get qEachDirectionHasAMiqat =>
+      'لكل جهة ميقات حدّده النبي ﷺ. كيف ستصل إلى مكة؟';
+
+  @override
+  String get qTheFiveMiqats => 'المواقيت الخمسة';
+
+  @override
+  String get qAnIllustrationOfDirectionsNot =>
+      'مخطط توضيحي للاتجاهات وليس بمقياس رسم. اضغط على ميقات لتفاصيله.';
+
+  @override
+  String get qOrChooseWhereYouAre => 'أو اختر من أين أنت قادم';
+
+  @override
+  String get qWhereDoYouLive => 'أين تقيم؟';
+
+  @override
+  String get qTheBasisOfTheMiqats => 'الأصل في المواقيت';
+
+  @override
+  String get qWhatIsAllowedInIhram => 'ما يجوز للمحرم';
+
+  @override
+  String get qUmrahAtAGlance => 'العمرة في نظرة';
+
+  @override
+  String get qTheseAreTheRitesOf =>
+      'هذه مناسك العمرة بالترتيب. اضغط على أي منسك لتقرأ شرحه.';
+
+  @override
+  String get qItsMeaningVirtueAndPillars => 'معناها وفضلها وأركانها';
+
+  @override
+  String get qHowToPerformIt2 => 'كيف تؤديها';
+
+  @override
+  String get qYourMiqat => 'ميقاتك';
+
+  @override
+  String get qNorth => 'الشمال ↑';
+
+  @override
+  String get qMakkah => 'مكة';
+
+  @override
+  String get qClearTheTicks => 'مسح العلامات';
+
+  @override
+  String get qUntickAllItems => 'هل تريد إلغاء تحديد كل العناصر؟';
+
+  @override
+  String get qAllReadyHaveAnEasy => 'كل شيء جاهز، سفراً ميسّراً';
+
+  @override
+  String get qYourPacking => 'تجهيزاتك';
+
+  @override
+  String get qLargerText => 'تكبير الخط';
+
+  @override
+  String get qSmallerText => 'تصغير الخط';
+
+  @override
+  String get qLearnUmrahBeforeYouTravel => 'تعلّم العمرة قبل أن تسافر';
+
+  @override
+  String get qASimpleInteractiveReferenceExplaining =>
+      'مرجع مبسّط تفاعلي، يشرح المناسك بالترتيب بأدلتها.';
+
+  @override
+  String get qReadItAtHomeAt2 =>
+      'اقرأه في بيتك وأنت مرتاح، وأثناء العمرة اترك هاتفك في جيبك وتفرّغ للعبادة.';
+
+  @override
+  String get qYouFinishedTheGuide => 'انتهيت من الدليل';
+
+  @override
+  String get qKnowingTheseMistakesBeforeYou =>
+      'معرفة هذه الأخطاء قبل السفر تُجنّبك الوقوع فيها.';
+
+  @override
+  String get qMistake => 'الخطأ';
+
+  @override
+  String get qCorrect => 'الصواب';
+
+  @override
+  String get qIhram => 'الإحرام';
+
+  @override
+  String get qEnteringTheHaram => 'دخول الحرم';
+
+  @override
+  String get qTawaf => 'الطواف';
+
+  @override
+  String get qTwoRakAhsOfTawaf => 'ركعتا الطواف';
+
+  @override
+  String get qSaI => 'السعي';
+
+  @override
+  String get qShorteningTheHair => 'التقصير';
+
+  @override
+  String get qPillar => 'ركن';
+
+  @override
+  String gregorianTwoMonths(Object from, Object to, Object year) {
+    return '$from - $to $year م';
+  }
+
+  @override
+  String inDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'بعد $count يوماً',
+      few: 'بعد $count أيام',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String weekdayGregorianDate(
+    Object weekday,
+    Object day,
+    Object month,
+    Object year,
+  ) {
+    return '$weekday $day $month $year م';
+  }
+
+  @override
+  String hajjStage(Object day, Object n, Object total) {
+    return '$day · المرحلة $n من $total';
+  }
+
+  @override
+  String get externalSiteWarning =>
+      'يفتح الزر موقعاً خارجياً. تأكد من أنك على الموقع الرسمي قبل إدخال أي بيانات أو دفع أي مبلغ.';
+
+  @override
+  String talbiyahSay(Object talbiyah) {
+    return 'تقول عند الإحرام: $talbiyah';
+  }
+
+  @override
+  String get storyUnderReview =>
+      'نص هذه القصة قيد المراجعة، وسيُستبدل بنص موثّق من كتب أهل العلم مع ذكر المصدر. ما يُنقل من القصص هنا يجب مراجعته على المصادر المعتمدة.';
+
+  @override
+  String sourceBookAuthor(Object book, Object author) {
+    return 'المصدر: $book - $author';
+  }
+
+  @override
+  String radioStopsIn(Object minutes) {
+    return 'سيتوقف البث بعد $minutes دقيقة';
+  }
+
+  @override
+  String minutesShort(Object minutes) {
+    return '$minutes دقيقة';
+  }
+
+  @override
+  String umrahStep(Object n, Object total) {
+    return 'المنسك $n من $total';
+  }
+
+  @override
+  String evidenceLabel(Object evidence) {
+    return 'الدليل: $evidence';
+  }
+
+  @override
+  String get guideDisclaimer =>
+      'المحتوى ملخّص من القرآن والسنة وإرشادات وزارة الحج والعمرة وفتاوى أهل العلم. وللمسائل الخاصة بحالتك راجع أهل العلم الثقات.';
+
+  @override
+  String nextTitle(Object title) {
+    return 'التالي: $title';
+  }
+
+  @override
+  String get fullDateFormat => 'EEEE، d MMMM yyyy';
 }

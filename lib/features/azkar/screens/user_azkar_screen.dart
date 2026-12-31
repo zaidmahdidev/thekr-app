@@ -11,6 +11,7 @@ import 'package:thekr_app/features/azkar/widgets/add_thikr_sheet.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 @RoutePage()
 class UserAzkarScreen extends ConsumerWidget {
@@ -22,7 +23,7 @@ class UserAzkarScreen extends ConsumerWidget {
 
     return AppScaffold(
       appBar: BaseAppBar(
-        title: 'أذكاري المخصصة',
+        title: context.l10n.qMyAdhkar,
         actions: [
           IconButton(
             icon: const AppIcon(HugeIcons.strokeRoundedZoomIn),
@@ -74,10 +75,10 @@ class UserAzkarScreen extends ConsumerWidget {
             color: context.colors.primary.withValues(alpha: 0.2),
           ),
           SizedBox(height: 16.h),
-          Text('لا توجد أذكار مضافة بعد', style: context.textStyles.bodyLarge),
+          Text(context.l10n.qNoAdhkarAddedYet, style: context.textStyles.bodyLarge),
           SizedBox(height: 8.h),
           Text(
-            'أضف أذكارك الخاصة وشاركها مع من تحب',
+            context.l10n.qAddYourOwnAdhkarAnd,
             style: context.textStyles.bodyMedium?.copyWith(
               color: context.colors.textSecondary,
             ),
@@ -86,7 +87,7 @@ class UserAzkarScreen extends ConsumerWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 40.w),
             child: AppButton(
-              text: 'إضافة ذكر جديد',
+              text: context.l10n.qAddANewDhikr,
               onTap: () => _showAddSheet(context),
             ),
           ),
@@ -96,6 +97,6 @@ class UserAzkarScreen extends ConsumerWidget {
   }
 
   void _showAddSheet(BuildContext context) {
-    context.showSheet(title: 'إضافة ذكر جديد', child: const AddThikrSheet());
+    context.showSheet(title: context.l10n.qAddANewDhikr, child: const AddThikrSheet());
   }
 }

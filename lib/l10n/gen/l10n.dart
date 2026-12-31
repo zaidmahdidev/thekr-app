@@ -5190,6 +5190,1265 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'— الآية {n}:'**
   String verseHeading(Object n);
+
+  /// No description provided for @qTheBeautifulNamesOfAllah.
+  ///
+  /// In ar, this message translates to:
+  /// **'أسماء الله الحسنى'**
+  String get qTheBeautifulNamesOfAllah;
+
+  /// No description provided for @qGotIt.
+  ///
+  /// In ar, this message translates to:
+  /// **'فهمت'**
+  String get qGotIt;
+
+  /// No description provided for @qShowAsAList.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض كقائمة'**
+  String get qShowAsAList;
+
+  /// No description provided for @qShowAsPages.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض بالتمرير الأفقي'**
+  String get qShowAsPages;
+
+  /// No description provided for @qAllAdhkarCompleted.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إكمال جميع الأذكار'**
+  String get qAllAdhkarCompleted;
+
+  /// No description provided for @qMayAllahAcceptFromYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقبل الله منك'**
+  String get qMayAllahAcceptFromYou;
+
+  /// No description provided for @qMyAdhkar.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكاري المخصصة'**
+  String get qMyAdhkar;
+
+  /// No description provided for @qNoAdhkarAddedYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد أذكار مضافة بعد'**
+  String get qNoAdhkarAddedYet;
+
+  /// No description provided for @qAddYourOwnAdhkarAnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'أضف أذكارك الخاصة وشاركها مع من تحب'**
+  String get qAddYourOwnAdhkarAnd;
+
+  /// No description provided for @qAddANewDhikr.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة ذكر جديد'**
+  String get qAddANewDhikr;
+
+  /// No description provided for @qWriteTheDhikrHere.
+  ///
+  /// In ar, this message translates to:
+  /// **'اكتب نص الذكر هنا...'**
+  String get qWriteTheDhikrHere;
+
+  /// No description provided for @qPleaseEnterTheDhikrText.
+  ///
+  /// In ar, this message translates to:
+  /// **'يرجى إدخال نص الذكر'**
+  String get qPleaseEnterTheDhikrText;
+
+  /// No description provided for @qItsVirtueOptional.
+  ///
+  /// In ar, this message translates to:
+  /// **'فضل الذكر (اختياري)'**
+  String get qItsVirtueOptional;
+
+  /// No description provided for @qSaveChanges.
+  ///
+  /// In ar, this message translates to:
+  /// **'حفظ التعديلات'**
+  String get qSaveChanges;
+
+  /// No description provided for @qEdit.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل'**
+  String get qEdit;
+
+  /// No description provided for @qDhikrCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ الذكر'**
+  String get qDhikrCopied;
+
+  /// No description provided for @qAreYouSureYouWant.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل أنت متأكد من حذف هذا الذكر؟'**
+  String get qAreYouSureYouWant;
+
+  /// No description provided for @qEditDhikr.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعديل الذكر'**
+  String get qEditDhikr;
+
+  /// No description provided for @qEid.
+  ///
+  /// In ar, this message translates to:
+  /// **'عيد'**
+  String get qEid;
+
+  /// No description provided for @qOccasion.
+  ///
+  /// In ar, this message translates to:
+  /// **'مناسبة'**
+  String get qOccasion;
+
+  /// No description provided for @qRecommendedFast.
+  ///
+  /// In ar, this message translates to:
+  /// **'صيام مستحب'**
+  String get qRecommendedFast;
+
+  /// No description provided for @qSunnah.
+  ///
+  /// In ar, this message translates to:
+  /// **'سنة'**
+  String get qSunnah;
+
+  /// No description provided for @qTheHijriDateMayDiffer.
+  ///
+  /// In ar, this message translates to:
+  /// **'قد يختلف التاريخ الهجري يوماً واحداً عن رؤية الهلال في بلدك.'**
+  String get qTheHijriDateMayDiffer;
+
+  /// No description provided for @qFastingIsRecommendedOnThis.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُستحب الصيام في هذا اليوم.'**
+  String get qFastingIsRecommendedOnThis;
+
+  /// No description provided for @qFriday.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم الجمعة'**
+  String get qFriday;
+
+  /// No description provided for @qItIsRecommendedToRead.
+  ///
+  /// In ar, this message translates to:
+  /// **'يُستحب قراءة سورة الكهف والإكثار من الصلاة على النبي ﷺ.'**
+  String get qItIsRecommendedToRead;
+
+  /// No description provided for @qNoSpecialOccasionsOnThis.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مناسبات خاصة في هذا اليوم.'**
+  String get qNoSpecialOccasionsOnThis;
+
+  /// No description provided for @qTomorrow.
+  ///
+  /// In ar, this message translates to:
+  /// **'غداً'**
+  String get qTomorrow;
+
+  /// No description provided for @qInTwoDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد يومين'**
+  String get qInTwoDays;
+
+  /// No description provided for @weekdaySatShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'السبت'**
+  String get weekdaySatShort;
+
+  /// No description provided for @weekdaySunShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأحد'**
+  String get weekdaySunShort;
+
+  /// No description provided for @weekdayMonShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاثنين'**
+  String get weekdayMonShort;
+
+  /// No description provided for @weekdayTueShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'الثلاثاء'**
+  String get weekdayTueShort;
+
+  /// No description provided for @weekdayWedShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأربعاء'**
+  String get weekdayWedShort;
+
+  /// No description provided for @weekdayThuShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخميس'**
+  String get weekdayThuShort;
+
+  /// No description provided for @weekdayFriShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'الجمعة'**
+  String get weekdayFriShort;
+
+  /// No description provided for @qUpcomingOccasions.
+  ///
+  /// In ar, this message translates to:
+  /// **'المناسبات القادمة'**
+  String get qUpcomingOccasions;
+
+  /// No description provided for @qRegularSunnahPrayers.
+  ///
+  /// In ar, this message translates to:
+  /// **'السنن الرواتب'**
+  String get qRegularSunnahPrayers;
+
+  /// No description provided for @qNightPrayer.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيام الليل'**
+  String get qNightPrayer;
+
+  /// No description provided for @qQuranPortion.
+  ///
+  /// In ar, this message translates to:
+  /// **'الورد القرآني'**
+  String get qQuranPortion;
+
+  /// No description provided for @qBackToThisMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'العودة إلى هذا الشهر'**
+  String get qBackToThisMonth;
+
+  /// No description provided for @qVoluntaryActsAndAdhkar.
+  ///
+  /// In ar, this message translates to:
+  /// **'النوافل والأذكار'**
+  String get qVoluntaryActsAndAdhkar;
+
+  /// No description provided for @qMonthDetails.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفصيل الشهر'**
+  String get qMonthDetails;
+
+  /// No description provided for @qCurrentStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'السلسلة الحالية'**
+  String get qCurrentStreak;
+
+  /// No description provided for @qLongestStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'أطول سلسلة'**
+  String get qLongestStreak;
+
+  /// No description provided for @qFullDaysThisMonth.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام كاملة هذا الشهر'**
+  String get qFullDaysThisMonth;
+
+  /// No description provided for @qYourDayYouPrayedThem.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومك: أتممتَ صلواتك، تقبّل الله منك'**
+  String get qYourDayYouPrayedThem;
+
+  /// No description provided for @qYourDayTickWhatYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'يومك: علّم ما أدّيته'**
+  String get qYourDayTickWhatYou;
+
+  /// No description provided for @qDuasAndAdhkar.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأدعية والأذكار'**
+  String get qDuasAndAdhkar;
+
+  /// No description provided for @qNotes2.
+  ///
+  /// In ar, this message translates to:
+  /// **'تنبيهات'**
+  String get qNotes2;
+
+  /// No description provided for @qAboutHajj.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعرّف على الحج'**
+  String get qAboutHajj;
+
+  /// No description provided for @qWhatIsHajj.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما هو الحج؟'**
+  String get qWhatIsHajj;
+
+  /// No description provided for @qItsRulingAndConditions.
+  ///
+  /// In ar, this message translates to:
+  /// **'حكمه وشروطه'**
+  String get qItsRulingAndConditions;
+
+  /// No description provided for @qTimeOfHajj.
+  ///
+  /// In ar, this message translates to:
+  /// **'زمن الحج'**
+  String get qTimeOfHajj;
+
+  /// No description provided for @qVirtueOfHajj.
+  ///
+  /// In ar, this message translates to:
+  /// **'فضل الحج'**
+  String get qVirtueOfHajj;
+
+  /// No description provided for @qPillarsAndObligationsOfHajj.
+  ///
+  /// In ar, this message translates to:
+  /// **'أركان الحج وواجباته'**
+  String get qPillarsAndObligationsOfHajj;
+
+  /// No description provided for @qPermitAndRegistration.
+  ///
+  /// In ar, this message translates to:
+  /// **'التصريح والتسجيل'**
+  String get qPermitAndRegistration;
+
+  /// No description provided for @qNoHajjWithoutAPermit.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا حج بلا تصريح'**
+  String get qNoHajjWithoutAPermit;
+
+  /// No description provided for @qOfficialSources.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصادر الرسمية'**
+  String get qOfficialSources;
+
+  /// No description provided for @qNusukPlatform.
+  ///
+  /// In ar, this message translates to:
+  /// **'منصة نسك'**
+  String get qNusukPlatform;
+
+  /// No description provided for @qMinistryOfHajjAndUmrah.
+  ///
+  /// In ar, this message translates to:
+  /// **'وزارة الحج والعمرة'**
+  String get qMinistryOfHajjAndUmrah;
+
+  /// No description provided for @qHajjGuide.
+  ///
+  /// In ar, this message translates to:
+  /// **'دليل الحاج'**
+  String get qHajjGuide;
+
+  /// No description provided for @qLearnHajjBeforeYouTravel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعلّم الحج قبل أن تسافر'**
+  String get qLearnHajjBeforeYouTravel;
+
+  /// No description provided for @qASimpleReferenceForAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرجع مبسّط لكل الأعمار، يشرح المناسك يوماً بيوم بأدلتها.'**
+  String get qASimpleReferenceForAll;
+
+  /// No description provided for @qReadItAtHomeAt.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقرأه في بيتك وأنت مرتاح، وأثناء الحج اترك هاتفك في جيبك وتفرّغ للعبادة.'**
+  String get qReadItAtHomeAt;
+
+  /// No description provided for @qFirstStep.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوة الأولى'**
+  String get qFirstStep;
+
+  /// No description provided for @qChooseYourTypeOfHajj.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر نسكك أولاً'**
+  String get qChooseYourTypeOfHajj;
+
+  /// No description provided for @qTamattuQiranOrIfradIt.
+  ///
+  /// In ar, this message translates to:
+  /// **'التمتع أو القِران أو الإفراد، وهو يحدد ما تفعله بعده'**
+  String get qTamattuQiranOrIfradIt;
+
+  /// No description provided for @qHajjAtAGlance.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحج في نظرة'**
+  String get qHajjAtAGlance;
+
+  /// No description provided for @qTheseAreTheStagesOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه مراحل الحج بالترتيب. اضغط على أي مرحلة لتقرأ شرحها.'**
+  String get qTheseAreTheStagesOf;
+
+  /// No description provided for @qLearnMore.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعرّف أكثر'**
+  String get qLearnMore;
+
+  /// No description provided for @qItsRulingVirtuePillarsAnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'حكمه وفضله وأركانه وواجباته'**
+  String get qItsRulingVirtuePillarsAnd;
+
+  /// No description provided for @qWhatYouNeedBeforeBooking.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما تحتاجه قبل أن تحجز'**
+  String get qWhatYouNeedBeforeBooking;
+
+  /// No description provided for @qWhereDoIEnterIhram.
+  ///
+  /// In ar, this message translates to:
+  /// **'من أين أحرم؟'**
+  String get qWhereDoIEnterIhram;
+
+  /// No description provided for @qTheMiqatForWhereYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'الميقات المناسب لجهة قدومك'**
+  String get qTheMiqatForWhereYou;
+
+  /// No description provided for @qIhramProhibitions.
+  ///
+  /// In ar, this message translates to:
+  /// **'محظورات الإحرام'**
+  String get qIhramProhibitions;
+
+  /// No description provided for @qWhatIsForbiddenInIhram.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يُمنع على المحرم وما يجوز له'**
+  String get qWhatIsForbiddenInIhram;
+
+  /// No description provided for @qSpecialRulingsAndFidya.
+  ///
+  /// In ar, this message translates to:
+  /// **'أحكام خاصة والفدية'**
+  String get qSpecialRulingsAndFidya;
+
+  /// No description provided for @qWomenTheSickTheSacrifice.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرأة والمريض والهدي والفدية'**
+  String get qWomenTheSickTheSacrifice;
+
+  /// No description provided for @qCommonMistakes.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأخطاء الشائعة'**
+  String get qCommonMistakes;
+
+  /// No description provided for @qMistakesManyPeopleMakeAnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'أخطاء يقع فيها كثيرون وصوابها'**
+  String get qMistakesManyPeopleMakeAnd;
+
+  /// No description provided for @qPackingList.
+  ///
+  /// In ar, this message translates to:
+  /// **'قائمة التجهيز'**
+  String get qPackingList;
+
+  /// No description provided for @qWhatToTakeBeforeYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما تحتاج حمله قبل السفر'**
+  String get qWhatToTakeBeforeYou;
+
+  /// No description provided for @qShareAPrintableSummary.
+  ///
+  /// In ar, this message translates to:
+  /// **'مشاركة ملخص للطباعة'**
+  String get qShareAPrintableSummary;
+
+  /// No description provided for @qTypesOfHajj.
+  ///
+  /// In ar, this message translates to:
+  /// **'أنواع الحج'**
+  String get qTypesOfHajj;
+
+  /// No description provided for @qHowToPerformIt.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تؤديه'**
+  String get qHowToPerformIt;
+
+  /// No description provided for @qSacrificeHady.
+  ///
+  /// In ar, this message translates to:
+  /// **'الهدي'**
+  String get qSacrificeHady;
+
+  /// No description provided for @qLeavingIhram.
+  ///
+  /// In ar, this message translates to:
+  /// **'التحلل'**
+  String get qLeavingIhram;
+
+  /// No description provided for @qBest.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأفضل'**
+  String get qBest;
+
+  /// No description provided for @qTarwiyah.
+  ///
+  /// In ar, this message translates to:
+  /// **'التروية'**
+  String get qTarwiyah;
+
+  /// No description provided for @qArafah.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرفة'**
+  String get qArafah;
+
+  /// No description provided for @qMuzdalifah.
+  ///
+  /// In ar, this message translates to:
+  /// **'مزدلفة'**
+  String get qMuzdalifah;
+
+  /// No description provided for @qDayOfSacrifice.
+  ///
+  /// In ar, this message translates to:
+  /// **'يوم النحر'**
+  String get qDayOfSacrifice;
+
+  /// No description provided for @qTashreeq.
+  ///
+  /// In ar, this message translates to:
+  /// **'التشريق'**
+  String get qTashreeq;
+
+  /// No description provided for @qFarewell.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوداع'**
+  String get qFarewell;
+
+  /// No description provided for @qHisnAlMuslim.
+  ///
+  /// In ar, this message translates to:
+  /// **'حُصن المسلم'**
+  String get qHisnAlMuslim;
+
+  /// No description provided for @qMakkahLiveHolyQuran.
+  ///
+  /// In ar, this message translates to:
+  /// **'بث مكة المكرمة - قرآن كريم'**
+  String get qMakkahLiveHolyQuran;
+
+  /// No description provided for @qLiveFromMasjidAlHaram.
+  ///
+  /// In ar, this message translates to:
+  /// **'بث مباشر من المسجد الحرام بمكة المكرمة'**
+  String get qLiveFromMasjidAlHaram;
+
+  /// No description provided for @qMadinahLiveSunnahChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'بث المدينة المنورة - السنة النبوية'**
+  String get qMadinahLiveSunnahChannel;
+
+  /// No description provided for @qLiveSunnahChannelFromThe.
+  ///
+  /// In ar, this message translates to:
+  /// **'بث مباشر لقناة السنة النبوية من المسجد النبوي بالمدينة المنورة'**
+  String get qLiveSunnahChannelFromThe;
+
+  /// No description provided for @qNoInternetConnectionPleaseCheck.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت، يرجى التحقق من الشبكة'**
+  String get qNoInternetConnectionPleaseCheck;
+
+  /// No description provided for @qNoInternetConnection.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت'**
+  String get qNoInternetConnection;
+
+  /// No description provided for @qLiveStream.
+  ///
+  /// In ar, this message translates to:
+  /// **'البث المباشر'**
+  String get qLiveStream;
+
+  /// No description provided for @qChooseAChannel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر القناة'**
+  String get qChooseAChannel;
+
+  /// No description provided for @qReloadTheStream.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة تحميل البث'**
+  String get qReloadTheStream;
+
+  /// No description provided for @qTryAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'إعادة المحاولة'**
+  String get qTryAgain;
+
+  /// No description provided for @qLive.
+  ///
+  /// In ar, this message translates to:
+  /// **'مباشر'**
+  String get qLive;
+
+  /// No description provided for @qSearchForAProphet.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن نبي...'**
+  String get qSearchForAProphet;
+
+  /// No description provided for @qNoResults.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد نتائج'**
+  String get qNoResults;
+
+  /// No description provided for @qTheWholeStoryWasCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ القصة بالكامل'**
+  String get qTheWholeStoryWasCopied;
+
+  /// No description provided for @qTheStory.
+  ///
+  /// In ar, this message translates to:
+  /// **'القصة'**
+  String get qTheStory;
+
+  /// No description provided for @qLessons.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدروس والعبَر'**
+  String get qLessons;
+
+  /// No description provided for @qLessonsDrawnFromTheStory.
+  ///
+  /// In ar, this message translates to:
+  /// **'دروس مستخلصة من نص القصة أعلاه'**
+  String get qLessonsDrawnFromTheStory;
+
+  /// No description provided for @qCopyTheStory.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ القصة'**
+  String get qCopyTheStory;
+
+  /// No description provided for @qPrevious.
+  ///
+  /// In ar, this message translates to:
+  /// **'السابق'**
+  String get qPrevious;
+
+  /// No description provided for @qNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get qNext;
+
+  /// No description provided for @qSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر'**
+  String get qSource;
+
+  /// No description provided for @qBeingSourced.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد التوثيق'**
+  String get qBeingSourced;
+
+  /// No description provided for @qAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get qAll;
+
+  /// No description provided for @qFavourites2.
+  ///
+  /// In ar, this message translates to:
+  /// **'المفضلة'**
+  String get qFavourites2;
+
+  /// No description provided for @qReciters.
+  ///
+  /// In ar, this message translates to:
+  /// **'القراء'**
+  String get qReciters;
+
+  /// No description provided for @qVariousRecitations.
+  ///
+  /// In ar, this message translates to:
+  /// **'تلاوات متنوعة'**
+  String get qVariousRecitations;
+
+  /// No description provided for @qAdhkarAndCalm.
+  ///
+  /// In ar, this message translates to:
+  /// **'أذكار وسكينة'**
+  String get qAdhkarAndCalm;
+
+  /// No description provided for @qTafsirAndSciences.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفسير وعلوم'**
+  String get qTafsirAndSciences;
+
+  /// No description provided for @qTranslationsOfMeanings.
+  ///
+  /// In ar, this message translates to:
+  /// **'ترجمات المعاني'**
+  String get qTranslationsOfMeanings;
+
+  /// No description provided for @qNoFavouriteStations.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد إذاعات في المفضلة'**
+  String get qNoFavouriteStations;
+
+  /// No description provided for @qTapTheHeartBesideAny.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط على القلب بجانب أي إذاعة لتجدها هنا.'**
+  String get qTapTheHeartBesideAny;
+
+  /// No description provided for @qTryAnotherSearchWordOr.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب كلمة بحث أخرى أو غيّر التصنيف.'**
+  String get qTryAnotherSearchWordOr;
+
+  /// No description provided for @qSearchForAReciterOr.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابحث عن قارئ أو إذاعة'**
+  String get qSearchForAReciterOr;
+
+  /// No description provided for @qConnecting.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ الاتصال…'**
+  String get qConnecting;
+
+  /// No description provided for @qLoading.
+  ///
+  /// In ar, this message translates to:
+  /// **'جارٍ التحميل…'**
+  String get qLoading;
+
+  /// No description provided for @qCouldNotPlay.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر التشغيل'**
+  String get qCouldNotPlay;
+
+  /// No description provided for @qTapPlayOrChooseFrom.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط تشغيل أو اختر من القائمة'**
+  String get qTapPlayOrChooseFrom;
+
+  /// No description provided for @qPreviousStation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإذاعة السابقة'**
+  String get qPreviousStation;
+
+  /// No description provided for @qNextStation.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإذاعة التالية'**
+  String get qNextStation;
+
+  /// No description provided for @qSleepTimerCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء مؤقت النوم'**
+  String get qSleepTimerCancelled;
+
+  /// No description provided for @qReadyToPlay.
+  ///
+  /// In ar, this message translates to:
+  /// **'جاهز للتشغيل'**
+  String get qReadyToPlay;
+
+  /// No description provided for @qNoConnection.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال'**
+  String get qNoConnection;
+
+  /// No description provided for @qChooseAStationToListen.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر إذاعة للاستماع'**
+  String get qChooseAStationToListen;
+
+  /// No description provided for @qNoInternetConnectionTheStream.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يوجد اتصال بالإنترنت. سيعود البث تلقائياً عند توفر الاتصال.'**
+  String get qNoInternetConnectionTheStream;
+
+  /// No description provided for @qCouldNotConnectToThis.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعذّر الاتصال بهذه الإذاعة. حاول مرة أخرى أو اختر إذاعة أخرى.'**
+  String get qCouldNotConnectToThis;
+
+  /// No description provided for @qSleepTimer.
+  ///
+  /// In ar, this message translates to:
+  /// **'مؤقت النوم'**
+  String get qSleepTimer;
+
+  /// No description provided for @qRemoveFromFavourites2.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة من المفضلة'**
+  String get qRemoveFromFavourites2;
+
+  /// No description provided for @qAddToFavourites2.
+  ///
+  /// In ar, this message translates to:
+  /// **'إضافة إلى المفضلة'**
+  String get qAddToFavourites2;
+
+  /// No description provided for @q1Hour.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعة'**
+  String get q1Hour;
+
+  /// No description provided for @q2Hours.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعتان'**
+  String get q2Hours;
+
+  /// No description provided for @q15Hours.
+  ///
+  /// In ar, this message translates to:
+  /// **'ساعة ونصف'**
+  String get q15Hours;
+
+  /// No description provided for @qTheStreamFadesOutAfter.
+  ///
+  /// In ar, this message translates to:
+  /// **'يتوقف البث تدريجياً بعد المدة التي تختارها.'**
+  String get qTheStreamFadesOutAfter;
+
+  /// No description provided for @qCancelTheTimer.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء المؤقت'**
+  String get qCancelTheTimer;
+
+  /// No description provided for @qByLandOrSea.
+  ///
+  /// In ar, this message translates to:
+  /// **'براً وبحراً'**
+  String get qByLandOrSea;
+
+  /// No description provided for @qByAir.
+  ///
+  /// In ar, this message translates to:
+  /// **'جواً'**
+  String get qByAir;
+
+  /// No description provided for @qLivingNearby.
+  ///
+  /// In ar, this message translates to:
+  /// **'مقيم قريب'**
+  String get qLivingNearby;
+
+  /// No description provided for @qForEveryone.
+  ///
+  /// In ar, this message translates to:
+  /// **'على الجميع'**
+  String get qForEveryone;
+
+  /// No description provided for @qForMenOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'على الرجال فقط'**
+  String get qForMenOnly;
+
+  /// No description provided for @qForWomenOnly.
+  ///
+  /// In ar, this message translates to:
+  /// **'على النساء فقط'**
+  String get qForWomenOnly;
+
+  /// No description provided for @qAboutUmrah.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعرّف على العمرة'**
+  String get qAboutUmrah;
+
+  /// No description provided for @qWhatIsUmrah.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما هي العمرة؟'**
+  String get qWhatIsUmrah;
+
+  /// No description provided for @qVirtueOfUmrah.
+  ///
+  /// In ar, this message translates to:
+  /// **'فضل العمرة'**
+  String get qVirtueOfUmrah;
+
+  /// No description provided for @qWhatUmrahIsMadeOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'مما تتكوّن العمرة'**
+  String get qWhatUmrahIsMadeOf;
+
+  /// No description provided for @qWhenIsItDoneAnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'متى تؤدّى وكم تستغرق؟'**
+  String get qWhenIsItDoneAnd;
+
+  /// No description provided for @qEachDirectionHasAMiqat.
+  ///
+  /// In ar, this message translates to:
+  /// **'لكل جهة ميقات حدّده النبي ﷺ. كيف ستصل إلى مكة؟'**
+  String get qEachDirectionHasAMiqat;
+
+  /// No description provided for @qTheFiveMiqats.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواقيت الخمسة'**
+  String get qTheFiveMiqats;
+
+  /// No description provided for @qAnIllustrationOfDirectionsNot.
+  ///
+  /// In ar, this message translates to:
+  /// **'مخطط توضيحي للاتجاهات وليس بمقياس رسم. اضغط على ميقات لتفاصيله.'**
+  String get qAnIllustrationOfDirectionsNot;
+
+  /// No description provided for @qOrChooseWhereYouAre.
+  ///
+  /// In ar, this message translates to:
+  /// **'أو اختر من أين أنت قادم'**
+  String get qOrChooseWhereYouAre;
+
+  /// No description provided for @qWhereDoYouLive.
+  ///
+  /// In ar, this message translates to:
+  /// **'أين تقيم؟'**
+  String get qWhereDoYouLive;
+
+  /// No description provided for @qTheBasisOfTheMiqats.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأصل في المواقيت'**
+  String get qTheBasisOfTheMiqats;
+
+  /// No description provided for @qWhatIsAllowedInIhram.
+  ///
+  /// In ar, this message translates to:
+  /// **'ما يجوز للمحرم'**
+  String get qWhatIsAllowedInIhram;
+
+  /// No description provided for @qUmrahAtAGlance.
+  ///
+  /// In ar, this message translates to:
+  /// **'العمرة في نظرة'**
+  String get qUmrahAtAGlance;
+
+  /// No description provided for @qTheseAreTheRitesOf.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذه مناسك العمرة بالترتيب. اضغط على أي منسك لتقرأ شرحه.'**
+  String get qTheseAreTheRitesOf;
+
+  /// No description provided for @qItsMeaningVirtueAndPillars.
+  ///
+  /// In ar, this message translates to:
+  /// **'معناها وفضلها وأركانها'**
+  String get qItsMeaningVirtueAndPillars;
+
+  /// No description provided for @qHowToPerformIt2.
+  ///
+  /// In ar, this message translates to:
+  /// **'كيف تؤديها'**
+  String get qHowToPerformIt2;
+
+  /// No description provided for @qYourMiqat.
+  ///
+  /// In ar, this message translates to:
+  /// **'ميقاتك'**
+  String get qYourMiqat;
+
+  /// No description provided for @qNorth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشمال ↑'**
+  String get qNorth;
+
+  /// No description provided for @qMakkah.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكة'**
+  String get qMakkah;
+
+  /// No description provided for @qClearTheTicks.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسح العلامات'**
+  String get qClearTheTicks;
+
+  /// No description provided for @qUntickAllItems.
+  ///
+  /// In ar, this message translates to:
+  /// **'هل تريد إلغاء تحديد كل العناصر؟'**
+  String get qUntickAllItems;
+
+  /// No description provided for @qAllReadyHaveAnEasy.
+  ///
+  /// In ar, this message translates to:
+  /// **'كل شيء جاهز، سفراً ميسّراً'**
+  String get qAllReadyHaveAnEasy;
+
+  /// No description provided for @qYourPacking.
+  ///
+  /// In ar, this message translates to:
+  /// **'تجهيزاتك'**
+  String get qYourPacking;
+
+  /// No description provided for @qLargerText.
+  ///
+  /// In ar, this message translates to:
+  /// **'تكبير الخط'**
+  String get qLargerText;
+
+  /// No description provided for @qSmallerText.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصغير الخط'**
+  String get qSmallerText;
+
+  /// No description provided for @qLearnUmrahBeforeYouTravel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تعلّم العمرة قبل أن تسافر'**
+  String get qLearnUmrahBeforeYouTravel;
+
+  /// No description provided for @qASimpleInteractiveReferenceExplaining.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرجع مبسّط تفاعلي، يشرح المناسك بالترتيب بأدلتها.'**
+  String get qASimpleInteractiveReferenceExplaining;
+
+  /// No description provided for @qReadItAtHomeAt2.
+  ///
+  /// In ar, this message translates to:
+  /// **'اقرأه في بيتك وأنت مرتاح، وأثناء العمرة اترك هاتفك في جيبك وتفرّغ للعبادة.'**
+  String get qReadItAtHomeAt2;
+
+  /// No description provided for @qYouFinishedTheGuide.
+  ///
+  /// In ar, this message translates to:
+  /// **'انتهيت من الدليل'**
+  String get qYouFinishedTheGuide;
+
+  /// No description provided for @qKnowingTheseMistakesBeforeYou.
+  ///
+  /// In ar, this message translates to:
+  /// **'معرفة هذه الأخطاء قبل السفر تُجنّبك الوقوع فيها.'**
+  String get qKnowingTheseMistakesBeforeYou;
+
+  /// No description provided for @qMistake.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطأ'**
+  String get qMistake;
+
+  /// No description provided for @qCorrect.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصواب'**
+  String get qCorrect;
+
+  /// No description provided for @qIhram.
+  ///
+  /// In ar, this message translates to:
+  /// **'الإحرام'**
+  String get qIhram;
+
+  /// No description provided for @qEnteringTheHaram.
+  ///
+  /// In ar, this message translates to:
+  /// **'دخول الحرم'**
+  String get qEnteringTheHaram;
+
+  /// No description provided for @qTawaf.
+  ///
+  /// In ar, this message translates to:
+  /// **'الطواف'**
+  String get qTawaf;
+
+  /// No description provided for @qTwoRakAhsOfTawaf.
+  ///
+  /// In ar, this message translates to:
+  /// **'ركعتا الطواف'**
+  String get qTwoRakAhsOfTawaf;
+
+  /// No description provided for @qSaI.
+  ///
+  /// In ar, this message translates to:
+  /// **'السعي'**
+  String get qSaI;
+
+  /// No description provided for @qShorteningTheHair.
+  ///
+  /// In ar, this message translates to:
+  /// **'التقصير'**
+  String get qShorteningTheHair;
+
+  /// No description provided for @qPillar.
+  ///
+  /// In ar, this message translates to:
+  /// **'ركن'**
+  String get qPillar;
+
+  /// No description provided for @gregorianTwoMonths.
+  ///
+  /// In ar, this message translates to:
+  /// **'{from} - {to} {year} م'**
+  String gregorianTwoMonths(Object from, Object to, Object year);
+
+  /// No description provided for @inDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, few{بعد {count} أيام} other{بعد {count} يوماً}}'**
+  String inDays(int count);
+
+  /// No description provided for @weekdayGregorianDate.
+  ///
+  /// In ar, this message translates to:
+  /// **'{weekday} {day} {month} {year} م'**
+  String weekdayGregorianDate(
+    Object weekday,
+    Object day,
+    Object month,
+    Object year,
+  );
+
+  /// No description provided for @hajjStage.
+  ///
+  /// In ar, this message translates to:
+  /// **'{day} · المرحلة {n} من {total}'**
+  String hajjStage(Object day, Object n, Object total);
+
+  /// No description provided for @externalSiteWarning.
+  ///
+  /// In ar, this message translates to:
+  /// **'يفتح الزر موقعاً خارجياً. تأكد من أنك على الموقع الرسمي قبل إدخال أي بيانات أو دفع أي مبلغ.'**
+  String get externalSiteWarning;
+
+  /// No description provided for @talbiyahSay.
+  ///
+  /// In ar, this message translates to:
+  /// **'تقول عند الإحرام: {talbiyah}'**
+  String talbiyahSay(Object talbiyah);
+
+  /// No description provided for @storyUnderReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'نص هذه القصة قيد المراجعة، وسيُستبدل بنص موثّق من كتب أهل العلم مع ذكر المصدر. ما يُنقل من القصص هنا يجب مراجعته على المصادر المعتمدة.'**
+  String get storyUnderReview;
+
+  /// No description provided for @sourceBookAuthor.
+  ///
+  /// In ar, this message translates to:
+  /// **'المصدر: {book} - {author}'**
+  String sourceBookAuthor(Object book, Object author);
+
+  /// No description provided for @radioStopsIn.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتوقف البث بعد {minutes} دقيقة'**
+  String radioStopsIn(Object minutes);
+
+  /// No description provided for @minutesShort.
+  ///
+  /// In ar, this message translates to:
+  /// **'{minutes} دقيقة'**
+  String minutesShort(Object minutes);
+
+  /// No description provided for @umrahStep.
+  ///
+  /// In ar, this message translates to:
+  /// **'المنسك {n} من {total}'**
+  String umrahStep(Object n, Object total);
+
+  /// No description provided for @evidenceLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الدليل: {evidence}'**
+  String evidenceLabel(Object evidence);
+
+  /// No description provided for @guideDisclaimer.
+  ///
+  /// In ar, this message translates to:
+  /// **'المحتوى ملخّص من القرآن والسنة وإرشادات وزارة الحج والعمرة وفتاوى أهل العلم. وللمسائل الخاصة بحالتك راجع أهل العلم الثقات.'**
+  String get guideDisclaimer;
+
+  /// No description provided for @nextTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي: {title}'**
+  String nextTitle(Object title);
+
+  /// No description provided for @fullDateFormat.
+  ///
+  /// In ar, this message translates to:
+  /// **'EEEE، d MMMM yyyy'**
+  String get fullDateFormat;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

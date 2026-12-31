@@ -8,6 +8,7 @@ import 'package:thekr_app/core/widgets/base_app_bar.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 @RoutePage()
 class HadithNawawiScreen extends ConsumerWidget {
@@ -17,7 +18,7 @@ class HadithNawawiScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AppScaffold(
       appBar: BaseAppBar(
-        title: 'الأربعين النووية',
+        title: context.l10n.featureNawawi,
         actions: [
           IconButton(
             icon: const AppIcon(HugeIcons.strokeRoundedZoomIn),

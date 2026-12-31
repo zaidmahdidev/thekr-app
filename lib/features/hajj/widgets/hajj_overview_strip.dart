@@ -5,6 +5,7 @@ import 'package:thekr_app/core/widgets/app_icon.dart';
 import '../data/hajj_days_data.dart';
 import '../models/hajj_models.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Hajj on one glance: the six stages in order, each opening its lesson.
 class HajjOverviewStrip extends StatelessWidget {
@@ -13,13 +14,13 @@ class HajjOverviewStrip extends StatelessWidget {
   final ValueChanged<HajjDay> onOpen;
 
   /// Short names that fit under an icon.
-  static const Map<int, String> _short = {
-    1: 'التروية',
-    2: 'عرفة',
-    3: 'مزدلفة',
-    4: 'يوم النحر',
-    5: 'التشريق',
-    6: 'الوداع',
+  static Map<int, String> get _short => {
+    1: AppLanguage.l10n.qTarwiyah,
+    2: AppLanguage.l10n.qArafah,
+    3: AppLanguage.l10n.qMuzdalifah,
+    4: AppLanguage.l10n.qDayOfSacrifice,
+    5: AppLanguage.l10n.qTashreeq,
+    6: AppLanguage.l10n.qFarewell,
   };
 
   @override

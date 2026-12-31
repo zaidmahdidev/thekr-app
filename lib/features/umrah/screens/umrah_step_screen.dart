@@ -20,6 +20,7 @@ import '../widgets/umrah_notes_card.dart';
 import '../widgets/umrah_numbered_list.dart';
 import '../widgets/umrah_section_title.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// One rite of Umrah written as a lesson: what it is, how it is done, the duas
 /// to say and the points to watch. Previous / next buttons move along the
@@ -66,18 +67,18 @@ class UmrahStepScreen extends ConsumerWidget {
             },
           ],
           SizedBox(height: context.insets.lg),
-          const UmrahSectionTitle('كيف تؤديها'),
+          UmrahSectionTitle(context.l10n.qHowToPerformIt2),
           SizedBox(height: context.insets.md),
           UmrahNumberedList(items: step.how),
           if (step.duas.isNotEmpty) ...[
             SizedBox(height: context.insets.lg),
-            const UmrahSectionTitle('الأدعية والأذكار'),
+            UmrahSectionTitle(context.l10n.qDuasAndAdhkar),
             SizedBox(height: context.insets.sm),
             for (final dua in step.duas) UmrahDuaBlock(dua: dua),
           ],
           if (step.notes.isNotEmpty) ...[
             SizedBox(height: context.insets.lg),
-            const UmrahSectionTitle('تنبيهات'),
+            UmrahSectionTitle(context.l10n.qNotes2),
             SizedBox(height: context.insets.md),
             UmrahNotesCard(notes: step.notes),
           ],
@@ -127,7 +128,7 @@ class _Header extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'المنسك ${AppDigits.of(step.number)} من ${AppDigits.of(steps.length)}',
+                  context.l10n.umrahStep(AppDigits.of(step.number), AppDigits.of(steps.length)),
                   style: text.small(context, color: colors.textSecondary),
                 ),
                 Text(

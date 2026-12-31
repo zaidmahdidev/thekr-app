@@ -12,6 +12,8 @@ import '../providers/umrah_checklist_provider.dart';
 import '../providers/umrah_text.dart';
 import 'umrah_font_actions.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// A packing list with ticks that are saved on the device. Shared by the Umrah
 /// and the Hajj guides: each passes its own groups and its own saved ticks.
@@ -20,12 +22,13 @@ class UmrahChecklistPage extends ConsumerWidget {
     super.key,
     required this.groups,
     required this.provider,
-    this.title = 'قائمة التجهيز',
-  });
+    String? title,
+  }) : _title = title;
 
   final List<ChecklistGroup> groups;
   final StateNotifierProvider<ChecklistNotifier, Set<String>> provider;
-  final String title;
+  final String? _title;
+  String get title => _title ?? AppLanguage.l10n.qPackingList;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -40,11 +43,11 @@ class UmrahChecklistPage extends ConsumerWidget {
           ...umrahFontActions(ref),
           if (checked.isNotEmpty)
             IconButton(
-              tooltip: 'مسح العلامات',
+              tooltip: context.l10n.qClearTheTicks,
               onPressed: () => context.showConfirmDialog(
-                title: 'مسح العلامات',
-                message: 'هل تريد إلغاء تحديد كل العناصر؟',
-                confirmLabel: 'مسح',
+                title: context.l10n.qClearTheTicks,
+                message: context.l10n.qUntickAllItems,
+                confirmLabel: context.l10n.qClear,
                 icon: HugeIcons.strokeRoundedRefresh,
                 onYes: () {
                   Navigator.of(context).pop();
@@ -107,7 +110,7 @@ class _Summary extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  complete ? 'كل شيء جاهز، سفراً ميسّراً' : 'تجهيزاتك',
+                  complete ? context.l10n.qAllReadyHaveAnEasy : context.l10n.qYourPacking,
                   style: context.textStyles.titleSmall?.copyWith(
                     color: accent,
                     fontWeight: FontWeight.bold,

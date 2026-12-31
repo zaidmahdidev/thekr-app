@@ -1,4 +1,5 @@
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// A dua or dhikr with where it comes from, so the user can tell a verse or an
 /// authentic hadith from general guidance.
@@ -62,13 +63,17 @@ class MiqatAnswer {
 
 /// How the pilgrim is arriving, which decides where the ihram is put on.
 enum MiqatGroup {
-  land('براً وبحراً'),
-  air('جواً'),
-  resident('مقيم قريب');
+  land,
+  air,
+  resident;
 
-  const MiqatGroup(this.label);
+  String get label => switch (this) {
+    land => AppLanguage.l10n.qByLandOrSea,
+    air => AppLanguage.l10n.qByAir,
+    resident => AppLanguage.l10n.qLivingNearby,
+  };
 
-  final String label;
+
 }
 
 /// One of the five miqats, placed on the schematic by its direction from Makkah.
@@ -109,13 +114,17 @@ class MiqatOrigin {
 }
 
 enum ProhibitionGroup {
-  everyone('على الجميع'),
-  men('على الرجال فقط'),
-  women('على النساء فقط');
+  everyone,
+  men,
+  women;
 
-  const ProhibitionGroup(this.label);
+  String get label => switch (this) {
+    everyone => AppLanguage.l10n.qForEveryone,
+    men => AppLanguage.l10n.qForMenOnly,
+    women => AppLanguage.l10n.qForWomenOnly,
+  };
 
-  final String label;
+
 }
 
 class Prohibition {

@@ -10,6 +10,7 @@ import 'package:thekr_app/core/services/app_media_session.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/core/utils/connectivity_utils.dart';
 import '../models/radio_station.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// A button of the radio's notification (or the lock screen, or a headset).
 enum RadioCommand { play, pause, next, previous, stop }
@@ -401,7 +402,7 @@ class RadioController extends StateNotifier<RadioState> {
       id: 'radio-${station.id}',
       title: station.name,
       subtitle: station.subtitle,
-      album: 'الإذاعة',
+      album: AppLanguage.l10n.featureRadio,
       artwork: _artwork,
       // A live stream: no length, no seek bar.
       playing: s.isActive,

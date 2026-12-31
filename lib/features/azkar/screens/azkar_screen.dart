@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:thekr_app/features/azkar/data/azkar_model.dart';
 import 'package:thekr_app/core/widgets/widgets.dart';
 import 'package:thekr_app/core/router/app_router.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 @RoutePage()
 class AzkarScreen extends StatelessWidget {
@@ -13,7 +14,7 @@ class AzkarScreen extends StatelessWidget {
     final List<String> categories = azkarList.keys.cast<String>().toList();
 
     return AppScaffold(
-      title: 'الأذكار',
+      title: context.l10n.featureAdhkar,
       body: ListView.builder(
         itemCount: categories.length,
         itemBuilder: (context, index) {

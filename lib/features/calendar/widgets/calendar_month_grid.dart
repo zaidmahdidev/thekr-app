@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/features/calendar/models/islamic_occasion.dart';
 import 'package:thekr_app/features/calendar/services/calendar_service.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Month grid (week starts on Saturday). [primaryIsHijri] decides which date is
 /// the big number; the other calendar is shown small underneath.
@@ -22,14 +23,14 @@ class CalendarMonthGrid extends StatelessWidget {
   final DateTime today;
   final ValueChanged<DateTime> onSelected;
 
-  static const _weekdayShort = [
-    'السبت',
-    'الأحد',
-    'الاثنين',
-    'الثلاثاء',
-    'الأربعاء',
-    'الخميس',
-    'الجمعة',
+  static List<String> get _weekdayShort => [
+    AppLanguage.l10n.weekdaySatShort,
+    AppLanguage.l10n.weekdaySunShort,
+    AppLanguage.l10n.weekdayMonShort,
+    AppLanguage.l10n.weekdayTueShort,
+    AppLanguage.l10n.weekdayWedShort,
+    AppLanguage.l10n.weekdayThuShort,
+    AppLanguage.l10n.weekdayFriShort,
   ];
 
   @override

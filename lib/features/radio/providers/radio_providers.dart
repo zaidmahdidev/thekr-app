@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import '../models/radio_station.dart';
 import 'radio_controller.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Playback state. It lives as long as the app: leaving the radio screen, or
 /// the app, does not stop the stream. The user stops it from the screen or from
@@ -36,17 +37,25 @@ final radioFavoritesProvider =
 
 /// What the station list is narrowed to.
 enum RadioFilter {
-  all('الكل'),
-  favorites('المفضلة'),
-  reciters('القراء'),
-  mixed('تلاوات متنوعة'),
-  adhkar('أذكار وسكينة'),
-  knowledge('تفسير وعلوم'),
-  translations('ترجمات المعاني');
+  all,
+  favorites,
+  reciters,
+  mixed,
+  adhkar,
+  knowledge,
+  translations;
 
-  const RadioFilter(this.label);
+  String get label => switch (this) {
+    all => AppLanguage.l10n.qAll,
+    favorites => AppLanguage.l10n.qFavourites2,
+    reciters => AppLanguage.l10n.qReciters,
+    mixed => AppLanguage.l10n.qVariousRecitations,
+    adhkar => AppLanguage.l10n.qAdhkarAndCalm,
+    knowledge => AppLanguage.l10n.qTafsirAndSciences,
+    translations => AppLanguage.l10n.qTranslationsOfMeanings,
+  };
 
-  final String label;
+
 
   RadioCategory? get category => switch (this) {
     RadioFilter.reciters => RadioCategory.reciters,

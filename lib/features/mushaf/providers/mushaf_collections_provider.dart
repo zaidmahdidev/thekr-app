@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_collection.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_highlight_provider.dart';
-import 'package:thekr_app/core/extensions/l10n_extension.dart';
 import 'package:thekr_app/core/localization/app_language.dart';
 
 /// The user's verse collections, in their display order, kept on the device

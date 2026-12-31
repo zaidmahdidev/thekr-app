@@ -1885,5 +1885,318 @@
         "type": "Object"
       }
     }
-  }
+  },
+  "qTheBeautifulNamesOfAllah": "أسماء الله الحسنى",
+  "qGotIt": "فهمت",
+  "qShowAsAList": "عرض كقائمة",
+  "qShowAsPages": "عرض بالتمرير الأفقي",
+  "qAllAdhkarCompleted": "تم إكمال جميع الأذكار",
+  "qMayAllahAcceptFromYou": "تقبل الله منك",
+  "qMyAdhkar": "أذكاري المخصصة",
+  "qNoAdhkarAddedYet": "لا توجد أذكار مضافة بعد",
+  "qAddYourOwnAdhkarAnd": "أضف أذكارك الخاصة وشاركها مع من تحب",
+  "qAddANewDhikr": "إضافة ذكر جديد",
+  "qWriteTheDhikrHere": "اكتب نص الذكر هنا...",
+  "qPleaseEnterTheDhikrText": "يرجى إدخال نص الذكر",
+  "qItsVirtueOptional": "فضل الذكر (اختياري)",
+  "qSaveChanges": "حفظ التعديلات",
+  "qEdit": "تعديل",
+  "qDhikrCopied": "تم نسخ الذكر",
+  "qAreYouSureYouWant": "هل أنت متأكد من حذف هذا الذكر؟",
+  "qEditDhikr": "تعديل الذكر",
+  "qEid": "عيد",
+  "qOccasion": "مناسبة",
+  "qRecommendedFast": "صيام مستحب",
+  "qSunnah": "سنة",
+  "qTheHijriDateMayDiffer": "قد يختلف التاريخ الهجري يوماً واحداً عن رؤية الهلال في بلدك.",
+  "qFastingIsRecommendedOnThis": "يُستحب الصيام في هذا اليوم.",
+  "qFriday": "يوم الجمعة",
+  "qItIsRecommendedToRead": "يُستحب قراءة سورة الكهف والإكثار من الصلاة على النبي ﷺ.",
+  "qNoSpecialOccasionsOnThis": "لا توجد مناسبات خاصة في هذا اليوم.",
+  "qTomorrow": "غداً",
+  "qInTwoDays": "بعد يومين",
+  "weekdaySatShort": "السبت",
+  "weekdaySunShort": "الأحد",
+  "weekdayMonShort": "الاثنين",
+  "weekdayTueShort": "الثلاثاء",
+  "weekdayWedShort": "الأربعاء",
+  "weekdayThuShort": "الخميس",
+  "weekdayFriShort": "الجمعة",
+  "qUpcomingOccasions": "المناسبات القادمة",
+  "qRegularSunnahPrayers": "السنن الرواتب",
+  "qNightPrayer": "قيام الليل",
+  "qQuranPortion": "الورد القرآني",
+  "qBackToThisMonth": "العودة إلى هذا الشهر",
+  "qVoluntaryActsAndAdhkar": "النوافل والأذكار",
+  "qMonthDetails": "تفصيل الشهر",
+  "qCurrentStreak": "السلسلة الحالية",
+  "qLongestStreak": "أطول سلسلة",
+  "qFullDaysThisMonth": "أيام كاملة هذا الشهر",
+  "qYourDayYouPrayedThem": "يومك: أتممتَ صلواتك، تقبّل الله منك",
+  "qYourDayTickWhatYou": "يومك: علّم ما أدّيته",
+  "qDuasAndAdhkar": "الأدعية والأذكار",
+  "qNotes2": "تنبيهات",
+  "qAboutHajj": "تعرّف على الحج",
+  "qWhatIsHajj": "ما هو الحج؟",
+  "qItsRulingAndConditions": "حكمه وشروطه",
+  "qTimeOfHajj": "زمن الحج",
+  "qVirtueOfHajj": "فضل الحج",
+  "qPillarsAndObligationsOfHajj": "أركان الحج وواجباته",
+  "qPermitAndRegistration": "التصريح والتسجيل",
+  "qNoHajjWithoutAPermit": "لا حج بلا تصريح",
+  "qOfficialSources": "المصادر الرسمية",
+  "qNusukPlatform": "منصة نسك",
+  "qMinistryOfHajjAndUmrah": "وزارة الحج والعمرة",
+  "qHajjGuide": "دليل الحاج",
+  "qLearnHajjBeforeYouTravel": "تعلّم الحج قبل أن تسافر",
+  "qASimpleReferenceForAll": "مرجع مبسّط لكل الأعمار، يشرح المناسك يوماً بيوم بأدلتها.",
+  "qReadItAtHomeAt": "اقرأه في بيتك وأنت مرتاح، وأثناء الحج اترك هاتفك في جيبك وتفرّغ للعبادة.",
+  "qFirstStep": "الخطوة الأولى",
+  "qChooseYourTypeOfHajj": "اختر نسكك أولاً",
+  "qTamattuQiranOrIfradIt": "التمتع أو القِران أو الإفراد، وهو يحدد ما تفعله بعده",
+  "qHajjAtAGlance": "الحج في نظرة",
+  "qTheseAreTheStagesOf": "هذه مراحل الحج بالترتيب. اضغط على أي مرحلة لتقرأ شرحها.",
+  "qLearnMore": "تعرّف أكثر",
+  "qItsRulingVirtuePillarsAnd": "حكمه وفضله وأركانه وواجباته",
+  "qWhatYouNeedBeforeBooking": "ما تحتاجه قبل أن تحجز",
+  "qWhereDoIEnterIhram": "من أين أحرم؟",
+  "qTheMiqatForWhereYou": "الميقات المناسب لجهة قدومك",
+  "qIhramProhibitions": "محظورات الإحرام",
+  "qWhatIsForbiddenInIhram": "ما يُمنع على المحرم وما يجوز له",
+  "qSpecialRulingsAndFidya": "أحكام خاصة والفدية",
+  "qWomenTheSickTheSacrifice": "المرأة والمريض والهدي والفدية",
+  "qCommonMistakes": "الأخطاء الشائعة",
+  "qMistakesManyPeopleMakeAnd": "أخطاء يقع فيها كثيرون وصوابها",
+  "qPackingList": "قائمة التجهيز",
+  "qWhatToTakeBeforeYou": "ما تحتاج حمله قبل السفر",
+  "qShareAPrintableSummary": "مشاركة ملخص للطباعة",
+  "qTypesOfHajj": "أنواع الحج",
+  "qHowToPerformIt": "كيف تؤديه",
+  "qSacrificeHady": "الهدي",
+  "qLeavingIhram": "التحلل",
+  "qBest": "الأفضل",
+  "qTarwiyah": "التروية",
+  "qArafah": "عرفة",
+  "qMuzdalifah": "مزدلفة",
+  "qDayOfSacrifice": "يوم النحر",
+  "qTashreeq": "التشريق",
+  "qFarewell": "الوداع",
+  "qHisnAlMuslim": "حُصن المسلم",
+  "qMakkahLiveHolyQuran": "بث مكة المكرمة - قرآن كريم",
+  "qLiveFromMasjidAlHaram": "بث مباشر من المسجد الحرام بمكة المكرمة",
+  "qMadinahLiveSunnahChannel": "بث المدينة المنورة - السنة النبوية",
+  "qLiveSunnahChannelFromThe": "بث مباشر لقناة السنة النبوية من المسجد النبوي بالمدينة المنورة",
+  "qNoInternetConnectionPleaseCheck": "لا يوجد اتصال بالإنترنت، يرجى التحقق من الشبكة",
+  "qNoInternetConnection": "لا يوجد اتصال بالإنترنت",
+  "qLiveStream": "البث المباشر",
+  "qChooseAChannel": "اختر القناة",
+  "qReloadTheStream": "إعادة تحميل البث",
+  "qTryAgain": "إعادة المحاولة",
+  "qLive": "مباشر",
+  "qSearchForAProphet": "ابحث عن نبي...",
+  "qNoResults": "لا توجد نتائج",
+  "qTheWholeStoryWasCopied": "تم نسخ القصة بالكامل",
+  "qTheStory": "القصة",
+  "qLessons": "الدروس والعبَر",
+  "qLessonsDrawnFromTheStory": "دروس مستخلصة من نص القصة أعلاه",
+  "qCopyTheStory": "نسخ القصة",
+  "qPrevious": "السابق",
+  "qNext": "التالي",
+  "qSource": "المصدر",
+  "qBeingSourced": "قيد التوثيق",
+  "qAll": "الكل",
+  "qFavourites2": "المفضلة",
+  "qReciters": "القراء",
+  "qVariousRecitations": "تلاوات متنوعة",
+  "qAdhkarAndCalm": "أذكار وسكينة",
+  "qTafsirAndSciences": "تفسير وعلوم",
+  "qTranslationsOfMeanings": "ترجمات المعاني",
+  "qNoFavouriteStations": "لا توجد إذاعات في المفضلة",
+  "qTapTheHeartBesideAny": "اضغط على القلب بجانب أي إذاعة لتجدها هنا.",
+  "qTryAnotherSearchWordOr": "جرّب كلمة بحث أخرى أو غيّر التصنيف.",
+  "qSearchForAReciterOr": "ابحث عن قارئ أو إذاعة",
+  "qConnecting": "جارٍ الاتصال…",
+  "qLoading": "جارٍ التحميل…",
+  "qCouldNotPlay": "تعذّر التشغيل",
+  "qTapPlayOrChooseFrom": "اضغط تشغيل أو اختر من القائمة",
+  "qPreviousStation": "الإذاعة السابقة",
+  "qNextStation": "الإذاعة التالية",
+  "qSleepTimerCancelled": "تم إلغاء مؤقت النوم",
+  "qReadyToPlay": "جاهز للتشغيل",
+  "qNoConnection": "لا يوجد اتصال",
+  "qChooseAStationToListen": "اختر إذاعة للاستماع",
+  "qNoInternetConnectionTheStream": "لا يوجد اتصال بالإنترنت. سيعود البث تلقائياً عند توفر الاتصال.",
+  "qCouldNotConnectToThis": "تعذّر الاتصال بهذه الإذاعة. حاول مرة أخرى أو اختر إذاعة أخرى.",
+  "qSleepTimer": "مؤقت النوم",
+  "qRemoveFromFavourites2": "إزالة من المفضلة",
+  "qAddToFavourites2": "إضافة إلى المفضلة",
+  "q1Hour": "ساعة",
+  "q2Hours": "ساعتان",
+  "q15Hours": "ساعة ونصف",
+  "qTheStreamFadesOutAfter": "يتوقف البث تدريجياً بعد المدة التي تختارها.",
+  "qCancelTheTimer": "إلغاء المؤقت",
+  "qByLandOrSea": "براً وبحراً",
+  "qByAir": "جواً",
+  "qLivingNearby": "مقيم قريب",
+  "qForEveryone": "على الجميع",
+  "qForMenOnly": "على الرجال فقط",
+  "qForWomenOnly": "على النساء فقط",
+  "qAboutUmrah": "تعرّف على العمرة",
+  "qWhatIsUmrah": "ما هي العمرة؟",
+  "qVirtueOfUmrah": "فضل العمرة",
+  "qWhatUmrahIsMadeOf": "مما تتكوّن العمرة",
+  "qWhenIsItDoneAnd": "متى تؤدّى وكم تستغرق؟",
+  "qEachDirectionHasAMiqat": "لكل جهة ميقات حدّده النبي ﷺ. كيف ستصل إلى مكة؟",
+  "qTheFiveMiqats": "المواقيت الخمسة",
+  "qAnIllustrationOfDirectionsNot": "مخطط توضيحي للاتجاهات وليس بمقياس رسم. اضغط على ميقات لتفاصيله.",
+  "qOrChooseWhereYouAre": "أو اختر من أين أنت قادم",
+  "qWhereDoYouLive": "أين تقيم؟",
+  "qTheBasisOfTheMiqats": "الأصل في المواقيت",
+  "qWhatIsAllowedInIhram": "ما يجوز للمحرم",
+  "qUmrahAtAGlance": "العمرة في نظرة",
+  "qTheseAreTheRitesOf": "هذه مناسك العمرة بالترتيب. اضغط على أي منسك لتقرأ شرحه.",
+  "qItsMeaningVirtueAndPillars": "معناها وفضلها وأركانها",
+  "qHowToPerformIt2": "كيف تؤديها",
+  "qYourMiqat": "ميقاتك",
+  "qNorth": "الشمال ↑",
+  "qMakkah": "مكة",
+  "qClearTheTicks": "مسح العلامات",
+  "qUntickAllItems": "هل تريد إلغاء تحديد كل العناصر؟",
+  "qAllReadyHaveAnEasy": "كل شيء جاهز، سفراً ميسّراً",
+  "qYourPacking": "تجهيزاتك",
+  "qLargerText": "تكبير الخط",
+  "qSmallerText": "تصغير الخط",
+  "qLearnUmrahBeforeYouTravel": "تعلّم العمرة قبل أن تسافر",
+  "qASimpleInteractiveReferenceExplaining": "مرجع مبسّط تفاعلي، يشرح المناسك بالترتيب بأدلتها.",
+  "qReadItAtHomeAt2": "اقرأه في بيتك وأنت مرتاح، وأثناء العمرة اترك هاتفك في جيبك وتفرّغ للعبادة.",
+  "qYouFinishedTheGuide": "انتهيت من الدليل",
+  "qKnowingTheseMistakesBeforeYou": "معرفة هذه الأخطاء قبل السفر تُجنّبك الوقوع فيها.",
+  "qMistake": "الخطأ",
+  "qCorrect": "الصواب",
+  "qIhram": "الإحرام",
+  "qEnteringTheHaram": "دخول الحرم",
+  "qTawaf": "الطواف",
+  "qTwoRakAhsOfTawaf": "ركعتا الطواف",
+  "qSaI": "السعي",
+  "qShorteningTheHair": "التقصير",
+  "qPillar": "ركن",
+  "gregorianTwoMonths": "{from} - {to} {year} م",
+  "@gregorianTwoMonths": {
+    "placeholders": {
+      "from": {
+        "type": "Object"
+      },
+      "to": {
+        "type": "Object"
+      },
+      "year": {
+        "type": "Object"
+      }
+    }
+  },
+  "inDays": "{count, plural, few{بعد {count} أيام} other{بعد {count} يوماً}}",
+  "@inDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "weekdayGregorianDate": "{weekday} {day} {month} {year} م",
+  "@weekdayGregorianDate": {
+    "placeholders": {
+      "weekday": {
+        "type": "Object"
+      },
+      "day": {
+        "type": "Object"
+      },
+      "month": {
+        "type": "Object"
+      },
+      "year": {
+        "type": "Object"
+      }
+    }
+  },
+  "hajjStage": "{day} · المرحلة {n} من {total}",
+  "@hajjStage": {
+    "placeholders": {
+      "day": {
+        "type": "Object"
+      },
+      "n": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "externalSiteWarning": "يفتح الزر موقعاً خارجياً. تأكد من أنك على الموقع الرسمي قبل إدخال أي بيانات أو دفع أي مبلغ.",
+  "talbiyahSay": "تقول عند الإحرام: {talbiyah}",
+  "@talbiyahSay": {
+    "placeholders": {
+      "talbiyah": {
+        "type": "Object"
+      }
+    }
+  },
+  "storyUnderReview": "نص هذه القصة قيد المراجعة، وسيُستبدل بنص موثّق من كتب أهل العلم مع ذكر المصدر. ما يُنقل من القصص هنا يجب مراجعته على المصادر المعتمدة.",
+  "sourceBookAuthor": "المصدر: {book} - {author}",
+  "@sourceBookAuthor": {
+    "placeholders": {
+      "book": {
+        "type": "Object"
+      },
+      "author": {
+        "type": "Object"
+      }
+    }
+  },
+  "radioStopsIn": "سيتوقف البث بعد {minutes} دقيقة",
+  "@radioStopsIn": {
+    "placeholders": {
+      "minutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "minutesShort": "{minutes} دقيقة",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "Object"
+      }
+    }
+  },
+  "umrahStep": "المنسك {n} من {total}",
+  "@umrahStep": {
+    "placeholders": {
+      "n": {
+        "type": "Object"
+      },
+      "total": {
+        "type": "Object"
+      }
+    }
+  },
+  "evidenceLabel": "الدليل: {evidence}",
+  "@evidenceLabel": {
+    "placeholders": {
+      "evidence": {
+        "type": "Object"
+      }
+    }
+  },
+  "guideDisclaimer": "المحتوى ملخّص من القرآن والسنة وإرشادات وزارة الحج والعمرة وفتاوى أهل العلم. وللمسائل الخاصة بحالتك راجع أهل العلم الثقات.",
+  "nextTitle": "التالي: {title}",
+  "@nextTitle": {
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      }
+    }
+  },
+  "fullDateFormat": "EEEE، d MMMM yyyy"
 }

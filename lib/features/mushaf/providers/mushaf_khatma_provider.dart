@@ -8,7 +8,6 @@ import 'package:thekr_app/core/services/cache_helper.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_khatma_planner.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_khatma_reminders.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_khatma.dart';
-import 'package:thekr_app/core/extensions/l10n_extension.dart';
 import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Something worth telling the user about a khatma.

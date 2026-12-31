@@ -1,3 +1,4 @@
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,12 +12,10 @@ import '../providers/umrah_text.dart';
 class UmrahDisclaimer extends ConsumerWidget {
   const UmrahDisclaimer({
     super.key,
-    this.text =
-        'المحتوى ملخّص من القرآن والسنة وإرشادات وزارة الحج والعمرة وفتاوى '
-        'أهل العلم. وللمسائل الخاصة بحالتك راجع أهل العلم الثقات.',
+    this.text,
   });
 
-  final String text;
+  final String? text;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -43,7 +42,7 @@ class UmrahDisclaimer extends ConsumerWidget {
           SizedBox(width: context.insets.sm),
           Expanded(
             child: Text(
-              text,
+              text ?? context.l10n.guideDisclaimer,
               style: styles.small(
                 context,
                 color: context.colors.textPrimary.withValues(alpha: 0.85),

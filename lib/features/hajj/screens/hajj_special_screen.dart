@@ -11,6 +11,7 @@ import 'package:thekr_app/features/umrah/widgets/umrah_font_actions.dart';
 import 'package:thekr_app/features/umrah/widgets/umrah_numbered_list.dart';
 import '../data/hajj_special_data.dart';
 import '../models/hajj_models.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Special cases: women, the sick and the elderly, the sacrifice and the
 /// penalties. Each topic opens to read its points.
@@ -22,7 +23,7 @@ class HajjSpecialScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AppScaffold(
       appBar: BaseAppBar(
-        title: 'أحكام خاصة والفدية',
+        title: context.l10n.qSpecialRulingsAndFidya,
         actions: umrahFontActions(ref),
       ),
       body: ListView(
@@ -93,7 +94,7 @@ class _TopicCard extends ConsumerWidget {
             UmrahNumberedList(items: topic.points),
             SizedBox(height: context.insets.sm),
             Text(
-              'المصدر: ${topic.source}',
+              context.l10n.sourceLabel(topic.source),
               style: text.small(context, color: colors.textSecondary),
             ),
           ],

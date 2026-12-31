@@ -5,6 +5,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import '../models/umrah_models.dart';
 import '../providers/umrah_text.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// A pillar or obligation with its kind ("ركن" / "واجب") in a small tag.
 class UmrahPillarTile extends ConsumerWidget {
@@ -16,7 +17,7 @@ class UmrahPillarTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final text = ref.watch(umrahTextProvider);
     final colors = context.colors;
-    final isPillar = pillar.kind == 'ركن';
+    final isPillar = pillar.kind == context.l10n.qPillar;
     final accent = isPillar ? colors.primary : colors.secondary;
 
     return Container(

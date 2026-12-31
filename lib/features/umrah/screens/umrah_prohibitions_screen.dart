@@ -12,6 +12,7 @@ import '../providers/umrah_text.dart';
 import '../widgets/umrah_disclaimer.dart';
 import '../widgets/umrah_font_actions.dart';
 import '../widgets/umrah_section_title.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// What the pilgrim must avoid from the moment of ihram, grouped by who it
 /// applies to, followed by the common things that are still allowed.
@@ -23,7 +24,7 @@ class UmrahProhibitionsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AppScaffold(
       appBar: BaseAppBar(
-        title: 'محظورات الإحرام',
+        title: context.l10n.qIhramProhibitions,
         actions: umrahFontActions(ref),
       ),
       body: ListView(
@@ -45,7 +46,7 @@ class UmrahProhibitionsScreen extends ConsumerWidget {
             SizedBox(height: context.insets.sm),
           ],
           SizedBox(height: context.insets.sm),
-          const UmrahSectionTitle('ما يجوز للمحرم'),
+          UmrahSectionTitle(context.l10n.qWhatIsAllowedInIhram),
           SizedBox(height: context.insets.md),
           const _AllowedCard(),
           SizedBox(height: context.insets.lg),

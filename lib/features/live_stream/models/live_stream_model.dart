@@ -1,4 +1,5 @@
 import 'package:thekr_app/core/services/remote_config_service.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 class LiveStream {
   final String id;
@@ -18,16 +19,16 @@ class LiveStream {
   static List<LiveStream> get all => [
     LiveStream(
       id: 'makkah',
-      title: 'بث مكة المكرمة - قرآن كريم',
+      title: AppLanguage.l10n.qMakkahLiveHolyQuran,
       youtubeId: RemoteConfigService().makkahStreamId,
-      description: 'بث مباشر من المسجد الحرام بمكة المكرمة',
+      description: AppLanguage.l10n.qLiveFromMasjidAlHaram,
     ),
     LiveStream(
       id: 'madinah',
-      title: 'بث المدينة المنورة - السنة النبوية',
+      title: AppLanguage.l10n.qMadinahLiveSunnahChannel,
       youtubeId: RemoteConfigService().madinahStreamId,
       description:
-          'بث مباشر لقناة السنة النبوية من المسجد النبوي بالمدينة المنورة',
+          AppLanguage.l10n.qLiveSunnahChannelFromThe,
     ),
   ];
 }

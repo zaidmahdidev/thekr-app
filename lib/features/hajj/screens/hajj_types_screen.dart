@@ -14,6 +14,7 @@ import 'package:thekr_app/features/umrah/widgets/umrah_segmented_control.dart';
 import 'package:thekr_app/features/umrah/widgets/umrah_text_card.dart';
 import '../data/hajj_types_data.dart';
 import '../models/hajj_models.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// The three ways of performing Hajj. Pick one at the top to read how it is
 /// done, what it says at ihram, whether a sacrifice is owed and when it ends.
@@ -35,7 +36,7 @@ class _HajjTypesScreenState extends ConsumerState<HajjTypesScreen> {
     final type = _selected;
 
     return AppScaffold(
-      appBar: BaseAppBar(title: 'أنواع الحج', actions: umrahFontActions(ref)),
+      appBar: BaseAppBar(title: context.l10n.qTypesOfHajj, actions: umrahFontActions(ref)),
       body: ListView(
         physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.fromLTRB(
@@ -62,19 +63,19 @@ class _HajjTypesScreenState extends ConsumerState<HajjTypesScreen> {
               children: [
                 _TypeHeader(type: type),
                 SizedBox(height: context.insets.md),
-                Text('كيف تؤديه', style: text.title(context, color: colors.primary)),
+                Text(context.l10n.qHowToPerformIt, style: text.title(context, color: colors.primary)),
                 SizedBox(height: context.insets.sm),
                 UmrahNumberedList(items: type.how),
                 SizedBox(height: context.insets.md),
                 _Fact(
                   icon: HugeIcons.strokeRoundedCoins01,
-                  label: 'الهدي',
+                  label: context.l10n.qSacrificeHady,
                   value: type.hady,
                 ),
                 SizedBox(height: context.insets.sm),
                 _Fact(
                   icon: HugeIcons.strokeRoundedCheckmarkCircle02,
-                  label: 'التحلل',
+                  label: context.l10n.qLeavingIhram,
                   value: type.exitsIhram,
                 ),
               ],
@@ -143,7 +144,7 @@ class _TypeHeader extends ConsumerWidget {
                           ),
                         ),
                         child: Text(
-                          'الأفضل',
+                          context.l10n.qBest,
                           style: text
                               .small(context, color: accent)
                               .copyWith(fontWeight: FontWeight.bold),
@@ -153,7 +154,7 @@ class _TypeHeader extends ConsumerWidget {
                   ],
                 ),
                 Text(
-                  'تقول عند الإحرام: ${type.talbiyah}',
+                  context.l10n.talbiyahSay(type.talbiyah),
                   style: text.small(context, color: colors.textSecondary),
                 ),
               ],

@@ -4,6 +4,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import '../models/prophet_story.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Shown at the end of a story: the book the text comes from, or a notice when
 /// the story is not documented yet.
@@ -42,7 +43,7 @@ class StorySourceCard extends StatelessWidget {
               ),
               SizedBox(width: context.insets.sm),
               Text(
-                documented ? 'المصدر' : 'قيد التوثيق',
+                documented ? context.l10n.qSource : context.l10n.qBeingSourced,
                 style: context.textStyles.titleSmall?.copyWith(
                   color: accent,
                   fontWeight: FontWeight.bold,
@@ -88,9 +89,7 @@ class StorySourceCard extends StatelessWidget {
             ),
           ] else
             Text(
-              'نص هذه القصة قيد المراجعة، وسيُستبدل بنص موثّق من كتب أهل العلم '
-              'مع ذكر المصدر. ما يُنقل من القصص هنا يجب مراجعته على المصادر '
-              'المعتمدة.',
+              context.l10n.storyUnderReview,
               style: context.textStyles.bodySmall?.copyWith(
                 color: context.colors.textSecondary,
                 height: 1.7,

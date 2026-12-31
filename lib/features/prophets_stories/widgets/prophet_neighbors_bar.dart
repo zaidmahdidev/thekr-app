@@ -7,6 +7,7 @@ import '../data/prophets_data.dart';
 import '../models/prophet_story.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Previous / next prophet buttons at the end of a story.
 class ProphetNeighborsBar extends StatelessWidget {
@@ -29,7 +30,7 @@ class ProphetNeighborsBar extends StatelessWidget {
           child: previous == null
               ? const SizedBox.shrink()
               : _NeighborButton(
-                  label: 'السابق',
+                  label: context.l10n.qPrevious,
                   name: previous.name,
                   icon: HugeIcons.strokeRoundedArrowRight01,
                   iconFirst: true,
@@ -43,7 +44,7 @@ class ProphetNeighborsBar extends StatelessWidget {
           child: next == null
               ? const SizedBox.shrink()
               : _NeighborButton(
-                  label: 'التالي',
+                  label: context.l10n.qNext,
                   name: next.name,
                   icon: HugeIcons.strokeRoundedArrowLeft01,
                   iconFirst: false,

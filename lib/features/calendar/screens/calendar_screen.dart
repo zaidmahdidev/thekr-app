@@ -11,6 +11,7 @@ import 'package:thekr_app/features/calendar/widgets/calendar_month_grid.dart';
 import 'package:thekr_app/features/calendar/widgets/upcoming_occasions_card.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Islamic calendar: Hijri or Gregorian month grid with occasions, recommended
 /// fasting days, a day details card and the coming special days.
@@ -93,8 +94,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
       : CalendarService.gregorianMonthCells(_gregYear, _gregMonth);
 
   String get _title => _hijriMode
-      ? '${CalendarService.hijriMonthName(_hijriMonth)} $_hijriYear هـ'
-      : '${CalendarService.gregorianMonths[_gregMonth - 1]} $_gregYear م';
+      ? context.l10n.hijriMonthYear(CalendarService.hijriMonthName(_hijriMonth), _hijriYear)
+      : context.l10n.gregorianMonthYear(CalendarService.gregorianMonths[_gregMonth - 1], _gregYear);
 
   /// The other calendar's months covered by the visible month.
   String get _subtitle {
@@ -106,19 +107,21 @@ class _CalendarScreenState extends State<CalendarScreen> {
       final a = CalendarService.gregorianMonths[cells.first.month - 1];
       final b = CalendarService.gregorianMonths[cells.last.month - 1];
       final year = cells.last.year;
-      return a == b ? '$a $year م' : '$a - $b $year م';
+      return a == b
+          ? context.l10n.gregorianMonthYear(a, year)
+          : context.l10n.gregorianTwoMonths(a, b, year);
     }
     final a = first.hijri.getLongMonthName();
     final b = last.hijri.getLongMonthName();
     return a == b
-        ? '$a ${first.hijri.hYear} هـ'
-        : '$a - $b ${last.hijri.hYear} هـ';
+        ? context.l10n.hijriMonthYear(a, first.hijri.hYear)
+        : context.l10n.hijriTwoMonths(a, b, last.hijri.hYear);
   }
 
   @override
   Widget build(BuildContext context) {
     return AppScaffold(
-      appBar: const BaseAppBar(title: 'التقويم الإسلامي', showBlur: true),
+      appBar: BaseAppBar(title: context.l10n.featureCalendar, showBlur: true),
       body: SingleChildScrollView(
         padding: EdgeInsets.fromLTRB(
           context.insets.md,
@@ -141,7 +144,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             UpcomingOccasionsCard(items: _upcoming, onSelected: _focusOn),
             SizedBox(height: context.insets.sm),
             Text(
-              'قد يختلف التاريخ الهجري يوماً واحداً عن رؤية الهلال في بلدك.',
+              context.l10n.qTheHijriDateMayDiffer,
               textAlign: TextAlign.center,
               style: context.textStyles.labelSmall?.copyWith(
                 color: context.colors.textSecondary,
@@ -189,9 +192,9 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     color: context.colors.primary.withValues(alpha: 0.2),
                   ),
                 ),
-                segments: const [
-                  ButtonSegment(value: true, label: Text('هجري')),
-                  ButtonSegment(value: false, label: Text('ميلادي')),
+                segments: [
+                  ButtonSegment(value: true, label: Text(context.l10n.hijri)),
+                  ButtonSegment(value: false, label: Text(context.l10n.gregorian)),
                 ],
                 selected: {_hijriMode},
                 onSelectionChanged: (v) => _setMode(v.first),
@@ -202,7 +205,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               children: [
                 _NavButton(
                   icon: HugeIcons.strokeRoundedArrowLeft01,
-                  tooltip: 'الشهر السابق',
+                  tooltip: context.l10n.monthPrevious,
                   onTap: () => _shift(-1),
                 ),
                 Expanded(
@@ -228,7 +231,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 ),
                 _NavButton(
                   icon: HugeIcons.strokeRoundedArrowRight01,
-                  tooltip: 'الشهر التالي',
+                  tooltip: context.l10n.monthNext,
                   onTap: () => _shift(1),
                 ),
               ],
@@ -248,7 +251,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
               TextButton.icon(
                 onPressed: () => _focusOn(_today),
                 icon: AppIcon(HugeIcons.strokeRoundedCalendar03, size: 18.sp),
-                label: const Text('العودة لليوم'),
+                label: Text(context.l10n.backToToday),
                 style: TextButton.styleFrom(
                   foregroundColor: context.colors.secondary,
                 ),

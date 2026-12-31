@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/features/habit_tracker/models/daily_habit_model.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// For each prayer, how many days of the month it was prayed.
 class HabitMonthBreakdown extends StatelessWidget {
@@ -33,7 +34,7 @@ class HabitMonthBreakdown extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'تفصيل الشهر',
+          context.l10n.qMonthDetails,
           style: context.textStyles.titleMedium?.copyWith(
             color: colors.textPrimary,
             fontWeight: FontWeight.bold,
@@ -92,7 +93,7 @@ class _Row extends StatelessWidget {
           SizedBox(
             width: 64.w,
             child: Text(
-              '${AppDigits.of(done)} من ${AppDigits.of(total)}',
+              context.l10n.xOfY(AppDigits.of(done), AppDigits.of(total)),
               textAlign: TextAlign.end,
               style: context.textStyles.bodySmall?.copyWith(
                 color: colors.textSecondary,

@@ -7,6 +7,7 @@ import '../models/prophet_story.dart';
 import 'package:thekr_app/core/utils/constants/app_icons.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Header of the story screen: a rounded banner with the prophet's name and
 /// title that folds into a slim bar with the name when the story is scrolled.
@@ -92,19 +93,19 @@ class ProphetDetailsHeader extends StatelessWidget {
                   children: [
                     _GlassButton(
                       icon: HugeIcons.strokeRoundedArrowLeft01,
-                      tooltip: 'رجوع',
+                      tooltip: context.l10n.qBack,
                       onPressed: () => context.maybePop(),
                     ),
                     const Spacer(),
                     _GlassButton(
                       icon: AppIcons.share,
-                      tooltip: 'مشاركة',
+                      tooltip: context.l10n.commonShare,
                       onPressed: onShare,
                     ),
                     SizedBox(width: context.insets.sm),
                     _GlassButton(
                       icon: HugeIcons.strokeRoundedCopy01,
-                      tooltip: 'نسخ القصة',
+                      tooltip: context.l10n.qCopyTheStory,
                       onPressed: onCopyAll,
                     ),
                   ],

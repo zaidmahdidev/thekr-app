@@ -4,6 +4,7 @@ import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import '../models/radio_station.dart';
 import 'radio_equalizer.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// One station in the list. The station that is on air gets an accent border
 /// and a live equalizer.
@@ -100,7 +101,7 @@ class RadioStationTile extends StatelessWidget {
                   ),
                 IconButton(
                   onPressed: onFavorite,
-                  tooltip: isFavorite ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة',
+                  tooltip: isFavorite ? context.l10n.qRemoveFromFavourites2 : context.l10n.qAddToFavourites2,
                   visualDensity: VisualDensity.compact,
                   icon: Icon(
                     isFavorite

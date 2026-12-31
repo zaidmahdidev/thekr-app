@@ -4,6 +4,8 @@ import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:thekr_app/core/widgets/app_bottom_sheet.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Lets the user pick when the radio should fade out and stop on its own.
 /// Pops with the chosen [Duration], or [Duration.zero] to cancel the timer.
@@ -20,16 +22,16 @@ class RadioSleepTimerSheet extends StatelessWidget {
   }) {
     return AppBottomSheet.show<Duration>(
       context: context,
-      title: 'مؤقت النوم',
+      title: context.l10n.qSleepTimer,
       child: RadioSleepTimerSheet(timerActive: timerActive),
     );
   }
 
   static String _label(int minutes) {
-    if (minutes < 60) return '$minutes دقيقة';
-    if (minutes == 60) return 'ساعة';
-    if (minutes == 120) return 'ساعتان';
-    return 'ساعة ونصف';
+    if (minutes < 60) return AppLanguage.l10n.minutesShort(minutes);
+    if (minutes == 60) return AppLanguage.l10n.q1Hour;
+    if (minutes == 120) return AppLanguage.l10n.q2Hours;
+    return AppLanguage.l10n.q15Hours;
   }
 
   @override
@@ -38,7 +40,7 @@ class RadioSleepTimerSheet extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          'يتوقف البث تدريجياً بعد المدة التي تختارها.',
+          context.l10n.qTheStreamFadesOutAfter,
           textAlign: TextAlign.center,
           style: context.textStyles.bodySmall?.copyWith(
             color: context.colors.textSecondary,
@@ -83,7 +85,7 @@ class RadioSleepTimerSheet extends StatelessWidget {
               size: 18.w,
               color: context.colors.error,
             ),
-            label: const Text('إلغاء المؤقت'),
+            label: Text(context.l10n.qCancelTheTimer),
             style: TextButton.styleFrom(foregroundColor: context.colors.error),
           ),
         ],

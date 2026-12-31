@@ -15,6 +15,7 @@ import '../widgets/umrah_disclaimer.dart';
 import '../widgets/umrah_font_actions.dart';
 import '../widgets/umrah_section_title.dart';
 import '../widgets/umrah_segmented_control.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Tells the pilgrim where to put on ihram. Pick how you are arriving, then
 /// either tap a miqat on the schematic or choose where you come from; the
@@ -69,7 +70,7 @@ class _UmrahMiqatScreenState extends ConsumerState<UmrahMiqatScreen> {
         : null;
 
     return AppScaffold(
-      appBar: BaseAppBar(title: 'من أين أحرم؟', actions: umrahFontActions(ref)),
+      appBar: BaseAppBar(title: context.l10n.qWhereDoIEnterIhram, actions: umrahFontActions(ref)),
       body: ListView(
         physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.fromLTRB(
@@ -80,7 +81,7 @@ class _UmrahMiqatScreenState extends ConsumerState<UmrahMiqatScreen> {
         ),
         children: [
           Text(
-            'لكل جهة ميقات حدّده النبي ﷺ. كيف ستصل إلى مكة؟',
+            context.l10n.qEachDirectionHasAMiqat,
             style: text.body(context, color: context.colors.textSecondary),
           ),
           SizedBox(height: context.insets.md),
@@ -147,12 +148,12 @@ class _LandSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const UmrahSectionTitle('المواقيت الخمسة'),
+        UmrahSectionTitle(context.l10n.qTheFiveMiqats),
         SizedBox(height: context.insets.sm),
         MiqatDiagram(selectedId: selectedSpotId, onSelect: onSelectSpot),
         Center(
           child: Text(
-            'مخطط توضيحي للاتجاهات وليس بمقياس رسم. اضغط على ميقات لتفاصيله.',
+            context.l10n.qAnIllustrationOfDirectionsNot,
             textAlign: TextAlign.center,
             style: context.textStyles.bodySmall?.copyWith(
               color: context.colors.textSecondary,
@@ -161,7 +162,7 @@ class _LandSection extends StatelessWidget {
           ),
         ),
         SizedBox(height: context.insets.lg),
-        const UmrahSectionTitle('أو اختر من أين أنت قادم'),
+        UmrahSectionTitle(context.l10n.qOrChooseWhereYouAre),
         SizedBox(height: context.insets.md),
         for (final origin in origins)
           MiqatOriginTile(
@@ -197,7 +198,7 @@ class _SimpleSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        UmrahSectionTitle(group == MiqatGroup.resident ? 'أين تقيم؟' : group.label),
+        UmrahSectionTitle(group == MiqatGroup.resident ? context.l10n.qWhereDoYouLive : group.label),
         SizedBox(height: context.insets.md),
         for (final origin in origins)
           MiqatOriginTile(
@@ -235,7 +236,7 @@ class _GeneralEvidence extends ConsumerWidget {
           ),
           shape: const Border(),
           collapsedShape: const Border(),
-          title: Text('الأصل في المواقيت', style: text.title(context)),
+          title: Text(context.l10n.qTheBasisOfTheMiqats, style: text.title(context)),
           expandedCrossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(

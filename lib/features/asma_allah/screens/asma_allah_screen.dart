@@ -8,6 +8,7 @@ import 'package:thekr_app/features/asma_allah/widgets/asma_allah_grid_item.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:thekr_app/core/widgets/base_app_bar.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 @RoutePage()
 class AsmaAllahScreen extends ConsumerWidget {
@@ -17,7 +18,7 @@ class AsmaAllahScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return AppScaffold(
       appBar: BaseAppBar(
-        title: 'أسماء الله الحسنى',
+        title: context.l10n.qTheBeautifulNamesOfAllah,
       ),
       body: CustomScrollView(
         physics: const BouncingScrollPhysics(

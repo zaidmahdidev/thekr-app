@@ -5,6 +5,8 @@ import 'package:thekr_app/core/widgets/brand_surface.dart';
 import 'package:thekr_app/features/calendar/services/calendar_service.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Today's Hijri and Gregorian date, plus the next special day.
 class CalendarHeroCard extends StatelessWidget {
@@ -14,11 +16,10 @@ class CalendarHeroCard extends StatelessWidget {
   final UpcomingOccasion? next;
 
   static String daysLabel(int days) {
-    if (days == 0) return 'اليوم';
-    if (days == 1) return 'غداً';
-    if (days == 2) return 'بعد يومين';
-    if (days <= 10) return 'بعد $days أيام';
-    return 'بعد $days يوماً';
+    if (days == 0) return AppLanguage.l10n.qToday;
+    if (days == 1) return AppLanguage.l10n.qTomorrow;
+    if (days == 2) return AppLanguage.l10n.qInTwoDays;
+    return AppLanguage.l10n.inDays(days);
   }
 
   @override
@@ -50,7 +51,7 @@ class CalendarHeroCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'اليوم',
+                  context.l10n.qToday,
                   style: context.textStyles.labelMedium?.copyWith(
                     color: style.accent,
                     fontWeight: FontWeight.bold,
@@ -58,7 +59,7 @@ class CalendarHeroCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${hijri.hDay} ${hijri.getLongMonthName()} ${hijri.hYear} هـ',
+                  context.l10n.hijriDate(hijri.hDay, hijri.getLongMonthName(), hijri.hYear),
                   style: context.textStyles.titleLarge?.copyWith(
                     color: style.text,
                     fontWeight: FontWeight.bold,
@@ -66,7 +67,7 @@ class CalendarHeroCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '$weekday ${date.day} $month ${date.year} م',
+                  context.l10n.weekdayGregorianDate(weekday, date.day, month, date.year),
                   style: context.textStyles.bodySmall?.copyWith(
                     color: style.textMuted,
                     height: 1.3,

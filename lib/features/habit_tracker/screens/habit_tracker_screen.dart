@@ -11,6 +11,7 @@ import 'package:thekr_app/features/habit_tracker/widgets/habit_month_breakdown.d
 import 'package:thekr_app/features/habit_tracker/widgets/habit_month_calendar.dart';
 import 'package:thekr_app/features/habit_tracker/widgets/habit_stats_card.dart';
 import 'package:thekr_app/features/habit_tracker/widgets/habit_today_card.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Worship tracker. Today's prayers are ticked right at the top; below, the
 /// month shows at a glance which days were full, and any day can be opened to
@@ -49,7 +50,7 @@ class _HabitTrackerScreenState extends ConsumerState<HabitTrackerScreen> {
     }
 
     return AppScaffold(
-      appBar: const BaseAppBar(title: 'متتبع العبادات', showBlur: true),
+      appBar: BaseAppBar(title: context.l10n.featureTracker, showBlur: true),
       body: ListView(
         physics: const BouncingScrollPhysics(),
         padding: EdgeInsets.fromLTRB(
@@ -88,7 +89,7 @@ class _HabitTrackerScreenState extends ConsumerState<HabitTrackerScreen> {
                   TextButton(
                     onPressed: () =>
                         setState(() => _month = _firstOfMonth(today)),
-                    child: const Text('العودة إلى هذا الشهر'),
+                    child: Text(context.l10n.qBackToThisMonth),
                   ),
               ],
             ),

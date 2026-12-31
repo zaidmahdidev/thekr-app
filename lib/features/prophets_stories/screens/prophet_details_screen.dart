@@ -15,6 +15,8 @@ import '../widgets/story_source_card.dart';
 import '../../../../core/widgets/widgets.dart';
 import '../../../../core/services/share_service.dart';
 import '../../settings/providers/settings_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 @RoutePage()
 class ProphetDetailsScreen extends ConsumerStatefulWidget {
@@ -53,7 +55,7 @@ class _ProphetDetailsScreenState extends ConsumerState<ProphetDetailsScreen> {
       ..write(prophet.plainText);
     final source = prophet.source;
     if (source != null) {
-      buffer.write('\n\nالمصدر: ${source.book} - ${source.author}');
+      buffer.write('\n\n${AppLanguage.l10n.sourceBookAuthor(source.book, source.author)}');
     }
     return buffer.toString();
   }
@@ -76,7 +78,7 @@ class _ProphetDetailsScreenState extends ConsumerState<ProphetDetailsScreen> {
             ProphetDetailsHeader(
               prophet: prophet,
               onCopyAll: () =>
-                  _copyToClipboard(_copyText(), 'تم نسخ القصة بالكامل'),
+                  _copyToClipboard(_copyText(), context.l10n.qTheWholeStoryWasCopied),
               onShare: () => ShareService.showShareSheet(
                 context,
                 ref,
@@ -111,7 +113,7 @@ class _ProphetDetailsScreenState extends ConsumerState<ProphetDetailsScreen> {
                     ),
                   ),
                   SizedBox(height: context.insets.lg),
-                  const ProphetSectionHeader(title: 'القصة'),
+                  ProphetSectionHeader(title: context.l10n.qTheStory),
                   if (prophet.narrative.isNotEmpty) ...[
                     StoryNarrative(lines: prophet.narrative, fontSize: fontSize),
                   ] else if (prophet.isDocumented)
@@ -140,11 +142,11 @@ class _ProphetDetailsScreenState extends ConsumerState<ProphetDetailsScreen> {
                   ),
                   SizedBox(height: context.insets.lg),
                   if (prophet.lessons.isNotEmpty) ...[
-                    const ProphetSectionHeader(title: 'الدروس والعبَر'),
+                    ProphetSectionHeader(title: context.l10n.qLessons),
                     Padding(
                       padding: EdgeInsets.only(bottom: context.insets.sm),
                       child: Text(
-                        'دروس مستخلصة من نص القصة أعلاه',
+                        context.l10n.qLessonsDrawnFromTheStory,
                         style: context.textStyles.bodySmall?.copyWith(
                           color: context.colors.textSecondary,
                         ),

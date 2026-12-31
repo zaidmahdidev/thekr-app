@@ -6,6 +6,7 @@ import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/habit_tracker/models/daily_habit_model.dart';
 import 'package:thekr_app/features/habit_tracker/widgets/habit_chip.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// Today: the five prayers to tick with one tap. The sunan, qiyam, wird and
 /// adhkar sit in one line below that opens when wanted, so the card stays small.
@@ -47,8 +48,8 @@ class _HabitTodayCardState extends State<HabitTodayCard> {
               Expanded(
                 child: Text(
                   habit.isFardComplete
-                      ? 'يومك: أتممتَ صلواتك، تقبّل الله منك'
-                      : 'يومك: علّم ما أدّيته',
+                      ? context.l10n.qYourDayYouPrayedThem
+                      : context.l10n.qYourDayTickWhatYou,
                   style: context.textStyles.titleSmall?.copyWith(
                     color: habit.isFardComplete
                         ? colors.success
@@ -86,7 +87,7 @@ class _HabitTodayCardState extends State<HabitTodayCard> {
                 children: [
                   Expanded(
                     child: Text(
-                      'النوافل والأذكار',
+                      context.l10n.qVoluntaryActsAndAdhkar,
                       style: context.textStyles.bodyMedium?.copyWith(
                         color: colors.textSecondary,
                         fontWeight: FontWeight.bold,
@@ -94,7 +95,7 @@ class _HabitTodayCardState extends State<HabitTodayCard> {
                     ),
                   ),
                   Text(
-                    '${AppDigits.of(extrasDone)} من ${AppDigits.of(HabitField.extras.length)}',
+                    context.l10n.xOfY(AppDigits.of(extrasDone), AppDigits.of(HabitField.extras.length)),
                     style: context.textStyles.bodySmall?.copyWith(
                       color: colors.textSecondary,
                     ),
@@ -162,7 +163,7 @@ class _CountPill extends StatelessWidget {
         borderRadius: BorderRadius.circular(context.corners.xl),
       ),
       child: Text(
-        '${AppDigits.of(done)} من ${AppDigits.of(total)}',
+        context.l10n.xOfY(AppDigits.of(done), AppDigits.of(total)),
         style: context.textStyles.bodySmall?.copyWith(
           color: colors.primary,
           fontWeight: FontWeight.bold,

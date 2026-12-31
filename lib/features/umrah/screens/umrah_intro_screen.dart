@@ -11,6 +11,7 @@ import '../widgets/umrah_font_actions.dart';
 import '../widgets/umrah_pillar_tile.dart';
 import '../widgets/umrah_section_title.dart';
 import '../widgets/umrah_text_card.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// What Umrah is, why it matters and what it is made of.
 @RoutePage()
@@ -24,7 +25,7 @@ class UmrahIntroScreen extends ConsumerWidget {
 
     return AppScaffold(
       appBar: BaseAppBar(
-        title: 'تعرّف على العمرة',
+        title: context.l10n.qAboutUmrah,
         actions: umrahFontActions(ref),
       ),
       body: ListView(
@@ -36,11 +37,11 @@ class UmrahIntroScreen extends ConsumerWidget {
           context.insets.lg + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
-          const UmrahSectionTitle('ما هي العمرة؟'),
+          UmrahSectionTitle(context.l10n.qWhatIsUmrah),
           SizedBox(height: context.insets.md),
           UmrahTextCard(UmrahIntroData.meaning),
           SizedBox(height: context.insets.lg),
-          const UmrahSectionTitle('فضل العمرة'),
+          UmrahSectionTitle(context.l10n.qVirtueOfUmrah),
           SizedBox(height: context.insets.sm),
           for (final virtue in UmrahIntroData.virtues)
             ThikrCard(
@@ -54,7 +55,7 @@ class UmrahIntroScreen extends ConsumerWidget {
               ),
             ),
           SizedBox(height: context.insets.lg),
-          const UmrahSectionTitle('مما تتكوّن العمرة'),
+          UmrahSectionTitle(context.l10n.qWhatUmrahIsMadeOf),
           SizedBox(height: context.insets.md),
           for (final pillar in UmrahIntroData.pillars)
             UmrahPillarTile(pillar: pillar),
@@ -63,7 +64,7 @@ class UmrahIntroScreen extends ConsumerWidget {
             style: text.small(context, color: colors.textSecondary),
           ),
           SizedBox(height: context.insets.lg),
-          const UmrahSectionTitle('متى تؤدّى وكم تستغرق؟'),
+          UmrahSectionTitle(context.l10n.qWhenIsItDoneAnd),
           SizedBox(height: context.insets.md),
           UmrahTextCard(UmrahIntroData.timing),
           SizedBox(height: context.insets.lg),

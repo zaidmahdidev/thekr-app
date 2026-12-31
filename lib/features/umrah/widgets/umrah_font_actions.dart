@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/settings/providers/settings_provider.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Zoom in / zoom out buttons for an app bar, changing the same app-wide font
 /// size the adhkar screens use.
@@ -20,12 +21,12 @@ List<Widget> umrahFontActions(WidgetRef ref) {
 
   return [
     IconButton(
-      tooltip: 'تكبير الخط',
+      tooltip: AppLanguage.l10n.qLargerText,
       icon: const AppIcon(HugeIcons.strokeRoundedZoomIn),
       onPressed: () => change(SettingsState.fontSizeStep),
     ),
     IconButton(
-      tooltip: 'تصغير الخط',
+      tooltip: AppLanguage.l10n.qSmallerText,
       icon: const AppIcon(HugeIcons.strokeRoundedZoomOut),
       onPressed: () => change(-SettingsState.fontSizeStep),
     ),

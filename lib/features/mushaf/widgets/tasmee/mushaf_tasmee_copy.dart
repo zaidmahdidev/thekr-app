@@ -2,7 +2,6 @@ import 'package:thekr_app/core/utils/app_digits.dart';
 import 'package:thekr_app/features/mushaf/engine/mushaf_tasmee_engine.dart';
 import 'package:thekr_app/features/mushaf/models/mushaf_tasmee_models.dart';
 import 'package:thekr_app/features/mushaf/providers/mushaf_tasmee_provider.dart';
-import 'package:thekr_app/core/extensions/l10n_extension.dart';
 import 'package:thekr_app/core/localization/app_language.dart';
 
 /// The two lines of the tasmee bar for a given state.

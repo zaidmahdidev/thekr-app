@@ -9,6 +9,8 @@ import 'package:thekr_app/core/widgets/app_button.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/features/habit_tracker/models/daily_habit_model.dart';
 import 'package:thekr_app/features/habit_tracker/providers/habit_tracker_provider.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 /// Opens the sheet to tick what was done on [date] (a day of the calendar).
 Future<void> showHabitDaySheet(BuildContext context, DateTime date) {
@@ -32,7 +34,7 @@ class _HabitDaySheet extends ConsumerWidget {
     final notifier = ref.read(habitTrackerProvider.notifier);
     final habit = notifier.habitFor(date);
     final title = AppDigits.latin(
-      DateFormat('EEEE، d MMMM yyyy', 'ar').format(date),
+      DateFormat(context.l10n.fullDateFormat, AppLanguage.code).format(date),
     );
 
     return Container(
@@ -75,7 +77,7 @@ class _HabitDaySheet extends ConsumerWidget {
                     ),
                   ),
                   Text(
-                    '${AppDigits.of(habit.fardCount)} من ${AppDigits.of(5)}',
+                    context.l10n.xOfY(AppDigits.of(habit.fardCount), AppDigits.of(5)),
                     style: context.textStyles.titleSmall?.copyWith(
                       color: colors.secondary,
                       fontWeight: FontWeight.bold,
@@ -102,7 +104,7 @@ class _HabitDaySheet extends ConsumerWidget {
                       bottom: 2.h,
                     ),
                     child: Text(
-                      'النوافل والأذكار',
+                      context.l10n.qVoluntaryActsAndAdhkar,
                       style: context.textStyles.bodySmall?.copyWith(
                         color: colors.textSecondary,
                         fontWeight: FontWeight.bold,
@@ -122,7 +124,7 @@ class _HabitDaySheet extends ConsumerWidget {
             Padding(
               padding: EdgeInsets.all(context.insets.md),
               child: AppButton(
-                text: 'تم',
+                text: context.l10n.commonDone,
                 onTap: () => Navigator.of(context).pop(),
               ),
             ),

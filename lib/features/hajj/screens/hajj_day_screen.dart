@@ -20,6 +20,7 @@ import '../widgets/illustrations/day_sequence_illustration.dart';
 import '../widgets/illustrations/jamarat_illustration.dart';
 import '../widgets/illustrations/mashaar_illustration.dart';
 import 'package:thekr_app/core/utils/app_digits.dart';
+import 'package:thekr_app/core/extensions/l10n_extension.dart';
 
 /// One stage of Hajj written as a lesson: what to do, in order, the duas and the
 /// points to watch. Previous / next buttons move along the stages.
@@ -72,13 +73,13 @@ class HajjDayScreen extends ConsumerWidget {
           ],
           if (day.duas.isNotEmpty) ...[
             SizedBox(height: context.insets.lg),
-            const UmrahSectionTitle('الأدعية والأذكار'),
+            UmrahSectionTitle(context.l10n.qDuasAndAdhkar),
             SizedBox(height: context.insets.sm),
             for (final dua in day.duas) UmrahDuaBlock(dua: dua),
           ],
           if (day.notes.isNotEmpty) ...[
             SizedBox(height: context.insets.lg),
-            const UmrahSectionTitle('تنبيهات'),
+            UmrahSectionTitle(context.l10n.qNotes2),
             SizedBox(height: context.insets.md),
             UmrahNotesCard(notes: day.notes),
           ],
@@ -127,7 +128,7 @@ class _Header extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${day.dayLabel} · المرحلة ${AppDigits.of(day.number)} من ${AppDigits.of(HajjDaysData.all.length)}',
+                  context.l10n.hajjStage(day.dayLabel, AppDigits.of(day.number), AppDigits.of(HajjDaysData.all.length)),
                   style: text.small(context, color: colors.textSecondary),
                 ),
                 Text(

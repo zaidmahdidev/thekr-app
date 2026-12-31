@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:thekr_app/core/extensions/theme_extension.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
+import 'package:thekr_app/core/localization/app_language.dart';
 
 enum OccasionKind {
   /// Eid days.
@@ -19,13 +20,13 @@ enum OccasionKind {
   String get label {
     switch (this) {
       case OccasionKind.eid:
-        return 'عيد';
+        return AppLanguage.l10n.qEid;
       case OccasionKind.special:
-        return 'مناسبة';
+        return AppLanguage.l10n.qOccasion;
       case OccasionKind.fasting:
-        return 'صيام مستحب';
+        return AppLanguage.l10n.qRecommendedFast;
       case OccasionKind.sunnah:
-        return 'سنة';
+        return AppLanguage.l10n.qSunnah;
     }
   }
 
