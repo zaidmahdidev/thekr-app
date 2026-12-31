@@ -1,3 +1,5 @@
+import 'package:thekr_app/core/widgets/thikr_translation.dart';
+import 'package:thekr_app/core/localization/content_translations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -100,6 +102,11 @@ class _ThikrCardState extends ConsumerState<ThikrCard> {
     final colors = context.colors;
     final done = widget._hasCounter && widget.currentCount == 0;
     final accent = done ? colors.success : colors.primary;
+    // A published translation, when the app is in another language.
+    final translation = ref
+        .watch(contentTranslationsProvider)
+        .value
+        ?.of(widget.text);
 
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -162,6 +169,13 @@ class _ThikrCardState extends ConsumerState<ThikrCard> {
                       widget.text,
                     ),
                   ),
+                  if (translation != null) ...[
+                    SizedBox(height: context.insets.sm),
+                    ThikrTranslation(
+                      translation: translation,
+                      fontSize: fontSize,
+                    ),
+                  ],
                   if (_hasFootnote) ...[
                     SizedBox(height: context.insets.sm),
                     _buildFootnote(context, fontSize),

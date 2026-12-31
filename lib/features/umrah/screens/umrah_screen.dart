@@ -17,6 +17,7 @@ import '../widgets/umrah_menu_tile.dart';
 import '../widgets/umrah_overview_strip.dart';
 import '../widgets/umrah_section_title.dart';
 import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/widgets/arabic_only_notice.dart';
 
 /// Home of the Umrah guide. A reference to read before the trip: the six rites
 /// at a glance, then the sections that explain the rest.
@@ -40,6 +41,7 @@ class UmrahScreen extends ConsumerWidget {
           context.insets.lg + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
+          const ArabicOnlyNotice(),
           const UmrahHero(),
           SizedBox(height: context.insets.lg),
           UmrahSectionTitle(context.l10n.qUmrahAtAGlance),

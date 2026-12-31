@@ -3640,4 +3640,13 @@ class L10nEn extends L10n {
 
   @override
   String get fullDateFormat => 'EEEE, d MMMM yyyy';
+
+  @override
+  String translationSource(String source) {
+    return 'Translation: $source';
+  }
+
+  @override
+  String get arabicOnlyNotice =>
+      'This content is in Arabic for now. Religious texts are translated only from trusted, reviewed sources, and more will come.';
 }

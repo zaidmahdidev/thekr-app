@@ -1057,5 +1057,7 @@
   "evidenceLabel": "Evidence: {evidence}",
   "guideDisclaimer": "This content is summarised from the Quran and Sunnah, the guidance of the Ministry of Hajj and Umrah, and scholars' fatwas. For questions about your own case, ask trustworthy scholars.",
   "nextTitle": "Next: {title}",
-  "fullDateFormat": "EEEE, d MMMM yyyy"
+  "fullDateFormat": "EEEE, d MMMM yyyy",
+  "translationSource": "Translation: {source}",
+  "arabicOnlyNotice": "This content is in Arabic for now. Religious texts are translated only from trusted, reviewed sources, and more will come."
 }

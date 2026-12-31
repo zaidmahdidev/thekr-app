@@ -17,6 +17,7 @@ import 'package:thekr_app/features/umrah/widgets/umrah_section_title.dart';
 import '../data/hajj_summary.dart';
 import '../widgets/hajj_overview_strip.dart';
 import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/widgets/arabic_only_notice.dart';
 
 /// Home of the Hajj guide. A reference to read before the trip: the six stages
 /// at a glance, then the sections that explain the rest.
@@ -40,6 +41,7 @@ class HajjScreen extends ConsumerWidget {
           context.insets.lg + MediaQuery.paddingOf(context).bottom,
         ),
         children: [
+          const ArabicOnlyNotice(),
           UmrahHero(
             title: context.l10n.qLearnHajjBeforeYouTravel,
             subtitle:

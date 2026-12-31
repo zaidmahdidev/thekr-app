@@ -6449,6 +6449,18 @@ abstract class L10n {
   /// In ar, this message translates to:
   /// **'EEEE، d MMMM yyyy'**
   String get fullDateFormat;
+
+  /// No description provided for @translationSource.
+  ///
+  /// In ar, this message translates to:
+  /// **'الترجمة: {source}'**
+  String translationSource(String source);
+
+  /// No description provided for @arabicOnlyNotice.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا المحتوى متوفر بالعربية حالياً.'**
+  String get arabicOnlyNotice;
 }
 
 class _L10nDelegate extends LocalizationsDelegate<L10n> {

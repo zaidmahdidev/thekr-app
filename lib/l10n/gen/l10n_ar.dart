@@ -3592,4 +3592,12 @@ class L10nAr extends L10n {
 
   @override
   String get fullDateFormat => 'EEEE، d MMMM yyyy';
+
+  @override
+  String translationSource(String source) {
+    return 'الترجمة: $source';
+  }
+
+  @override
+  String get arabicOnlyNotice => 'هذا المحتوى متوفر بالعربية حالياً.';
 }

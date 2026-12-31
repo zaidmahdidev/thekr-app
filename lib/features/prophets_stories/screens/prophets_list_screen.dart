@@ -11,6 +11,7 @@ import '../widgets/prophet_grid_item.dart';
 import 'package:hugeicons/hugeicons.dart';
 import 'package:thekr_app/core/widgets/app_icon.dart';
 import 'package:thekr_app/core/extensions/l10n_extension.dart';
+import 'package:thekr_app/core/widgets/arabic_only_notice.dart';
 
 @RoutePage()
 class ProphetsListScreen extends StatefulWidget {
@@ -45,6 +46,15 @@ class _ProphetsListScreenState extends State<ProphetsListScreen> {
       title: context.l10n.featureProphets,
       body: Column(
         children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(
+              context.insets.md,
+              context.insets.md,
+              context.insets.md,
+              0,
+            ),
+            child: const ArabicOnlyNotice(),
+          ),
           Padding(
             padding: EdgeInsets.fromLTRB(
               context.insets.md,

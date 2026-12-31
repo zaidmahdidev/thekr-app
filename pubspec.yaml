@@ -127,6 +127,8 @@ flutter:
     - assets/
     - assets/images/
     - assets/images/logo.png
+    # Published translations of hadith and adhkar (never of the Quran).
+    - assets/translations/
     # As-Siraj (word meanings) and surah information, from Quranpedia.
     - shorebird.yaml
 

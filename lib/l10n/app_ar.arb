@@ -2198,5 +2198,14 @@
       }
     }
   },
-  "fullDateFormat": "EEEE، d MMMM yyyy"
+  "fullDateFormat": "EEEE، d MMMM yyyy",
+  "translationSource": "الترجمة: {source}",
+  "@translationSource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "arabicOnlyNotice": "هذا المحتوى متوفر بالعربية حالياً."
 }
